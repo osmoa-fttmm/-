@@ -2,3 +2,6 @@ node_modules/
 *.zip 
 osm-backend-admin/ 
 osm-miniprogram/ 
+osm-backend-admin/ 
+osm-miniprogram/ 
+__MACOSX/ 
