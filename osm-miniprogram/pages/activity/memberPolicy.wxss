@@ -1,0 +1,460 @@
+/* ==========================================================
+   会员政策页 — memberPolicy.wxss
+   设计令牌:
+     页面背景: #FAF8F5 (暖白)
+     文本主色: #1D1D1F (深黑)
+     强调色: #C4A08A (渐变金)
+     分隔线: linear-gradient(to right, transparent, #C4A08A, transparent)
+   ========================================================== */
+
+/* ========== 全局 ========== */
+page {
+  background-color: #FAF8F5;
+}
+
+.policy-page {
+  background: #FAF8F5;
+  padding: 0 32rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: #1D1D1F;
+}
+
+/* ========== Hero 区域 ========== */
+.policy-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0 60rpx;
+}
+
+.policy-hero-en {
+  font-size: 22rpx;
+  color: #999;
+  letter-spacing: 0.35em;
+  font-weight: 400;
+  margin-bottom: 16rpx;
+}
+
+.policy-hero-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #1D1D1F;
+  letter-spacing: 0.02em;
+  margin-bottom: 12rpx;
+}
+
+.policy-hero-year {
+  font-size: 26rpx;
+  color: #999;
+  font-weight: 400;
+  margin-bottom: 28rpx;
+}
+
+.policy-hero-divider {
+  width: 200rpx;
+  height: 2rpx;
+  background: linear-gradient(to right, transparent, #C4A08A, transparent);
+}
+
+/* ========== 章节 ========== */
+.policy-section {
+  margin-bottom: 60rpx;
+}
+
+.policy-section-num {
+  font-size: 60rpx;
+  font-family: Georgia, 'Times New Roman', 'Songti SC', serif;
+  color: rgba(29, 29, 31, 0.08);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4rpx;
+}
+
+.policy-section-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1D1D1F;
+  margin-bottom: 12rpx;
+}
+
+.policy-section-divider {
+  width: 80rpx;
+  height: 2rpx;
+  background: linear-gradient(to right, #C4A08A, transparent);
+  margin-bottom: 32rpx;
+}
+
+/* ========== 子章节 ========== */
+.policy-sub {
+  margin-bottom: 36rpx;
+  padding: 0 16rpx;
+}
+
+.policy-sub-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.policy-sub-num {
+  width: 44rpx;
+  height: 44rpx;
+  background: #C4A08A;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-right: 14rpx;
+}
+
+.policy-sub-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+}
+
+/* ========== 正文 ========== */
+.policy-text {
+  font-size: 26rpx;
+  color: #333;
+  line-height: 1.8;
+  margin-bottom: 12rpx;
+}
+
+/* ========== 会员卡列表 ========== */
+.policy-level-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14rpx;
+  margin-bottom: 24rpx;
+}
+
+.policy-member-card {
+  position: relative;
+  height: 140rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-sizing: border-box;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.06);
+}
+
+/* 皮革纹理 */
+.mc-texture {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  opacity: 0.04;
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 2rpx, rgba(255,255,255,0.15) 2rpx, rgba(255,255,255,0.15) 4rpx);
+}
+
+/* 缎面光泽 */
+.mc-satin {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(135deg, transparent 0px, transparent 4px, rgba(255,255,255,0.02) 4px, rgba(255,255,255,0.02) 5px);
+}
+
+/* 闪光（仅黑珍珠） */
+@keyframes mc-shimmer {
+  0% { left: -30%; }
+  100% { left: 120%; }
+}
+.mc-shimmer {
+  position: absolute;
+  top: 0; left: -30%; height: 200%; width: 30%;
+  transform: translateY(-25%) rotate(20deg);
+  background: linear-gradient(90deg, transparent, rgba(196,160,138,0.15), rgba(255,255,255,0.08), transparent);
+  animation: mc-shimmer 3.5s cubic-bezier(0.25,0.1,0.25,1) infinite;
+  animation-delay: 2s;
+  z-index: 2;
+}
+
+/* 卡片内容 */
+.mc-body {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 24rpx;
+}
+.mc-eng {
+  font-size: 16rpx;
+  letter-spacing: 3rpx;
+  text-transform: uppercase;
+  opacity: 0.4;
+}
+.mc-name {
+  font-size: 26rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+.mc-divider {
+  width: 40rpx;
+  height: 2rpx;
+  margin: 6rpx 0;
+}
+.mc-desc {
+  font-size: 20rpx;
+  opacity: 0.6;
+}
+
+/* 蚌壳 — 参考 level-nameplate--shell */
+.mc-shell {
+  background: linear-gradient(135deg, #F0F0F2 0%, #E4E4E8 35%, #EDEDF0 60%, #E0E0E4 100%);
+  box-shadow: 0 4rpx 16rpx rgba(140,140,160,0.12), inset 0 1rpx 0 rgba(255,255,255,0.8);
+  border: 1rpx solid rgba(210,210,218,0.4);
+  color: #8A8A92;
+}
+.mc-shell .mc-name { color: #6A6A72; }
+.mc-shell .mc-divider { background: linear-gradient(to right, rgba(180,180,190,0.5), transparent); }
+
+/* 珍珠 — 参考 level-nameplate--pearl */
+.mc-pearl {
+  background: linear-gradient(96deg, #EAE0F1 0%, #DDE2F8 46%, #DAEFFB 100%);
+  box-shadow: 0 6rpx 18rpx rgba(160,150,185,0.15), inset 0 1rpx 0 rgba(255,255,255,0.8);
+  border: 1rpx solid rgba(210,210,230,0.45);
+  color: #7A7090;
+}
+.mc-pearl .mc-name { color: #5A5070; }
+.mc-pearl .mc-divider { background: linear-gradient(to right, rgba(160,150,200,0.5), transparent); }
+
+/* 金珍珠 — 参考 level-nameplate--gold-pearl */
+.mc-gold {
+  background: linear-gradient(135deg, #F0E0C0 0%, #E0C898 25%, #EEDCB8 50%, #D4B880 75%, #E8D0A4 100%);
+  box-shadow: 0 6rpx 20rpx rgba(180,150,80,0.18), inset 0 1rpx 0 rgba(255,245,220,0.7);
+  border: 1rpx solid rgba(210,180,110,0.35);
+  color: #7A6430;
+}
+.mc-gold .mc-name { color: #5A4820; }
+.mc-gold .mc-divider { background: linear-gradient(to right, rgba(180,150,80,0.5), transparent); }
+
+/* 黑珍珠 — 参考 level-nameplate--black-pearl */
+.mc-black {
+  background: linear-gradient(135deg, #1C1A24 0%, #28243A 30%, #201E30 55%, #2E2A44 80%, #1E1C2A 100%);
+  box-shadow: 0 8rpx 24rpx rgba(30,26,40,0.35), inset 0 1rpx 0 rgba(160,150,200,0.12);
+  border: 1rpx solid rgba(120,110,160,0.2);
+  color: #D0CCE0;
+}
+.mc-black .mc-eng { color: rgba(170,160,220,0.7); }
+.mc-black .mc-name { color: #E0DCF0; text-shadow: 0 1rpx 3rpx rgba(0,0,0,0.4); }
+.mc-black .mc-divider { background: linear-gradient(to right, rgba(170,160,220,0.4), transparent); }
+.mc-black .mc-desc { color: rgba(200,195,220,0.6); }
+
+/* ========== Note 卡片 ========== */
+.policy-note {
+  background: #FFF8F0;
+  border-left: 4rpx solid #E8B87A;
+  border-radius: 0 12rpx 12rpx 0;
+  padding: 20rpx 24rpx;
+  margin-top: 8rpx;
+}
+
+.policy-note-text {
+  font-size: 24rpx;
+  color: #8B7355;
+  line-height: 1.8;
+}
+
+/* ========== 表格 ========== */
+.policy-table {
+  border-top: 1rpx solid #E8E4DF;
+  margin-top: 16rpx;
+  margin-bottom: 8rpx;
+}
+
+.policy-table-row {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1rpx solid #E8E4DF;
+}
+
+.policy-table-header {
+  background: #F5F3F0;
+  font-weight: 600;
+}
+
+.policy-table-cell {
+  font-size: 24rpx;
+  color: #333;
+  padding: 16rpx 12rpx;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.cell-1 {
+  flex: 0 0 25%;
+}
+
+.cell-2 {
+  flex: 1;
+}
+
+.cell-3 {
+  flex: 0 0 25%;
+  text-align: center;
+}
+
+/* ========== Bullet 列表 ========== */
+.policy-bullet {
+  margin-top: 4rpx;
+}
+
+.policy-bullet-item {
+  font-size: 26rpx;
+  color: #333;
+  line-height: 1.8;
+  padding-left: 24rpx;
+  position: relative;
+  margin-bottom: 6rpx;
+}
+
+.policy-bullet-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18rpx;
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #C4A08A;
+}
+
+/* ========== Inline list（珍珠币数值表格） ========== */
+.policy-inline-group {
+  margin-bottom: 20rpx;
+}
+
+.policy-inline-group-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.policy-inline-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.policy-inline-item {
+  background: #F5F3F0;
+  border-radius: 12rpx;
+  padding: 12rpx 20rpx;
+  font-size: 24rpx;
+  color: #333;
+  display: flex;
+  align-items: center;
+}
+
+.inline-label {
+  color: #666;
+}
+
+.inline-val {
+  color: #C4A08A;
+  font-weight: 600;
+  margin-left: 8rpx;
+}
+
+/* ========== 示例卡片 ========== */
+.policy-example {
+  background: #F9F7F4;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  margin-top: 12rpx;
+}
+
+.policy-example-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+  margin-bottom: 16rpx;
+}
+
+.policy-example-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10rpx 0;
+  border-bottom: 1rpx dashed #E8E4DF;
+}
+
+.policy-example-label {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.policy-example-value {
+  font-size: 26rpx;
+  color: #1D1D1F;
+  font-weight: 500;
+}
+
+.policy-example-total {
+  border-bottom: none;
+  border-top: 2rpx solid #C4A08A;
+  font-weight: 700;
+  margin-top: 12rpx;
+  padding-top: 16rpx;
+}
+
+.policy-example-total .policy-example-label,
+.policy-example-total .policy-example-value {
+  font-weight: 700;
+  color: #C4A08A;
+  font-size: 28rpx;
+}
+
+/* ========== 头衔卡片 ========== */
+.policy-title-card {
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  background: #fff;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.policy-title-card-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1D1D1F;
+  margin-bottom: 6rpx;
+}
+
+.policy-title-card-desc {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.7;
+}
+
+.title-xinxiu {
+  border-left: 4rpx solid #6B9DFC;
+}
+
+.title-daren {
+  border-left: 4rpx solid #C4A08A;
+}
+
+.title-wangzhe {
+  border-left: 4rpx solid #1D1D1F;
+}
+
+/* ========== 底部署名 ========== */
+.policy-footer {
+  text-align: center;
+  color: #999;
+  font-size: 24rpx;
+  padding: 60rpx 0 120rpx;
+  line-height: 2;
+}
+
+.policy-footer-line {
+  display: block;
+}

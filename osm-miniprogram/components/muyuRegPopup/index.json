@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {
+    "x-rule": "/components/ruleDialog/index",
+    "van-popup": "@vant/weapp/popup/index",
+    "van-datetime-picker": "@vant/weapp/datetime-picker/index"
+  }
+}

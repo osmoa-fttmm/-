@@ -1,0 +1,156 @@
+.container {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    /* position: fixed; */
+    display: flex;
+    flex-direction: column;
+}
+.section-box{
+    width: 750rpx;
+    height: 500rpx;
+}
+.section-box-video{
+    width: 750rpx;
+    height: 500rpx; 
+}
+.section-box-image{
+    width: 750rpx;
+    height: 500rpx; 
+}
+.section-box-content{
+    width: 750rpx;
+    height: 500rpx; 
+
+}
+.next-box{
+    width: 100%;
+    height: 100rpx;
+    background-color: aqua;
+}
+.subtitle-box {
+    width: 710rpx;
+    height: 36rpx;
+    display: flex;
+    flex-direction: row;
+    margin-top: 24rpx;
+}
+
+.subtitle-box-icon {
+    width: 8rpx;
+    height: 32rpx;
+    margin-top: 1rpx;
+    margin-left: 2rpx;
+    background-color: #EB6F4D;
+    border-radius: 10rpx;
+}
+
+.subtitle-box-text {
+    font-size: 28rpx;
+    font-weight: 600;
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: 10rpx;
+}
+
+.subtitle-box-more {
+    /*  */
+    margin-left: auto;
+    margin-right: 0rpx;
+    display: flex;
+    flex-direction: row;
+}
+
+.subtitle-box-more-text {
+    /* 靠右对齐 */
+    margin-left: 60rpx;
+    font-size: 28rpx;
+    color: darkgray;
+    /*  */
+}
+
+.subtitle-box-more-icon {
+    width: 34rpx;
+    height: 34rpx;
+    margin-top: auto;
+    margin-bottom: auto;
+    background-color: aqua;
+
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0029caad-faf8-4775-97f8-cbaee0156e3f.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    /* margin-left: 10rpx; */
+}
+
+.downlist{
+    width: 750rpx;
+    display: flex;
+    flex-direction: column;
+}
+
+.down-item-box{
+    margin-top: 36rpx;
+    width: 600rpx;
+    background: #FFFFFF;
+    /* border: 2rpx solid #EB6F4D; */
+    box-shadow: 0px 2px 4px 0px rgba(0,0,0,0.2);
+    border-radius: 3px;
+    display: flex;
+    flex-direction: row;
+    
+    width: max-content;
+    margin-left: 36rpx;
+    height: 50rpx;
+    padding-right: 24rpx;
+
+    /*  */
+}
+
+.down-item-icon{
+    
+
+    height: 40rpx;
+    width: 40rpx;
+    /* background-color: #EB6F4D; */
+    margin-left: 12rpx;
+    margin-top: 4rpx;
+}
+
+.down-item-text{
+    margin-left: 12rpx;
+    max-width: 400rpx;
+    /* 文案超过长度，显示省略号，并且只保留一行 */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+}
+.down-item-text-two{
+    /* margin-left: 12rpx; */
+    font-weight: 600;
+}
+
+.none-down{
+    text-align: center;
+    color: darkgray;
+}
+
+.comment-box{
+    width: 750rpx;
+}
+
+.submit-box{
+    width: 750rpx;
+    height: 64rpx;
+    /* 固定底部 */
+    position: fixed;
+    bottom: 100rpx;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.public-notice{
+    width: 750rpx;
+}

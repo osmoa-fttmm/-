@@ -1,0 +1,56 @@
+ <block wx:for="{{courseList}}" wx:key="index">
+        <view class="course-box" catchtap="goCourse" data-id="{{item.id}}">
+            <!-- 封面图 -->
+            <view class="course-image"></view>
+            <!-- 积分 -->
+            <view class="course-inte">
+                <view class="course-inte-icon"></view>
+                <view class="course-inte-number">x{{item.pointNumber}}</view>
+            </view>
+            <!-- 内容 -->
+            <view class="course-content">
+                <view class="course-content-one">
+                    {{item.title}}
+                </view>
+                <view class="course-content-two">
+                    主讲老师：{{item.lecturerName}}
+                </view>
+                <view class="course-content-three">
+                    {{item.statusMode == '1' ? '未开始学习' : item.statusMode == '2' ? '学习中' : item.statusMode == '3' ? '已学习未完成考试' : '已完成考试'}}
+                </view>
+                <view class="course-content-four">
+                    预计需要时间：{{item.reqNeedLearnTime}}
+                </view>
+            </view>
+            <!-- 状态 -->
+            <view class="course-status">
+                <!-- 未学习 -->
+                <block wx:if="{{item.statusMode == '1'}}">
+                    <view class="course-status-one"></view>
+                </block>
+                <!-- 学习中 -->
+                <block wx:if="{{item.statusMode == '2'}}">
+                    <view class="course-status-two-one"></view>
+                    <view class="course-status-two-two"></view>
+                </block>
+                <!-- 已学习未完成考试 -->
+                <block wx:if="{{item.statusMode == '3'}}">
+                    <view class="course-status-three-one"></view>
+                    <view class="course-status-three-two"></view>
+                </block>
+                <!-- 已完成考试 -->
+                <block wx:if="{{item.statusMode == '4'}}">
+                    <view class="course-status-four-one"></view>
+                    <view class="course-status-four-two"></view>
+                </block>
+            </view>
+        </view>
+    </block>
+    <block wx:if="{{isEmpty}}">
+        <van-empty description="暂无学习记录" />
+    </block>
+    <block wx:if="{{!isEmpty}}">
+        <van-divider bindtap="getMore" contentPosition="center">{{loadText}}</van-divider>
+    </block>
+        <!-- 安全高度 -->
+    <view class="safe-height"></view>

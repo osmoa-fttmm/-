@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "x-header": "../../../../components/header/header",
+    "x-creatOrderPoster": "../../../../components/creatOrderPoster/index",
+    "x-more": "/components/more/index",
+    "x-address": "/components/address/index",
+    "van-toast": "@vant/weapp/toast/index",
+    "van-dialog": "@vant/weapp/dialog/index"
+  }
+}

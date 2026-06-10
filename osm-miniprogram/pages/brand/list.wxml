@@ -1,0 +1,24 @@
+<view wx:if="{{isSkeleton}}" class="page-loading">
+  <van-loading size="24px" vertical>加载中...</van-loading>
+</view>
+
+<!-- 主内容 -->
+<view wx:else class="container ab" style="padding-bottom:{{bottomLift || 0}}px">
+  <x-header isArrow="{{true}}" bind:goScrollTop="goScrollTop"/>
+  <scroll-view type="list" class="brand-list-scroll flex-1" scroll-y="true" scroll-top='{{scrollTopNum}}' scroll-with-animation="{{true}}" style="height:{{(screenHeight || 0) - (topLift || 0) - (bottomLift || 0) - 50}}px" lower-threshold="500" bindscrolltolower="getMore">
+    <view class="title">
+      <image src="{{titleBg}}" mode="aspectFill"></image>
+    </view>
+    <view class="lists">
+      <navigator class="li flex-box flex-top" wx:for="{{lists}}" wx:key="index" hover-class="none" url="detail?id={{item.id}}">
+        <view class="left"><image src="{{item.img}}" mode="aspectFill"></image></view>
+        <view class="right flex-1">
+          <view class="li-title">{{item.title}}</view>
+          <view class="viewNum flex-box flex-center"><image src="../../images/view_icon.png"></image>{{item.viewNum}}</view>
+        </view>
+      </navigator>
+    </view>
+    <!--加载完毕-->
+    <x-more show="{{showMore}}" noMore="{{noMore}}" />
+  </scroll-view>
+</view>

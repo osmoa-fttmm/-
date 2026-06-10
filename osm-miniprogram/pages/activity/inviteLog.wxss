@@ -1,0 +1,33 @@
+.lists{
+  width: 100%;
+}
+.li{
+  width: 100%;
+  padding: 30rpx;
+  border-top: 2rpx solid #ccc;
+  box-sizing: border-box;
+}
+.head-img{
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  overflow: hidden;
+}
+.head-img image{
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.nickName{
+  color: #333;
+  font-size: 30rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.time{
+  color: #666;
+  font-size: 26rpx;
+  margin-left: 20rpx;
+}

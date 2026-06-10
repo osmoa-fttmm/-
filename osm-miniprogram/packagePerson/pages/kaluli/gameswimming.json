@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "van-overlay": "@vant/weapp/overlay/index"
+  },
+  "navigationStyle": "custom", 
+  "disableScroll": true
+}

@@ -1,0 +1,38 @@
+<view class="container ab">
+  <x-header/>
+  <view class="main container" style="padding-bottom:{{bottomLift}}px">
+    <image class="logo" src="{{$.siteResources.whiteLogo}}"></image>
+    <view wx:if="{{!$.userInfo.nickName && !$.userInfo.phone}}" class="panel">
+      <view class="title">欧诗漫珍粉造福社小程序<text>申请获取以下权限</text></view>
+      <view class="small">获得您公开信息<text>（昵称、头像等）及手机号</text></view>
+      <view class="btns flex-box flex-center">
+        <view class="flex-1" bindtap="cancelLogin">再逛逛</view>
+        <view class="yes-btn flex-1"  catchtap="clickLogin">确认</view>
+      </view>
+      <button class="avatar-wrapper" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+        点击授权您的微信头像
+        <image class="avatar" src="{{avatarUrl}}"></image>
+      </button> 
+    </view>
+    <view wx:if="{{$.userInfo.nickName && !$.userInfo.phone}}" class="panel panel2">
+      <view class="title">注册粉丝</view>
+      <view class="small">成为粉丝，尊享粉丝权益</view>
+      <view class="btns flex-box flex-center">
+        <view class="flex-1" catchtap="cancelLogin">取消</view>
+        <view class="flex-1 yes-btn">确认</view>
+        <button class="flex-1" open-type="getPhoneNumber" bindgetphonenumber="getPhoneNumber" hidden="{{!phoneShow}}"></button>
+      </view>
+    </view>
+  </view>
+    <!-- CS9家门店新用户0608-0702 -->
+  <view wx:if="{{showQrcode}}" class="home-dialog">
+    <view class="home-dialog-cont">
+      <view class="home-dialog-close" bindtap="closeHomeDialog"><text class="close-icon"></text></view>
+      <image src="{{homeDialogImg}}" mode="aspectFit" bindtap="clickHomeDialog"></image>
+      <view class="home-dialog-btn" bindtap="clickHomeDialog">
+        <image class="home-dialog-btn-image" src="{{homeDialogBtnImg}}" mode="aspectFit" bindtap="clickHomeDialog"></image>
+      </view>
+      <view class="clear"></view>
+    </view>
+  </view>
+</view>

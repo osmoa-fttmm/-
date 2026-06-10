@@ -1,0 +1,115 @@
+<view class="container-box">
+    <view class="contact-info">
+        <view class="contact-info-title">{{isWhite ? '可领取或可赠送卡券' : '可领取的卡券'}}</view>
+        <block wx:if="{{exchangeListTotal == 0}}">
+            <van-empty image="search" description="没有相关卡券" />
+        </block>
+        <block else>
+            <view class="prize-item">
+                <view class="hr-display-flex-column hr-margin-auto" wx:key="index" wx:for="{{exchangeList}}" wx:for-item="item">
+                    <view class="swiper-subitem hr-display-flex-row">
+                        <view class="hot-topic-img-box hr-display-flex-column">
+                            <image class="hot-topic-img" src="{{item.gift_info.coverImage}}" mode="aspectFit"></image>
+                        </view>
+                        <view class="swiper-subitem-text-box">
+                            <view class="swiper-subitem-text-label">{{item.gift_info.title}}</view>
+                            <view class="swiper-subitem-text-sublabel">
+                                {{item.gift_info.remark}}
+                            </view>
+                            <view class="hr-display-flex-row">
+                                <view class="product-tag">专柜使用</view>
+                            </view>
+                        </view>
+                        <view class="hr-flex-1"></view>
+                        <view class="hr-margin-height-auto hr-display-flex-column hr-display-flex-between">
+                            <block wx:if="{{item.status == 'init' && item.type == 'noLimit'}}">
+                                <view data-id="{{item.id}}" class="button-box" catch:tap="sendPrize">
+                                    领取
+                                </view>
+                                <view data-id="{{item.id}}" class="button-box button-blue" catch:tap="transferGift">
+                                    赠送
+                                </view>
+                            </block>
+                            <block wx:if="{{item.status == 'init' && item.type == 'onlyExchange'}}">
+                                <view data-id="{{item.id}}" class="button-box" catch:tap="sendPrize">
+                                    领取
+                                </view>
+                            </block>
+                            <block wx:if="{{item.status == 'exchange'}}">
+                                <view data-id="{{item.id}}" class="button-box" catch:tap="goVer">
+                                    去核销
+                                </view>
+                            </block>
+                            <block wx:if="{{item.status == 'transfering' && item.type == 'noLimit'}}">
+                                <view data-id="{{item.id}}" class="button-box" catch:tap="transferGift2">
+                                    去分享
+                                </view>
+                                <view data-id="{{item.id}}" class="button-box button-blue" catch:tap="withdrawGift">
+                                    撤回赠送
+                                </view>
+                            </block>
+                            <block wx:if="{{item.status == 'get' && item.type == 'noLimit'}}">
+                                <view data-id="{{item.id}}" class="button-box button-gray">
+                                    已赠送
+                                </view>
+                            </block>
+                        </view>
+                    </view>
+                    <view class="hr-flex-1"></view>
+                    <view class="hr-margin-auto"></view>
+                </view>
+            </view>
+        </block>
+    </view>
+    <view class="contact-info" wx:if="{{isWhite}}">
+        <view class="contact-info-title">可赠送卡券</view>
+        <block wx:if="{{transferingListTotal == 0}}">
+            <van-empty image="search" description="没有相关卡券" />
+        </block>
+        <block else>
+            <view class="prize-item">
+                <view class="hr-display-flex-column hr-margin-auto" wx:key="index" wx:for="{{transferingList}}" wx:for-item="item">
+                    <view class="swiper-subitem hr-display-flex-row">
+                        <view class="hot-topic-img-box hr-display-flex-column">
+                            <image class="hot-topic-img" src="{{item.gift_info.coverImage}}" mode="aspectFit"></image>
+                        </view>
+                        <view class="swiper-subitem-text-box">
+                            <view class="swiper-subitem-text-label">{{item.gift_info.title}}</view>
+                            <view class="swiper-subitem-text-sublabel">
+                                {{item.gift_info.remark}}
+                            </view>
+                            <view class="hr-display-flex-row">
+                                <view class="product-tag">专柜使用</view>
+                            </view>
+                        </view>
+                        <view class="hr-flex-1"></view>
+                        <view class="hr-margin-height-auto hr-display-flex-column hr-display-flex-between">
+                            <block wx:if="{{item.status == 'init'}}">
+                                <view data-id="{{item.id}}" class="button-box button-blue" catch:tap="transferGift">
+                                    赠送
+                                </view>
+                            </block>
+                            <block wx:if="{{item.status == 'transfering'}}">
+                                <view data-id="{{item.id}}" class="button-box" catch:tap="transferGift2">
+                                    去分享
+                                </view>
+                                <view data-id="{{item.id}}" class="button-box button-blue" catch:tap="withdrawGift">
+                                    撤回赠送
+                                </view>
+                            </block>
+                            <block wx:if="{{item.status == 'get'}}">
+                                <view data-id="{{item.id}}" class="button-box button-gray">
+                                    已赠送
+                                </view>
+                            </block>
+                        </view>
+                    </view>
+                    <view class="hr-flex-1"></view>
+                    <view class="hr-margin-auto"></view>
+                </view>
+            </view>
+        </block>
+    </view>
+</view>
+<van-share-sheet show="{{ showShare }}" title="立即分享给好友" options="{{ options }}" bind:select="onSelectOption" bind:close="onCloseShowShareBox" />
+<x-creatSharePoster id="creatSharePoster" shareImage="{{posterImageUrl}}" posterTitle="{{posterTitle}}"></x-creatSharePoster>

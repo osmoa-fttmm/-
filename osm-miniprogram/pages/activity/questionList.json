@@ -1,0 +1,8 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "x-header": "/components/header/header",
+    "x-countDown": "/components/countDown/index",
+    "van-toast": "@vant/weapp/toast/index"
+  }
+}

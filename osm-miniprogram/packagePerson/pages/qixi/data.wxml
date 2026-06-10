@@ -1,0 +1,95 @@
+<view class="container" style="background: url({{bgImg}}) no-repeat;background-size: 100% 100%;">
+    <van-nav-bar custom-style="" title="" left-text="返回" fixed="{{true}}" border="{{false}}" left-arrow="{{true}}" bind:click-left="onClickLeft" />
+    <button class="share-box" open-type="share">
+        <van-icon name="share"  color="#FF91B3"/>
+        <view class="share-text">分享</view>
+    </button>
+    <view class="button1" catch:tap="showPrize">{{isExistRecord ? '请点击查收专属折扣' : '参与活动' }}</view>
+    <view class="text1">
+        <image class="img-full" src="{{textImg1}}" mode="aspectFit"></image>
+    </view>
+    <view class="button5">
+        <view>爱从来不是博弈，是坚定是坦诚相待</view>
+        <view class="flex-full"></view>
+        <view>+{{dataInfo.choose1}}</view>
+    </view>
+    <view class="button5">
+        <view>爱不是控制和索取，是尊重和接纳</view>
+        <view class="flex-full"></view>
+        <view>+{{dataInfo.choose2}}</view>
+    </view>
+    <view class="button5">
+        <view>所有温柔付出都有深情回应</view>
+        <view class="flex-full"></view>
+        <view>+{{dataInfo.choose3}}</view>
+    </view>
+    <view class="button5">
+        <view>爱并不需要你与众不同</view>
+        <view class="flex-full"></view>
+        <view>+{{dataInfo.choose4}}</view>
+    </view>
+    <view class="button5">
+        <view>永远把自己放在第一位</view>
+        <view class="flex-full"></view>
+        <view>+{{dataInfo.choose5}}</view>
+    </view>
+    <view class="text3">
+        <image class="img-full" src="{{q1}}" mode="aspectFit"></image>
+    </view>
+    <view class="text-box">
+        <view class="text-label">Yes</view>
+        <view class="text-pro">
+            <view class="text-pro-bar" style="width: {{dataInfo.q1_1_process}}%;"></view>
+        </view>
+        <view class="text-num">{{dataInfo.q1_1_process}}%</view>
+    </view>
+    <view class="text-box">
+        <view class="text-label">No</view>
+        <view class="text-pro">
+            <view class="text-pro-bar" style="width: {{dataInfo.q1_2_process}}%;"></view>
+        </view>
+        <view class="text-num">{{dataInfo.q1_2_process}}%</view>
+    </view>
+    <view class="text3">
+        <image class="img-full" src="{{q2}}" mode="aspectFit"></image>
+    </view>
+        <view class="text-box">
+        <view class="text-label">Yes</view>
+        <view class="text-pro">
+            <view class="text-pro-bar" style="width: {{dataInfo.q2_1_process}}%;"></view>
+        </view>
+        <view class="text-num">{{dataInfo.q2_1_process}}%</view>
+    </view>
+    <view class="text-box">
+        <view class="text-label">No</view>
+        <view class="text-pro">
+            <view class="text-pro-bar" style="width: {{dataInfo.q2_2_process}}%;"></view>
+        </view>
+        <view class="text-num">{{dataInfo.q2_2_process}}%</view>
+    </view>
+    <view class="text3">
+        <image class="img-full" src="{{q3}}" mode="aspectFit"></image>
+    </view>
+        <view class="text-box">
+        <view class="text-label">Yes</view>
+        <view class="text-pro">
+            <view class="text-pro-bar" style="width: {{dataInfo.q3_1_process}}%;"></view>
+        </view>
+        <view class="text-num">{{dataInfo.q3_1_process}}%</view>
+    </view>
+    <view class="text-box">
+        <view class="text-label">No</view>
+        <view class="text-pro">
+            <view class="text-pro-bar" style="width: {{dataInfo.q3_2_process}}%;"></view>
+        </view>
+        <view class="text-num">{{dataInfo.q3_2_process}}%</view>
+    </view>
+    <view class="seize-seat">
+        
+    </view>
+        <van-popup show="{{ showPrize }}" bind:close="onClose">
+        <view class="prize-box" catch:tap="goExchange">
+            <image class="img-full" src="{{prizeImg}}" mode="aspectFit"></image>
+        </view>
+    </van-popup>
+</view>

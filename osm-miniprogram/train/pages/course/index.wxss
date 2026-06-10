@@ -1,0 +1,440 @@
+.container {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/22d97523-9f11-4fcf-9bcc-657f841e3c22.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    /* position: fixed; */
+    display: flex;
+    flex-direction: column;
+}
+.course-teach-box{
+    width: 750rpx;
+    height: 422rpx;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: white;
+    /* margin-top: 24rpx; */
+}
+.course-teach-box-image{
+    width: 750rpx;
+    height: 422rpx; 
+    background-size: cover;
+    background-position: center center;
+}
+.subtitle-box {
+    width: 710rpx;
+    height: 36rpx;
+    display: flex;
+    flex-direction: row;
+    margin-top: 24rpx;
+}
+
+.subtitle-box-icon {
+    width: 8rpx;
+    height: 32rpx;
+    margin-top: 1rpx;
+    margin-left: 2rpx;
+    background-color: #EB6F4D;
+    border-radius: 10rpx;
+}
+
+.subtitle-box-text {
+    font-size: 28rpx;
+    font-weight: 600;
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: 10rpx;
+}
+.tag-box{
+    width: 690rpx;
+    height: 36rpx;
+    display: flex;
+    flex-direction: row;
+    margin-top: 24rpx;  
+}
+.tag-type-one{
+    height: 40rpx;
+    background-color: #7481b9;
+    text-align: center;
+    line-height: 40rpx;
+    /* 文字左右两侧留出12rpx空间 */
+    padding-left: 12rpx;
+    padding-right: 12rpx;
+    border-radius: 15rpx;
+    color: white;
+    font-weight: 500;
+    font-size: 24rpx;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+    /* margin-left: 24rpx; */
+}
+.tag-type-two{
+    height: 40rpx;
+    background-color: #d5e5fe;
+    text-align: center;
+    line-height: 40rpx;
+    /* 文字左右两侧留出12rpx空间 */
+    padding-left: 12rpx;
+    padding-right: 12rpx;
+    border-radius: 15rpx;
+    color: black;
+    font-weight: 500;
+    font-size: 24rpx;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+    margin-left: 24rpx;
+}
+.tag-type-three{
+    height: 40rpx;
+    background-color: #9cc4f9;
+    text-align: center;
+    line-height: 40rpx;
+    /* 文字左右两侧留出12rpx空间 */
+    padding-left: 12rpx;
+    padding-right: 12rpx;
+    border-radius: 15rpx;
+    color: white;
+    font-weight: 500;
+    font-size: 24rpx;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+    display: flex;
+    flex-direction: row;
+    margin-left: 24rpx;
+}
+.tag-type-three-image{
+    width: 30rpx;
+    height: 30rpx;
+    margin-top: 5rpx;
+    background-size: cover;
+    background-position: center center;
+}
+.tag-type-three-text{
+    margin-left: 10rpx;
+}
+
+.tag-type-four{
+    height: 40rpx;
+    background-color: #a5b2eb;
+    text-align: center;
+    line-height: 40rpx;
+    /* 文字左右两侧留出12rpx空间 */
+    padding-left: 12rpx;
+    padding-right: 12rpx;
+    border-radius: 15rpx;
+    color: white;
+    font-weight: 500;
+    font-size: 24rpx;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+    display: flex;
+    flex-direction: row;
+    margin-left: 24rpx;
+}
+.tag-type-four-image{
+    width: 30rpx;
+    height: 30rpx;
+    margin-top: 5rpx;
+    background-size: cover;
+    background-position: center center;
+}
+.tag-type-four-text{
+    margin-left: 10rpx;
+}
+
+.certificate{
+    width: 600rpx;
+    height: 150rpx;
+    margin-top: 24rpx;
+    /* 白色边框 */
+    border: 2px solid #fff;
+    background-color: #eaf3fe;
+    border-radius: 26rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 60rpx;
+    margin-bottom: 54rpx;
+    display: flex;
+    flex-direction: row;
+}
+.certificate-ip{
+    width: 98rpx;
+    height: 95rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/e8284021-505c-4c01-9da3-c9f3514d7076.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    margin-top: -36rpx;
+    margin-left: 30rpx;
+}
+.certificate-icon{
+    width: 100rpx;
+    height: 98rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/5e97b06d-c272-408d-aa2a-4b1cec14ffa9.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    margin-left: 80rpx;
+    margin-top: 26rpx;
+}
+.certificate-text{
+    font-size: 24rpx;
+    font-weight: 600;
+    width: 220rpx;
+    margin-top: 20rpx;
+    margin-left: 20rpx;
+}
+.certificate-text-item{
+    display: flex;
+    flex-direction: row;
+    width: 220rpx;
+    height: 40rpx;
+    /* background-color: #7481b9; */
+    margin-top: 12rpx;
+}
+.pentagram{
+    /*  */
+    width: 17rpx;
+    height: 16rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/7cb3661e-3880-4d36-84db-be9c4fee1acf.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+.certificate-text-item-text{
+    font-size: 20rpx;
+    font-weight: 600;
+    color: black;
+    margin-left: 12rpx;
+    line-height: 40rpx;
+}
+.course-detail{
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    margin-top: 24rpx;
+    width: 600rpx;
+ 
+    /* margin-left: auto;
+    margin-bottom: auto; */
+    
+}
+.course-section-box{
+    background-color: #eaf3fe;
+    width: 324rpx;
+    /* background-color: #818ec1; */
+    /* height: 404rpx; */
+    margin-top: 64rpx;
+    border-radius: 26rpx;
+    margin-left: 32rpx;
+    display: flex;
+    flex-direction: column;
+    /* padding-bottom: 54rpx; */
+    padding-right: 20rpx;
+}
+.course-section-one-box{
+    background-color: #eaf3fe;
+    width: 600rpx;
+    /* background-color: #818ec1; */
+    /* height: 404rpx; */
+    margin-top: 64rpx;
+    border-radius: 26rpx;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-direction: column;
+    /* padding-bottom: 54rpx; */
+    padding-right: 20rpx;
+}
+.course-section-box-title{
+    margin-top: 20rpx;
+    font-size: 26rpx;
+    font-weight: 600;
+    text-align: center;
+    color: black;
+}
+
+.course-section-box-subtitle{
+    font-size: 22rpx;
+    /* height: 26rpx; */
+    margin-left: 30rpx;
+    margin-top: 36rpx;
+    font-weight: 600;
+    text-align: left;
+    color: black;
+    line-height: 26rpx;
+    padding-top: 10rpx;
+    padding-bottom: 10rpx;
+    padding-left: 5rpx;
+    padding-right: 5rpx;
+}
+.text-inline {
+    display: inline;
+    font-size: 20rpx;
+    font-weight: 500;
+    position: relative;
+    top: -2rpx;
+    /* line-height: 26rpx; */
+}
+.course-time{
+    width: 710rpx;
+    height: 36rpx;
+    display: flex;
+    flex-direction: row;
+    margin-top: 24rpx;
+    margin-left: 36rpx;
+    font-size: 24rpx;
+}
+.info{
+    width: 690rpx;
+    /* height: 360rpx; */
+    margin-top: 24rpx;
+    /* 白色边框 */
+    border: 2px solid #fff;
+    background-color: #eaf3fe;
+    border-radius: 26rpx;
+}
+.info-text{
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    color: black;
+    margin-top: 24rpx;
+    font-size: 20rpx;
+    /* letter-spacing:  2rpx; */
+    line-height: 36rpx;
+}
+.incentivebox{
+    width: 690rpx;
+    /* height: 380rpx; */
+    margin-top: 24rpx;
+    /* 白色边框 */
+    border: 2px solid #fff;
+    background-color: #eaf3fe;
+    border-radius: 26rpx;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 36rpx;
+}
+.incentivebox-text-name{
+    width: 300rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 34rpx;
+    background-color: #818ec1;
+    border-radius: 28rpx;
+    padding: 10rpx;
+    color: white;
+    text-align: center;
+    font-weight: 600;
+}
+.incentive-item-box{
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 24rpx;
+    display: flex;
+    flex-direction: row;
+    /* background-color: #7481b9; */
+}
+.incentive-item{
+    width: 70%;
+    min-height: 50rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 12rpx;
+    display: flex;
+    flex-direction: column;
+    background-color: #eaf3fe;
+    color: #EB6F4D;
+    font-weight: 600;
+    text-align: left;
+}
+.incentive-button{
+    width: 30%;
+    height: 50rpx;
+    line-height: 50rpx;
+   
+    color: white;
+    font-weight: 600;
+    border-radius: 20rpx;
+    margin-top: auto;
+    margin-bottom: auto;
+    background-color: #7481b9;
+    text-align: center;
+}
+.incentive-button-done{
+background-color: darkgray;
+}
+.lecturer{
+    width: 690rpx;
+    /* height: 380rpx; */
+    margin-top: 24rpx;
+    /* 白色边框 */
+    border: 2px solid #fff;
+    background-color: #eaf3fe;
+    border-radius: 26rpx;
+    display: flex;
+    flex-direction: row;
+}
+.lecturer-image-box{
+    width: 300rpx;
+    /* background-color: #EB6F4D; */
+    border-radius: 26rpx 0rpx 0rpx 26rpx;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+.lecturer-image{
+    width: 300rpx;
+    height: 360rpx;
+}
+.lecturer-text{
+    width: 240rpx;
+    margin-left: 24rpx;
+    margin-top: 34rpx;
+    color: black;
+ 
+    /* white-space: nowrap; */
+    /* display: block; */
+}
+.lecturer-text-name{
+    background-color: #818ec1;
+    border-radius: 28rpx;
+    padding: 10rpx;
+    color: white;
+    text-align: center;
+    font-weight: 600;
+}
+.lecturer-text-title{
+    margin-top: 24rpx;
+    margin-left: 24rpx;
+    font-size: 24rpx;
+    font-weight: 600;
+}
+.lecturer-text-intro{
+    width: 300rpx;
+    /* height: 180rpx; */
+    margin-top: 12rpx;
+    margin-left: 24rpx;
+    font-size: 20rpx;
+    font-weight: 500;
+    margin-bottom: 30rpx;
+}
+.footer{
+    height: 150rpx;
+}
+.section-status{
+    margin-left: 12rpx;
+    color: blue;
+}
+.section-status-done{
+    color: green;
+}
+.exam-his{
+    text-align: center;
+    color: blue;
+    text-decoration: underline;
+}
+.clear{
+    /* height: 54rpx; */
+    margin-bottom: 54rpx;
+    clear: both;
+}

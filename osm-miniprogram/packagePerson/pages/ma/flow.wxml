@@ -1,0 +1,378 @@
+<van-tabs active="{{ active }}" bind:change="onChange" color="#3671F3">
+    <van-tab title="待办">
+        <view class="swith-box">
+            <view class="bg-white placeholder-box"></view>
+            <view class="bg-white placeholder-box"></view>
+            
+            <view class="swith-item-container" bindtap="unReady">
+                <view class="swith-item-box">
+                    
+                    <view class="swith-item-name">全部审批</view>
+                    <view class="swith-item-icon">
+                        <van-icon name="arrow-down" size="30rpx" />
+                    </view>
+                </view>
+            </view>
+            <view class="bg-white placeholder-box"></view>
+        </view>
+        <block wx:if="{{ unDototalCount > 0 }}">
+            <block wx:for="{{unDolist}}" wx:key="index">
+                <view class="margin-top" hover-class="none" hover-stop-propagation="false">
+                <view class="placeholder-box"></view>
+                <view class="oa-box" catchtap="goOaDetail" data-oacode="{{item.oa_code}}">
+                    <view class="oa-title-box">
+                        <view class="oa-title">
+                            {{
+                                item.type == '1' ? '门店人员新增' :
+                                item.type == '2' ? '代理商人员新增' :
+                                item.type == '3' ? '门店新增' :
+                                item.type == '4' ? '组织架构新增' :
+                                item.type == '5' ? '品牌职能人员新增' : ''
+                            }}
+                        </view>
+                        <view class="oa-status {{item.oa_status == '4'?'oa-success':item.oa_status == '5'?'oa-fail':'oa-keep'}}">
+                            {{item.oa_status == '4'?'已通过':item.oa_status == '5'?'未通过':item.oa_status == '7'?'已退回':'审核中'}}
+                        </view>
+                    </view>
+                    <block wx:if="{{item.type == '1' || item.type == '2' || item.type == '5'}}">
+                        <view class="oa-content-item-box">
+                            
+                            <view class="oa-content-item-title">人员信息：</view>
+                            <view class="oa-content-item-value">{{item.userrole_info.name}}/{{item.userrole_info.phone}}</view>
+                            <view class="oa-content-item-icon"></view>
+                        </view>
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">{{item.type == '1' ? '所属门店' : '所属部门'}}：</view>
+                            <view class="oa-content-item-value">{{item.type == '1' ? item.store_info.name : item.storesort_info.sort_name}}</view>
+                        </view>
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">人员类型：</view>
+                            <view class="oa-content-item-value">{{item.userrole_info.role_info.role_name}}</view>
+                        </view> 
+                    </block>
+                    <block wx:if="{{item.type == '3'}}">
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">门店名称：</view>
+                            <view class="oa-content-item-value">{{item.store_info.name}}</view>
+                        </view>
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">门店地址：</view>
+                            <view class="oa-content-item-value">
+                                {{item.store_info.province}}/{{item.store_info.city}}/{{item.store_info.area}}/{{item.store_info.address}}
+                            </view>
+                        </view>
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">联系人员：</view>
+                            <block wx:if="{{item.store_info.linkman == null || item.store_info.telephone == null}}">
+                                <view class="oa-content-item-value">
+                                暂无
+                                </view>
+                            </block>
+                            <block wx:else>
+                                {{item.store_info.linkman}}/{{item.store_info.telephone}}
+                            </block>
+                        </view> 
+                    </block>
+                    <block wx:if="{{item.type == '4'}}">
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">部门名称：</view>
+                            <view class="oa-content-item-value">{{item.storesort_info.sort_name}}</view>
+                        </view>
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">组织层架：</view>
+                            <view class="oa-content-item-value">{{item.storesort_info.type_text}}</view>
+                        </view>   
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">上级部门：</view>
+                            <view class="oa-content-item-value">{{item.parent_info.sort_name}}</view>
+                        </view>   
+                    </block>
+                    <view class="oa-content-item-user-box">
+                        <view class="apply-user-info">{{item.name}}/{{item.phone}}</view>
+                        <view class="apply-time-info">{{item.short_time}}</view>
+                    </view>
+                    <!-- xx -->
+                    <view class="data-more-box" data-oastatus="{{item.oa_status}}" data-handlephone="{{item.handle_phone}}" data-node="{{item.node}}" data-oacode="{{item.oa_code}}" catchtap="chooseResult">
+                        <view class="data-more-text">{{item.oa_status == '7' ? '点此快速修改' :'点此快速审批'}}</view>
+                        <view class="data-more-icon">
+                            <van-icon color="white" name="wap-nav" size="26rpx" />
+                        </view>
+                    </view>
+                </view> 
+                </view>
+            </block>
+        </block>
+        <block wx:else>
+            <view class="empty-box">
+                <van-empty class="custom-image" image="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0d6ad662-0c6d-4a18-8a2a-2bb775327c93.png" description="无流程" />
+            </view>
+        </block>
+        <van-divider contentPosition="center">
+            {{ unDoisLastPages == true ? '暂无更多待办记录' : '上滑加载更多'}}
+        </van-divider>
+    </van-tab>
+    <van-tab title="已办">
+        <view class="swith-box">
+            <view class="bg-white placeholder-box"></view>
+            <view class="bg-white placeholder-box"></view>
+            <view class="swith-item-container" bindtap="unReady">
+                <view class="swith-item-box">
+                    <view class="swith-item-name">全部审批</view>
+                    <view class="swith-item-icon">
+                        <van-icon name="arrow-down" size="30rpx" />
+                    </view>
+                </view>
+            </view>
+            <view class="bg-white placeholder-box"></view>
+        </view>
+        <block wx:if="{{ totalCount > 0 }}">
+            <block wx:for="{{list}}" wx:key="index">
+                <view class="placeholder-box"></view>
+                <view class="oa-box" catchtap="goOaDetail" data-oacode="{{item.oa_code}}">
+                    <view class="oa-title-box">
+                        <view class="oa-title">
+                            {{
+                                item.type == '1' ? '门店人员新增' :
+                                item.type == '2' ? '代理商人员新增' :
+                                item.type == '3' ? '门店新增' :
+                                item.type == '4' ? '组织架构新增' :
+                                item.type == '5' ? '品牌职能人员新增' : ''
+                            }}
+                        </view>
+                        <view class="oa-status {{item.oa_status == '4'?'oa-success':item.oa_status == '5'?'oa-fail':'oa-keep'}}">
+                            {{item.oa_status == '4'?'已通过':item.oa_status == '5'?'未通过':item.oa_status == '7'?'已退回':'审核中'}}
+                        </view>
+                    </view>
+                    <block wx:if="{{item.type == '1' || item.type == '2' || item.type == '5'}}">
+                        <view class="oa-content-item-box">
+                            
+                            <view class="oa-content-item-title">人员信息：</view>
+                            <view class="oa-content-item-value">{{item.userrole_info.name}}/{{item.userrole_info.phone}}</view>
+                            <view class="oa-content-item-icon"></view>
+                        </view>
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">{{item.type == '1' ? '所属门店' : '所属部门'}}：</view>
+                            <view class="oa-content-item-value">{{item.type == '1' ? item.store_info.name : item.storesort_info.sort_name}}</view>
+                        </view>
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">人员类型：</view>
+                            <view class="oa-content-item-value">{{item.userrole_info.role_info.role_name}}</view>
+                        </view> 
+                    </block>
+                    <block wx:if="{{item.type == '3'}}">
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">门店名称：</view>
+                            <view class="oa-content-item-value">{{item.store_info.name}}</view>
+                        </view>
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">门店地址：</view>
+                            <view class="oa-content-item-value">
+                                {{item.store_info.province}}/{{item.store_info.city}}/{{item.store_info.area}}/{{item.store_info.address}}
+                            </view>
+                        </view>
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">联系人员：</view>
+                                <block wx:if="{{item.store_info.linkman == null || item.store_info.telephone == null}}">
+                                <view class="oa-content-item-value">
+                                暂无
+                                </view>
+                            </block>
+                            <block wx:else>
+                                {{item.store_info.linkman}}/{{item.store_info.telephone}}
+                            </block>
+                        </view> 
+                    </block>
+                    <block wx:if="{{item.type == '4'}}">
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">部门名称：</view>
+                            <view class="oa-content-item-value">{{item.storesort_info.sort_name}}</view>
+                        </view>
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">组织层架：</view>
+                            <view class="oa-content-item-value">{{item.storesort_info.type_text}}</view>
+                        </view>   
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">上级部门：</view>
+                            <view class="oa-content-item-value">{{item.parent_info.sort_name}}</view>
+                        </view>   
+                    </block>
+                    <view class="oa-content-item-user-box">
+                        <view class="apply-user-info">{{item.name}}/{{item.phone}}</view>
+                        <view class="apply-time-info">{{item.short_time}}</view>
+                    </view>
+                <view class="placeholder-box"></view>
+
+                </view> 
+            </block>
+            <van-divider contentPosition="center">
+                {{ isLastPages == true ? '暂无更多已办记录' : '上滑加载更多'}}
+            </van-divider>
+        </block>
+        <block wx:else>
+            <view class="empty-box">
+                <van-empty class="custom-image" image="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0d6ad662-0c6d-4a18-8a2a-2bb775327c93.png" description="无流程" />
+            </view>
+        </block>
+    </van-tab>
+    <van-tab title="已发起">
+        <view class="swith-box">
+            <view class="bg-white placeholder-box"></view>
+            <view class="bg-white placeholder-box"></view>
+            
+            <view class="swith-item-container" bindtap="unReady">
+                <view class="swith-item-box">
+                    
+                    <view class="swith-item-name">全部审批</view>
+                    <view class="swith-item-icon">
+                        <van-icon name="arrow-down" size="30rpx" />
+                    </view>
+                </view>
+                <view class="swith-item-box">
+                    
+                    <view class="swith-item-name">全部状态</view>
+                    <view class="swith-item-icon">
+                        <van-icon name="arrow-down" size="30rpx" />
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="bg-white placeholder-box"></view>
+        <block wx:if="{{ applyTotalCount > 0 }}">
+            <block wx:for="{{applyList}}" wx:key="index">
+                <view class="placeholder-box"></view>
+                <view class="oa-box" catchtap="goOaDetail" data-oacode="{{item.oa_code}}">
+                    <view class="oa-title-box">
+                        <view class="oa-title">
+                            {{
+                                item.type == '1' ? '门店人员新增' :
+                                item.type == '2' ? '代理商人员新增' :
+                                item.type == '3' ? '门店新增' :
+                                item.type == '4' ? '组织架构新增' :
+                                item.type == '5' ? '品牌职能人员新增' : ''
+                            }}
+                        </view>
+                        <view class="oa-status {{item.oa_status == '4'?'oa-success':item.oa_status == '5'?'oa-fail':'oa-keep'}}">
+                            {{item.oa_status == '4'?'已通过':item.oa_status == '5'?'未通过':item.oa_status == '7'?'已退回':'审核中'}}
+                        </view>
+                    </view>
+                    <block wx:if="{{item.type == '1' || item.type == '2' || item.type == '5'}}">
+                        <view class="oa-content-item-box">
+                            
+                            <view class="oa-content-item-title">人员信息：</view>
+                            <view class="oa-content-item-value">{{item.userrole_info.name}}/{{item.userrole_info.phone}}</view>
+                            <view class="oa-content-item-icon"></view>
+                        </view>
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">{{item.type == '1' ? '所属门店' : '所属部门'}}：</view>
+                            <view class="oa-content-item-value">{{item.type == '1' ? item.store_info.name : item.storesort_info.sort_name}}</view>
+                        </view>
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">人员类型：</view>
+                            <view class="oa-content-item-value">{{item.userrole_info.role_info.role_name}}</view>
+                        </view> 
+                    </block>
+                    <block wx:if="{{item.type == '3'}}">
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">门店名称：</view>
+                            <view class="oa-content-item-value">{{item.store_info.name}}</view>
+                        </view>
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">门店地址：</view>
+                            <view class="oa-content-item-value">
+                                {{item.store_info.province}}/{{item.store_info.city}}/{{item.store_info.area}}/{{item.store_info.address}}
+                            </view>
+                        </view>
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">联系人员：</view>
+                            <block wx:if="{{item.store_info.linkman == null || item.store_info.telephone == null}}">
+                                <view class="oa-content-item-value">
+                                暂无
+                                </view>
+                            </block>
+                            <block wx:else>
+                                {{item.store_info.linkman}}/{{item.store_info.telephone}}
+                            </block>
+                        </view> 
+                    </block>
+                    <block wx:if="{{item.type == '4'}}">
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">部门名称：</view>
+                            <view class="oa-content-item-value">{{item.storesort_info.sort_name}}</view>
+                        </view>
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">组织层架：</view>
+                            <view class="oa-content-item-value">{{item.storesort_info.type_text}}</view>
+                        </view>   
+                        <view class="oa-content-item-box">
+                            <view class="oa-content-item-title">上级部门：</view>
+                            <view class="oa-content-item-value">{{item.parent_info.sort_name}}</view>
+                        </view>   
+                    </block>
+                    <view class="oa-content-item-user-box">
+                        <view class="apply-user-info">{{item.name}}/{{item.phone}}</view>
+                        <view class="apply-time-info">{{item.short_time}}</view>
+                    </view>
+
+                </view> 
+                
+            </block>
+            <van-divider contentPosition="center">
+                {{ isApplyLastPages == true ? '暂无更多申请记录' : '上滑加载更多'}}
+            </van-divider>
+        </block>
+        <block wx:else>
+            <view class="empty-box">
+                <van-empty class="custom-image" image="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0d6ad662-0c6d-4a18-8a2a-2bb775327c93.png" description="无流程" />
+            </view>
+        </block>
+    </van-tab>
+</van-tabs>
+<van-popup show="{{ show }}" closeable position="bottom" bind:close="onClose" custom-style="height: 60%;">
+    <view class="margin-top" hover-class="none" hover-stop-propagation="false">
+        <van-cell-group inset title="选择审批结果">
+            <view class="margin-top" wx:if="{{isShowApproval}}">
+                <van-field label="审批理由" model:value="{{ approvalReason }}" required clearable autosize placeholder="请输入审批理由" bind:change="onChangeApprovalReason" />
+            </view>
+            <view class="margin-top" hover-class="none" hover-stop-propagation="false">
+                <van-button data-result="1" bindtap="approvalFlow" type="primary" block>
+                    通过
+                </van-button>
+            </view>
+            <view class="margin-top" hover-class="none" hover-stop-propagation="false">
+                <van-button data-result="2" bindtap="approvalFlow" type="danger" plain block>
+                    不通过
+                </van-button>
+            </view>
+        </van-cell-group>
+    </view>
+</van-popup>
+
+<view class="placeholder-box"></view>
+<view class="placeholder-box"></view>
+<view class="placeholder-box"></view>
+<view class="operation">
+    
+    <view class="operation-top"></view>
+    <view class="operation-item-box">
+        
+        <view class="operation-item" catchtap="goUserJoin">
+            <view class="operation-item-icon">
+                <van-icon name="add" size="30rpx" />
+            </view>
+            <view class="operation-item-name">发起申请</view>
+        </view>
+        <view class="operation-item">
+            <view class="operation-item-icon">
+                <van-icon name="todo-list-o" size="30rpx" />
+            </view>
+            <view class="operation-item-name">审批中心</view>
+        </view>
+        <view class="operation-item" catchtap="unReady">
+            <view class="operation-item-icon">
+                <van-icon name="bar-chart-o" size="30rpx" />
+            </view>
+            <view class="operation-item-name">数据统计</view>
+        </view>
+    </view>
+    <view class="operation-bottom"></view>
+</view>

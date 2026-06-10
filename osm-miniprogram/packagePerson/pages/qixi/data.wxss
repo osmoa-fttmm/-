@@ -1,0 +1,188 @@
+.container {
+    width: 100vw;
+    min-height: 100vh;
+    color: #1A191E;
+}
+.van-nav-bar {
+    background-color: transparent !important;
+}
+.text1{
+    width: 603rpx;
+    height: 220rpx;
+    margin-top: 44rpx;
+}
+.text2{
+    width: 580rpx;
+    height: 203rpx;
+    margin-top: 200rpx;
+}
+.text3{
+    width: 583rpx;
+    height: 106rpx;
+    position: relative;
+    left: 0;
+    margin-top: 84rpx;
+}
+.text-box{
+    width: 583rpx;
+    margin-top: 12rpx;
+    color: white;
+    display: flex;
+    flex-direction: row;
+}
+.text-label{
+    width: 80rpx;
+    text-align: left;
+}
+.text-pro{
+    width: 423rpx;
+    background-color: #feeff6;
+    overflow: hidden; /* 确保超出容器宽度的部分被隐藏 */  
+}
+.text-pro-bar{
+    height: 100%;
+    background-color: #e2c2cc;
+    transition: width 0.4s ease-in-out; 
+}
+.text-num{
+    width: 80rpx;
+    text-align: right;
+}
+.text4{
+    width: 398rpx;
+    height: 97rpx;
+}
+.text5{
+    width: 373rpx;
+    height: 134rpx;
+    
+    
+}
+.text6{
+    margin-top: 12rpx;
+    width: 136rpx;
+    height: 68rpx;
+}
+.text7{
+    margin-top: 12rpx;
+    width: 136rpx;
+    height: 68rpx;
+}
+.seize-seat{
+    height: 88rpx;
+}
+.button1{
+    width: 580rpx;
+    color: #ec257c;
+    background-color: white;
+    padding: 12rpx;
+    text-align: center;
+    border-radius: 10rpx;
+    font-weight: 600;
+    margin-top: 180rpx;
+}
+.button4{
+    width: 580rpx;
+    color: #ec257c;
+    background-color: white;
+    padding: 12rpx;
+    text-align: center;
+    border-radius: 10rpx;
+    font-weight: 600;
+    margin-top: 40rpx;
+}
+.button2{
+    width: 580rpx;
+    padding: 12rpx;
+    background-color: white;
+    border-radius: 10rpx;
+    font-weight: 600;
+    margin-top: 24rpx;
+    text-align: center;
+}
+.button3{
+    width: 580rpx;
+    padding: 24rpx;
+    background-color:white;
+    color: #ec257c;
+    border-radius: 40rpx;
+    margin-top: 24rpx;
+    text-align: center; 
+    font-size: 32rpx;
+    margin-bottom: 88rpx;
+}
+.button5{
+    width: 603rpx;
+    padding: 12rpx;
+    padding-left: 24rpx;
+    padding-right: 24rpx;
+    background-color:white;
+    color: #ec257c;
+    border-radius: 40rpx;
+    margin-top: 24rpx;
+    font-weight: 600;
+    text-align: left; 
+    display: flex;
+    flex-direction: row;
+}
+.qusetion-left-box{
+    width: 580rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: -24rpx;
+
+}
+.qusetion-right-box{
+    width: max-content;
+    margin-left: auto
+}
+.text-right{
+    margin-left: auto
+}
+.img-full{
+    width: 100%;
+    height: 100%;
+}
+.question-right{
+    width: 580rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: -24rpx;
+}
+.flex-full{
+    flex: 1;
+}
+.prize-box{
+    width: 504rpx;
+    height: 462rpx;   
+}
+.change-box{
+    /* 透明 */
+   background-color: rgba(0, 0, 0, 0);
+}
+.seize-seat{
+    height: 88rpx;
+}
+.share-box{
+    height: 60rpx;
+    padding: 12rpx;
+    padding-left: 24rpx;
+    padding-right: 24rpx;
+    display: flex;
+    flex-direction: row;
+    width: max-content;
+    background-color: white;
+    color: #FF91B3;
+    position: fixed;
+    top: 250rpx;
+    z-index: 10;
+    border-radius: 10rpx;
+    right: 12rpx;
+}
+.share-text{
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: 12rpx;
+    position: relative;
+    top: -24rpx;
+}

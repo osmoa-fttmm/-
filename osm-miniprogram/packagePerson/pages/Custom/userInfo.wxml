@@ -1,0 +1,6 @@
+<van-cell-group title="粉丝信息">
+    <van-cell title="粉丝编号" value="{{id}}" label="粉丝编号" border="{{ false }}" />
+    <van-cell title="昵称" value="{{nickName}}" label="粉丝在当前小程序的昵称" border="{{ false }}" />
+    <van-cell title="手机号" value="{{phone}}" label="粉丝在当前小程序授权的手机号" border="{{ false }}" />
+    <van-cell title="专柜会员号" value="{{memberCode}}" label="百货会员专属" border="{{ false }}" />
+</van-cell-group>

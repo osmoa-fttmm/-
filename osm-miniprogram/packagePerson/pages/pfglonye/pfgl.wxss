@@ -1,0 +1,374 @@
+.container-box {
+    width: 100vw;
+    min-height: 100vh;
+    max-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.lantern-one {
+    width: 364rpx;
+    height: 764rpx;
+    position: absolute;
+    top: 196rpx;
+    left: 244rpx;
+    z-index: 2;
+}
+
+.lantern-two {
+    width: 356rpx;
+    height: 750rpx;
+    position: absolute;
+    top: 580rpx;
+    left: 30rpx;
+    z-index: 4;
+}
+
+.lantern-three {
+    width: 336rpx;
+    height: 708rpx;
+    position: absolute;
+    top: 720rpx;
+    right: 45rpx;
+    z-index: 6;
+}
+
+.lantern-box {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.light-one {
+    width: 294rpx;
+    height: 304rpx;
+    position: absolute;
+    top: 100rpx;
+    left: 30rpx;
+    z-index: 3;
+}
+
+.light-two {
+    width: 294rpx;
+    height: 304rpx;
+    position: absolute;
+    top: 90rpx;
+    left: 24rpx;
+    z-index: 5;
+}
+
+.light-three {
+    width: 294rpx;
+    height: 304rpx;
+    position: absolute;
+    top: 72rpx;
+    left: 16rpx;
+    z-index: 7;
+}
+
+/* 左右摇摆动画 */
+.latern-shake-one {
+    animation: laternShake 12s infinite;
+}
+
+.latern-shake-two {
+    animation: laternShake 10s infinite;
+}
+
+.latern-shake-three {
+    animation: laternShake 8s infinite;
+}
+
+@keyframes laternShake {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: rotate(10deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+/* 灯光闪烁动画 */
+.light-shine-one {
+    animation: lightShine 12s infinite;
+}
+
+.light-shine-two {
+    animation: lightShine 10s infinite;
+}
+
+.light-shine-three {
+    animation: lightShine 8s infinite;
+}
+
+@keyframes lightShine {
+    0% {
+        opacity: 0.7;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.7;
+    }
+}
+
+.acname-box {
+    width: 402rpx;
+    height: 54rpx;
+    position: absolute;
+    bottom: 108rpx;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+.rocord-box {
+    width: 150rpx;
+    height: 84rpx;
+    position: absolute;
+    top: 308rpx;
+    right: 0rpx;
+    z-index: 1;
+    color: #fbad58;
+    font-size: 28rpx;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.fireworks-one {
+    width: 194rpx;
+    height: 184rpx;
+    position: absolute;
+    top: 158rpx;
+    left: 158rpx;
+}
+
+.fireworks-two {
+    width: 194rpx;
+    height: 184rpx;
+    position: absolute;
+    top: 448rpx;
+    left: 18rpx;
+}
+
+.fireworks-three {
+    width: 194rpx;
+    height: 184rpx;
+    position: absolute;
+    top: 566rpx;
+    left: 572rpx;
+}
+
+.fireworks-four {
+    width: 194rpx;
+    height: 184rpx;
+    position: absolute;
+    top: 1260rpx;
+    left: 6rpx;
+}
+
+.fireworks-five {
+    width: 194rpx;
+    height: 184rpx;
+    position: absolute;
+    top: 1286rpx;
+    left: 560rpx;
+}
+
+.lantern-text-one {
+    position: absolute;
+    top: 310rpx;
+    left: 70rpx;
+    width: 100%;
+    color: white;
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+.lantern-text-two {
+    position: absolute;
+    top: 310rpx;
+    left: 65rpx;
+    width: 100%;
+    color: white;
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+
+.lantern-text-three {
+    position: absolute;
+    top: 300rpx;
+    left: 70rpx;
+    width: 100%;
+    color: white;
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+/* 增加文案渐入的效果 */
+.lantern-text-textFadeIn {
+    animation: textFadeIn 2s;
+}
+
+@keyframes textFadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* 烟花绽放动画 */
+.fireworks-fireworks-one {
+    animation: fireworks 4s infinite;
+}
+
+.fireworks-fireworks-two {
+    animation: fireworks 8s infinite;
+}
+
+.fireworks-fireworks-three {
+    animation: fireworks 7s infinite;
+}
+
+.fireworks-fireworks-four {
+    animation: fireworks 6s infinite;
+}
+
+.fireworks-fireworks-five {
+    animation: fireworks 10s infinite;
+}
+
+@keyframes fireworks {
+    0% {
+        transform: scale(0);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.logo-box {
+    width: 150rpx;
+    height: 84rpx;
+    position: absolute;
+    top: 208rpx;
+    right: 30rpx;
+    z-index: 1;
+}
+
+.prize-popop {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.7);
+    top: 0;
+    left: 0;
+    z-index: 100;
+
+    /* 内容水平垂直居中 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+.prize-box{
+    width: 676rpx;
+    height: 466rpx;
+    z-index: 101;
+}
+.close-mian{
+    display: flex;
+    flex-direction: row;
+    padding-left: 12rpx;
+    padding-right: 12rpx;
+}
+
+.close-box{
+    width: 75rpx;
+    height: 40rpx;
+}
+.prize-content{
+    margin-top: 24rpx;
+    width: 100%;
+    border-radius: 24rpx;
+    background-color: white;
+    padding-left: 24rpx;
+    padding-right: 24rpx;
+    padding-top: 36rpx;
+    padding-bottom: 36rpx;
+}
+.prize-name{
+    text-align: center;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #fbad58;
+}
+.prize-image{
+    width: 300rpx;
+    height: 300rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 32rpx;
+    background-color: aqua;
+}
+.ver-box{
+    width: 324rpx;
+    height: 90rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 36rpx;
+}
+.loading-box{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.7);
+    top: 0;
+    left: 0;
+    z-index: 100;
+
+    /* 内容水平垂直居中 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.empty-box{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background-color: rgb(255, 255, 255 );
+    top: 0;
+    left: 0;
+    z-index: 100;
+
+    /* 内容水平垂直居中 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.navi-box{
+    position: absolute;
+    top: 100rpx;
+    left: 20rpx;
+    width: 54rpx;
+    height: 54rpx;
+    z-index: 200;
+  }
+  .full-image {
+    width: 100%;
+    height: 100%;
+    z-index: 200;
+  }

@@ -1,0 +1,56 @@
+<view class="container ab container2">
+  <x-header bind:goScrollTop="goScrollTop"/>
+
+  <!-- ========== 骨架屏 ========== -->
+  <view wx:if="{{loading}}" class="skeleton-wrap">
+    <!-- banner 骨架 -->
+    <view class="skeleton-banner skeleton-shimmer"></view>
+    <!-- 话题卡片骨架 ×3 -->
+    <view class="skeleton-card" wx:for="{{[1,2,3]}}" wx:key="*this">
+      <view class="skeleton-card-top">
+        <view class="skeleton-line skeleton-shimmer" style="width:200rpx;height:28rpx"></view>
+        <view class="skeleton-line skeleton-shimmer" style="width:320rpx;height:22rpx;margin-top:14rpx"></view>
+      </view>
+      <view class="skeleton-card-imgs">
+        <view class="skeleton-img skeleton-shimmer" wx:for="{{[1,2,3]}}" wx:key="*this"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 真实内容 ========== -->
+  <view class="lists flex-1 {{loading ? 'page-hidden' : ''}}">
+    <scroll-view type="list" enhanced scroll-y class="ab" lower-threshold="500" bindscrolltolower="getMore">
+      <view class="header-box" hover-class="none" hover-stop-propagation="false"></view>
+      <view wx:if="{{bannerList.length > 0}}" class="banner entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0s">
+        <x-banner autoplay="{{true}}" imgs="{{bannerList}}" boxWidth="706" boxHeight="280" swiper-li="swiper-li"/>
+      </view>
+      <view wx:if="{{isLoaded && list[0].length <= 0}}" class="no-data">暂无话题~</view>
+      <block wx:for="{{list}}" wx:key="index" wx:for-item="clist" wx:for-index="pidx">
+        <view class="topic-card entrance-item {{pageReady ? 'entrance-visible' : ''}}" wx:for="{{clist}}" wx:key="index" wx:for-index="tidx" style="--delay:{{tidx * 0.08}}s" hover-class="topic-card-hover" hover-stay-time="150">
+          <navigator class="topic-header" hover-class="none" url="/pages/home/themeHub/index?id={{item.id}}">
+            <view class="topic-rank">{{tidx + 1}}</view>
+            <view class="topic-meta">
+              <view class="topic-title">{{item.title}}</view>
+              <view class="topic-intro">{{item.subtitle}}</view>
+            </view>
+            <van-icon name="arrow" color="#cbd5e1" size="28rpx" />
+          </navigator>
+          <view class="topic-gallery">
+            <view wx:if="{{!item.recordList || item.recordList.length <= 0}}" class="topic-empty">暂无稿件</view>
+            <block wx:for="{{item.recordList}}" wx:key="index" wx:for-index="ridx">
+              <navigator wx:if="{{ridx < 3}}" hover-class="none" url="/pages/home/detail?id={{item.id}}" class="topic-img-wrap">
+                <image wx:if="{{item.picture}}" class="topic-img {{item._loaded ? 'img-loaded' : ''}}" src="{{item.picture}}" mode="aspectFill" lazy-load bindload="onImgLoad" data-pidx="{{pidx}}" data-tidx="{{tidx}}" data-ridx="{{ridx}}"></image>
+              </navigator>
+            </block>
+          </view>
+        </view>
+      </block>
+      <!--加载完毕-->
+      <x-more show="{{showMore}}" noMore="{{noMore}}" custom-class="nomore-padd"/>
+      <!-- 底部安全区占位 -->
+      <view class="safe-bottom"></view>
+    </scroll-view>
+  </view>
+  <van-dialog id="van-dialog" />
+  <van-toast id="van-toast" />
+</view>

@@ -1,0 +1,24 @@
+<view class="container ab" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{actTitle}}" />
+  <block wx:if="{{showDiv}}">
+    <view class="top-img"><image wx:if="{{topImg}}" src="{{topImg}}" mode="aspectFill"></image></view>
+    <view class="title flex-box flex-center">
+      <view class="flex-1">{{title}}</view>
+    </view>
+    <view class="btn start-btn" data-link="{{link}}" bindtap="goEditor">开始填写</view>
+    <view class="tip" bindtap="showLayer">奖励规则</view>
+    <navigator class="bot-btn flex-box flex-center" hover-class="none" url="/pages/activity/index" open-type="switchTab">
+      <view class="flex-1">参加更多活动</view>
+      <view class="gray flex-box flex-center">活动 <van-icon name="arrow" /></view>
+    </navigator>
+    <!--悬浮分享按钮-->
+    <x-floatmenu wx:if="{{isShowFloatmenu}}" floatType="2">
+      <button class="share-icon" open-type="share"><van-icon name="share" /></button>
+      <view wx:if="{{!$.isVip || $.isBan || showIconMask || !$.isWxChat}}" class="ab" bindtap="checkActJoin"></view>
+    </x-floatmenu>
+  </block>
+  <!--活动规则-->
+  <x-rule isShow="{{isLayer}}" ruleTexts="{{ruleTexts}}"></x-rule>
+  <van-toast id="van-toast" />
+  <van-dialog id="van-dialog" />
+</view>

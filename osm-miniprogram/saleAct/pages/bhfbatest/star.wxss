@@ -1,0 +1,134 @@
+.container {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/22d97523-9f11-4fcf-9bcc-657f841e3c22.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+}
+.exam-info{
+    width: 700rpx;
+    margin: 48rpx auto;
+    display: flex;
+    flex-direction: column;
+    margin-top: 188rpx;
+}
+.title{
+  text-align: center;
+  font-size: 36rpx;
+  font-weight: 600;
+}
+.subtitle{
+  margin-top: 24rpx;
+  text-align: start;
+  font-size: 28rpx;
+  font-weight: 300;
+  color: darkgray;
+  text-indent: 2em;
+}
+
+.info-box{
+  width: 600rpx;
+  margin: 88rpx auto;
+  display: flex;
+  flex-direction: column;
+}
+.item-text-box{
+  width: 600rpx;
+  height: 100rpx;
+  display: flex;
+  flex-direction: row;
+}
+.item-left-text{
+  width: 200rpx;
+  text-align: end;
+  font-size: 28rpx;
+  font-weight: 300;
+}
+.item-right-text{
+  width: 350rpx;
+  margin-left: 50rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.botton-box{
+  width: 300rpx;
+  height: 80rpx;
+  border-radius: 26rpx;
+  background-color: #012FA8;
+  margin: -128rpx auto;
+  text-align: center;
+  line-height: 80rpx;
+  font-size: 30rpx;
+  color: white;
+  letter-spacing: 4rpx;
+  margin-top: 48rpx;
+  /* box-shadow: rgba(0, 0, 0, 0.16) 0rpx 2rpx 8rpx; */
+  box-shadow: rgba(0, 0, 0, 0.4) 0rpx 4rpx 8rpx, rgba(0, 0, 0, 0.3) 0rpx 14rpx 26rpx -6rpx, rgba(0, 0, 0, 0.2) 0rpx -6rpx 0rpx inset;
+}
+.status-unstart{
+  color: red;
+}
+.status-start{
+  color: rgb(11, 141, 11);
+}
+.status-end{
+  color: red;
+}
+.finish-tip {
+  text-align: center;
+  font-size: 28rpx;
+  color: #666;
+  margin-top: 48rpx;
+}
+
+/* 骨架屏占位 */
+.skel-title { width: 400rpx; height: 44rpx; margin: 0 auto; border-radius: 8rpx; }
+.skel-subtitle { width: 600rpx; height: 28rpx; margin: 24rpx auto 0; border-radius: 8rpx; }
+.skel-subtitle-short { width: 400rpx; height: 28rpx; margin: 12rpx auto 0; border-radius: 8rpx; }
+.skel-status { width: 240rpx; height: 32rpx; margin: 24rpx auto; border-radius: 8rpx; }
+.skel-info-box { width: 600rpx; margin: 88rpx auto; }
+.skel-info-row { width: 100%; height: 48rpx; margin-bottom: 52rpx; border-radius: 8rpx; }
+.skel-button { width: 300rpx; height: 80rpx; margin: 48rpx auto; border-radius: 26rpx; }
+
+/* 骨架屏容器 */
+.skeleton-container {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #f8f9fb;
+}
+.skeleton-block {
+    position: relative;
+    overflow: hidden;
+    background: #e8e8e8;
+}
+.skeleton-block::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.45) 50%,
+        transparent 100%
+    );
+    animation: skeletonShimmer 1.6s ease-in-out infinite;
+}
+@keyframes skeletonShimmer {
+    0%   { left: -100%; }
+    100% { left: 100%; }
+}

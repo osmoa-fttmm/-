@@ -1,0 +1,21 @@
+<view class="container" hidden="{{!showDiv}}">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}"  bind:goScrollTop="goScrollTop"/>
+  <view class="no-data" wx:if="{{isLoaded && lists.length == 0}}">暂无问卷~</view>
+  <view class="lists">
+    <block wx:for="{{lists}}" wx:key="index" wx:for-item="clist">
+      <block wx:for="{{clist}}" wx:key="index">
+        <view class="list_li" data-id="{{item.id}}" data-start="{{item.startTime}}" data-end="{{item.endTime}}" data-status="{{item.status}}" catchtap="goLink">
+          <view class="listLi_image"><image mode="aspectFill" src="{{item.coverImage}}"></image></view>
+          <x-countDown wx:if="{{item.status == 1}}" class="cut-time-box" endTimes="{{item.startTimeVal}}" font-style="cut-times" item-style="time-item" activityId="{{item.id}}" bindtimeFinish="actStart">
+            <text slot="after">后开始</text>
+          </x-countDown>
+          <view wx:elif="{{item.status == 3}}" class="join-num finish">活动已结束</view>
+          <view wx:else class="join-num">已有{{item.joinNum}}人参与</view>
+        </view>
+      </block>
+    </block>
+    <!--加载完毕-->
+    <x-more show="{{showMore}}" noMore="{{noMore}}" />
+  </view>
+  <van-toast id="van-toast" />
+</view>

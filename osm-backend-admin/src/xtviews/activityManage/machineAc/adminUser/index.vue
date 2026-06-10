@@ -1,0 +1,216 @@
+<template>
+  <div class="userTag_main">
+    <div class="title">{{title}}</div>
+    <xt-table-page class="xt_table_page" :columns="columns" :data="datas" :total="total" :tableTitle="title + '列表'"
+      :route-data="routeData" :buttons-in-row="false" :showPageSize="false" @on-change="getData">
+      <template slot="tableHeaderRight">
+        <el-button size="mini" type="primary" icon="el-icon-circle-plus" @click="isAdd = true">新增</el-button>
+      </template>
+    </xt-table-page>
+    <el-dialog :visible.sync="isAdd" width="60%" custom-class="dialog-box"
+      center>
+      <template slot="title">
+        <div class="fixed-header">
+          <span>新增</span>
+        </div>
+      </template>
+      <div>
+        <Add :actParams="actParams" @closeForm="choseAdd()" />
+      </div>
+    </el-dialog>
+    <el-dialog :visible.sync="isEdit" width="60%" custom-class="dialog-box"
+      center>
+      <template slot="title">
+        <div class="fixed-header">
+          <span>详情</span>
+        </div>
+      </template>
+      <div>
+        <Edit :actParams="actParams" @closeForm="choseEdit()" />
+      </div>
+    </el-dialog>
+  </div>
+</template>
+
+<script>
+import mrzzapi from "@/api/mrzzapi";
+import XtTablePage from "_c/XtTablePage/index";
+import { formatDateTime } from "@/utils/utils.js";
+import Add from "./add.vue";
+import Edit from "./edit.vue";
+
+export default {
+  components: {
+    XtTablePage,
+    Add,
+    Edit,
+  },
+  data() {
+    return {
+      // 路由
+      routeData: { name: "activityManage_machineAc_adminUser_index" },
+      title: "派样机管理员",
+
+      // 表格
+      total: 0,
+      datas: [],
+      pageOpitons: {
+        currpage: 1,
+        pagesize: 10,
+      },
+
+      // 弹窗
+      isAdd: false,
+      isEdit: false,
+      actParams: {
+        id: "",
+      },
+
+      // loading
+      loading: false,
+    };
+  },
+  computed: {
+    columns() {
+      let arr = [
+        {
+          title: "姓名",
+          key: "name",
+          minWidth: 120,
+          align: "center",
+          link: true,
+          fixed: "left",
+          searchable: true,
+          // eventHandler: (e) => {
+          //   this.isEdit = true;
+          //   this.actParams = {
+          //     id: e.id,
+          //   };
+          // },
+        },
+        {
+          title: "手机号",
+          key: "phone",
+          width: 120,
+          align: "center",
+          searchable: true,
+          formatter: function (row) {
+            return `<span>${row.phone} </span>`;
+          },
+        },
+        {
+          title: "操作",
+          key: "handleBtn",
+          minWidth: 180,
+          align: "center",
+          fixed: "right",
+          render: (h, params) => {
+            let btns = [];
+            let btn1 = h(
+              "el-button",
+              {
+                props: {
+                  size: "mini",
+                  type: "danger",
+                  icon: "el-icon-delete",
+                  plain: true,
+                  round: true,
+                },
+                on: {
+                  click: () => {
+                    this.del(params.row.id);
+                  },
+                },
+              },
+              "删除"
+            );
+            btns = [btn1];
+            return h("div", btns);
+          },
+        },
+      ];
+      return arr;
+    },
+  },
+  created() {
+  },
+  methods: {
+    getDatas() {
+      this.$store.commit("user/SET_TABLELOADING", true);
+      mrzzapi._z.vmcAdmin.getPageRecord(this.pageOpitons).then((res) => {
+        if (res.err === 0) {
+          this.$store.commit("user/SET_TABLELOADING", false);
+          this.datas = res.data.list;
+          this.total = res.data.total;
+        }
+      });
+    },
+    getData(val) {
+      if (val) {
+        this.pageOpitons = val;
+        this.getDatas();
+      }
+    },
+    del(id) {
+      this.$confirm("是否删除, 是否继续?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          mrzzapi._z.vmcAdmin.deleteRecord({ id }).then((res) => {
+            if (res.err === 0) {
+              this.$message.success(res.msg);
+              this.getDatas();
+            } else {
+              this.$message.error(res.data);
+            }
+          });
+        })
+        .catch(() => { });
+    },
+    choseAdd() {
+      this.isAdd = false;
+      this.getDatas();
+    },
+    choseEdit() {
+      this.isEdit = false;
+      this.getDatas();
+    },
+    closeForm(ref) {
+      this.$refs[ref].resetFields();
+    },
+    formatDateTime,
+  },
+};
+</script>
+<style lang="scss" scoped>
+.userTag_main {
+  padding: 0 14px;
+
+  .title{
+    font-weight: 600;
+    font-size: 24px;
+    color: #409EFF;
+    letter-spacing: 4px;
+  }
+  ::v-deep .dialog-box {
+    max-height: 80%;
+    // 隐藏滚动条
+    &::-webkit-scrollbar {
+      display: none;
+    }
+    .fixed-header-dialog .el-dialog__header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      /* 确保标题区域在最上层 */
+    }
+    .fixed-header-dialog .el-dialog__body {
+      padding:0 !important;
+      /* 根据标题区域的高度调整，防止内容被覆盖 */
+    }
+  }
+}
+</style>

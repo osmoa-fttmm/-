@@ -1,0 +1,35 @@
+<view class="container-box">
+    <!-- 顶部背景 -->
+    <view class="top-box">
+        <image class="top-img" src="{{topImageUrl}}" mode="aspectFit"></image>
+    </view>
+    <!-- 内容区 -->
+    <view class="main-box">
+        <!-- 标题 -->
+        <view class="box-title1"></view>
+        <view class="upload-image-box" wx:if="{{isUpload}}">
+            <image class="upload-image" src="{{currentImage}}" mode="aspectFit"></image>
+        </view>
+        <view class="choose-store-box" wx:if="{{isChooseStore}}">核销门店：{{chooseStoreName}}</view>
+        <!-- 参与区 -->
+        <view class="join-box">
+            <van-uploader max-count="1" data-type="img" status="uploading" image-fit="aspectFit" accept="image" bind:after-read="uploadFiles" use-before-read bind:before-read="beforeReadImage">
+                <view class="upload-box {{isUpload ? 'complete' : ''}}"></view>
+            </van-uploader>
+            <view class="division1-box"></view>
+            <view class="choose-box {{isChooseStore ? 'complete' : ''}}"></view>
+            <view class="division2-box "></view>
+            <view class="exchange-box {{isExchange ? 'complete' : ''}}" catch:tap="goExchange"></view>
+        </view>
+    </view>
+    <!-- 礼品清单 -->
+    <view class="main-box">
+        <!-- 标题 -->
+        <view class="box-title2"></view>
+        <view class="prize-box1"></view>
+        <view class="prize-box2"></view>
+    </view>
+</view>
+<view class="share-box" catch:tap="showShare"></view>
+<van-share-sheet show="{{ showShare }}" title="立即分享给好友" options="{{ options }}" bind:select="onSelectOption" bind:close="onCloseShowShareBox" />
+<x-creatSharePoster id="creatSharePoster" shareImage="{{posterImageUrl}}" posterTitle="{{posterTitle}}"></x-creatSharePoster>

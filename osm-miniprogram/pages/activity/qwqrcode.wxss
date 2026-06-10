@@ -1,0 +1,53 @@
+/* pages/activity/qwqrcode.wxss */
+.page-container{
+  width: 750rpx;
+  height: 100%;
+  background-image: url('https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/72d8e157-752e-4423-8e39-5bfcc3adcfc7.jpg');
+
+}
+.remark{
+  width: 700rpx;
+  left: 25rpx;
+  font-size: 12px;
+  position: relative;
+  line-height:50%;
+}
+.dy-title{
+  font-size: 18px;
+  text-align: center;
+  font-weight :bold;
+}
+
+.page-body page-section{
+  width: 196rpx;
+  height: 188rpx;
+  left: 100rpx;
+  padding:100px;
+
+}
+
+.weui-cells {
+  position: relative;
+  margin-top: 1.17647059em;
+  line-height: 1.41176471;
+  font-size: 14px;
+  width: 700rpx;
+  left: 25rpx;
+  background-color: #dee7f7;
+  border-radius: 32rpx;
+  /* color: #D9D9D9; */
+}
+.radio {
+  display: block;
+  padding: 15px;
+}
+.primary-button{
+  color: #fff;
+  width: 700rpx;
+  font-size: 14px;
+  border: 3px solid #2062d4;
+  text-align: center;
+  border-radius: 32rpx;
+  line-height: 64rpx;
+  background-color: #2062d4;
+}

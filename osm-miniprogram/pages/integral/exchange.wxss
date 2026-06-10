@@ -1,0 +1,344 @@
+/* ======================== */
+/*  页面 & 容器              */
+/* ======================== */
+page {
+  background-color: #111;
+}
+
+.container {
+  min-height: 100vh;
+  background-color: var(--bg-page, #f8fafc);
+  transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1),
+              border-radius 0.4s cubic-bezier(0.32, 0.72, 0, 1),
+              filter 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+  transform-origin: center top;
+}
+
+.container.push-back {
+  transform: scale(0.93) translateY(2vh);
+  border-radius: 32rpx;
+  overflow: hidden;
+  filter: brightness(0.85);
+}
+
+/* ======================== */
+/*  骨架屏 Skeleton          */
+/* ======================== */
+.skeleton-wrapper {
+  padding: 24rpx 32rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.skeleton-li {
+  display: flex;
+  background: #fff;
+  padding: 24rpx;
+  border-radius: 20rpx;
+  margin-bottom: 16rpx;
+  height: 160rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.skeleton-left {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 16rpx;
+  margin-right: 28rpx;
+  flex-shrink: 0;
+}
+
+.skeleton-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.skeleton-title {
+  height: 36rpx;
+  width: 60%;
+  border-radius: 8rpx;
+  margin-top: 10rpx;
+}
+
+.skeleton-time {
+  height: 28rpx;
+  width: 40%;
+  border-radius: 8rpx;
+}
+
+.shimmer {
+  background: #f1f5f9;
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+/* ======================== */
+/*  无数据                   */
+/* ======================== */
+.no-data {
+  text-align: center;
+  padding: 80rpx 0;
+  color: #cbd5e1;
+  font-size: 28rpx;
+}
+
+/* ======================== */
+/*  列表区域                 */
+/* ======================== */
+.list {
+  width: 100%;
+  padding: 16rpx 24rpx 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* ======================== */
+/*  刷新按钮                 */
+/* ======================== */
+.operation-button {
+  background: var(--text-primary, #1e293b);
+  box-shadow: 0 4rpx 24rpx rgba(30, 41, 59, 0.2);
+  border-radius: 100rpx;
+  font-size: 24rpx;
+  color: #fff;
+  letter-spacing: 1rpx;
+  text-align: center;
+  padding: 14rpx 28rpx;
+  width: max-content;
+  margin: 0 12rpx 20rpx auto;
+  transition: all 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140rpx;
+  height: 48rpx;
+}
+
+.is-loading {
+  background: var(--text-tertiary, #94a3b8) !important;
+  color: transparent !important;
+  pointer-events: none;
+  min-width: 80rpx !important;
+  border-radius: 100rpx !important;
+}
+
+.loading-ring {
+  width: 32rpx;
+  height: 32rpx;
+  border: 3rpx solid #fff;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: rotate 0.8s linear infinite;
+  position: absolute;
+}
+
+@keyframes rotate {
+  100% { transform: rotate(360deg); }
+}
+
+.btn-success {
+  background: #16a34a !important;
+  transform: scale(1.05);
+}
+
+/* ======================== */
+/*  兑换记录卡片             */
+/* ======================== */
+.li {
+  position: relative;
+  width: 100%;
+  background-color: #fff;
+  padding: 24rpx;
+  box-sizing: border-box;
+  margin-bottom: 16rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.li:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+}
+
+/* 商品图片 */
+.li .left {
+  width: 140rpx;
+  height: 140rpx;
+  margin-right: 24rpx;
+  overflow: hidden;
+  border-radius: 16rpx;
+  background: #f1f5f9;
+  flex-shrink: 0;
+}
+
+.li .left image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.li .left image.img-loaded {
+  opacity: 1;
+}
+
+/* 文字信息 */
+.li .right {
+  position: relative;
+  height: 140rpx;
+}
+
+.li .right .title {
+  color: var(--text-primary, #1e293b);
+  font-size: 28rpx;
+  font-weight: 600;
+  padding-right: 100rpx;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.li .right .small {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.li .right .time {
+  color: var(--text-tertiary, #94a3b8);
+  letter-spacing: 0.42rpx;
+  font-size: 22rpx;
+  font-weight: 400;
+}
+
+.li .right .integral {
+  color: var(--brand-gold, #8A713D);
+  font-size: 28rpx;
+  text-align: center;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.li .right .integral text {
+  color: var(--text-tertiary, #94a3b8);
+  font-size: 20rpx;
+  padding-left: 4rpx;
+  font-weight: 400;
+}
+
+/* ======================== */
+/*  状态标签                 */
+/* ======================== */
+.status-box {
+  position: absolute;
+  top: 24rpx;
+  right: 24rpx;
+  background: linear-gradient(135deg, var(--brand-gold, #8A713D) 0%, var(--brand-gold-light, #C4A76C) 100%);
+  color: #fff;
+  min-width: 96rpx;
+  height: 44rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  line-height: 44rpx;
+  text-align: center;
+  border-radius: 100rpx;
+  padding: 0 16rpx;
+}
+
+.status-box-active {
+  background: var(--border-light, #e2e8f0) !important;
+  color: var(--text-secondary, #64748b);
+}
+
+/* ======================== */
+/*  入场动画                 */
+/* ======================== */
+.row-item {
+  opacity: 0;
+  transform: translateY(24rpx);
+  animation: fadeUpIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeUpIn {
+  0% { opacity: 0; transform: translateY(24rpx); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* 完成态脉冲 */
+.outcome-pulse {
+  animation: pulseSuccess 0.8s ease-out;
+}
+
+@keyframes pulseSuccess {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.3); }
+  50% { transform: scale(1.06); box-shadow: 0 0 0 10rpx rgba(22, 163, 74, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+}
+
+/* ======================== */
+/*  二维码弹窗               */
+/* ======================== */
+.popup-wrapper {
+  background: transparent;
+  border-radius: 32rpx;
+  overflow: hidden;
+}
+
+.popup-in {
+  animation: popupScaleBlur 0.45s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes popupScaleBlur {
+  0% { transform: scale(0.85); filter: blur(10px); opacity: 0; }
+  100% { transform: scale(1); filter: blur(0); opacity: 1; }
+}
+
+.storeQr-bg {
+  width: 560rpx;
+  background-color: #fff;
+  padding: 40rpx;
+  margin: 40rpx auto;
+  border-radius: 24rpx;
+}
+
+.storeQr-card {
+  width: 100%;
+  aspect-ratio: 1;
+  background-color: var(--bg-page, #f8fafc);
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.qr-loading-shimmer {
+  width: 100%;
+  height: 100%;
+  border-radius: 16rpx;
+}
+
+.Qr-image {
+  width: 100%;
+  height: 100%;
+}
+
+.img-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; filter: blur(4px); }
+  100% { opacity: 1; filter: blur(0); }
+}

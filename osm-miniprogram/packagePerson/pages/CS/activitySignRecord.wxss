@@ -1,0 +1,5 @@
+/* packagePerson/pages/CS/activitySignRecord.wxss */
+.empty-box{
+    text-align: center;
+    margin-top: 100rpx;
+}

@@ -1,0 +1,192 @@
+/* ======================== */
+/*  1. 骨架屏 Skeleton       */
+/* ======================== */
+.skeleton-wrap {
+  width: 706rpx;
+  margin: 22rpx auto 0;
+}
+.skeleton-banner {
+  width: 100%;
+  height: 280rpx;
+  border-radius: 16rpx;
+  margin-bottom: 18rpx;
+}
+.skeleton-card {
+  width: 100%;
+  height: 376rpx;
+  border-radius: 16rpx;
+  background: rgba(255,255,255,0.5);
+  margin-bottom: 18rpx;
+  padding: 34rpx 26rpx;
+  box-sizing: border-box;
+}
+.skeleton-card-top {
+  margin-bottom: 30rpx;
+}
+.skeleton-card-imgs {
+  display: flex;
+  gap: 15rpx;
+}
+.skeleton-img {
+  width: 210rpx;
+  height: 210rpx;
+  border-radius: 16rpx;
+}
+.skeleton-line {
+  border-radius: 8rpx;
+}
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #e8e8f0 25%, #dddde8 37%, #e8e8f0 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+@keyframes shimmer {
+  0%   { background-position: 100% 50%; }
+  100% { background-position: 0   50%; }
+}
+
+/* 页面隐藏 */
+.page-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ======================== */
+/*  2. 分步入场 Staggered    */
+/* ======================== */
+/* .entrance-item / .entrance-visible 已迁移至全局 animation.wxss */
+
+/* ======================== */
+/*  3. 图片淡入              */
+/* ======================== */
+.img-fade-in {
+  opacity: 0;
+  animation: imgFadeIn .5s ease .15s forwards;
+}
+@keyframes imgFadeIn {
+  to { opacity: 1; }
+}
+
+/* ======================== */
+/*  4. 话题卡片 Topic Card   */
+/* ======================== */
+.container .header-bg{
+  background-color: transparent;
+}
+.banner{
+  width: 706rpx;
+  margin: 22rpx auto 19rpx;
+}
+.swiper-li{
+  border-radius: 16rpx;
+}
+.lists{
+  position: relative;
+  width: 100%;
+}
+
+/* 卡片容器 */
+.topic-card {
+  width: 686rpx;
+  margin: 0 auto 24rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  box-sizing: border-box;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.04);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.topic-card-hover {
+  transform: scale(.98);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+}
+
+/* 顶部：序号 + 标题 + 箭头 */
+.topic-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+.topic-rank {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 12rpx;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.topic-meta {
+  flex: 1;
+  margin-left: 20rpx;
+  min-width: 0;
+}
+.topic-title {
+  color: var(--text-primary, #1e293b);
+  font-size: 28rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topic-intro {
+  color: var(--text-tertiary, #94a3b8);
+  font-size: 22rpx;
+  margin-top: 4rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 图片画廊 */
+.topic-gallery {
+  display: flex;
+  gap: 12rpx;
+}
+.topic-img-wrap {
+  flex: 1;
+  aspect-ratio: 1;
+  border-radius: 14rpx;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+.topic-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.topic-img.img-loaded {
+  opacity: 1;
+}
+.topic-empty {
+  width: 100%;
+  text-align: center;
+  color: #cbd5e1;
+  font-size: 24rpx;
+  padding: 40rpx 0;
+}
+
+.no-data {
+  width: 100%;
+  text-align: center;
+  color: #cbd5e1;
+  font-size: 24rpx;
+  padding: 60rpx 0;
+}
+.header-box{
+  position: relative;
+  width: 100%;
+  height: 240rpx;
+}
+/* 底部安全区 */
+.safe-bottom {
+  width: 100%;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 140rpx);
+}

@@ -1,0 +1,260 @@
+<wxs src="../../utils/store.wxs" module="storeUtil" />
+<page-meta page-style="{{showBAPopup || showCityPicker || showSearchPanel ? 'overflow:hidden;' : ''}}" />
+<import src="maps.skeleton.wxml"/>
+
+<template is="skeleton" wx:if="{{isSkeleton}}" />
+
+<!-- ============ 位置授权区 ============ -->
+<view wx:elif="{{isAuthorization}}" class="ab authorization page-content-transition">
+  <view class="storeFound entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0s">
+    查找您附近的门店
+  </view>
+  <view class="authorization-text entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.06s">
+    请授权位置信息以便我们能为你找到附近的门店
+  </view>
+  <button wx:if="{{locationDenied}}" class="authorization-button auth-btn-reset btn-ripple entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.12s" open-type="openSetting" bindopensetting="onLocationSettingResult" aria-role="button">
+    点击授权位置信息
+  </button>
+  <view wx:else class="authorization-button btn-ripple entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.12s" catchtap="goAdd" aria-role="button">
+    点击授权位置信息
+  </view>
+</view>
+
+<!-- ============ 内容区 ============ -->
+<view wx:else class="ab page-content-transition">
+  <!-- 自定义导航栏 -->
+  <x-header headTitle="{{viewMode === 'list' ? '门店列表' : '附近门店'}}" header-bg="header-bg-trans" title-style="title-underline" />
+
+  <!-- 城市 + 搜索工具条（地图模式） -->
+  <view wx:if="{{viewMode === 'map'}}" class="toolbar entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0s">
+    <view class="toolbar-city touch-feedback" hover-class="touch-feedback-hover" catchtap="onOpenCityPicker">
+      <view class="toolbar-city-content">
+        <van-icon name="shop-o" size="14px" color="#1D1D1F" />
+        <text class="toolbar-city-name">{{cityName}}</text>
+        <van-icon name="arrow-down" size="10px" color="#C7C7CC" />
+      </view>
+    </view>
+    <view class="toolbar-search" catchtap="onOpenSearch">
+      <van-icon name="search" size="14px" color="#AEAEB2" />
+      <text class="toolbar-search-text">搜索门店</text>
+    </view>
+    <view class="mode-toggle" catchtap="onSwitchView" data-mode="list" hover-class="mode-toggle-hover">
+      <van-icon name="bars" size="14px" color="#C4A08A" />
+      <text class="mode-toggle-text">切换列表</text>
+    </view>
+  </view>
+
+  <!-- 地图模式信息条 -->
+  <view wx:if="{{viewMode === 'map' && !isEmptyCity}}" class="map-info-bar entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.08s">
+    <van-icon name="shop-o" size="14px" color="#1D1D1F" />
+    <text class="map-info-city">{{cityName}}</text>
+    <view class="map-info-list-btn" data-mode="list" catchtap="onSwitchView" aria-role="button" aria-label="查看列表">
+      <van-icon name="bars" size="12px" color="#C4A08A" />
+      <text>查看列表</text>
+      <van-icon name="arrow" size="10px" color="#C4A08A" />
+    </view>
+  </view>
+
+  <!-- 空城市状态（地图模式） -->
+  <view wx:if="{{viewMode === 'map' && isEmptyCity}}" class="empty-city-overlay entrance-scale {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.1s">
+    <view class="empty-city-card">
+      <van-icon name="shop-o" size="48px" color="rgba(29,29,31,0.15)" />
+      <view class="empty-city-title">{{cityName}}暂未开设门店</view>
+      <view class="empty-city-desc">您可以切换到其他城市查看门店信息</view>
+      <view class="empty-city-btn btn-ripple" catchtap="onOpenCityPicker" aria-role="button">切换城市</view>
+    </view>
+  </view>
+
+  <!-- ===== 列表模式 ===== -->
+  <view wx:if="{{viewMode === 'list'}}" class="listPanel view-fade-enter">
+    <view class="list-fixed-top">
+      <view class="list-header-spacer" style="height:{{$.topLift}}px;"></view>
+      <!-- 列表工具条 -->
+      <view class="list-toolbar entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0s">
+        <view class="toolbar-city touch-feedback" hover-class="touch-feedback-hover" catchtap="onOpenCityPicker">
+          <view class="toolbar-city-content">
+            <van-icon name="shop-o" size="14px" color="#1D1D1F" />
+            <text class="toolbar-city-name">{{cityName}}</text>
+            <van-icon name="arrow-down" size="10px" color="#C7C7CC" />
+          </view>
+        </view>
+        <view class="toolbar-search" catchtap="onOpenSearch">
+          <van-icon name="search" size="14px" color="#AEAEB2" />
+          <text class="toolbar-search-text">搜索门店</text>
+        </view>
+        <view class="mode-toggle" catchtap="onSwitchView" data-mode="map" hover-class="mode-toggle-hover">
+          <van-icon name="map-marked" size="14px" color="#C4A08A" />
+          <text class="mode-toggle-text">切换地图</text>
+        </view>
+      </view>
+      <view class="list-header entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.04s">
+        <text class="panel-city">{{cityName}}</text>
+      </view>
+    </view>
+    <!-- 空状态 -->
+    <view wx:if="{{isEmptyCity}}" class="empty-city-list entrance-scale {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.08s">
+      <van-icon name="shop-o" size="48px" color="rgba(29,29,31,0.15)" />
+      <view class="empty-city-title">{{cityName}}暂未开设门店</view>
+      <view class="empty-city-desc">您可以切换到其他城市查看门店信息</view>
+      <view class="empty-city-btn btn-ripple" catchtap="onOpenCityPicker" aria-role="button">切换城市</view>
+    </view>
+    <!-- 门店列表 -->
+    <scroll-view wx:else type="list" scroll-y enhanced class="list-scroll">
+      <view class="storeCard touch-feedback entrance-item {{pageReady ? 'entrance-visible' : ''}}"
+        hover-class="touch-feedback-hover" wx:for="{{storeList}}" wx:key="storeId" catchtap="toStore" data-id="{{item.storeId}}"
+        style="--delay:{{index * 0.04 + 0.08}}s">
+        <image wx:if="{{item.thumbimage}}" class="store-img" src="{{item.thumbimage}}" mode="aspectFit" lazy-load />
+        <view wx:else class="store-img store-img-placeholder">
+          <van-icon name="shop-o" size="28px" color="rgba(29,29,31,0.15)" />
+        </view>
+        <view class="storeInfo">
+          <view class="store-name-row">
+            <view class="storeNames">{{item.name}}</view>
+            <view wx:if="{{item.isMyStore}}" class="store-tag my-store">我的门店</view>
+            <view wx:elif="{{item.hasConsumed}}" class="store-tag consumed">消费过</view>
+          </view>
+          <view class="storeTimes">{{item.address || ''}}</view>
+        </view>
+        <van-icon name="arrow" color="#C7C7CC" size="14px" />
+      </view>
+      <view class="list-scroll-safe-bottom"></view>
+    </scroll-view>
+  </view>
+
+  <!-- 腾讯地图（弹窗打开时 hidden 隐藏，保留组件状态） -->
+  <map wx:if="{{viewMode === 'map'}}" hidden="{{showBAPopup || showCityPicker || showSearchPanel}}" class="maps" id="storeMap"
+    latitude="{{latitude}}" longitude="{{longitude}}" scale="{{mapScale}}"
+    show-location markers="{{storeList}}"
+    bindmarkertap="onMarkerTap" bindcallouttap="onCallouttap">
+  </map>
+
+  <!-- 缩放按钮已隐藏，用户可通过双指缩放地图 -->
+
+  <!-- 回到当前位置（地图模式） -->
+  <view wx:if="{{viewMode === 'map'}}" class="locate-btn entrance-scale {{pageReady ? 'entrance-visible' : ''}}" hover-class="locate-btn-hover" style="--delay:0.2s" catchtap="onLocateMe" aria-role="button" aria-label="回到当前位置">
+    <van-icon name="aim" size="20px" color="#1D1D1F" />
+  </view>
+
+  <!-- 底部 Tab 切换栏已移至顶部工具条 -->
+
+  <!-- ===== 搜索弹窗 ===== -->
+  <van-popup show="{{showSearchPanel}}" position="bottom" round
+    bind:close="onSearchClose"
+    custom-style="height:60%;background:#FDFEFF;border-radius:32rpx 32rpx 0 0;"
+    z-index="200"
+    overlay-style="background:rgba(0,0,0,0.4);backdrop-filter:blur(6px);">
+    <view class="search-popup-wrap">
+      <view class="search-popup-header">
+        <view class="search-input-wrap">
+          <van-icon name="search" size="16px" color="#AEAEB2" />
+          <input class="search-input" focus="{{showSearchPanel}}" adjust-position="{{false}}" placeholder="搜索门店名称" value="{{searchValue}}" bindinput="onSearchInput" />
+          <view wx:if="{{searchValue}}" class="search-clear" catchtap="onSearchClear">
+            <van-icon name="clear" size="16px" color="#C7C7CC" />
+          </view>
+        </view>
+      </view>
+      <scroll-view scroll-y class="search-popup-body">
+        <!-- 搜索提示 -->
+        <block wx:if="{{!searchValue}}">
+          <view wx:if="{{searchHistory.length > 0}}" class="search-section-header">
+            <text>历史搜索</text>
+            <text class="search-section-clear" catchtap="onClearHistory">清空</text>
+          </view>
+          <view wx:for="{{searchHistory}}" wx:key="index" class="search-history-item touch-feedback" hover-class="touch-feedback-hover" catchtap="onTapHistory" data-id="{{item.storeId}}" data-name="{{item.storeName}}">
+            <van-icon name="clock-o" size="14px" color="#C7C7CC" />
+            <text class="search-history-name">{{item.storeName}}</text>
+            <view class="search-history-del" catchtap="onDelHistory" data-index="{{index}}" data-id="{{item.id}}">
+              <van-icon name="cross" size="12px" color="#C7C7CC" />
+            </view>
+          </view>
+          <view wx:if="{{searchHistory.length === 0}}" class="search-empty-tip">
+            <van-icon name="search" size="36px" color="rgba(29,29,31,0.1)" />
+            <text>输入门店名称开始搜索</text>
+          </view>
+        </block>
+        <block wx:elif="{{searchValue.length < 2}}">
+          <view class="search-empty-tip">
+            <van-icon name="search" size="36px" color="rgba(29,29,31,0.1)" />
+            <text>请输入至少2个字进行搜索</text>
+          </view>
+        </block>
+        <!-- 搜索中 -->
+        <block wx:elif="{{searchLoading}}">
+          <view class="search-empty-tip">
+            <van-loading size="20px" color="#C4A08A">搜索中...</van-loading>
+          </view>
+        </block>
+        <!-- 无结果 -->
+        <block wx:elif="{{searchResults.length === 0}}">
+          <view class="search-empty-tip">
+            <van-icon name="search" size="36px" color="rgba(29,29,31,0.1)" />
+            <text>未找到相关门店</text>
+          </view>
+        </block>
+        <!-- 搜索结果 -->
+        <block wx:else>
+          <view class="search-section-header">
+            <text>搜索结果</text>
+            <text class="search-result-count">{{searchResults.length}}家门店</text>
+          </view>
+          <view wx:for="{{searchResults}}" wx:key="index" class="search-result-item touch-feedback" hover-class="touch-feedback-hover" catchtap="onTapSearchResult" data-id="{{item.id}}" data-name="{{item.name}}" data-lat="{{item.lat}}" data-lng="{{item.lng}}">
+            <view class="search-result-info">
+              <view class="search-result-name">{{item.name}}</view>
+              <view class="search-result-addr">{{storeUtil.fmtArea(item.province, item.city, item.area, ' ')}}</view>
+            </view>
+            <view class="search-result-go">
+              <van-icon name="guide-o" size="14px" color="#C4A08A" />
+            </view>
+          </view>
+          <!-- tabbar 底部避让占位（≥4条结果时小屏设备底部会被遮挡） -->
+          <view wx:if="{{searchResults.length >= 4}}" class="search-safe-bottom"></view>
+        </block>
+      </scroll-view>
+    </view>
+  </van-popup>
+
+  <!-- ===== 门店详情弹窗 ===== -->
+  <store-popup show="{{showBAPopup}}" storeId="{{currentStoreId}}" bind:close="onCloseBAPopup" />
+
+  <!-- ===== 城市选择弹窗 ===== -->
+  <van-popup show="{{showCityPicker}}" position="bottom" round closeable close-icon-class="popup-close-icon-lg"
+    bind:close="onCloseCityPicker" custom-style="height:70%;padding-bottom:calc(env(safe-area-inset-bottom) + 120rpx);background:#FDFEFF;box-sizing:border-box;" z-index="200">
+    <view class="city-picker">
+      <view class="city-picker-title">选择城市</view>
+      <view class="city-picker-body">
+        <scroll-view scroll-y enhanced class="city-picker-left">
+          <view wx:for="{{multiArray[0]}}" wx:key="*this"
+            class="city-picker-province touch-feedback {{pickerProvinceIdx === index ? 'city-picker-province--active' : ''}} {{index === 0 ? 'city-picker-province--national' : ''}}" hover-class="touch-feedback-hover"
+            data-idx="{{index}}" catchtap="onPickProvince">
+            <text>{{item}}</text>
+          </view>
+          <!-- tabbar 底部避让占位（防止最后一项被自定义 tabbar 遮挡而点击失效） -->
+          <view class="city-picker-safe-bottom"></view>
+        </scroll-view>
+        <scroll-view scroll-y enhanced class="city-picker-right">
+          <!-- 选中"全国"时右栏显示全国门店总数信息 -->
+          <view wx:if="{{pickerProvinceIdx === 0}}" class="city-picker-national-info">
+            <van-icon name="shop-o" size="40px" color="rgba(29,29,31,0.15)" />
+            <view class="city-picker-national-total">全国门店一键查看</view>
+            <view class="city-picker-national-tip">
+              <view>点击左侧"全国"查看所有门店</view>
+              <view>或选择具体省份筛选</view>
+            </view>
+          </view>
+          <!-- 选中省份时显示城市列表 -->
+          <block wx:else>
+            <view wx:for="{{multiArray[1]}}" wx:key="*this"
+              class="city-picker-city touch-feedback {{item === '全省' || item === '全自治区' || item === '全区' ? 'city-picker-city--allprovince' : ''}} {{(viewScope === 'city' && cityName === item) || (viewScope === 'province' && (item === '全省' || item === '全自治区' || item === '全区')) ? 'city-picker-city--active' : ''}}" hover-class="touch-feedback-hover"
+              data-city="{{item}}" catchtap="onPickCity">
+              <text>{{item}}</text>
+            </view>
+            <!-- tabbar 底部避让占位（防止最后一项被自定义 tabbar 遮挡而点击失效） -->
+            <view class="city-picker-safe-bottom"></view>
+          </block>
+        </scroll-view>
+      </view>
+    </view>
+  </van-popup>
+</view>
+<!-- 隐藏 canvas（必须在条件分支外，确保 onReady 能获取到） -->
+<canvas type="2d" id="markerCanvas" class="marker-canvas"></canvas>

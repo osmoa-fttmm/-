@@ -1,0 +1,63 @@
+<view class="container ab" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" />
+  <block wx:if="{{showDiv}}">
+    <image wx:if="{{bg1Img}}" class="bg ab" src="{{bg1Img}}" mode="widthFix" style="top:{{$.topLift}}px"></image>
+    <view class="main-box">
+      <scroll-view type="list" scroll-y="true" style="height:{{$.screenHeight - $.topLift - $.bottomLift}}px">
+        <view wx:if="{{!isShare}}" class="page page1">
+          <view class="top flex-box flex-center">
+            当前已集赞 
+            <block wx:if="{{isSuccess}}"><text class="flex-1">您已完成集赞</text></block>
+            <block wx:else><text class="flex-1" style="color:{{fontColor}}">{{nowLikes}}赞/{{allLikes}}赞</text></block>
+          </view>
+          <view class="btns">
+            <button open-type="share">点击此处立即分享</button>
+            <navigator hover-class="none" url="inviteLog?id={{activityId}}">邀请历史</navigator>
+            <view wx:if="{{!$.isVip || $.isBan || showIconMask || !$.isWxChat}}" class="btn-mask" catchtap="checkAct"></view>
+          </view>
+          <view class="rule-btn" bindtap="showLayer">活动规则</view>
+          <navigator class="bot-btn flex-box flex-center" hover-class="none" url="/pages/activity/index" open-type="switchTab">
+            <view class="flex-1">参加更多活动</view>
+            <view class="gray flex-box flex-center">活动 <van-icon name="arrow" /></view>
+          </navigator>
+        </view>
+        <view wx:else class="page page2">
+          <image wx:if="{{bg2Img}}" class="bg ab" src="{{bg2Img}}" mode="aspectFill"></image>
+          <view class="page2-cont">
+            <view class="like-num {{isLike ? 'on' : ''}}" catchtap="clickLike">
+              <van-icon name="good-job" />
+              <view wx:if="{{isLike}}" class="num-txt">{{nowLikes}}</view>
+            </view>
+            <view class="rule-btn" catchtap="showLayer">活动规则</view>
+            <navigator class="bot-btn flex-box flex-center" hover-class="none" url="/pages/activity/index" open-type="switchTab">
+              <view class="flex-1">参加更多活动</view>
+              <view class="gray flex-box flex-center">活动 <van-icon name="arrow" /></view>
+            </navigator>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </block>
+  <!--活动规则-->
+  <x-rule isShow="{{isLayer}}" ruleTexts="{{ruleTexts}}"></x-rule>
+  <!--活动完成浮层-->
+  <view wx:if="{{showSucLayer}}" class="suc-layer-box">
+    <view class="suc-layer-cont">
+      <image class="layer-bg" src="{{$.siteResources.pullNewActSucImg}}" mode="aspectFill"></image>
+      <view class="award">{{myAward}}</view>
+      <view class="layer-text">集赞成功<text>恭喜您获得{{myAward}}珍珠币</text></view>
+      <view class="layer-btn" bindtap="closeSucLayer">关闭</view>
+    </view>
+  </view>
+  <!--完成点赞浮层-->
+  <view class="dialog-box" wx:if="{{showLikeDialog}}">
+    <view class="dialog-cont">
+      <view class="dialog-text"><text>{{dialogTxt}}</text></view>
+      <view class="dialog-btn" wx:if="{{dialogBtnTxt}}" catchtap="clickBtn">{{dialogBtnTxt}}</view>
+      <image class="dialog-icon" src="https://zfs.osmyxy.com/osmum-xcx/xcximg/gathelike_dialog_icon.png" alt=""></image>
+      <view wx:if="{{dialogBtnTxt}}" class="close-icon" catchtap="closeDialog">×</view>
+    </view>
+  </view>
+  <van-toast id="van-toast" />
+  <van-dialog id="van-dialog" />
+</view>

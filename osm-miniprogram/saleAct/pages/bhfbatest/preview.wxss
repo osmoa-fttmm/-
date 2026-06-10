@@ -1,0 +1,321 @@
+/* ===== 顶部信息区 ===== */
+.info-box {
+    width: 670rpx;
+    margin: 24rpx auto 0;
+    background: #fff;
+    border-radius: 16rpx;
+    padding: 32rpx 24rpx;
+    box-shadow: 0 4rpx 16rpx rgba(1, 47, 168, 0.08);
+}
+
+.exam-title {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #333;
+    line-height: 44rpx;
+    margin-bottom: 16rpx;
+}
+
+.score-row {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 12rpx;
+}
+
+.score-label {
+    font-size: 28rpx;
+    color: #6D7278;
+}
+
+.score-value {
+    font-size: 56rpx;
+    font-weight: 800;
+    color: #012FA8;
+    line-height: 68rpx;
+    letter-spacing: 2rpx;
+    margin-left: 8rpx;
+}
+
+.score-unit {
+    font-size: 28rpx;
+    font-weight: 500;
+    color: #012FA8;
+    margin-left: 4rpx;
+}
+
+.stat-row {
+    display: flex;
+    align-items: center;
+    font-size: 26rpx;
+    margin-bottom: 8rpx;
+}
+
+.stat-right {
+    color: #67c23a;
+    font-weight: 600;
+}
+
+.stat-wrong {
+    color: #f56c6c;
+    font-weight: 600;
+}
+
+.stat-total {
+    color: #999;
+}
+
+.stat-divider {
+    color: #ddd;
+    margin: 0 16rpx;
+}
+
+.tip-row {
+    margin-top: 12rpx;
+    padding: 12rpx 16rpx;
+    background: #FFF7E6;
+    border-radius: 8rpx;
+}
+
+.tip-text {
+    font-size: 24rpx;
+    color: #E6A23C;
+}
+
+/* ===== 筛选 Tab 栏 ===== */
+.filter-tabs {
+    width: 670rpx;
+    margin: 24rpx auto 0;
+    display: flex;
+    background: #fff;
+    border-radius: 16rpx;
+    overflow: hidden;
+    box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.filter-tab {
+    flex: 1;
+    text-align: center;
+    font-size: 28rpx;
+    color: #999;
+    line-height: 80rpx;
+    position: relative;
+    transition: color 0.2s, font-weight 0.2s;
+}
+
+.filter-tab-active {
+    color: #012FA8;
+    font-weight: 700;
+}
+
+.filter-tab-active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80rpx;
+    height: 6rpx;
+    background: #012FA8;
+    border-radius: 3rpx;
+}
+
+/* ===== 题目卡片 ===== */
+.question-card {
+    width: 670rpx;
+    margin: 24rpx auto 0;
+    background: #fff;
+    border-radius: 16rpx;
+    padding: 24rpx;
+    padding-bottom: 32rpx;
+    box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+    position: relative;
+}
+
+.question-card-wrong {
+    border-left: 4rpx solid #f56c6c;
+}
+
+/* 题目头部 */
+.question-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10rpx;
+    margin-bottom: 16rpx;
+}
+
+.tag-type {
+    background: #D7EEFF;
+    border-radius: 6rpx;
+    font-size: 22rpx;
+    padding: 0 12rpx;
+    line-height: 40rpx;
+    color: #333;
+}
+
+.tag-score {
+    border-radius: 6rpx;
+    font-size: 22rpx;
+    padding: 0 12rpx;
+    line-height: 40rpx;
+    color: #fff;
+    font-weight: 600;
+}
+
+.tag-score-right {
+    background: #67c23a;
+}
+
+.tag-score-wrong {
+    background: #f56c6c;
+}
+
+.tag-result {
+    font-size: 22rpx;
+    line-height: 40rpx;
+    font-weight: 600;
+}
+
+.tag-result-right {
+    color: #67c23a;
+}
+
+.tag-result-wrong {
+    color: #f56c6c;
+}
+
+/* 题目标题 */
+.question-title {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #333;
+    line-height: 42rpx;
+    margin-bottom: 20rpx;
+}
+
+/* ===== 选项列表 ===== */
+.option-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16rpx;
+}
+
+.option-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18rpx 24rpx;
+    border-radius: 40rpx;
+    font-size: 28rpx;
+    transition: all 0.2s;
+}
+
+.option-text {
+    flex: 1;
+}
+
+/* 默认/未选 */
+.option-default {
+    background: #f5f5f5;
+    color: #999;
+    border: 4rpx solid #f5f5f5;
+}
+
+/* 考试期间：用户已选（蓝色边框，不区分对错） */
+.option-selected {
+    background: rgba(1, 47, 168, 0.06);
+    color: #012FA8;
+    border: 4rpx solid #012FA8;
+    font-weight: 600;
+}
+
+.option-badge-selected {
+    font-size: 22rpx;
+    color: #012FA8;
+    font-weight: 600;
+    margin-left: 12rpx;
+    flex-shrink: 0;
+}
+
+/* 考试结束后：选对（绿色背景） */
+.option-correct-checked {
+    background: rgba(103, 194, 58, 0.12);
+    color: #67c23a;
+    border: 4rpx solid #67c23a;
+    font-weight: 600;
+}
+
+.option-icon-right {
+    font-size: 32rpx;
+    color: #67c23a;
+    font-weight: 700;
+    margin-left: 12rpx;
+    flex-shrink: 0;
+}
+
+/* 考试结束后：漏选（绿色边框提示） */
+.option-correct-missed {
+    background: #fff;
+    color: #67c23a;
+    border: 4rpx solid #67c23a;
+    font-weight: 500;
+}
+
+.option-badge-missed {
+    font-size: 22rpx;
+    color: #67c23a;
+    font-weight: 600;
+    margin-left: 12rpx;
+    flex-shrink: 0;
+}
+
+/* 考试结束后：错选（红色背景） */
+.option-wrong-checked {
+    background: rgba(245, 108, 108, 0.12);
+    color: #f56c6c;
+    border: 4rpx solid #f56c6c;
+    font-weight: 600;
+}
+
+.option-icon-wrong {
+    font-size: 32rpx;
+    color: #f56c6c;
+    font-weight: 700;
+    margin-left: 12rpx;
+    flex-shrink: 0;
+}
+
+/* ===== 入场动画 ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20rpx);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.entrance-item {
+    opacity: 0;
+    transform: translateY(20rpx);
+}
+
+.entrance-visible {
+    animation: fadeInUp 0.35s ease-out forwards;
+    animation-delay: var(--delay, 0ms);
+}
+
+/* ===== 底部占位 ===== */
+.footer {
+    height: 80rpx;
+}
+
+/* ===== 页面加载 ===== */
+.page-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400rpx;
+}

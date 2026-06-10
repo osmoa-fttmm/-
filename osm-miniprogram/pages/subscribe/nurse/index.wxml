@@ -1,0 +1,110 @@
+<view class="container ab container2">
+  <x-header isArrow="{{true}}"  headTitle="{{pageTitle}}" header-bg="header-bg" />
+  <block wx:if="{{showPage}}">
+    <view wx:if="{{bannerList.length > 0}}" class="banner"><x-banner autoplay="{{true}}" imgs="{{bannerList}}" boxWidth="722" boxHeight="380" swiper-li="swiper-li"/></view>
+    <view class="tab-boxs flex-box flex-center" bindtap="clickTab">
+      <view class="tab-btn {{tabIdx == '1' ? 'on' : ''}}" data-id="1">护理预约</view>
+      <view class="tab-btn {{tabIdx == '2' ? 'on' : ''}}" data-id="2">预约记录</view>
+    </view>
+    <view class="main flex-1">
+      <scroll-view type="list" scroll-y class="ab" scroll-with-animation="{{true}}" lower-threshold="50" bindscrolltolower="getMoreLog">
+        <view class="list">
+          <view wx:if="{{lists[0].length <= 0 && isLoaded}}" class="no-data">暂无{{tabIdx == 1 ? '可预约护理' : '护理预约记录'}}~</view>
+          <block wx:for="{{lists}}" wx:key="index" wx:for-item="clist" wx:for-index="pindex">
+            <view wx:for="{{clist}}" wx:key="index" class="panel">
+              <!--护理列表-->
+              <block wx:if="{{tabIdx == 1}}">
+                <view wx:if="{{item.isReserve == 1}}" class="status-icon nurse-icon"></view>
+                <view class="panel-img">
+                  <image src="{{item.picture}}" mode="aspectFill"></image>
+                  <view class="time-status">{{item.status == 1 ? item.startTime+' 开始预约' : (item.status == 2 ? item.applyEndTime+' 停止预约' : '已停止预约')}}</view>
+                </view>
+                <view class="panel-info flex-box flex-top">
+                  <view class="panel-name flex-1">{{item.nursingName}}</view>
+                  <view class="reserved-number">{{item.reservedNumber}}人已预约</view>
+                </view>
+                <view class="orderIntegral">{{item.consumeIntegral}}珍珠币预约</view>
+                <view class="panel-bottom flex-box flex-bot">
+                  <!-- <view class="limit-num flex-1">单店每天限量{{item.everyDayNumber}}人预约</view> -->
+                  <view class="limit-num flex-1"></view>
+                  <view class="panel-btn {{(item.status != 2 || item.isReserve == 1) ? 'gray' : ''}}" data-status="{{item.status}}" data-isreserve="{{item.isReserve}}" data-limit="{{item.isUpperLimit}}" data-guidejoin="{{item.guidePartake}}" data-id="{{item.id}}" data-name="{{item.nursingName}}" data-rules="{{item.nursingRule}}" data-userintegral="{{item.currentIntegral}}" data-orderintegral="{{item.consumeIntegral}}" data-hournum="{{item.withinHoursNumber}}" catchtap="clickNurseBtn">{{item.status == 1 ? '未开始' : ((item.status == 3 || item.reservedNumber >= item.everyDayNumber) ? '停止预约' : (item.isReserve == 1 ? '已预约' : '立即预约'))}}</view>
+                </view>
+              </block>
+              <!--预约列表-->
+              <block wx:if="{{tabIdx == 2}}">
+                <view class="status-icon {{item.exchangeStatus == 2 ? 'is-writeOff' : 'no-writeOff'}}"></view>
+                <view class="panel-img">
+                  <image src="{{item.nursingOrderDeploy.picture}}" mode="aspectFill"></image>
+                </view>
+                <view class="panel-info flex-box flex-top">
+                  <view class="panel-name flex-1">{{item.nursingOrderDeploy.nursingName}}</view>
+                  <view class="reserved-number">{{item.reservedNumber}}人已预约</view>
+                </view>
+                <view class="orderIntegral">{{item.nursingOrderDeploy.consumeIntegral}}珍珠币预约</view>
+                <view class="panel-bottom flex-box flex-bot">
+                  <view class="limit-num flex-1">单店每天限量{{item.nursingOrderDeploy.everyDayNumber}}人预约</view>
+                  <view class="panel-btn" data-pindex="{{pindex}}" data-index="{{index}}" catchtap="lookDetail">查看详情</view>
+                </view>
+              </block>
+            </view>
+          </block>
+        </view>
+        <!--加载完毕-->
+        <x-more show="{{showMore}}" noMore="{{noMore}}" custom-class="more-bgcolor"/>
+      </scroll-view>
+    </view>
+    <view wx:if="{{!$.isVip || $.isBan}}" class="page-mask" bindtap="clickPageMask"></view>
+  </block>
+  <!--记录信息浮层-->
+  <view class="dialog-box" wx:if="{{showDialog}}">
+    <view class="dialog-cont">
+      <view class="close-dialog" catchtap="closeDialog"></view>
+      <view class="info-title">预约信息</view>
+        <view class="info-item flex-box flex-center">
+          <text class="label">预约门店:</text>
+          <text class="flex-1">{{details.storeName}}</text>
+        </view>
+        <view class="info-item flex-box flex-center">
+          <text class="label">预约护理:</text>
+          <text class="flex-1">{{details.nursingOrderDeploy.nursingName}}</text>
+        </view>
+        <view class="info-item flex-box flex-center">
+          <text class="label">预约日期:</text>
+          <text class="flex-1">{{details.bookingDate}}</text>
+        </view>
+        <view class="info-item flex-box flex-center">
+          <text class="label">预约时间:</text>
+          <text class="flex-1">{{details.bookingTimeSlot}}</text>
+        </view>
+        <view class="info-item flex-box flex-center">
+          <text class="label">联系人:</text>
+          <text class="flex-1">{{details.contactName}}</text>
+        </view>
+        <view class="info-item flex-box flex-center">
+          <text class="label">手机号:</text>
+          <text class="flex-1">{{details.contactPhone}}</text>
+        </view>
+        <view class="info-item flex-box flex-center" wx:if="{{details.remark}}">
+          <text class="label">备注:</text>
+          <text class="flex-1">{{details.remark}}</text>
+        </view>
+        <view class="info-item">核销二维码(凭此码到店核销)</view>
+        <view class="info-item qr-code {{details.exchangeStatus== '2' ? 'finish' : ''}}">
+          <image src="{{qrCode}}" mode="aspectFit"></image>
+          <view wx:if="{{details.exchangeStatus== '2'}}" class="mask">已核销</view>
+        </view>
+    </view>
+  </view>
+  <!--悬浮分享按钮-->
+  <x-floatmenu btnText="分享" floatType="4">
+    <view slot="item1" class="share-icon float-share-icon">
+      <button class="share-icon" open-type="share"><van-icon name="share" /></button>
+    </view>
+    <view slot="item2" class="share-icon creat-poster-icon" catchtap="creatPoster"><text>生成\n海报</text></view>
+    <view slot="mask" wx:if="{{!$.isVip || $.isBan}}" class="btn-mask" catchtap="checkActJoin"></view>
+  </x-floatmenu>
+  <!--生成页面分享海报-->
+  <x-creatSharePoster id="creatSharePoster" shareImage="{{sharePosterImg}}" posterTitle="{{sharePosterTitle}}"></x-creatSharePoster>
+  <van-dialog id="van-dialog" />
+  <van-toast id="van-toast" />
+</view>

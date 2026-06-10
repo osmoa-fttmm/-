@@ -1,0 +1,74 @@
+.container {
+    display: -webkit-flex;
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
+  .zhanwei{
+    /* 高度占页面高度的70 */
+    height: 85vh;
+    width: 100%;
+    /* background-color: aqua; */
+}
+.button-box{
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    /* background-color: aquamarine; */
+}
+.button-image{
+    width: 500rpx;
+    height: 259rpx;
+    margin-left: auto;
+    margin-right: auto;
+    background: url('https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/5a5f60a5-55a0-4bac-bcdb-b2ffef0c5b97.png') no-repeat;
+    background-size: cover;
+    /* border: 2rpx solid #fff; */
+    position: relative;
+    left: 30rpx;
+    top: 30rpx;
+    /* background-color: black; */
+}
+.field-box{
+    width: 600rpx;
+  
+    margin-left: auto;
+    margin-right: auto;
+    padding: 30rpx;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+.popup-placeholder{
+    margin-top: 100rpx;
+    height: 60rpx;
+    text-align: center;
+  }
+  .popup-remark{
+    font-size: 24rpx;
+    margin-left: 20rpx;
+    text-align: center;
+  }
+  .submit-button{
+    margin-top: 40rpx;
+    width: 96%;
+    margin-left: auto;
+    margin-right: auto;
+  
+  }
+  .go-back{
+    text-align: center;
+    position: relative;
+    top: -100rpx;
+    text-decoration: underline #000;
+  }
+  .clear{
+    clear: both;
+  }
+/* https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0ab7ac12-6136-4597-a98c-5d080f283fc4.png */

@@ -1,0 +1,64 @@
+<wxs src="../../utils/store.wxs" module="storeUtil" />
+<!--pages/home/storeDetail.wxml-->
+<view class="storePage">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" header-bg="header-bg"/>
+  <image class="storeImg" src="{{storeInfo.thumbimage}}" mode="" />
+  <view class="storeInfo">
+    <view class="storeTitle">
+      <view>
+        <view class="store">门店</view>
+        <view class="storeName">{{storeInfo.name}}</view>
+        <view class="storeAdd">{{storeUtil.fmtArea(storeInfo.province, storeInfo.city, storeInfo.area, '-')}}</view>
+      </view>
+      <view class="going-button" catchtap="onRoutePlan">
+        到这去
+      </view>
+    </view>
+    <view class="store-note">
+      前往门店前请先联系门店导购，并了解当地出行政策。以防到店时门店未正常营业。
+    </view>
+  </view>
+  <view class="cross-line" />
+  <view class="storeBa">
+    <view class="baTitle">
+      门店导购
+    </view>
+    <block wx:for="{{baInfo}}" wx:key="index">
+      <view class="baInfo">
+      <view>
+        美容顾问 {{item.phone}}
+      </view>
+      <view class="callMe" catchtap="onPhoneCall" data-phone="{{item.phone}}">
+        点我联系
+      </view>
+    </view>
+    </block>
+  </view>
+  <view class="cross-line" />
+  <view class="more-info">
+    <view class="moreTitle">
+      更多信息
+    </view>
+    <view class="moreAdd">地址</view>
+    <view class="addInfo">
+      <view class="addInfo-text">
+        {{storeInfo.address}}
+      </view>
+      <image class="addInfo-img" src="../../images/manage_store.png" />
+    </view>
+    <view class="seeMap" catchtap="seeMap">
+      查看地图
+    </view>
+    <!-- <view class="Operating-time">
+      营业时间
+    </view>
+    <view class="times">
+      {{storeInfo.businessDate}} • {{storeInfo.businessTime}}
+    </view> -->
+
+  </view>
+  <view class="navigation" catchtap="onRoutePlan">
+    开始导航
+  </view>
+
+</view>

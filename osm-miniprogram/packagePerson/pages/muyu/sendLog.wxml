@@ -1,0 +1,34 @@
+<van-tabs active="{{ active }}" bind:change="onChange">
+    <van-tab title="赠送记录">
+        <block wx:for="{{list}}" wx:key="index">
+            <view class="card-box">
+                <view class="left">
+                    <view class="title">{{item.cardInfo.cardInfo.name}}</view>
+                    <view class="subtitle">{{item.cardInfo.cardInfo.sub_name}}</view>
+                    <view class="line"></view>
+                    <view bindtap="withdrawCard" data-id="{{item.id}}" data-status="{{item.status}}" class="options-box {{item.statusText == '已领取' || item.statusText == '已撤回' ? '' : 'active'}}">{{item.statusText}}</view>
+                </view>
+                <view class="right">
+                    <image class="right-image" src="{{item.cardInfo.cardInfo.static_picture}}" mode="aspectFit" lazy-load="false" binderror="" bindload=""></image>
+                </view>
+            </view>
+        </block>
+    </van-tab>
+    <van-tab title="领取记录">
+        <block wx:for="{{list}}" wx:key="index">
+            <view class="card-box">
+                <view class="left">
+                    <view class="title">{{item.cardInfo.cardInfo.name}}</view>
+                    <view class="subtitle">{{item.cardInfo.cardInfo.sub_name}}</view>
+                    <view class="line"></view>
+                    <view class="options-box active">{{item.fansInfo.nick_name}}</view>
+                </view>
+                <view class="right">
+                    <image class="right-image" src="{{item.cardInfo.cardInfo.static_picture}}" mode="aspectFit" lazy-load="false" binderror="" bindload=""></image>
+                </view>
+            </view>
+        </block>
+    </van-tab>
+</van-tabs>
+<van-divider contentPosition="center">{{loadText}}</van-divider>
+<view class="footer"></view>

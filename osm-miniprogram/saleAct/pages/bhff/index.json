@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "van-share-sheet": "@vant/weapp/share-sheet/index",
+    "van-overlay": "@vant/weapp/overlay/index",
+    "van-icon": "@vant/weapp/icon/index"
+  },
+  "navigationBarTitleText": "踏春礼"
+}

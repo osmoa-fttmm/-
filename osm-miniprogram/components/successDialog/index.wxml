@@ -1,0 +1,10 @@
+<view wx:if="{{show}}" class="suc-layer-box">
+  <view class="suc-layer-cont">
+    <image class="layer-bg" src="{{$.siteResources.quesActSucImg}}" mode="aspectFill"></image>
+    <view class="layer-text">
+      {{title}}
+      <text>{{subTitle}}</text>
+    </view>
+    <view class="layer-btn" bindtap="onClose">{{btnText}}</view>
+  </view>
+</view>

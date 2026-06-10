@@ -1,0 +1,261 @@
+.activity-main {
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    position: absolute;
+}
+
+.top-bg-main {
+    width: 100%;
+    height: 664rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/vmc/250101-3.png) no-repeat;
+    background-size: 100% 100%;
+    position: relative;
+}
+
+.top-slogan {
+    position: absolute;
+    width: 308rpx;
+    height: 318rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/vmc/250101-1.png) no-repeat;
+    background-size: 100% 100%;
+    top: 140rpx;
+    left: 140rpx;
+}
+
+.top-star {
+    position: absolute;
+    width: 150rpx;
+    height: 154rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/vmc/250101-2.png) no-repeat;
+    background-size: 100% 100%;
+    top: 238rpx;
+    left: 460rpx;
+}
+
+.code-box {
+    width: 676rpx;
+    height: 204rpx;
+    background-color: rgba(255, 255, 255, 0.2);
+    /* 半透明背景 */
+    backdrop-filter: blur(10px);
+    /* 背景模糊 */
+    -webkit-backdrop-filter: blur(10px);
+    /* 兼容老版本 Safari */
+    /* opacity: 0.28;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/vmc/button-1.png) no-repeat;
+    background-size: 100% 100%;
+    background-image: linear-gradient(180deg, #863fe6 0%, #f8faff 69%);
+  */
+    box-shadow: 0 4rpx 8rpx 0 rgba(0, 0, 0, 0.1);
+    border-radius: 24rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: -160rpx;
+    z-index: 2;
+    padding-left: 60rpx;
+    padding-right: 60rpx;
+    padding-top: 36rpx;
+    padding-bottom: 48rpx;
+}
+
+.code-detail-one {
+    display: flex;
+    flex-direction: column;
+}
+
+.code-detail-one-head {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.code-detail-one-headimage {
+    width: 90rpx;
+    height: 90rpx;
+    border-radius: 50%;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+.code-detail-one-number {
+    width: max-content;
+    font-size: 100rpx;
+    color: #fff;
+    letter-spacing: 25rpx;
+    text-align: center;
+    position: relative;
+    top: 10rpx;
+    left: -20rpx;
+    font-weight: 600;
+}
+
+.code-detail-three-number {
+    width: max-content;
+    font-size: 80rpx;
+    color: #fff;
+    letter-spacing: 22.5rpx;
+    text-align: center;
+    position: relative;
+    top: 0rpx;
+    font-weight: 600;
+    left: -20rpx;
+}
+
+.code-detail-two-number {
+    font-size: 50rpx;
+    color: #fff;
+    letter-spacing: 22.5rpx;
+    position: relative;
+    top: 10rpx;
+    font-weight: 600;
+    left: -20rpx;
+    text-align: left;
+    left: -80rpx;
+}
+
+.code-detail-four-number {
+    font-size: 50rpx;
+    color: #fff;
+    letter-spacing: 22.5rpx;
+    position: relative;
+    top: 10rpx;
+    font-weight: 600;
+    left: -20rpx;
+    text-align: left;
+    left: 10rpx;
+}
+
+.code-detail-one-info {
+    font-size: 24rpx;
+    color: #8843e6;
+    text-align: center;
+    position: relative;
+    top: -10rpx;
+}
+
+.code-detail-three-info {
+    font-size: 24rpx;
+    color: #8843e6;
+    text-align: center;
+    position: relative;
+    top: 10rpx;
+}
+
+.register-box {
+    width: 676rpx;
+    height: 158rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/vmc/250101-6.png) no-repeat;
+    background-size: 100% 100%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 64rpx;
+    display: flex;
+    flex-direction: row;
+    padding-left: 110rpx;
+    padding-right: 90rpx;
+    padding-top: 28rpx;
+    padding-bottom: 28rpx;
+    color: white;
+    font-weight: 600;
+}
+
+.rule-box {
+    width: 676rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 24rpx;
+    padding-top: 36rpx;
+    padding-left: 32rpx;
+    padding-right: 32rpx;
+    padding-bottom: 36rpx;
+    background-color: white;
+    border-radius: 24rpx;
+    font-size: 24rpx;
+    color: #ad7fef;
+    box-shadow: 0 4rpx 8rpx 0 rgba(0, 0, 0, 0.1);
+    font-weight: 600;
+}
+
+.rule-title {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #ad7fef;
+    text-align: center;
+    margin-top: 64rpx;
+}
+
+.register-name {
+    font-size: 20rpx;
+    width: max-content;
+    text-align: center;
+    margin-top: 12rpx;
+}
+
+.register-info {
+    font-size: 40rpx;
+    width: max-content;
+    text-align: center;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.register-logo {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.register-logo-image {
+    width: 90rpx;
+    height: 50rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/vmc/250101-4.png) no-repeat;
+    background-size: 100% 100%;
+    margin-left: auto;
+    margin-right: auto;
+
+}
+
+.rule-extra {
+    text-align: center;
+    font-size: 28rpx;
+}
+
+.rule-extra-zhanwei {
+    width: 100%;
+    height: 36rpx;
+}
+
+.zhanwei {
+    width: 100%;
+    height: 36rpx;
+}
+
+.order-text {
+    padding-top: 4rpx;
+    padding-bottom: 4rpx;
+    font-size: 28rpx;
+    font-weight: 300;
+
+}
+
+.full-image {
+    width: 100%;
+    height: 100%;
+
+}
+.error-box{
+    margin-top: 160rpx;
+}
+.navi-box{
+    position: absolute;
+    top: 100rpx;
+    left: 20rpx;
+    width: 54rpx;
+    height: 54rpx;
+    z-index: 20;
+  }
+ 

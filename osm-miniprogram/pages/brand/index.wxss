@@ -1,0 +1,528 @@
+/* ==========================================================
+   品牌页 — 视觉升级
+   设计令牌:
+     页面背景: #FAFAF9
+     文本主色: #1D1D1F
+     文本次色: #86868B
+     文本三级: #AEAEB2
+     玫瑰金: #C4A08A
+     绿色: #5A7362
+     紫色: #6B5B7B
+     红色: #B07575
+   ========================================================== */
+
+/* ========== 骨架屏 ========== */
+.page-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: #FAFAF9;
+}
+
+/* ========== 页面容器 ========== */
+page {
+  background-color: #FAFAF9;
+}
+.container {
+  overflow: hidden;
+  background-color: #FAFAF9;
+}
+.header-bg {
+  background: #FAFAF9 !important;
+}
+.main-box {
+  position: relative;
+}
+.main-cont {
+  min-height: 100vh;
+  padding: 0 40rpx;
+  box-sizing: border-box;
+  background: #FAFAF9;
+}
+
+/* ========== 品牌顶部区域 ========== */
+.brand-top-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #FAFAF9;
+}
+.brand-top-logo {
+  height: 40rpx;
+  display: block;
+}
+.brand-top-subtitle {
+  font-size: 22rpx;
+  color: #AEAEB2;
+  letter-spacing: 0.2em;
+  font-weight: 300;
+  margin-top: 16rpx;
+}
+
+/* ========== Tab 切换器 ========== */
+.tab-switcher {
+  display: flex;
+  align-items: center;
+  background: #F5F5F7;
+  border-radius: 100rpx;
+  padding: 6rpx;
+  margin-bottom: 40rpx;
+}
+.tab-item {
+  flex: 1;
+  text-align: center;
+  font-size: 26rpx;
+  color: #86868B;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  padding: 20rpx 0;
+  border-radius: 100rpx;
+  transition: all 0.3s ease;
+}
+.tab-active {
+  background: #FFFFFF;
+  color: #1D1D1F;
+  font-weight: 600;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+/* ==========================================================
+   品牌故事 Tab — Hero 区域
+   ========================================================== */
+.story-hero {
+  padding: 128rpx 48rpx 64rpx;
+  text-align: center;
+}
+.story-hero-sub {
+  font-size: 28rpx;
+  color: #999;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  margin-bottom: 16rpx;
+}
+.story-hero-title {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #1d1d1f;
+  letter-spacing: -0.01em;
+  margin-bottom: 32rpx;
+}
+.story-hero-divider {
+  width: 64rpx;
+  height: 2rpx;
+  background: #d1d5db;
+  margin: 32rpx auto 0;
+}
+
+/* ==========================================================
+   品牌故事 Tab — 正文段落
+   ========================================================== */
+.story-paragraph {
+  text-align: center;
+  margin-bottom: 96rpx;
+}
+.story-line {
+  font-size: 30rpx;
+  color: #666;
+  line-height: 2;
+}
+.story-line-bold {
+  font-weight: 600;
+}
+
+/* ==========================================================
+   品牌故事 Tab — 引用分隔
+   ========================================================== */
+.story-quote {
+  border-top: 2rpx solid #e5e7eb;
+  border-bottom: 2rpx solid #e5e7eb;
+  padding: 64rpx 0;
+  margin-bottom: 96rpx;
+  text-align: center;
+}
+.story-quote-text {
+  font-size: 36rpx;
+  color: #333;
+  letter-spacing: 0.025em;
+}
+
+/* ==========================================================
+   品牌故事 Tab — 图片
+   ========================================================== */
+.story-image-wrap {
+  overflow: hidden;
+  border-radius: 16rpx;
+  margin-bottom: 96rpx;
+}
+.story-image {
+  width: 100%;
+  display: block;
+}
+
+/* ==========================================================
+   品牌故事 Tab — 品牌标题区块
+   ========================================================== */
+.story-brand-block {
+  text-align: center;
+  margin-bottom: 96rpx;
+}
+.story-brand-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1d1d1f;
+  letter-spacing: 0.025em;
+  margin-bottom: 16rpx;
+}
+.story-brand-divider {
+  margin: 32rpx auto 64rpx;
+}
+.story-paragraph-last {
+  margin-bottom: 0;
+}
+
+/* ==========================================================
+   品牌故事 Tab — Logo 区域
+   ========================================================== */
+.story-logo-area {
+  display: flex;
+  justify-content: center;
+  padding: 16rpx 0 64rpx;
+}
+.story-logo {
+  width: 200rpx;
+}
+
+/* ==========================================================
+   品牌故事 Tab — 视差滚动（Hero）
+   ========================================================== */
+.ph-title,
+.ph-sub,
+.ph-divider,
+.ph-wrap {
+  will-change: transform, opacity;
+}
+
+/* ==========================================================
+   品牌故事 Tab — 滚动触发动画（正文区块）
+   ========================================================== */
+
+/* --- 单元素淡入上移（引用、图片、Logo） --- */
+.story-anim {
+  opacity: 0;
+  transform: translateY(50rpx);
+  transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1),
+              transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.story-anim.story-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- 逐行交错入场（Hero、段落、品牌区块） --- */
+.story-stagger .story-stagger-child {
+  opacity: 0;
+  transform: translateY(30rpx);
+  transition: opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1),
+              transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  transition-delay: calc(var(--i, 0) * 0.12s);
+}
+.story-stagger.story-visible .story-stagger-child {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- 分隔线从中心生长 --- */
+.story-stagger .story-divider-grow {
+  width: 0;
+  transition: width 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+  transition-delay: calc(var(--i, 0) * 0.12s);
+}
+.story-stagger.story-visible .story-divider-grow {
+  width: 64rpx;
+}
+
+/* --- 图片缩放揭示 --- */
+.story-img-anim .story-image {
+  transform: scale(1.08);
+  opacity: 0;
+  transition: transform 1.2s cubic-bezier(0.23, 1, 0.32, 1),
+              opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.story-img-anim.story-visible .story-image {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* --- 引用分隔 — 边框渐现 + 文字上移 --- */
+.story-quote-anim {
+  border-color: transparent !important;
+}
+.story-quote-anim .story-quote-text {
+  opacity: 0;
+  transform: translateY(20rpx);
+  transition: opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1) 0.2s,
+              transform 0.6s cubic-bezier(0.23, 1, 0.32, 1) 0.2s;
+}
+.story-quote-anim.story-visible {
+  border-color: #e5e7eb !important;
+  transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1),
+              transform 0.8s cubic-bezier(0.23, 1, 0.32, 1),
+              border-color 0.6s ease 0.1s;
+}
+.story-quote-anim.story-visible .story-quote-text {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Logo 缩放淡入 --- */
+.story-logo-anim {
+  transform: translateY(20rpx) scale(0.92);
+}
+.story-logo-anim.story-visible {
+  transform: translateY(0) scale(1);
+}
+
+/* ==========================================================
+   专柜产品 Tab — 系列卡片（手风琴）
+   ========================================================== */
+.products-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.series-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  border: 2rpx solid #F0F0F0;
+  margin-bottom: 24rpx;
+}
+
+/* 系列头部 */
+.series-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40rpx;
+}
+.series-header-left {
+  flex: 1;
+  min-width: 0;
+}
+.series-name-row {
+  display: flex;
+  align-items: baseline;
+}
+.series-name {
+  font-size: 28rpx;
+  color: #1D1D1F;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+.series-count {
+  font-size: 20rpx;
+  color: #AEAEB2;
+  letter-spacing: 0.1em;
+  margin-left: 16rpx;
+}
+.series-desc {
+  font-size: 22rpx;
+  color: #86868B;
+  letter-spacing: 0.1em;
+  margin-top: 8rpx;
+}
+.series-arrow {
+  width: 32rpx;
+  height: 32rpx;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  transition: transform 0.25s ease;
+}
+.series-arrow-up {
+  transform: rotate(180deg);
+}
+
+/* 产品网格 */
+.series-products {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  padding: 0 32rpx;
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, padding 0.35s ease;
+}
+.series-products-open {
+  max-height: 2000rpx;
+  opacity: 1;
+  padding: 0 32rpx 32rpx;
+}
+.series-products-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 0;
+}
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -10rpx;
+}
+.product-item {
+  width: calc(33.33% - 20rpx);
+  margin: 10rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+.product-img-wrap {
+  width: 100%;
+  padding-top: 100%;
+  position: relative;
+  border-radius: 20rpx;
+  overflow: hidden;
+  background: #F5F5F7;
+}
+.product-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.product-name {
+  font-size: 22rpx;
+  color: #1D1D1F;
+  letter-spacing: 0.1em;
+  text-align: center;
+  font-weight: 500;
+  line-height: 1.3;
+  margin-top: 12rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* ========== 空状态 ========== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+  color: #AEAEB2;
+  font-size: 28rpx;
+}
+
+/* ==========================================================
+   品牌咨询 Tab — 资讯列表
+   ========================================================== */
+
+/* 咨询卡片骨架屏 */
+.news-card-skeleton {
+  display: flex;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  border: 2rpx solid #F0F0F0;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+.news-card-skeleton .ns-img {
+  width: 280rpx;
+  height: 180rpx;
+  border-radius: 16rpx;
+  flex-shrink: 0;
+  margin-right: 28rpx;
+}
+.news-card-skeleton .ns-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.ns-title-bar {
+  height: 36rpx;
+  border-radius: 8rpx;
+  margin-bottom: 24rpx;
+}
+.ns-info-bar {
+  height: 28rpx;
+  border-radius: 8rpx;
+}
+
+/* 咨询卡片 */
+.news-card {
+  display: flex;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+  border: 2rpx solid #F0F0F0;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+.news-card:active {
+  transform: scale(0.98);
+  transition: transform 0.15s ease;
+}
+.news-card-left {
+  width: 280rpx;
+  height: 180rpx;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 16rpx;
+  margin: 32rpx;
+}
+.news-card-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.news-card-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 32rpx 32rpx 32rpx 0;
+  min-width: 0;
+}
+.news-card-title {
+  font-size: 28rpx;
+  color: #1D1D1F;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+.news-card-meta {
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+  color: #AEAEB2;
+  font-size: 24rpx;
+}
+.news-view-icon {
+  width: 40rpx;
+  height: 26rpx;
+  margin-right: 10rpx;
+  flex-shrink: 0;
+}
+
+/* ========== 底部安全间距 ========== */
+.footer {
+  width: 100%;
+  padding-bottom: calc(var(--tabbar-height, 140rpx) + env(safe-area-inset-bottom));
+}

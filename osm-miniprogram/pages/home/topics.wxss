@@ -1,0 +1,119 @@
+/* ======================== */
+/*  页面容器                 */
+/* ======================== */
+.container {
+  overflow: hidden;
+  background: #f8fafc;
+}
+.container .header-bg {
+  background-color: transparent;
+}
+
+/* ======================== */
+/*  头部区域                 */
+/* ======================== */
+.head-box {
+  position: relative;
+  width: 100%;
+  padding-bottom: 76rpx;
+}
+.head-bg {
+  width: 100%;
+  height: 280rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/author_bg.png') center / cover no-repeat;
+}
+
+/* 话题名称 */
+.topic-name {
+  position: absolute;
+  top: 100rpx;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #fff;
+  font-size: 40rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+}
+
+/* ======================== */
+/*  数据面板（悬浮卡片）     */
+/* ======================== */
+.stats-panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: calc(100% - 64rpx);
+  margin: -60rpx auto 0;
+  padding: 28rpx 0;
+  background: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.06);
+}
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.stat-num {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.2;
+  margin-bottom: 4rpx;
+}
+.stat-label {
+  font-size: 22rpx;
+  color: #94a3b8;
+  font-weight: 500;
+}
+.stat-divider {
+  width: 1rpx;
+  height: 48rpx;
+  background: #e2e8f0;
+  flex-shrink: 0;
+}
+
+/* ======================== */
+/*  内容列表                 */
+/* ======================== */
+.lists {
+  position: relative;
+  width: 100%;
+}
+
+/* 瀑布流（对齐首页） */
+.waterfall-box {
+  width: 670rpx;
+  margin: 0 auto;
+  min-height: 500rpx;
+}
+
+.water-box {
+  padding: 12rpx 0 0;
+  box-sizing: border-box;
+}
+
+/* ======================== */
+/*  空状态                   */
+/* ======================== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 160rpx 0;
+}
+.empty-text {
+  font-size: 28rpx;
+  color: #94a3b8;
+}
+
+/* ======================== */
+/*  底部安全区               */
+/* ======================== */
+.safe-bottom {
+  width: 100%;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 120rpx);
+}

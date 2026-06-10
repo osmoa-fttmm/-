@@ -1,0 +1,36 @@
+<!-- container -->
+<view class="container">
+    <!-- process-box -->
+    <view class="process-box">
+        <!-- back -->
+        <view class="back" catchtap="goBack">
+            <van-icon name="arrow-left" size="20px" />
+        </view>
+        <!-- process -->
+        <view class="process">
+            <!-- process-content -->
+            <view class="process-content">
+                <van-progress percentage="{{percentage}}" stroke-width="15" show-pivot="{{false}}" color="#5cbea7" track-color="#eeeeee" />
+            </view>
+        </view>
+    </view>
+    <!-- title -->
+    <view class="title">{{currentQuestionName}}</view>
+    <!-- type -->
+    <view class="type">{{currentQuestionchooseText}}</view>
+    <!-- choose-box -->
+    <view class="{{currentChooseMaxTextLen > 12 ? 'choose-box-sec' : 'choose-box'}}">
+        <block wx:for="{{currentChooseList}}" wx:key="index">
+            <view class="{{currentChooseMaxTextLen > 12 ? 'choose-item-sec' : 'choose-item'}} {{item.isChoose ? 'choose-item-active' : ''}}" catchtap="clickChoose" data-id="{{item.chooseId}}">
+                {{item.title}}
+            </view>
+        </block>
+    </view>
+    <!-- 上一题待修复重复set tmp问题 -->
+    <!-- <view wx:if="{{!isOnlyOneQuestion && !isIndexOne}}" class="submit-box-up" catchtap="goUpperQuestion">
+        <view class="submit">上一题</view>
+    </view> -->
+    <view class="submit-box" catchtap="goResultPage">
+        <view class="submit">点此确认</view>
+    </view>
+</view>

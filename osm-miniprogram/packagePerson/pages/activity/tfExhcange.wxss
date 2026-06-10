@@ -1,0 +1,302 @@
+.bhfmother-main {
+    width: 100vw;
+    /* min-height: 100vh; */
+    background-position: center center;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    position: relative;
+}
+.left-box {
+    position: sticky;
+    top: 125rpx; /* 当滚动到距离顶部 125rpx 时，开始固定 */
+    z-index: 6;
+}
+.go-top-box {
+    position: fixed;
+    bottom: 60rpx;
+    right: 30rpx;
+    background: #000;
+    color: #fff;
+    padding: 20rpx 30rpx;
+    border-radius: 50rpx;
+    z-index: 999;
+}
+.full-image {
+    width: 100%;
+    height: 100%;
+}
+.osm-logo-box{
+    width: 103rpx;
+    height: 58rpx;
+    position: absolute;
+    top: 115rpx;
+    left: 96rpx;
+    z-index: 1; 
+}
+.text-box{
+    width: 556rpx;
+    height: 560rpx;
+    margin-top: 88rpx;
+    margin-left: 82rpx;
+    z-index: 2; 
+}
+.product-box{
+    width: 750rpx;
+    height: 894rpx;
+    margin-top: -176rpx;
+    z-index: 3; 
+}
+.rule-box{
+    width: 146rpx;
+    height: 30rpx;
+    margin-top: -30rpx;
+    z-index: 4;
+    margin-left: 42rpx; 
+}
+.time-box{
+    width: 666rpx;
+    margin-top: 14rpx;
+    z-index: 4;
+    font-size: 28rpx;
+    color: black;
+    text-align: left;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 600;
+}
+.record-box{
+    width: 166rpx;
+    height: 33rpx;
+    margin-top: 32rpx;
+    z-index: 4;
+    margin-left: 542rpx; 
+}
+.gift-box-item{
+    z-index: 4;
+    margin-top: 36rpx;
+    width: 676rpx;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: white;
+    border-radius: 24rpx;
+    padding-top: 40rpx;
+    padding-left: 34rpx;
+    padding-bottom: 40rpx;
+    padding-right: 34rpx;
+    box-shadow: 0 20rpx 30rpx -6rpx rgba(0, 0, 0, 0.1),0 8rpx 12rpx -4rpx rgba(0, 0, 0, 0.05);
+}
+.gift-info{
+    display: flex;
+    flex-direction: row;
+}
+.gift-image{
+    width: 164rpx;
+    height: 164rpx;
+}
+.gift-name{
+    width: 220rpx;
+    margin-left: 32rpx;
+    font-size: 32rpx;
+    color: black;
+    font-weight: 600;
+    /* 水平居中 */
+    align-self: center;
+    line-height: 44rpx;
+    height: 88rpx;
+    overflow: hidden;
+}
+.gift-exchange-button{
+    background-color: #eea522;
+    border-radius: 20rpx;
+    flex: 1;
+    height: 58rpx;
+    font-size: 24rpx;
+    color: white;
+    text-align: center; 
+    line-height: 58rpx;
+    margin-top: 28rpx;
+}
+.footer-box{
+    width: 750rpx;
+    height: 60rpx;
+    margin-top: 88rpx;
+    z-index: 5;
+}
+.gifts-box{
+    display: flex;
+    flex-direction: row;
+    padding-left: 24rpx;
+}
+.gifts-details{
+    width: 350rpx;
+}
+.gift-detail-item{
+    margin-top: 16rpx;
+    font-size: 24rpx;
+    color: #6d7278;
+}
+.gifts-points-box{
+    flex: 1;
+    font-size: 56rpx;
+    font-weight: 600;
+    /* 横向 */
+    /*  */
+    margin-top: auto;
+    margin-bottom: auto;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+}
+.left-pearl{
+    width: 473rpx;
+    height: 1209rpx;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+}
+.right-pearl{
+    width: 590rpx;
+    height: 1574rpx;
+    position: absolute;
+    bottom: 600rpx;
+    right: 0;
+    z-index: 1;
+}
+.base-box {
+    width: 100vw;
+    /* 视口宽度的100% */
+    height: 100vh;
+    position: fixed;
+    /* 视口高度的100% */
+    background-color: rgba(0, 0, 0, 0.70);
+    z-index: 10;
+  }
+  .check-box {
+    width: 100%;
+    position: absolute;
+    /* 垂直水平居中 */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+  }
+  .cencel-box {
+    width: 640rpx;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-direction: row;
+  }
+  .cancel-button {
+    width: 222rpx;
+    height: 68rpx;
+    line-height: 68rpx;
+    text-align: center;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: black;
+    background-color: white;
+    border-radius: 24rpx;
+  }
+  .info-box {
+    padding-left: 24rpx;
+    padding-right: 24rpx;
+    padding-top: 60rpx;
+    padding-bottom: 48rpx;
+    background-color: white;
+    border-radius: 24rpx;
+    width: 700rpx;
+    margin-top: 24rpx;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    letter-spacing: 8rpx;
+    font-size: 32rpx;
+    
+  }
+  .rule-title{
+    font-weight: 600;
+    font-size: 40rpx;
+  }
+  .rule-title1{
+    font-size: 32rpx;
+    letter-spacing: 4rpx;
+    color: #6d7278;
+  }
+  .rule-title2{
+    font-size: 36rpx;
+    color: #eea522;
+    margin-top: 12rpx;
+  }
+  .rule-title3{
+    padding-left: 58rpx;
+    padding-right: 58rpx;
+    padding-top: 18rpx;
+    padding-bottom: 18rpx;
+    font-size: 28rpx;
+    color: white;
+    background-color: black;
+    text-align: center;
+    line-height: 58rpx;
+    width: max-content;
+    border-radius: 24rpx;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 600;
+    margin-top: 48rpx;
+  }
+  .rule-main{
+    text-align: left;
+    padding-left: 24rpx;
+    padding-right: 24rpx;
+    margin-top: 24rpx;
+  }
+    
+  .flex-1 {
+    flex: 1;
+  }
+  .gift-choose-box{
+    display: flex;
+    flex-direction: row;
+    /* 均分 */
+    justify-content: space-around;
+    margin-top: 48rpx;
+  }
+  .gift-choose-item{
+    width: 190rpx;
+    height: 240rpx;
+    border-radius: 24rpx;
+    box-shadow: 0 20rpx 30rpx -6rpx rgba(0, 0, 0, 0.1),0 8rpx 12rpx -4rpx rgba(0, 0, 0, 0.05);
+    font-size: 20rpx;
+    letter-spacing: 0;
+    padding-left: 21rpx;
+    padding-right: 21rpx;
+    padding-top: 14rpx;
+    position: relative;
+  }
+  .gift-choose-item-image{
+    width: 152rpx;
+    height: 152rpx;
+    /* background-color: #eea522; */
+    margin-bottom: 8rpx;
+    margin-top: 12rpx;
+  }
+  .right-top-mode{
+    width: 32rpx;
+    height: 32rpx;
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+  .fontweight{
+    font-weight: 600;
+  }
+  .colorgray{
+    color: #6d7278;
+  }
+  .bgc-gray{
+    background-color: #6d7278 !important;
+  }

@@ -1,0 +1,40 @@
+<view class="container ab">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" />
+  <view class="main" hidden="{{!showDiv}}">
+    <view class="panel">
+      <view class="h2">{{typeList[type-1].name}}信息</view>
+      <view wx:if="{{!isTask && type >= 3}}" class="prod-info-box flex-box flex-center">
+        <view class="prod-img"><image src="{{prodInfos.img}}" mode="aspectFit"></image></view>
+        <view class="prod-info">
+          <view class="prod-title">{{prodInfos.title}}</view>
+          <view class="prod-intro">{{prodInfos.intros}}</view>
+          <view class="prod-bot">
+            <view wx:if="{{type == 5}}" class="cut-price flex-box flex-center"><text>￥</text>{{prodInfos.oldPrice}}</view>
+            <block wx:else>
+              <view class="prod-price">专柜特价：￥{{prodInfos.oldPrice}}</view>
+              <view class="cut-price flex-box flex-center"><text>￥</text>{{prodInfos.price}} <text class="prod-disPrice-tag">当前特价</text></view>
+            </block>
+          </view>
+        </view>
+      </view>
+      <view wx:else class="giftInfo flex-box flex-center">
+        <view class="left"><image src="{{giftImg}}" mode="aspectFit"></image></view>
+        <view class="right flex-1">
+          <view class="title">{{giftTitle}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="panel">
+      <view class="h2">领取信息</view>
+      <view class="p"><text class="label">领取人头像:</text><view class="head-img"><image src="{{headImg}}" mode="aspectFill"></image></view></view>
+      <view class="p"><text class="label">领取人昵称:</text><text>{{nickName}}</text></view>
+      <view class="p"><text class="label">领取人手机:</text><text>{{phone}}</text></view>
+      <view class="p"><text class="label">领取门店:</text><text>{{storeName}}</text></view>
+      <view class="p"><text class="label">门店地址:</text><text>{{address}}</text></view>
+    </view>
+    <view wx:if="{{status == 2}}" class="sub-btn finish">已核销</view> <!--{{type == 2 ? '已领取' : '已兑换'}}-->
+    <view wx:else class="sub-btn" bindtap="submit">确认核销</view>
+  </view>
+  <van-dialog id="van-dialog" />
+  <van-toast id="van-toast" />
+</view>

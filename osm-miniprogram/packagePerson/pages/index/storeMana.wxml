@@ -1,0 +1,196 @@
+<!-- WXS: 手机号脱敏 -->
+<wxs module="tools">
+  module.exports = {
+    maskPhone: function(phone) {
+      if (!phone || phone.length < 7) return phone || '';
+      return phone.substring(0, 3) + '****' + phone.substring(phone.length - 4);
+    }
+  };
+</wxs>
+
+<!-- WXS: 绑定状态枚举映射（ISSUE-065） -->
+<wxs module="bind" src="../../../utils/bindStatus.wxs" />
+
+<!-- 加载中 -->
+<view wx:if="{{isSkeleton}}" class="page-loading">
+  <van-loading size="24px" vertical>加载中...</van-loading>
+</view>
+
+<!-- 主内容 -->
+<block wx:else>
+  <x-header isArrow="{{true}}" headTitle="门店配置" />
+
+  <view class="page-content-transition">
+  <view class="page-body">
+
+    <!-- ==================== 门头照区域 ==================== -->
+    <view class="entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0s">
+      <view class="section-card hero-card" bindtap="onChangeHeadImage">
+        <!-- 有图 -->
+        <block wx:if="{{storeInfo.headimage}}">
+          <image class="hero-image" src="{{storeInfo.headimage}}" mode="aspectFill" />
+          <view class="hero-overlay">
+            <van-icon name="photograph" size="36rpx" color="#fff" />
+            <text class="hero-text">点击更换门头照</text>
+          </view>
+        </block>
+        <!-- 无图占位 -->
+        <block wx:else>
+          <view class="hero-placeholder">
+            <van-icon name="photograph" size="80rpx" color="#ccc" />
+            <text class="hero-placeholder-text">点击上传门头照</text>
+          </view>
+        </block>
+        <!-- 上传中蒙层 -->
+        <view wx:if="{{uploading}}" class="hero-uploading">
+          <van-loading size="24px" color="#fff" vertical>上传中...</van-loading>
+        </view>
+      </view>
+    </view>
+
+    <!-- ==================== 门店信息 ==================== -->
+    <view class="entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.08s">
+      <view class="section-card">
+        <view class="section-title">门店信息</view>
+        <view class="info-row">
+          <text class="info-label">门店名称</text>
+          <text class="info-value">{{storeInfo.name || '-'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">门店编号</text>
+          <text class="info-value">{{storeInfo.counter_code || storeInfo.relation_id || '-'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ==================== 门店地址 ==================== -->
+    <view class="entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.16s">
+      <view class="section-card">
+        <view class="section-title">门店地址</view>
+        <view class="info-row">
+          <text class="info-label">省份 / 城市</text>
+          <text class="info-value">{{storeInfo.province || '-'}} / {{storeInfo.city || '-'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">区县</text>
+          <text class="info-value">{{storeInfo.area || '-'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">详细地址</text>
+          <text class="info-value">{{storeInfo.address || '-'}}</text>
+        </view>
+
+        <!-- 地图小窗 -->
+        <view wx:if="{{storeInfo.lat && storeInfo.lng}}" class="map-wrapper" bindtap="goMap">
+          <map
+            class="map-preview"
+            latitude="{{storeInfo.lat - 0}}"
+            longitude="{{storeInfo.lng - 0}}"
+            scale="15"
+            show-location="{{false}}"
+            markers="{{[{id:1, latitude: storeInfo.lat - 0, longitude: storeInfo.lng - 0, width:24, height:34}]}}"
+          />
+          <view class="map-tip">
+            <van-icon name="location-o" size="24rpx" color="#666" />
+            <text class="map-tip-text">点击查看地图导航</text>
+          </view>
+        </view>
+
+        <!-- 位置纠错入口 -->
+        <view class="report-link" hover-class="report-link-hover" hover-stay-time="100" bindtap="onReportLocation">
+          <text class="report-link-text">位置不准？上报纠错</text>
+          <van-icon name="arrow" size="22rpx" color="#1989fa" />
+        </view>
+      </view>
+    </view>
+
+    <!-- ==================== 关联导购 ==================== -->
+    <view class="entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.24s">
+      <view class="section-card">
+        <view class="section-title">关联导购 ({{clerkCount}})</view>
+
+        <block wx:if="{{clerkList.length > 0}}">
+          <view class="clerk-item" wx:for="{{clerkList}}" wx:key="id" data-phone="{{item.telephone}}" bindtap="onCallClerk">
+            <!-- 头像（ISSUE-066: 与 pages/home/maps 门店弹窗 store-popup 头像取值逻辑一致，
+                 .js 预处理阶段已输出 item.avatar = wecomAvatar > fansAvatar > 默认占位） -->
+            <view class="clerk-avatar-wrap">
+              <image
+                class="bind-avatar"
+                src="{{item.avatar}}"
+                mode="aspectFill"
+                lazy-load
+                binderror="onClerkAvatarError"
+                data-index="{{index}}"
+              />
+            </view>
+
+            <!-- ISSUE-068 返工：右侧信息改为两行
+                 第 1 行：姓名 + 脱敏手机号
+                 第 2 行：完整复刻 customerDetail 渠道覆盖（3 列 点+label）+ 右侧状态文案 label
+                 点击第 2 行任意位置弹 helpText 解释；disabled/gray/red/yellow 用 overall 驱动整体色调 -->
+            <view class="clerk-main">
+              <view class="clerk-info">
+                <text class="clerk-name">{{item.name || '-'}}</text>
+                <text class="clerk-phone">{{tools.maskPhone(item.telephone)}}</text>
+              </view>
+
+              <view
+                class="channel-status-row channel-status-row--{{bind.channelMap(item.bindStatus).overall}}"
+                data-status="{{item.bindStatus}}"
+                catchtap="onBindTagTap"
+              >
+                <view class="channel-item">
+                  <view class="channel-dot {{bind.channelMap(item.bindStatus).mp ? 'channel-dot--active' : 'channel-dot--inactive'}}"></view>
+                  <text class="channel-label {{bind.channelMap(item.bindStatus).mp ? '' : 'channel-label--inactive'}}">小程序</text>
+                </view>
+                <view class="channel-item">
+                  <view class="channel-dot {{bind.channelMap(item.bindStatus).oa ? 'channel-dot--active' : 'channel-dot--inactive'}}"></view>
+                  <text class="channel-label {{bind.channelMap(item.bindStatus).oa ? '' : 'channel-label--inactive'}}">公众号</text>
+                </view>
+                <view class="channel-item">
+                  <view class="channel-dot {{bind.channelMap(item.bindStatus).wecom ? 'channel-dot--active' : 'channel-dot--inactive'}}"></view>
+                  <text class="channel-label {{bind.channelMap(item.bindStatus).wecom ? '' : 'channel-label--inactive'}}">企微</text>
+                </view>
+                <text class="channel-summary {{bind.colorClass(item.bindStatus)}}">{{bind.label(item.bindStatus)}}</text>
+              </view>
+            </view>
+          </view>
+        </block>
+
+        <view wx:else class="clerk-empty">
+          <text class="clerk-empty-text">暂无关联导购</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部安全间距 -->
+    <view style="height:60rpx;"></view>
+  </view>
+  </view>
+</block>
+
+<!-- ==================== 位置纠错弹窗 ==================== -->
+<van-dialog
+  use-slot
+  show="{{showReportDialog}}"
+  title="上报位置纠错"
+  show-cancel-button
+  confirm-button-text="提交"
+  cancel-button-text="取消"
+  transition="fade"
+  bind:confirm="onConfirmReport"
+  bind:cancel="onCancelReport"
+  bind:close="onCancelReport"
+>
+  <view class="dialog-body">
+    <textarea
+      class="dialog-textarea"
+      style="height: 200rpx;"
+      value="{{reportDesc}}"
+      bindinput="onReportInput"
+      placeholder="请描述位置问题，点击提交将会自动上报当前的坐标"
+      placeholder-style="font-size: 28rpx; line-height: 1.6; color: #ccc;"
+      maxlength="500"
+    />
+  </view>
+</van-dialog>

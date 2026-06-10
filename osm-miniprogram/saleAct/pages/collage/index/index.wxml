@@ -1,0 +1,61 @@
+<view class="container container2 ab ofht" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" header-bg="header-bg" title-style="header-color"/>
+  <view wx:if="{{showDiv}}" class="tabs-top">
+    <scroll-view type="list" scroll-x class="tab-list-box">
+      <view class="tab-list flex-box flex-center" catchtap="clickTab">
+        <view class="tab-item {{tabIdx == index ? 'on' : ''}}" wx:for="{{tabLists}}" wx:key="index" data-idx="{{index}}" data-id="{{item.id}}"><text>{{item.name}}</text></view>
+      </view>
+    </scroll-view>
+  </view>
+  <view wx:if="{{showDiv}}" class="main flex-1">
+    <scroll-view type="list" scroll-y class="ab" scroll-with-animation="{{true}}" lower-threshold="100" bindscrolltolower="getMore">
+      <view class="search-box flex-box flex-center">
+        <van-search class="flex-1" value="{{ searchValue }}" placeholder="请输入商品名称" shape="round" background="transparent" bind:change="getSearchTxt" bind:search="searchProd" bind:clear="clearSearch" />
+        <view class="search-btn" bindtap="searchProd">搜索</view>
+      </view>
+      <view class="banner">
+        <x-banner id="myBanner" boxWidth="686" swiper-li="swiper-item" autoplay="{{true}}" dotsmall="{{true}}" showInfo="{{false}}" infos="{{authorInfos}}" imgs="{{bannerList}}"/>
+      </view>
+      <view class="bargain-goods-list" catchtap="clickPro">
+        <view wx:if="{{isLoaded && list[0].length <= 0}}" class="no-data">暂无商品~</view>
+        <block wx:for="{{list}}" wx:key="index" wx:for-item="clist">
+          <view class="li flex-box flex-center" wx:for="{{clist}}" wx:key="index" data-id="{{item.prodId}}">
+            <view class="pro-img-box nohand">
+              <image src="{{item.prodImg}}" mode="aspectFit" class="nohand"></image>
+              <view class="pro-cutTime nohand">
+                <x-countDown endTimes="{{item.endTime}}" font-style="cut-times" item-style="time-item" bindtimeFinish="actFinish">
+                  <text slot="after">后结束</text>
+                </x-countDown>
+              </view>
+            </view>
+            <view class="pro-infos flex-1 nohand">
+              <view class="pro-title nohand">{{item.title}}</view>
+              <view class="pro-intro nohand">{{item.intros}}</view>
+              <view class="prod-bot nohand">
+                <view class="prod-price nohand">专柜特价：￥{{item.price}}</view>
+                <view class="prod-disPrice flex-box flex-center nohand"><text>￥</text>{{item.disPrice}} <text class="prod-disPrice-tag">最低拼团价</text></view>
+              </view>
+            </view>
+            <view class="bargain-btn prod-btn no-ani {{item.nowStockNum <= 0 ? 'not-num' : ''}}" data-id="{{item.prodId}}" data-type="btn" data-pindex="{{item.currpage}}" data-index="{{index}}" data-cuttype="{{item.cutType}}" data-num="{{item.nowStockNum}}">
+              <view class="button nohand"><text>{{item.nowStockNum <= 0 ? '拼光了' : '去拼团'}}</text></view>
+            </view>
+          </view>
+        </block>
+      </view>
+      <!--加载完毕-->
+      <view class="load-more"><x-more show="{{showMore}}" noMore="{{noMore}}" /></view>
+    </scroll-view>
+    <view class="bargain-btn bottom-btn no-ani" bindtap="goMyCollages"><view class="button"><text>我的拼团商品</text></view></view>
+  </view>
+  <!--悬浮分享按钮-->
+  <x-floatmenu wx:if="{{showDiv}}" btnText="分享" floatType="4">
+    <view slot="item1" class="share-icon float-share-icon">
+      <button class="share-icon" open-type="share"><van-icon name="share" /></button>
+    </view>
+    <view slot="item2" class="share-icon creat-poster-icon" catchtap="creatPoster"><text>生成\n海报</text></view>
+  </x-floatmenu>
+  <!--生成页面分享海报-->
+  <x-creatSharePoster id="creatSharePoster" shareImage="{{shareImage}}" posterTitle="{{shareTitle}}"></x-creatSharePoster>
+  <van-toast id="van-toast" />
+  <van-dialog id="van-dialog" />
+</view>

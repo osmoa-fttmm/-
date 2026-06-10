@@ -1,0 +1,207 @@
+<block wx:if="{{showPage}}">
+<view wx:if="{{isSkeleton}}" class="page-loading">
+  <van-loading size="24px" vertical>加载中...</van-loading>
+</view>
+<van-cell-group title="订单统计">
+  <view class="padding flex text-center text-grey bg-white shadow-warp">
+    <view class="flex flex-sub flex-direction solid-right">
+      <view class="text-xxl text-orange">{{orderstateCount.orderNum0}}单</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-time"></text>待支付</view>
+    </view>
+    <view class="flex flex-sub flex-direction solid-right">
+      <view class="text-xxl text-blue">{{orderstateCount.orderNum1}}单</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-pay"></text>已支付</view>
+    </view>
+    <view class="flex flex-sub flex-direction">
+      <view class="text-xxl text-yellow">{{orderstateCount.orderNum2}}单</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-check"></text>已发货</view>
+    </view>
+        <view class="flex flex-sub flex-direction">
+      <view class="text-xxl text-green">{{orderstateCount.orderNum3}}单</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-check"></text>已完成</view>
+    </view>
+        <view class="flex flex-sub flex-direction">
+      <view class="text-xxl text-red">{{orderstateCount.orderNum4}}单</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-close"></text>已退款</view>
+    </view>
+  </view>
+</van-cell-group>
+<van-cell-group title="金额统计">
+  <view class="padding flex text-center text-grey bg-white shadow-warp">
+    <view class="flex flex-sub flex-direction solid-right">
+      <view class="text-xl text-orange text-price">{{orderstateAmount.orderNum0}}</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-time"></text>待支付</view>
+    </view>
+    <view class="flex flex-sub flex-direction solid-right">
+      <view class="text-xl text-blue text-price">{{orderstateAmount.orderNum1}}</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-pay"></text>已支付</view>
+    </view>
+        <view class="flex flex-sub flex-direction">
+      <view class="text-xl text-yellow text-price">{{orderstateAmount.orderNum2}}</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-check"></text>已发货</view>
+    </view>
+    <view class="flex flex-sub flex-direction">
+      <view class="text-xl text-green text-price">{{orderstateAmount.orderNum3}}</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-check"></text>已完成</view>
+    </view>
+        <view class="flex flex-sub flex-direction">
+      <view class="text-xl text-red text-price">{{orderstateAmount.orderNum4}}</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-close"></text>已退款</view>
+    </view>
+  </view>
+</van-cell-group>
+<van-cell-group title="订单明细">
+<van-collapse value="{{ activeNames }}" bind:change="onChangeCollapse">
+    <block wx:for="{{orderInfo.list}}">
+        <van-collapse-item title="{{'订单号：'+item.order_sn+'。金额：'+item.amount+'元('+(item.orderstate == 0 ? '待支付' : item.orderstate == 1 ? '已支付/待发货/待取货' :  item.orderstate == 2 ? '已发货' :  item.orderstate == 3 ? '已完成/已核销' : '已退款')+')'}}" name="{{item.order_sn}}">
+            <view>
+                <!-- address -->
+                <view class="address-card">
+                    <block wx:if="{{ item.order_type == '1' }}">
+                        <van-cell-group title='发货站点'>
+                            <van-cell title="发货站点" label="包邮，15个工作日内寄出" value="{{ item.specification_name }}" />
+                        </van-cell-group>
+                        <van-cell-group title='收件地址信息'>
+                            <van-cell title="省份"  value="{{ item.province }}" />
+                            <van-cell title="城市"  value="{{ item.city }}" />
+                            <van-cell title="区县"   value="{{ item.area }}" />
+                            <van-cell title="详细地址"   value="{{ item.address }}" />
+                                                 <van-cell title="收件地址合并" bindtap="copyText" data-text="{{item.province+item.city+item.area+item.address+'，'+item.receiver+'，'+item.mobile}}"  value="{{item.province+item.city+item.area+item.address+'，'+item.receiver+'，'+item.mobile}}" />
+                       
+                            <van-cell title="收件人"  value="{{ item.receiver }}" />
+                            <van-cell title="收件人手机号" bindtap="copyText" data-text="{{ item.mobile }}" border="{{ false }}" value="{{ item.mobile }}" />
+                        </van-cell-group>
+                        <van-cell-group title='快递信息'>
+                            <van-cell title="快递公司"   value="{{ item.ems_company }}" />
+                            <van-cell title="快递单号" bindtap="copyText" data-text="{{item.ems_code}}" border="{{ false }}" value="{{ item.ems_code }}" />
+                        </van-cell-group>
+                        <view wx:if="{{ (item.orderstate == 2 || item.orderstate == 3) && item.order_type == '1' }}" class="">
+                            <view class="return-order">
+                                <button bindtap="goLogistics" data-mobile="{{item.mobile}}" data-emscode="{{item.ems_code}}"  class="return-order-button" >查看物流</button>
+                            </view>
+                        </view>
+                    </block>
+                    <block wx:else>
+                        <van-cell-group title='到店自取'>
+                            <van-cell title="自取方式" label="前往门店，提供核销码" value="{{item.orderstate == '1' ? '核销码见下方,未核销' : item.orderstate == '4' ? '已退款' : '核销码见下方,已核销' }}" />
+                            <image wx:if="{{ item.orderstate == 1 || item.orderstate == 3}}" class="coupon-qr {{isCheck ? 'already-check' : ''}}" src="{{item.qrCode}}"></image>
+                        </van-cell-group>
+                        <block wx:if="{{ item.specification_name == '潍坊站' }}">
+                            <van-cell-group title='自取门店信息'>
+                                <block wx:for="{{shopInfo}}" wx:for-item="subitem" wx:key="_id" wx:if="{{subitem.shopid == 1 }}">
+                                    <van-cell title="门店名称" value="{{ subitem.name }}" />
+                                    <van-cell title="省市区" value="{{ subitem.addressone }}" />
+                                    <van-cell title="收件地址"  value="{{ subitem.addresstwo }}" />
+                                    <van-cell title="联系方式" value="{{ subitem.contact }}" />
+                     
+                                    <van-cell 
+                                        icon="location-o" 
+                                        data-name="{{subitem.name}}" 
+                                        data-lat="{{subitem.lat}}" 
+                                        data-lng="{{subitem.lng}}" 
+                                        border="{{ false }}" title="地图位置" value="点此查看地图定位" is-link bind:click="goMap" />
+                                </block>
+                            </van-cell-group>
+                        </block>
+                        <block wx:else>
+                            <van-cell-group title='自取门店信息'>
+                                <block wx:for="{{shopInfo}}" wx:for-item="subitem" wx:key="_id" wx:if="{{item.shopid == 2 }}">
+                                    <van-cell title="门店名称" value="{{ subitem.name }}" />
+                                    <van-cell title="省市区" value="{{ subitem.addressone }}" />
+                                    <van-cell title="详细地址"   value="{{ subitem.addresstwo }}" />
+                                    <van-cell title="联系方式" value="{{ subitem.contact }}" />
+    
+                                  <van-cell icon="location-o" 
+                                        border="{{ false }}" 
+                                        data-name="{{subitem.name}}" 
+                                        data-lat="{{subitem.lat}}" 
+                                        data-lng="{{subitem.lng}}" 
+                                        title="地图位置" value="点此查看地图定位" is-link bind:click="goMap" />
+                                </block>
+                            </van-cell-group>
+                        </block>
+                    </block>
+                </view>
+                <!-- free gift -->
+                <view  class="free-gift-card">
+                    <van-cell-group title='订单赠送周边'>
+                        <!-- gift tag -->
+                        <view wx:for="{{ item.giftsInfo.list }}" wx:for-item="j" wx:key="key" class="gift-tag-unselected">
+
+                                {{ 
+                                    j.gift_name+' '+ j.nums + '件'
+                                }}
+            
+                        </view>
+                        <view class="gift-footer"></view>
+                    </van-cell-group>
+                </view>
+                <!-- product list -->
+                <view class="product-list-card">
+                    <van-cell-group title='购买礼盒清单'>
+                        <view wx:for="{{ item.suborderInfo.list }}" wx:for-item="i" wx:key="id" class="product-card">
+                            <!-- product info -->
+                            <view class="product-info" data-id="{{i.goods_id}}" bindtap="toProductDetail">
+                                <!-- product image -->
+                                <view class="product-image">
+                                    <image class="product-base-image" src="{{ i.goodsInfo.cover_image }}" mode="aspectFit"></image>
+                                </view>
+                                <!-- product name -->
+                                <view class="product-name">
+                                    <!-- product base name -->
+                                    <view class="product-base-name">
+                                        <view class="card-text">
+                                            {{ i.goods_name }}
+                                        </view>
+                                        <view class="card-subtext">
+                                            ￥{{ i.price }}
+                                        </view>
+                                        <view class="card-subtext">
+                                            数量：{{ i.nums }}件
+                                        </view>
+                                        <view class="card-tag">
+                                            站点：{{i.specification_name}}
+                                        </view>
+                                    </view>
+                                </view>
+                                <view class="clear" hover-class="none" hover-stop-propagation="false">
+                                    
+                                </view>
+                            </view>
+                        </view>
+                    </van-cell-group>
+                </view>
+                <!-- pay way -->
+                <view class="pay-way-card">
+                    <van-cell-group title='支付方式'>
+                        <van-cell title="总价" value="￥{{ item.amount }}" />
+                        <van-cell title="状态" value="{{ item.orderstate == 0 ? '待支付' : item.orderstate == 1 ? '已支付/待发货/待取货' : item.orderstate == 2 ? '已发货' : item.orderstate == 3 ? '已完成/已取货' :  item.orderstate == 4 ? '已退款' : '其他' }}" />
+                        <van-cell title="订单号" bindtap="copyText" data-text="{{ item.order_sn }}" value="{{ item.order_sn }}" />
+                        <van-cell title="支付方式" value="微信支付" />
+                        <van-cell title="订单创建时间" value="{{item.create_at}}"/>
+                        <van-cell title="订单支付时间" value="{{item.pay_at}}"/>
+
+                        <block wx:if="{{ item.orderstate == 4}}">
+                            <van-cell title="订单退款时间" value="{{item.refund_at}}"/>
+                        </block>
+                
+
+                        <van-cell title="订单最新更新时间" value="{{item.update_at}}" border="{{ false }}" />
+                    </van-cell-group>
+                </view>
+            </view>
+        </van-collapse-item>
+    </block>
+</van-collapse>
+ </van-cell-group>
+</block>

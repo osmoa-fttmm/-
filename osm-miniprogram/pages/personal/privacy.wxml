@@ -1,0 +1,8 @@
+<import src="../../wxParse/wxParse.wxml"/>
+
+<view class="container ab" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}"/>
+  <view class="main" style="padding-bottom:{{$.bottomLift}}px">
+    <template is="wxParse" data="{{wxParseData:content.nodes}}"></template>
+  </view>
+</view>

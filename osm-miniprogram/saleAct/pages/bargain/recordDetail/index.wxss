@@ -1,0 +1,173 @@
+.container, .container .header-bg{
+  background-color: transparent;
+}
+.container .header-color{
+  color: #000;
+  font-size: 32rpx;
+}
+.main{
+  position: relative;
+  width: 100%;
+}
+.bargain-btn{
+  width: 686rpx;
+  height: 100rpx;
+  border-radius: 24rpx;
+  background-image: linear-gradient(0deg,#708bb0,#d0dcec);
+  padding: 4rpx;
+  box-sizing: border-box;
+  line-height: 92rpx;
+  overflow: hidden;
+  margin: 30rpx auto 20rpx;
+}
+.bargain-btn .button{
+  width: 100%;
+  height: 100%;
+  border-radius: 24rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/button_bg.jpg?v=1.2') no-repeat;
+  background-size: 100% 100%;
+  border: 2rpx solid #fff;
+  box-sizing: border-box;
+  color: #fff;
+  font-size: 38rpx;
+  text-align: center;
+}
+.bargain-btn.success-btn .button{
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/button_bg2.jpg') no-repeat;
+  background-size: 100% 100%;
+}
+.bargain-btn.finish-btn .button{
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/button_bg3.jpg') no-repeat;
+  background-size: 100% 100%;
+}
+.panel-box{
+  position: relative;
+  width: 686rpx;
+  height: auto;
+  min-height: 313rpx;
+  background-color: rgba(255,255,255,0.3);
+  border-radius: 24rpx;
+  box-shadow: 0 0 9rpx rgba(54,61,132,0.19);
+  margin: 17rpx auto 28rpx;
+  overflow: hidden;
+}
+.panel-title{
+  width: 100%;
+  height: 97rpx;
+  border-radius: 32rpx 32rpx 0 0;
+  background-image: linear-gradient(0deg,rgba(168,171,233,0.3),rgba(255,255,255,0.3));
+  color: #140f4b;
+  font-size: 32rpx;
+  font-weight: bolder;
+  text-align: center;
+  line-height: 97rpx;
+  margin-bottom: 50rpx;
+}
+.panel-item{
+  width: 569rpx;
+  font-size: 32rpx;
+  font-weight: bolder;
+  border-bottom: 2rpx solid #9294da;
+  color: #140f4b;
+  margin: 0 auto 30rpx;
+}
+.panel-item .text{
+  font-size: 30rpx;
+  font-weight: normal;
+  margin-top: 8rpx;
+  margin-bottom: 20rpx;
+}
+.panel-qrcode{
+  position: relative;
+  width: 230rpx;
+  height: 230rpx;
+  background-color: #fff;
+  margin: 55rpx auto 24rpx;
+  overflow: hidden;
+}
+.panel-qrcode.finish{
+  opacity: 0.2;
+}
+.panel-qrcode image{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 125%;
+  height: 125%;
+}
+.qrcode-tip{
+  color: #140f4b;
+  font-size: 24rpx;
+  text-align: center;
+  margin-bottom: 50rpx;
+}
+
+.prod-info-box{
+  padding: 32rpx;
+  box-sizing: border-box;
+  background-color: rgba(255,255,255,0.5);
+  margin-bottom: 10rpx;
+}
+.prod-img{
+  width: 260rpx;
+  height: 250rpx;
+  border-radius: 10rpx;
+  margin-right: 30rpx;
+  overflow: hidden;
+}
+.prod-img image{
+  width: 100%;
+  height: 100%;
+}
+.prod-info{
+  position: relative;
+  width: 326rpx;
+  height: 250rpx;
+}
+.prod-title{
+  color: #140f4b;
+  font-size: 32rpx;
+  font-weight: 600;
+  margin: 10rpx auto 6rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.prod-effect, .prod-intro{
+  color: #9294da;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+.prod-effect{
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.prod-intro{
+  max-height: 76rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.prod-bot{
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+.prod-price{
+  color: #bbbbbb;
+  font-size: 24rpx;
+  text-decoration: line-through;
+}
+.cut-price{
+  position: relative;
+  color: #be48a5;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+.cut-price text{
+  font-size: 24rpx;
+}

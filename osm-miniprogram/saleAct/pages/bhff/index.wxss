@@ -1,0 +1,130 @@
+.bhff-main {
+    width: 100vw;
+    min-height: 100vh;
+    background-color: #718d00;
+}
+.bhff-bg{
+    width: 100vw;
+    min-height: 100vh;
+    background-position: center center;
+}
+.bhff-contentbg1{
+    width: 510rpx;
+    height: 412rpx;
+    background-position: center center;
+    position: absolute;
+    bottom: 214rpx;
+    left: -50rpx;
+}
+.bhff-contentbg2{
+    width: 148rpx;
+    height: 150rpx;
+    background-position: center center;
+    position: absolute;
+    bottom: 350rpx;
+    right: -28rpx;
+}
+.bhff-contentbg1-head{
+    width: 72rpx;
+    height: 72rpx;
+    background-position: center center;
+    position: absolute;
+    top: 57rpx;
+    left: 88rpx;
+}
+.bhff-contentbg1-icon1{
+    width: 69rpx;
+    height: 56rpx;
+    background-position: center center;
+    position: absolute;
+    top: 37rpx;
+    right: 96rpx;
+}
+.bhff-contentbg1-slogan{
+    width: 410rpx;
+    height: 222rpx;
+    background-position: center center;
+    position: absolute;
+    top: 129rpx;
+    left: 44rpx;
+}
+.bhff-contentbg1-name{
+    width: max-content;
+    height: 72rpx;
+    position: absolute;
+    top: 77rpx;
+    left: 180rpx;
+    font-size: 28rpx;
+    font-weight: 600;
+}
+.bhff-contentbg2-icon2{
+    width: 55rpx;
+    height: 44rpx;
+    background-position: center center;
+    position: absolute;
+    top: 31rpx;
+    left: 48rpx;
+}
+.bhff-contentbg2-title{
+    width: max-content;
+    height: 72rpx;
+    position: absolute;
+    top: 87rpx;
+    left: 20rpx;
+    font-size: 24rpx;
+    font-weight: 600;
+}
+.operation-button{
+    padding-left: 66rpx;
+    padding-right: 66rpx;
+    padding-top: 20rpx;
+    padding-bottom: 20rpx;
+    background-color: white;
+    color: #718d00;
+    font-size: 28rpx;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 36rpx;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 100rpx;
+}
+.overlay-time-icon{
+    position: absolute;
+    top: 20rpx;
+    right: 140rpx; 
+}
+.overlay-time{
+    position: absolute;
+    top: 50rpx;
+    right: 20rpx;
+    color: black;
+    padding-left: 24rpx;
+    padding-right: 24rpx;
+    padding-top: 25rpx;
+    padding-bottom: 15rpx;
+    border-radius: 36rpx;
+    background-color: white;
+    display: flex;
+    flex-direction: row;
+    width: 400rpx;
+    line-height: 50rpx;
+    /* row 内容padding */
+    justify-content: space-between;
+
+    
+}
+.overlay-time-icon1{
+    width: 94rpx;
+    height: 64rpx;
+    background-position: center center;
+
+}
+
+.overlay-time-text{
+    /* margin-right: 50rpx; */
+}
+.overlay-time-text-right{
+    /* margin-left: 50rpx; */
+}

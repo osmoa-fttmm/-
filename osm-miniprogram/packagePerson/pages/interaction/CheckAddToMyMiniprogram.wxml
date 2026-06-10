@@ -1,0 +1,7 @@
+<!--packagePerson/pages/interaction/CheckAddToMyMiniprogram.wxml-->
+<text>检查小程序是否被添加至 「我的小程序」</text>
+
+<button bindtap="check">检查</button>
+
+<text> {{ value }} </text>
+<text> {{ errMsg }} </text>

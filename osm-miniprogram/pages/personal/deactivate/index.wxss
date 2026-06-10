@@ -1,0 +1,343 @@
+.page-container {
+  min-height: 100vh;
+  background: #F5F5F7;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 30rpx);
+}
+
+/* 顶部标题区 */
+.header-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 40rpx 32rpx;
+  background: #fff;
+}
+
+.header-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #FFF1F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20rpx;
+}
+
+.icon-shield {
+  width: 40rpx;
+  height: 40rpx;
+  border: 4rpx solid #E54D42;
+  border-radius: 50%;
+  position: relative;
+}
+
+.icon-shield::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 4rpx;
+  height: 18rpx;
+  background: #E54D42;
+  border-radius: 2rpx;
+}
+
+.icon-shield::after {
+  content: '';
+  position: absolute;
+  bottom: 6rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4rpx;
+  height: 4rpx;
+  background: #E54D42;
+  border-radius: 50%;
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+  margin-bottom: 8rpx;
+}
+
+.header-subtitle {
+  font-size: 26rpx;
+  color: #86868B;
+}
+
+/* 声明文案区 */
+.statement-section {
+  margin: 20rpx 24rpx 0;
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.statement-scroll {
+  height: 50vh;
+  padding: 0;
+}
+
+.statement-content {
+  padding: 32rpx;
+}
+
+.statement-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+  text-align: center;
+  margin-bottom: 28rpx;
+}
+
+.statement-body {
+  padding: 0;
+}
+
+.statement-intro {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.8;
+  margin-bottom: 24rpx;
+}
+
+.statement-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 24rpx;
+}
+
+.item-num {
+  flex-shrink: 0;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: #FFF1F0;
+  color: #E54D42;
+  font-size: 24rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+  margin-top: 4rpx;
+}
+
+.item-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.8;
+}
+
+.statement-bottom-hint {
+  text-align: center;
+  font-size: 24rpx;
+  color: #C7C7CC;
+  padding: 30rpx 0 10rpx;
+}
+
+/* 勾选同意区 */
+.agree-section {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  margin: 20rpx 24rpx 0;
+  background: #fff;
+  border-radius: 16rpx;
+}
+
+.agree-checkbox {
+  flex-shrink: 0;
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 8rpx;
+  border: 3rpx solid #C7C7CC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+  transition: all 0.2s;
+}
+
+.agree-checkbox--checked {
+  background: #E54D42;
+  border-color: #E54D42;
+}
+
+.agree-checkbox--disabled {
+  opacity: 0.4;
+}
+
+.agree-checkmark {
+  width: 16rpx;
+  height: 10rpx;
+  border-left: 3rpx solid #fff;
+  border-bottom: 3rpx solid #fff;
+  transform: rotate(-45deg);
+  margin-top: -4rpx;
+}
+
+.agree-text {
+  font-size: 28rpx;
+  color: #1D1D1F;
+}
+
+.agree-text--disabled {
+  color: #C7C7CC;
+}
+
+/* Step 2: 手机验证图标 */
+.icon-phone {
+  width: 36rpx;
+  height: 36rpx;
+  border: 4rpx solid #E54D42;
+  border-radius: 8rpx;
+  position: relative;
+}
+
+.icon-phone::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  border: 3rpx solid #E54D42;
+}
+
+/* 验证区域 */
+.verify-section {
+  margin: 20rpx 24rpx 0;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx 32rpx;
+}
+
+.verify-tip {
+  text-align: center;
+  font-size: 24rpx;
+  color: #C7C7CC;
+  padding: 20rpx 0 0;
+}
+
+/* 按钮组 (上一步 + 提交) */
+.btn-group {
+  display: flex;
+  gap: 20rpx;
+}
+
+.btn-group .submit-btn {
+  flex: 1;
+}
+
+.btn-group .submit-btn:first-child {
+  background: #F5F5F7;
+  color: #1D1D1F;
+}
+
+.btn-group .submit-btn:first-child.submit-btn--active {
+  background: #F5F5F7;
+  color: #1D1D1F;
+}
+
+.btn-group .submit-btn:first-child.submit-btn--hover {
+  background: #E8E8ED;
+}
+
+.phone-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx solid #F2F2F7;
+}
+
+.phone-label {
+  font-size: 28rpx;
+  color: #86868B;
+}
+
+.phone-value {
+  font-size: 30rpx;
+  color: #1D1D1F;
+  font-weight: 500;
+  letter-spacing: 2rpx;
+}
+
+.code-row {
+  display: flex;
+  align-items: center;
+}
+
+.code-input-wrap {
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.code-input {
+  height: 80rpx;
+  font-size: 30rpx;
+  color: #1D1D1F;
+  background: #F5F5F7;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  letter-spacing: 8rpx;
+}
+
+.code-placeholder {
+  color: #C7C7CC;
+  letter-spacing: 0;
+  font-size: 28rpx;
+}
+
+.code-btn {
+  flex-shrink: 0;
+  height: 80rpx;
+  line-height: 80rpx;
+  padding: 0 28rpx;
+  font-size: 26rpx;
+  color: #E54D42;
+  background: #FFF1F0;
+  border-radius: 12rpx;
+  text-align: center;
+  font-weight: 500;
+}
+
+.code-btn--disabled {
+  color: #C7C7CC;
+  background: #F5F5F7;
+}
+
+/* 提交按钮 */
+.submit-section {
+  padding: 30rpx 24rpx 0;
+}
+
+.submit-btn {
+  height: 92rpx;
+  line-height: 92rpx;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #fff;
+  background: #C7C7CC;
+  border-radius: 46rpx;
+  transition: background 0.3s;
+}
+
+.submit-btn--active {
+  background: #E54D42;
+}
+
+.submit-btn--hover {
+  background: #CC3B30;
+}

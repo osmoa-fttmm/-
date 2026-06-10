@@ -1,0 +1,114 @@
+<view class="body" style="width: 100%;height: 100%;background: url({{pageConfig.background}}) no-repeat;background-size: cover;background-position: center center;z-index: -1;">
+    <!-- placeholder -->
+    <view class="placeholder"></view>
+
+    <!-- info-card -->
+    <view class="info-card" >
+        <!-- title -->
+        <view class="info-title">
+            <text class="cut-one">
+                9.9
+            </text>
+            <text class="cut-two">
+                元换购
+            </text>
+            <text class="cut-three">
+                价值128元豪华护肤礼包
+            </text>
+            <view class="clear">
+                
+            </view>
+        </view>
+        <!-- image -->
+        <view class="info-image">
+            <image  class="info-image-base" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/7a8b1177-136f-4598-a8d1-2de1346cf051.png" mode="aspectFit">
+                
+            </image>
+        </view>
+        <!-- remark -->
+        <view class="info-remark">
+            30元无门槛代金券+水乳双件套（新品珍源焕颜水20ml+新品珍源焕颜乳15ml）
+        </view>
+        <!-- button -->
+        <view class="info-button" bindtap="getPrice" style="width: 354rpx; height: 96rpx; display: block; box-sizing: border-box">
+            <image class="info-button-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/b1606633-da70-43a4-bd15-6a87af1fdc03.png" mode="aspectFit">
+            </image>
+        </view>
+    </view>
+
+    <!-- rule-card -->
+    <view class="rule-card">
+        <view class="nearly-store" bindtap="goMaps">
+            <image class="botton-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/cb0f0cb2-736e-4c91-a04f-aaffe49a1df7.png" mode="aspectFit">
+                
+            </image>
+        </view>
+        <view class="rule-body">
+            注意事项
+            <block wx:for="{{ruleList}}">
+                <text style="font-weight: 300;" class="">
+                    {{item}}
+                </text>
+            </block>
+            最终解释权归欧诗漫生物股份有限公司所有。
+        </view>
+        <view class="clear">
+            
+        </view>
+            <!-- footer -->
+    <view class="footer">
+             
+    </view>   
+    </view>
+
+    <!-- footer -->
+    <view class="footer">
+             
+    </view>   
+</view>
+  <!-- 选择门店 -->
+  <van-popup show="{{ showStorePopup }}" bind:close="onCloseStorePopup" closeable round close-on-click-overlay="{{ false }}">
+   <view class="popup-placeholder" hover-class="none" hover-stop-propagation="false">
+         请选择想要领取的门店
+   </view>
+   <view class="field-box" hover-class="none" hover-stop-propagation="false">
+        <van-cell-group
+             title="请选择预约的门店" 
+             inset
+        >
+            <van-field
+                value="{{ fieldValue }}"
+                is-link
+                readonly
+                label="门店"
+                placeholder="请选择想要领取的门店"
+                bind:tap="onClick"
+            />
+        </van-cell-group>
+        <view class="popup-remark" hover-class="none" hover-stop-propagation="false">
+            注：仅限以上门店领取
+        </view>
+        <view class="submit-button" hover-class="none" hover-stop-propagation="false">
+            <van-button 
+                type="info" 
+                block 
+                round 
+                custom-class="van-button"
+                bind:click="onSubmitStore"
+            >确认选择</van-button>
+        </view>
+        <view class="clear">
+            
+        </view>
+    </view>
+</van-popup>
+<van-popup show="{{ show }}" round position="bottom">
+    <van-cascader
+        wx:if="{{ show }}"
+        value="{{ cascaderValue }}"
+        title="请选择所在省市区"
+        options="{{ options }}"
+        bind:close="onClose"
+        bind:finish="onFinish"
+    />
+</van-popup>

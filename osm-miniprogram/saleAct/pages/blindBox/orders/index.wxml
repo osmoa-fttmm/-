@@ -1,0 +1,40 @@
+<view class="container container2 ab ofht" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" header-bg="header-bg" title-style="header-color"/>
+  <view class="main flex-1" wx:if="{{showDiv}}">
+    <view class="tab-btns" bindtap="tabChange">
+      <view class="tab-li {{tabIdx == 0 ? 'on' : ''}}" data-status="0">全部记录</view>
+      <view class="tab-li {{tabIdx == 1 ? 'on' : ''}}" data-status="1">核销中</view>
+      <view class="tab-li {{tabIdx == 2 ? 'on' : ''}}" data-status="2">已完成</view>
+    </view>
+    <scroll-view type="list" scroll-y class="ab list" scroll-with-animation="{{true}}" lower-threshold="100" bindscrolltolower="getMore">
+      <view wx:if="{{isLoaded && list[0].length <= 0}}" class="no-data">暂无数据~</view>
+      <block wx:for="{{list}}" wx:key="index" wx:for-item="clist">
+        <view class="li {{item.type == 2 ? 'li-coin' : ''}}" wx:for="{{clist}}" wx:key="index" data-isget="{{item.isGet}}" data-recordid="{{item.id}}" data-pindex="{{item.currpage}}" data-index="{{index}}" data-type="{{item.type}}" data-goodsexptime="{{item.goodsExpTime}}" data-isexp="{{item.isExpiration}}" data-address="{{item.isFillInAddress}}" bindtap="clickItem">
+          <view class="flex-box flex-center" data-id="{{item.id}}">
+            <view class="prod-img">
+              <image wx:if="{{item.img}}" src="{{item.img}}" mode="aspectFit"></image>
+            </view>
+            <view class="prod-info flex-1">
+              <view class="title">{{item.title}}</view>
+              <view wx:if="{{item.intros}}" class="intros">{{item.intros}}</view>
+              <view wx:if="{{item.type != 2}}" class="prod-bot flex-box flex-center">
+                <view class="cut-price flex-box flex-center"><text>￥</text>{{item.oldPrice}}
+                </view>
+                <view wx:if="{{tabIdx <= 1 && item.status != 2}}" class="bargain-btn {{item.status == 2 ? 'finish-btn' : 'succuess-btn'}}"><view class="button"><text>{{item.isFillInAddress ? (item.mailAddress ? '已填写地址' : '待填写地址') : (item.isGet == 0 ? '待选择专柜' : '待核销')}}</text></view></view>
+              </view>
+            </view>
+          </view>
+          <view class="order-tag {{item.status == 2 ? 'finish' : ''}}"></view>
+        </view>
+      </block>
+      <!--加载完毕-->
+      <view class="load-more"><x-more show="{{showMore}}" noMore="{{noMore}}" /></view>
+    </scroll-view>
+  </view>
+  <!--确认门店并保存图片-->
+  <x-creatOrderPoster bindchangeList="changeListStatus" recordId="{{recordId}}" actType="3"></x-creatOrderPoster>
+  <van-dialog id="van-dialog" />
+  <!--填写地址-->
+  <x-address id="addressForm" activityType="5" awardedId="{{recordId}}" bindchangeAddressStatus="changeAddressStatus"></x-address>
+  <van-toast id="van-toast" />
+</view>

@@ -1,0 +1,46 @@
+<van-sticky>
+    <view class="padding-sm radius shadow bg-white">
+        <van-tabs active="{{activeSendType}}"  bind:change="onChangeSendType">
+            <van-tab title="快递寄送">
+                <van-divider contentPosition="center">配送状态</van-divider>
+                <van-tabs active="{{ activeEmsStatus }}" bind:change="onChangeEmsStatus" type="card">
+                    <van-tab title="待发货（{{orderNum1}}）"></van-tab>
+                    <van-tab title="已发货（{{orderNum2}}）"></van-tab>
+                    <van-tab title="已签收（{{orderNum3}}）"></van-tab>
+                </van-tabs>
+            </van-tab>
+            <van-tab title="到店自提">
+                <van-divider contentPosition="center">核销状态</van-divider>
+                <van-tabs active="{{ activeStoreStatus }}" bind:change="onChangeStoreStatus" type="card">
+                    <van-tab title="待核销（{{orderNum1}}）"></van-tab>
+                    <van-tab title="已核销（{{orderNum3}}）"></van-tab>
+                </van-tabs>
+            </van-tab>
+        </van-tabs>
+    </view>
+</van-sticky>
+<block wx:if="{{orderListLength > 0}}">
+    <view class="order-list">
+        <block wx:for="{{orderList}}">
+            <view class="radius shadow-warp bg-white margin-top" bindtap="toOrderDetail" data-ordersn="{{item.order_sn}}">
+                <van-card tag="{{item.tag}}" price="{{item.amount}}" title="{{item.receiver+'/'+item.mobile}}" thumb="{{ item.thumb }}">
+                    <view slot="desc">
+                        <view class="" style="font-size:22rpx">{{item.order_sn}}</view>
+                        <view class="" style="font-size:22rpx">{{item.create_at}}</view>
+                    </view>
+                    <view slot="num">
+                        <view class="order-num">{{'订单需出库'+item.suborderNum+'件商品'}}</view>
+                    </view>
+                </van-card>
+            </view>
+            <view class="footer"></view>
+        </block>
+        <van-divider contentPosition="center">{{ isLastPages == true ? '暂无更多订单' : '下拉加载更多'}}</van-divider>
+    </view>
+</block>
+<block wx:else>
+    <view class="empty-box">
+        <van-empty class="custom-image" image="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0d6ad662-0c6d-4a18-8a2a-2bb775327c93.png" description="无订单" />
+    </view>
+</block>
+<view class="bottom"></view>

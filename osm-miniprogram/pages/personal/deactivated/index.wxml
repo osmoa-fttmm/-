@@ -1,0 +1,54 @@
+<view class="container">
+  <scroll-view class="page-scroll" scroll-y enhanced show-scrollbar="false">
+    <!-- 顶部：离家出走的小人 -->
+    <view class="hero">
+      <view class="hero-emoji runaway">🏃‍♀️💨</view>
+      <view class="hero-title">该账户已离家出走</view>
+      <view class="hero-sub">别担心，Ta 只是需要一点时间冷静一下</view>
+      <view class="hero-time" wx:if="{{deactivateTime}}">出走时间：{{deactivateTime}}</view>
+    </view>
+
+    <!-- 离开前留下的纸条 -->
+    <view class="note-card" wx:if="{{loaded}}">
+      <view class="note-header">
+        <text class="note-pin">📌</text>
+        <text class="note-title">离开前的记录</text>
+      </view>
+      <view class="note-body">
+        <view class="note-row">
+          <text class="note-label">手机号</text>
+          <text class="note-value">{{phone}}</text>
+        </view>
+        <view class="note-row" wx:if="{{nickName}}">
+          <text class="note-label">曾用名</text>
+          <text class="note-value">{{nickName}}</text>
+        </view>
+        <view class="note-divider"></view>
+        <view class="note-row">
+          <text class="note-label">带走的小程序积分记录</text>
+          <text class="note-value note-num">{{integralCleared}} 条</text>
+        </view>
+        <view class="note-row">
+          <text class="note-label">带走的小程序兑换记录</text>
+          <text class="note-value note-num">{{exchangeCleared}} 条</text>
+        </view>
+        <view class="note-row">
+          <text class="note-label">撕碎的专柜优惠券</text>
+          <text class="note-value note-num">{{couponCancelled}} 张</text>
+        </view>
+        <view class="note-divider" wx:if="{{storeName}}"></view>
+        <view class="note-row" wx:if="{{storeName}}">
+          <text class="note-label">曾经的家</text>
+          <text class="note-value">{{storeName}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部呼唤回家 -->
+    <view class="footer">
+      <view class="footer-icon">🏠</view>
+      <view class="footer-text">想把 Ta 找回来？</view>
+      <view class="footer-hint">请联系您的专属导购，帮您重新开启账户</view>
+    </view>
+  </scroll-view>
+</view>

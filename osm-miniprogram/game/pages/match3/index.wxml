@@ -1,0 +1,107 @@
+<view class="match3-page">
+  <!-- 背景装饰 -->
+  <view class="bg-layer"></view>
+  <view class="bg-bubbles">
+    <view class="bubble bubble-1"></view>
+    <view class="bubble bubble-2"></view>
+    <view class="bubble bubble-3"></view>
+    <view class="bubble bubble-4"></view>
+    <view class="bubble bubble-5"></view>
+  </view>
+
+  <!-- 顶部状态栏 -->
+  <view class="top-bar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="top-bar-inner">
+      <!-- 返回按钮 -->
+      <view class="back-btn" bindtap="onBack">
+        <van-icon name="arrow-left" color="#fff" size="20px" />
+      </view>
+      <!-- 分数 -->
+      <view class="score-box">
+        <text class="score-icon">⭐</text>
+        <text class="score-value">{{score}}</text>
+      </view>
+      <!-- 剩余步数 -->
+      <view class="steps-box">
+        <text class="steps-icon">👁</text>
+        <text class="steps-value">{{stepsLeft}}</text>
+        <text class="steps-label">步</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 游戏主区域 -->
+  <view class="game-area">
+    <!-- 目标分数提示 -->
+    <view class="target-hint" wx:if="{{!gameOver && !gamePaused}}">
+      <text>目标: {{targetScore}}分</text>
+    </view>
+
+    <!-- 连击提示 -->
+    <view class="combo-toast {{comboShow ? 'combo-show' : ''}}" wx:if="{{comboCount > 1}}">
+      <text class="combo-text">{{comboCount}}连击! +{{comboBonus}}</text>
+    </view>
+
+    <!-- 棋盘 -->
+    <view class="board-wrapper">
+      <view class="board" style="width: {{boardSize}}rpx; height: {{boardSize}}rpx;">
+        <block wx:for="{{board}}" wx:for-index="row" wx:key="row">
+          <block wx:for="{{item}}" wx:for-item="cell" wx:for-index="col" wx:key="col">
+            <view
+              class="cell cell-type-{{cell.type}} {{cell.selected ? 'cell-selected' : ''}} {{cell.removing ? 'cell-removing' : ''}} {{cell.dropping ? 'cell-dropping' : ''}} {{cell.swapping ? 'cell-swapping' : ''}} {{cell.hintActive ? 'cell-hint' : ''}}"
+              style="left: {{col * cellSize}}rpx; top: {{cell.visualRow * cellSize}}rpx; width: {{cellSize}}rpx; height: {{cellSize}}rpx; {{cell.swapStyle || ''}}"
+              data-row="{{row}}"
+              data-col="{{col}}"
+              catchtap="onCellTap"
+              catchtouchstart="onCellTouchStart"
+              catchtouchend="onCellTouchEnd"
+            >
+              <view class="cell-inner">
+                <text class="cell-emoji">{{cell.emoji}}</text>
+              </view>
+            </view>
+          </block>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部道具栏 -->
+  <view class="bottom-bar">
+    <view class="tool-row">
+      <view class="tool-btn {{shuffleCount <= 0 ? 'tool-disabled' : ''}}" bindtap="onShuffle">
+        <view class="tool-icon-wrap">
+          <text class="tool-icon">🔀</text>
+        </view>
+        <text class="tool-name">打乱 x{{shuffleCount}}</text>
+      </view>
+      <view class="tool-btn" bindtap="onHint">
+        <view class="tool-icon-wrap">
+          <text class="tool-icon">💡</text>
+        </view>
+        <text class="tool-name">提示</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 游戏结束弹窗 -->
+  <view class="modal-mask" wx:if="{{gameOver}}" catchtap="preventBubble">
+    <view class="modal-box">
+      <text class="modal-title">{{gameWin ? '恭喜过关!' : '游戏结束'}}</text>
+      <text class="modal-emoji">{{gameWin ? '🎉' : '😢'}}</text>
+      <view class="modal-score">
+        <text>最终得分</text>
+        <text class="modal-score-num">{{score}}</text>
+      </view>
+      <view class="modal-btns">
+        <view class="modal-btn modal-btn-secondary" bindtap="onBack">
+          <text>返回首页</text>
+        </view>
+        <view class="modal-btn modal-btn-primary" bindtap="onRestart">
+          <text>再来一局</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>

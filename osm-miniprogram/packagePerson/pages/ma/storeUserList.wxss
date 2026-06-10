@@ -1,0 +1,108 @@
+/* packagePerson/pages/ma/storeUserList.wxss */
+.container{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    /* background-color: #f5f5f5; */
+}
+.head-box{
+    width: 96%;
+    height: 150rpx;
+    display: flex;
+    flex-direction: row;
+    margin-left: auto;
+    margin-right: auto;
+}
+.head-icon{
+    width: 150rpx;
+    height: 150rpx;
+    
+}
+.head-icon-image{
+    width: 150rpx;
+    height: 150rpx;
+    border-radius: 50%;
+}
+.head-text{
+    font-size: 36rpx;
+    font-weight: 500;
+    margin-left: 40rpx;
+    line-height: 150rpx;
+}
+.userlist-box{
+    width: 96%;
+    display: flex;
+    flex-direction: column;
+}
+.user-box{
+    width: 100%;
+    height: 150rpx;
+    display: flex;
+    flex-direction: row;
+    margin-top: 20rpx;
+    border-radius: 10rpx;
+    box-shadow: 0rpx 4rpx 8rpx 0rpx rgba(131, 165, 253, 1);
+    background-color: #fff;
+    padding-left: 20rpx;
+}
+.user-box-left{
+    height: 100rpx;
+    width: 100rpx;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+.user-box-left-image{
+    width: 100rpx;
+    height: 100rpx;
+    border-radius: 50%;
+    box-shadow: 3px 3px 7px 0px rgba(131,165,253,0.69);
+/* -webkit-box-shadow: 6px 6px 14px 0px rgba(131,165,253,0.69);
+-moz-box-shadow: 6px 6px 14px 0px rgba(131,165,253,0.69); */
+}
+.user-box-right{
+    margin-left: 40rpx;
+    margin-top: auto;
+    margin-bottom: auto;
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    /* 间距 */
+    /* 元素之前间隔10rpx */
+    justify-content: space-between;
+
+
+    /* background-color: aqua; */
+}
+.user-box-right-name{
+    font-size: 28rpx;
+    font-weight: 500;
+    margin-top: 10rpx;
+
+}
+.user-box-right-phone{
+    margin-top: 10rpx;
+    font-size: 24rpx;
+    font-weight: 400;
+    color: #6D7278;
+}
+.user-box-phone{
+    height: 60rpx;
+    width: 60rpx;
+    margin-left: 20rpx;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+.user-box-phone-image{
+    width: 60rpx;
+    height: 60rpx;
+    border-radius: 50%;
+
+}
+.footer{
+    width: 100%;
+    height: 64rpx;
+}
+.clear{
+    clear: both;
+}

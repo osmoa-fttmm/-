@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "订单记录",
+  "usingComponents": {
+    "van-loading": "@vant/weapp/loading/index"
+  }
+}

@@ -1,0 +1,90 @@
+.container {
+    width: 750rpx;
+    height: 100%;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/7c50f1c9-2a7e-4d6c-878f-4da11786a7ad.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    position: fixed;
+}
+
+.record-box{
+    margin-top: 24rpx;
+    width: 710rpx;
+    height: 200rpx;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: white;
+    border-radius: 26rpx;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+    margin-bottom: 10rpx;
+    display: flex;
+    flex-direction: row;
+}
+.record-image{
+    width: 161rpx;
+    height: 120rpx;
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: 40rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/d80273bd-5a81-4aeb-aa3e-d5b80dd82ff2.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+}
+.record-text{
+    width: 410rpx;
+    margin-left: 40rpx;
+}
+.record-title{
+    font-size: 32rpx;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 50rpx;
+}
+.record-subtitle{
+    font-size: 24rpx;
+    font-weight: 400;
+    text-align: center;
+    margin-top: 34rpx;
+}
+.options-button{
+    width: 388rpx;
+    height: 70rpx;
+    margin-top: 68rpx;
+    border: 3rpx solid #fff;
+    background-color: #5cbea7;
+    border-radius: 26rpx;
+    margin-left: auto;
+    margin-right: auto;
+}
+.button-info{
+    font-size: 28rpx;
+    color: #fff;
+
+
+    width: max-content;
+    display: flex;
+    flex-direction: row;
+    margin-left: auto;
+    margin-right: auto;
+}
+.button-text{
+    text-align: center;
+    line-height: 70rpx;
+    /* 字间距 */
+    letter-spacing: 6rpx;
+    font-weight: 600;
+}
+.button-icon{
+    width: 32rpx;
+    height: 40rpx;
+    /* background-color: #fff; */
+    margin-top: 17rpx;
+    margin-left: 10rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/6cb67e0d-47e0-4ce3-b044-c9c9b07dd3b8.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+}
+
+.zhanwei{
+    height: 100rpx;
+}

@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "x-header": "/components/header/header",
+    "x-waterfall": "/components/waterFall/waterfall",
+    "x-more": "/components/more/index",
+    "van-toast": "@vant/weapp/toast/index",
+    "van-dialog": "@vant/weapp/dialog/index"
+  },
+  "navigationBarTitleText": "话题中心"
+}

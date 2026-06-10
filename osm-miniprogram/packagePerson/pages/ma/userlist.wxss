@@ -1,0 +1,165 @@
+page {
+    background-image: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/5be21c94-5816-4cb4-ba2b-cdffe36e293d.jpg);
+    width: 100vw;
+    overflow: hidden;
+}
+
+.DrawerPage {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    left: 0vw;
+    background-color: #f1f1f1;
+    transition: all 1s;
+}
+
+.DrawerPage.show1 {
+    transform: scale(0.9, 0.9);
+    left: 85vw;
+    box-shadow: 0 0 60rpx rgba(0, 0, 0, 0.2);
+    transform-origin: 0;
+}
+
+.DrawerPage.show2 {
+    transform: scale(0.9, 0.9) translateX(-85%);
+    left: 0;
+    box-shadow: 0 0 60rpx rgba(0, 0, 0, 0.2);
+    transform-origin: 0;
+}
+
+.DrawerWindow {
+    position: absolute;
+    width: 85vw;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    transform: scale(0.9, 0.9) translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 1s;
+}
+
+.DrawerRightWindow {
+    position: absolute;
+    width: 85vw;
+    height: 100vh;
+    right: 0;
+    top: 0;
+    transform: scale(0.9, 0.9) translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 1s;
+}
+
+.DrawerWindow.show {
+    transform: scale(1, 1) translateX(0%);
+    opacity: 1;
+    pointer-events: all;
+}
+
+
+
+.DrawerRightWindow.show {
+    transform: scale(1, 1) translateX(0%);
+    opacity: 1;
+    pointer-events: all;
+}
+
+
+.DrawerClose {
+    position: absolute;
+    width: 40vw;
+    height: 100vh;
+    right: 0;
+    top: 0;
+    color: transparent;
+    padding-bottom: 30rpx;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    /* background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.01), rgba(0, 0, 0, 0.6)); */
+    letter-spacing: 5px;
+    font-size: 50rpx;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 1s;
+}
+
+.DrawerRightClose {
+    position: absolute;
+    width: 40vw;
+    height: 100vh;
+    right: 0;
+    top: 0;
+    color: transparent;
+    padding-bottom: 30rpx;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    /* background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.01), rgba(0, 0, 0, 0.6)); */
+    letter-spacing: 5px;
+    font-size: 50rpx;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 1s;
+}
+
+.DrawerClose.show {
+    opacity: 1;
+    pointer-events: all;
+    width: 15vw;
+    color: #fff;
+}
+
+.DrawerRightClose.show {
+    opacity: 1;
+    pointer-events: all;
+    width: 15vw;
+    color: #fff;
+    right: 620rpx;
+}
+
+.footer{
+    width: 100%;
+    height: 100rpx;
+}
+.UCenter-bg {
+    /* background-image: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/5be21c94-5816-4cb4-ba2b-cdffe36e293d.jpg); */
+    background-size: cover;
+    height: 550rpx;
+    display: flex;
+    justify-content: center;
+    padding-top: 40rpx;
+    overflow: hidden;
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    color: #fff;
+    font-weight: 300;
+    text-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+  }
+  
+  .UCenter-bg text {
+    opacity: 0.8;
+  }
+  
+  .UCenter-bg image {
+    width: 200rpx;
+    height: 200rpx;
+  }
+  
+  .UCenter-bg .gif-wave{
+    position: absolute;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+    z-index: 99;
+    mix-blend-mode: screen;  
+    height: 100rpx;   
+  }
+  .empty-box{
+    text-align: center;
+    margin-top: 100rpx;
+    height: 500rpx;
+    width: 100%;
+}

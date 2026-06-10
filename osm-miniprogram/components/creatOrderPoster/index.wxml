@@ -1,0 +1,41 @@
+<!--确认门店浮层-->
+<view class="order-layer" wx:if="{{showStore}}">
+  <view class="order-layer-cont">
+    <view class="order-layer-tit">{{layerTitle}}</view>
+    <view class="order-layer-msg">{{layerText}}</view>
+    <view class="order-layer-store">{{sureStoreName || userInfo.csStore}}</view>
+    <view class="bargain-btn" catchtap="sureStore"><view class="button"><text>确认门店</text></view></view>
+    <view class="layer-close-btn" catchtap="closeLayer"></view>
+  </view>
+</view>
+<!--海报图层样式-->
+<view class="order-layer poster-box" wx:if="{{showPosterLayer}}">
+  <view class="order-layer-cont">
+    <view class="poster-main draw">
+      <view class="order-layer-tit draw">预约成功</view>
+      <view class="order-layer-item draw">
+        预约专柜
+        <text class="text draw">{{orderStore}}</text>
+      </view>
+      <view class="order-layer-item draw">
+        专柜地址
+        <text class="text draw">{{storeAddress}}</text>
+      </view>
+      <view class="order-layer-item draw">
+        特价核销二维码
+        <text class="text draw">凭此码到店享受当前特价</text>
+      </view>
+      <view wx:if="{{qrCode}}" class="order-layer-qrcode draw">
+        <image class="image draw" src="{{qrCode}}"></image>
+      </view>
+      <image class="poster-img" src="{{posterResutl}}" mode="widthFix"></image>
+    </view>
+    <view class="bargain-btn save-post-btn poster-btn-style">
+      <view class="button" catchtap="savePoster"><text>保存图片</text></view>
+      <button bindtap="openSetting" hidden="{{!settingBtnshow}}" class="suclayer-btn"></button>
+    </view>
+    <view class="layer-close-btn poster-close-style" catchtap="closeLayer"></view>
+  </view>
+</view>
+<!--合成海报-->
+<painter style="position: absolute; top: -9999rpx;" palette="{{imgDraw}}" bind:imgOK="onImgOK" widthPixels="896" />

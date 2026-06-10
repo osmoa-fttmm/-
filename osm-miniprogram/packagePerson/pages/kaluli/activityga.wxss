@@ -1,0 +1,223 @@
+.container {
+    width: 100vw;
+    min-height: 100vh;
+    color: #1A191E;
+    background-position: center center;
+    display: flex;
+    flex-direction: column;
+}
+.top-box{
+    width: 672rpx;
+    position: absolute;
+    left: 20rpx;
+    top: 200rpx;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.return-box2{
+    width: 300rpx;
+    height: 128rpx;
+    background-position: center center;
+}
+.return-box3{
+    position: absolute;
+    left: 20rpx;
+    top: 200rpx; 
+    width: 300rpx;
+    height: 128rpx;
+    background-position: center center;
+}
+.flex-full{
+    flex: 1;
+}
+.top-label{
+    font-size: 32rpx;
+    color: #000000;
+    letter-spacing: -2rpx;
+    text-align: center;
+    margin-top: auto;
+    margin-bottom: auto;
+    font-weight: 600;
+}
+.top-value{
+    font-size: 60rpx;
+    color: #FFE17D;
+    letter-spacing: -3.12rpx;
+    text-align: center;
+    margin-top: auto;
+    margin-bottom: auto;
+    font-weight: 600;
+    margin-left: 12rpx;
+    -webkit-text-stroke: 2rpx black; /* 1px是边框宽度，black是边框颜色 */
+}
+.activityBase{
+    width: 657rpx;
+    height: 1195rpx;
+    background-position: center center;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 400rpx;
+    margin-bottom: 64rpx;
+}
+.activityHead-box{
+    width: 510rpx;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;  
+    margin-top: 10rpx;
+    margin-left: auto;
+    margin-right: auto;
+}
+.activityHead{
+    width: 359rpx;
+    height: 139rpx;
+    background-position: center center;
+}
+.activityHeadText{
+    font-size: 36rpx;
+    color: #FFE17D;
+    letter-spacing: -3.12rpx;
+    text-align: center;
+    margin-top: auto;
+    margin-bottom: auto;
+    font-weight: 600;
+    margin-left: 12rpx;
+    -webkit-text-stroke: 2rpx black; /* 1px是边框宽度，black是边框颜色 */ 
+}
+.oneBox{
+    width: 568rpx;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;  
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 20rpx;
+}
+.twoBox{
+    width: 568rpx;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;  
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 0rpx;
+}
+.threeBox{
+    width: 568rpx;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;  
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 0rpx;
+}
+.gift-box{
+    width: 280rpx;
+    height: 200rpx;
+    background-position: center center;  
+
+}
+.ungift-box{
+    width: 280rpx;
+    height: 200rpx;
+    /* 透明占位 */
+    opacity: 0;
+}
+.gift-box2{
+    width: 280rpx;
+    height: 272rpx;
+    background-position: center center;  
+
+}
+.ungift-box2{
+    width: 280rpx;
+    height: 272rpx;
+    /* 透明占位 */
+    opacity: 0;
+}
+.result-base{
+    width: 678rpx;
+    height: 949rpx;
+    background-position: center center;    
+    margin-top: 350rpx;
+}
+.writeOff{
+    width: 299rpx;
+    height: 105rpx;
+    background-position: center center;    
+    margin-top: 60rpx; 
+    margin-left: auto;
+    margin-right: auto;
+}
+.result-head{
+    width: 678rpx;
+    height: 127rpx;
+    background-position: center center;    
+    margin-left: auto;
+    margin-right: auto;
+    
+}
+.result-head-box{
+    display: flex;
+    flex-direction: row;
+    padding-left: 64rpx;
+    padding-right: 24rpx;
+}
+.result-head-label{
+    font-size: 45rpx;
+    color: #FFFFFF;
+    letter-spacing: 1.19rpx;
+    text-align: center;
+    width: max-content;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+.close-box{
+    width: 164rpx;
+    height: 105rpx;
+    background-position: center center;    
+}
+.prize-info-box{
+    width: 400rpx;
+    height: 400rpx;
+    background-position: center center;    
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 36rpx;
+}
+.prize-info-label{
+    font-size: 45rpx;
+    color: #000000;
+    letter-spacing: 1.19px;
+    text-align: center;
+    margin-top: 16rpx;  
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 600;   
+}
+.prize-info-value{
+    font-size: 50rpx;
+    color: #E02020;
+    letter-spacing: 1.32rpx;
+    text-align: center;
+    margin-top: 26rpx; 
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 600;   
+}
+.prize-info-info{
+    font-size: 32rpx;
+    color: #FFFFFF;
+    letter-spacing: 0.95rpx;
+    text-align: center;
+    padding-left: 20rpx;
+    padding-right: 20rpx;
+    padding-top: 8rpx;
+    padding-bottom: 8rpx;
+    margin-top: 26rpx;
+    background: #404040;
+    width: max-content;
+    margin-left: auto;
+    margin-right: auto;
+}

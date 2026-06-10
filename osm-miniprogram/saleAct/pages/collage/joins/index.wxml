@@ -1,0 +1,99 @@
+<import src="../../../../wxParse/wxParse.wxml"/>
+
+<view class="container container2 ab ofht" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" header-bg="header-bg" title-style="header-color"/>
+  <view class="main flex-1" wx:if="{{showDiv}}">
+    <scroll-view type="list" scroll-y class="ab">
+      <view class="panel-box flex-box flex-center">
+        <view class="prod-img"><image src="{{proInfos.img}}" mode="aspectFit"></image></view>
+        <view class="prod-infos">
+          <view class="prod-title nohand">{{proInfos.title}}</view>
+          <view class="prod-intro nohand">{{proInfos.intros}}</view>
+          <view class="prod-bot">
+            <view class="prod-price">专柜特价：￥{{proInfos.price}}</view>
+            <view class="prod-disPrice flex-box flex-center"><text>￥</text>{{proInfos.currentPrice}} <text class="prod-disPrice-tag">当前拼团价</text></view>
+          </view>
+        </view>
+      </view>
+      <view wx:if="{{status != 2}}" class="panel-box">
+        <van-count-down use-slot time="{{ proInfos.time }}" bind:change="cutTime">
+          剩余
+          <text class="cut-time-item">{{ timeData.days < 10 ? '0'+timeData.days : timeData.days }}</text>天
+          <text class="cut-time-item">{{ timeData.hours < 10 ? '0'+timeData.hours : timeData.hours }}</text>时
+          <text class="cut-time-item">{{ timeData.minutes < 10 ? '0'+timeData.minutes : timeData.minutes }}</text>分
+          <text class="cut-time-item">{{ timeData.seconds < 10 ? '0'+timeData.seconds : timeData.seconds }}</text>秒
+          后结束
+        </van-count-down>
+      </view>
+      <view class="panel-box">
+        <view wx:if="{{joinInfo.status == 2}}" class="collage-num">团队已完成<text>{{groupsList.length}}</text>人拼团!</view>
+        <view wx:else class="collage-num">团队<text>{{groupsList.length}}</text>人成团中，赶快参加!</view>
+        <view class="groups-list flex-box flex-center {{groupsList.length == 1 ? 'one' : ''}}">
+          <view class="groups-li" wx:for="{{groupsList}}" wx:key="index">
+            <view class="head-img"><image src="{{item.fans.headimgurl}}" mode="aspectFill"></image></view>
+            <view class="tag">{{index == 0 ? '团长' : '团员'}}</view>
+            <view class="head-name">{{item.fans.nickName}}</view>
+          </view>
+          <view wx:if="{{status != 2}}" class="groups-li">
+            <view class="head-img"><text>+</text></view>
+            <view class="tag">团员</view>
+            <view class="head-name">虚位以待</view>
+          </view>
+        </view>
+        <block wx:if="{{status != 2 || (isJoin && joinInfo.status != 2)}}">
+          <view wx:if="{{isJoin}}" class="bargain-btn"><button class="button" open-type="share"><text>邀请好友</text></button></view>
+          <view wx:else class="bargain-btn" bindtap="joinCollage"><view class="button"><text>成为团员</text></view></view>
+        </block>
+        <view wx:if="{{status == 2 && !isJoin}}" class="bargain-btn" bindtap="clickCollage"><view class="button"><text>我也要拼团</text></view></view>
+      </view>
+      <view class="panel-box flex-box flex-column">
+        <view class="panel-title">成团记录</view>
+        <view class="flex-1 joins-list ofhty">
+          <view class="panel-item flex-box flex-center" wx:for="{{groupsList}}" wx:key="index">
+            <view class="head-img"><image src="{{item.fans.headimgurl}}" mode="aspectFill"></image></view>
+            <view class="name flex-1">{{item.fans.nickName}}<text>{{index == 0 ? '开团' : '入团'}}</text></view>
+            <view class="cut-price">{{index == 0 ? '成为团长' : '成为团员'}}</view>
+          </view>
+        </view>
+      </view>
+      <view class="panel-box rule-box">
+        <view class="panel-title">规则说明</view>
+        <view class="steps-img"></view>
+        <view class="groups-grade flex-box flex-center">
+          <view class="grade-item flex-box flex-center" wx:for="{{ruleList}}" wx:key="index">
+            <text>{{item.number}}人拼团</text>拼团价￥{{item.collagePrice}}
+          </view>
+        </view>
+        <view class="warn-box" wx:if="{{notice}}">
+          <view class="wran-tit">注意事项：</view>
+          <scroll-view type="list" scroll-y class="wran-li"><template is="wxParse" data="{{wxParseData:content.nodes}}"></template></scroll-view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+  <!--悬浮分享按钮-->
+  <x-floatmenu wx:if="{{showDiv && goodsType != 1 && isJoin}}" btnText="邀请" floatType="4">
+    <view slot="item1" class="share-icon float-share-icon">
+      <button class="share-icon" open-type="share"><van-icon name="share" /></button>
+    </view>
+    <view slot="item2" class="share-icon creat-poster-icon" catchtap="creatPoster"><text>生成\n海报</text></view>
+  </x-floatmenu>
+  <!--生成页面分享海报-->
+  <x-creatSharePoster id="creatSharePoster" shareImage="{{shareImage}}" posterTitle="{{shareTitle}}"></x-creatSharePoster>
+  <!--右侧拼更多按钮-->
+  <view wx:if="{{showDiv}}" class="float-nav">
+    <navigator hover-class="none" url="/saleAct/pages/collage/index/index?id={{activityId}}" class="float-nav-item flex-box flex-center"><view class="float-nav-icon"></view>点我拼更多</navigator>
+  </view>
+  <!--拼团成功/失败浮层-->
+  <view wx:if="{{showResult}}" class="result-layer">
+    <view class="result-main">
+      <image src="https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/joinCollage_suc.png" bindload="showResult"></image>
+      <view class="succuess">
+        <view class="result-text">恭喜您成为团员</view>
+        <view class="bargain-btn result-btn no-ani" catchtap="closeResult"><view class="button"><text>确定</text></view></view>
+      </view>
+    </view>
+  </view>
+  <van-toast id="van-toast" />
+  <van-dialog id="van-dialog" />
+</view>

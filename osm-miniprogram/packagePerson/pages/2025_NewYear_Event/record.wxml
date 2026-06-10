@@ -1,0 +1,95 @@
+<view class="record-container">
+    <view class="count-punch-box">
+        <block wx:if="{{countTotalPunchDaysLoading}}">
+            <view class="loading-box">
+                <van-loading type="spinner" color="#1989fa">加载中...</van-loading>
+            </view>
+        </block>
+        <block wx:else>
+            <block wx:if="{{!countTotalPunchDaysDataGetSuccess}}">
+                <view class="empty-box">
+                    <van-empty image="error" description="获取打卡统计失败" />
+                </view>
+            </block>
+            <block wx:else>
+                <view class="count-punch-title">
+                    已打卡 {{countTotalPunchDays.total_days}}/{{countTotalPunchDays.need_days_for_big_prize}} 天
+                </view>
+                <view class="process-bar">
+                    <view class="process-fill" style="width: {{countTotalPunchDays.progress_percent}}%;"></view>
+                </view>
+                <view class="count-punch-notice">{{countTotalPunchDays.remind_text}}</view>
+            </block>
+        </block>
+    </view>
+    <view class="prize-exchange-box">
+        <block wx:if="{{ruleConfigLoading}}">
+            <view class="loading-box">
+                <van-loading type="spinner" color="#1989fa">加载中...</van-loading>
+            </view>
+        </block>
+        <block wx:else>
+            <block wx:if="{{!ruleConfigDataGetSuccess}}">
+                <view class="empty-box">
+                    <van-empty image="error" description="获取活动说明失败" />
+                </view>
+            </block>
+            <block wx:else>
+                <view class="prize-exchange-title-box">
+                    <view class="prize-exchange-title-icon">
+                        <image class="image-full" src="{{iconList.prize2}}" mode="aspectFit"></image>
+                    </view>
+                    <view class="prize-exchange-title">{{ruleContent.prize2.title}}</view>
+                </view>
+                <view class="prize-exchange-content1">
+                    {{ruleContent.prize2.content1_1}}
+                    <text class="text-highlight">{{ruleContent.prize2.content1_2}}</text>
+                </view>
+                <view class="prize-exchange-divider"></view>
+                <view class="prize-exchange-content2">{{ruleContent.prize2.content2_1}}</view>
+                <view class="prize-exchange-content2">{{ruleContent.prize2.content2_2}}</view>
+            </block>
+        </block>
+    </view>
+    <block wx:if="{{listAllPunchRecordsLoading}}">
+        <view class="list-punch-box">
+            <view class="loading-box">
+                <van-loading type="spinner" color="#1989fa">加载中...</van-loading>
+            </view>
+        </view>
+    </block>
+    <block wx:else>
+        <block wx:if="{{!listAllPunchRecordsDataGetSuccess}}">
+            <view class="list-punch-box">
+                <view class="empty-box">
+                    <van-empty image="error" description="获取打卡记录失败" />
+                </view>
+            </view>
+        </block>
+        <block wx:else>
+            <block wx:if="{{punchRecordsTotal === 0 }}">
+                <view class="list-punch-box">
+                    <view class="empty-box">
+                        <van-empty image="search" description="暂无打卡记录" />
+                    </view>
+                </view>
+            </block>
+            <block wx:else>
+                <block wx:for="{{punchRecordsList}}" wx:key="index">
+                    <view class="list-punch-box">
+                        <view class="list-punch-item-image">
+                            <image class="image-full" src="{{item.prize_thumbnail}}" mode="aspectFit"></image>
+                        </view>
+                        <view class="list-punch-item-text">
+                            <view class="list-punch-item-text-title">{{item.prize_name}}</view>
+                            <view class="list-punch-item-text-subtitle">{{item.punch_date}}</view>
+                        </view>
+                         <block wx:if="{{item.prize_type != '6'}}">
+                            <view catch:tap="doButton" data-type="{{item.prize_type}}" data-relationid="{{item.prize_relation_id}}" class="list-punch-item-button">{{item.prize_type == '1' ? '查看' : item.prize_type == '3' ? '下载' : item.prize_type == '7' ? '抽奖' : '核销'}}</view>
+                         </block>
+                    </view>
+                </block>
+            </block>
+        </block>
+    </block>
+</view>

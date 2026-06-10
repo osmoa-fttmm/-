@@ -1,0 +1,113 @@
+<import src="../../../wxParse/wxParse.wxml"/>
+<view class="container ab container2">
+  <x-header isArrow="{{true}}"  headTitle="{{pageTitle}}" header-bg="header-bg" />
+  <view class="forms-title">填写申请信息</view>
+  <!--新品预约表单-->
+  <block wx:if="{{type == 1}}">
+    <view class="forms">
+      <view class="form-item flex-box flex-center">
+        <view class="form-label"><text>*</text>新品：</view>
+        <view class="form-input flex-1">{{newProduct}}</view>
+      </view>
+      <view wx:if="{{isShowUserName}}" class="form-item flex-box flex-center">
+        <view wx:if="{{isShowUserName}}" class="form-label"><text>*</text>联系人：</view>
+        <view wx:if="{{isShowUserName}}" class="form-input flex-1"><input type="text" value="{{userName}}" placeholder="请填写"	placeholder-class="placeholder" disabled="{{inputDisabled}}" bindinput="getUserName" /></view>
+      </view>
+      <view wx:if="{{isShowUserMobile}}" class="form-item flex-box flex-center">
+        <view wx:if="{{isShowUserMobile}}" class="form-label"><text>*</text>手机号：</view>
+        <view wx:if="{{isShowUserMobile}}" class="form-input flex-1"><input type="number" value="{{userMobile}}" placeholder="请填写"	placeholder-class="placeholder" disabled="{{inputDisabled}}" bindinput="getUserMobile" /></view>
+      </view>
+      <block wx:if="{{isFillInAddress}}">
+        <view wx:if="{{isShowRegion}}" class="form-item flex-box flex-center">
+          <view wx:if="{{isShowRegion}}" class="form-label"><text>*</text>省-市-区：</view>
+          <picker wx:if="{{isShowRegion}}" class="form-input flex-1" mode="region" bindchange="bindRegionChange" value="{{region}}" custom-item="{{customItem}}">
+            <view class="picker {{region ? '' : 'placeholder'}}">
+              {{region || '请选择'}}<van-icon name="arrow" />
+            </view>
+          </picker>
+        </view>
+        <view wx:if="{{isShowAddress}}" class="form-item flex-box flex-center">
+          <view wx:if="{{isShowRegion}}" class="form-label"><text>*</text>详细地址：</view>
+          <view wx:if="{{isShowRegion}}" class="form-input flex-1"><input type="text" value="{{address}}" placeholder="请填写"	placeholder-class="placeholder" disabled="{{inputDisabled}}" bindinput="getAddress"/></view>
+        </view>
+      </block>
+      <view wx:if="{{isShowRemark}}" class="form-item no-border">
+        <view wx:if="{{isShowRemark}}" class="form-label">备注：</view>
+      </view>
+      <textarea wx:if="{{isShowRemark}}" class="form-remark" name="remark" id="remark" cols="30" rows="5" value="{{remarks}}" maxlength="30" placeholder="请输入备注(30字以内)" placeholder-class="placeholder" disabled="{{inputDisabled}}" bindinput="getRemarks"></textarea>
+      <view class="sub-btn" catchtap="submit">提交申请</view>
+    </view>
+  </block>
+  <!--护理预约表单-->
+  <block wx:if="{{type == 2}}">
+    <view class="forms">
+      <view class="form-item flex-box flex-center">
+        <view class="form-label"><text>*</text>预约门店：</view>
+        <view class="form-input flex-1">{{$.userInfo.csStore}}</view>
+      </view>
+      <view class="form-item flex-box flex-center">
+        <view class="form-label"><text>*</text>护理预约：</view>
+        <view class="form-input flex-1">{{newProduct}}</view>
+      </view>
+      <view class="form-item flex-box flex-center">
+        <view class="form-label"><text>*</text>预约日期：</view>
+        <view class="form-input flex-1 {{orderDateText ? '' : 'placeholder'}}" data-type="date" bindtap="showPopup">{{orderDateText || '请选择'}}<van-icon name="arrow" /></view>
+      </view>
+      <view class="form-item flex-box flex-center">
+        <view class="form-label"><text>*</text>预约时间：</view>
+        <view class="form-input flex-1 {{orderTime ? '' : 'placeholder'}}" data-type="time" bindtap="showPopup">{{orderTime || (noOrderTime ? '无可预约时段' : '请选择')}}<van-icon name="arrow" /></view>
+        <view wx:if="{{!orderDate || noOrderTime}}" class="ab" data-type="2" catchtap="clickMask"></view>
+      </view>
+      <view class="form-item flex-box flex-center">
+        <view class="form-label"><text>*</text>联系人：</view>
+        <view class="form-input flex-1"><input type="text" value="{{userName}}" placeholder="请填写"	placeholder-class="placeholder" disabled="{{inputDisabled}}" bindinput="getUserName" /></view>
+      </view>
+      <view class="form-item flex-box flex-center">
+        <view class="form-label"><text>*</text>手机号：</view>
+        <view class="form-input flex-1"><input type="number" value="{{userMobile}}" maxlength="11" placeholder="请填写"	placeholder-class="placeholder" disabled="{{inputDisabled}}" bindinput="getUserMobile" /></view>
+      </view>
+      <view class="form-item no-border">
+        <view class="form-label">备注：</view>
+      </view>
+      <textarea class="form-remark" name="remark" id="remark" cols="30" rows="5" value="{{remarks}}" maxlength="30" placeholder="请输入备注(30字以内)" placeholder-class="placeholder" disabled="{{inputDisabled}}" bindinput="getRemarks"></textarea>
+      <view class="sub-btn" catchtap="submitNurse">提交预约</view>
+    </view>
+  </block>
+  <view class="rules" wx:if="{{rules}}">
+    <template is="wxParse" data="{{wxParseData:content.nodes}}"></template>
+  </view>
+  <!--可预约护理列表-->
+  <van-popup show="{{ showPopup }}" round position="bottom" custom-style="max-height: 50%" bind:close="closePopup">
+    <view hidden="{{popupType != 'date'}}" class="nurse-list">
+      <van-picker class="newProd-popup" show-toolbar columns="{{ dateList }}" active-class="{{noOrderDate ? '' : 'active-newProd'}}" bind:cancel="closePopup" bind:confirm="pickerConfirm"/>
+    </view>
+    <view hidden="{{popupType != 'time'}}" class="nurse-list">
+      <van-picker class="newProd-popup" show-toolbar columns="{{ timeList }}" active-class="{{noOrderTime ? '' : 'active-newProd'}}" bind:cancel="closePopup" bind:confirm="pickerConfirm"/>
+    </view>
+  </van-popup>
+  <!--确认门店浮层-->
+  <view class="order-layer" wx:if="{{showStore}}">
+    <view class="order-layer-cont">
+      <view class="order-layer-tit">确认预约专柜</view>
+      <view class="order-layer-msg">您需要确认预约兑换的百货专柜，确认好专柜后请前往专柜出示核销二维码进行核销，即可享受当前预约服务，确认预约的线下门店为</view>
+      <view class="order-layer-store">{{$.userInfo.csStore}}</view>
+      <view class="bargain-btn sure-store-btn" catchtap="sureStore"><view class="button"><text>确认门店</text></view></view>
+      <view class="close-btn" catchtap="closeLayer"></view>
+    </view>
+  </view>
+  <van-dialog id="van-dialog" />
+  <van-toast id="van-toast" />
+</view>
+<!-- xx -->
+<view wx:if="{{isShowTmpActive}}"  class="tmp-banner-box">
+  <view class="tmp-banner-bg  radius shadow-blur">
+      <!-- 二维码 -->
+      <view class="tmp-main-bg">
+          <image show-menu-by-longpress="{{true}}" class="tmp-main-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/519c49e2-d4c3-4b17-900a-2d8dac747def.jpg" mode="aspectFit" />
+      </view>
+  </view>
+  <!-- xx -->
+  <view class="tmp-banner-button text-center bg-blue radius shadow-blur" bindtap="closeTmp">
+    关闭
+  </view>
+</view>

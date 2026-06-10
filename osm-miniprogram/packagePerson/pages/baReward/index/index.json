@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "x-header": "/components/header/header",
+    "x-more": "/components/more/index",
+    "x-rule": "/components/ruleDialog/index",
+    "van-toast": "@vant/weapp/toast/index",
+    "van-dialog": "@vant/weapp/dialog/index"
+  },
+  "navigationBarTitleText": "专项奖励"
+}

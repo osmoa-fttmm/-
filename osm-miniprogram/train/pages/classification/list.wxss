@@ -1,0 +1,73 @@
+.course-status-one {
+    width: 36rpx;
+    height: 36rpx;
+    margin-top: 70rpx;
+    margin-left: auto;
+    margin-right: auto;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/%E6%9C%AA%E5%AE%8C%E8%AF%BE%E5%9B%BE%E6%A0%87.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+}
+.course-status-two-one{
+    width: 36rpx;
+    height: 36rpx;
+    margin-top: 50rpx;
+    margin-left: auto;
+    margin-right: auto;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/%E5%AD%A6%E4%B9%A0%E4%B8%AD.png) no-repeat;
+    background-size: cover;
+    background-position: center center;  
+}
+.course-status-two-two{
+    width: 36rpx;
+    height: 36rpx;
+    margin-top: 34rpx;
+    margin-left: auto;
+    margin-right: auto;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/%E6%9C%AA%E8%80%83%E8%AF%95%E5%9B%BE%E6%A0%87.png) no-repeat;
+    background-size: cover;
+    background-position: center center;  
+}
+.course-status-three-one{
+    width: 36rpx;
+    height: 36rpx;
+    margin-top: 50rpx;
+    margin-left: auto;
+    margin-right: auto;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/%E5%B7%B2%E5%AE%8C%E8%AF%BE%E5%9B%BE%E6%A0%87.png) no-repeat;
+    background-size: cover;
+    background-position: center center;  
+}
+.course-status-three-two{
+    width: 36rpx;
+    height: 36rpx;
+    margin-top: 34rpx;
+    margin-left: auto;
+    margin-right: auto;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/%E6%9C%AA%E8%80%83%E8%AF%95%E5%9B%BE%E6%A0%87.png) no-repeat;
+    background-size: cover;
+    background-position: center center;  
+}
+.course-status-four-one{
+    width: 36rpx;
+    height: 36rpx;
+    margin-top: 50rpx;
+    margin-left: auto;
+    margin-right: auto;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/%E5%B7%B2%E5%AE%8C%E8%AF%BE%E5%9B%BE%E6%A0%87.png) no-repeat;
+    background-size: cover;
+    background-position: center center;  
+}
+.course-status-four-two{
+    width: 36rpx;
+    height: 36rpx;
+    margin-top: 34rpx;
+    margin-left: auto;
+    margin-right: auto;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/%E8%80%83%E8%AF%95.png) no-repeat;
+    background-size: cover;
+    background-position: center center;  
+}
+.safe-height{
+    height: 54rpx;
+}

@@ -1,0 +1,72 @@
+// Animation CSS Custom Properties
+// Centralized timing, easing, and color tokens for all animations
+
+:root {
+  // Timing
+  --anim-duration-fast: 200ms;
+  --anim-duration-normal: 350ms;
+  --anim-duration-slow: 500ms;
+  --anim-duration-skeleton: 1.8s;
+  --anim-stagger-step: 80ms;
+  --anim-stagger-budget: 400ms;
+
+  // Easing
+  --anim-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --anim-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --anim-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  // Skeleton colors
+  --skeleton-base: #f0f2f5;
+  --skeleton-shine: #e8eaed;
+  --skeleton-highlight: rgba(255, 255, 255, 0.6);
+
+  // Feedback colors
+  --feedback-success: #10b981;  // matches $color-success
+  --feedback-error: #ef4444;    // matches $color-danger
+  --feedback-overlay: rgba(0, 0, 0, 0.35);
+
+  // Route transition
+  --route-blur: 4px;
+  --route-scale-from: 0.97;
+  --route-translate: 40px;
+
+  // Micro-interaction tokens (Phase 3)
+  --anim-duration-micro: 150ms;        // button press, toggle
+  --anim-ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --anim-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  // Table row hover lift
+  --row-hover-lift: -1px;
+  --row-hover-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.08);
+
+  // Card hover lift
+  --card-hover-lift: -2px;
+  --card-hover-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+
+  // Button click scale
+  --btn-press-scale: 0.97;
+  --btn-hover-lift: -1px;
+
+  // Ripple color
+  --ripple-color: rgba(79, 70, 229, 0.15);
+}
+
+// Respect reduced motion preference
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --anim-duration-fast: 0ms;
+    --anim-duration-normal: 0ms;
+    --anim-duration-slow: 0ms;
+    --anim-duration-skeleton: 0ms;
+    --anim-duration-micro: 0ms;
+    --anim-stagger-step: 0ms;
+    --anim-stagger-budget: 0ms;
+    --route-blur: 0px;
+    --row-hover-lift: 0px;
+    --row-hover-shadow: none;
+    --card-hover-lift: 0px;
+    --card-hover-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --btn-press-scale: 1;
+    --btn-hover-lift: 0px;
+  }
+}

@@ -1,0 +1,113 @@
+/* ==========================================================
+   悬浮底部导航栏 — Apple 式安静高级感
+   设计令牌:
+     文本主色/强调色: #1D1D1F
+     文本次色(未选中): #7C7C82
+     毛玻璃底色: rgba(255,255,255,0.88)
+     阴影: rgba(0,0,0,0.06)
+     圆角: 32rpx
+   ========================================================== */
+
+.tabbar-float {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  padding: 0 28rpx 20rpx;
+  box-sizing: border-box;
+  z-index: 100;
+  background: transparent;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.tabbar-hidden {
+  opacity: 0;
+}
+.tabbar-hidden .tabbar-inner {
+  pointer-events: none;
+}
+
+.tabbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 108rpx;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-radius: 32rpx;
+  box-shadow: 0 4rpx 32rpx rgba(0, 0, 0, 0.06);
+  border: 1rpx solid rgba(0, 0, 0, 0.04);
+  pointer-events: auto;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 100%;
+}
+
+.tab-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44rpx;
+}
+
+.tab-icon {
+  width: 44rpx;
+  height: 44rpx;
+  display: block;
+  opacity: 0.55;
+  transition: opacity 0.25s ease;
+}
+
+.tab-item .tab-label.active ~ .tab-icon,
+.tab-icon.tab-icon-active {
+  opacity: 1;
+}
+
+.tab-icon.brand {
+  width: 96rpx;
+  height: 44rpx;
+}
+
+.tab-label {
+  font-size: 20rpx;
+  color: #7C7C82;
+  line-height: 1;
+  margin-top: 6rpx;
+  letter-spacing: 1rpx;
+  transition: color 0.25s ease, font-weight 0.25s ease;
+}
+
+.tab-label.active {
+  color: #1D1D1F;
+  font-weight: 600;
+}
+
+/* 选中态底部指示点 — 克制的圆点 */
+.tab-indicator {
+  width: 6rpx;
+  height: 6rpx;
+  border-radius: 50%;
+  background: #1D1D1F;
+  margin-top: 6rpx;
+}
+
+/* 未读红点 */
+.tab-badge {
+  position: absolute;
+  top: -4rpx;
+  right: -10rpx;
+  width: 14rpx;
+  height: 14rpx;
+  background: #FF3B30;
+  border-radius: 50%;
+  border: 2rpx solid rgba(255, 255, 255, 0.9);
+}

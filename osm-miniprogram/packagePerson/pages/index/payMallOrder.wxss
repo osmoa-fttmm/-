@@ -1,0 +1,26 @@
+/* packagePerson/pages/index/payMallOrder.wxss */
+/* 当前页面背景色为白色 */
+page{
+  background-color: #fff;
+  height: 100%;
+}
+.order-list{
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 24rpx;
+    
+}
+.footer{
+    margin-bottom: 24rpx;
+}
+.order-num{
+   text-align: right;
+}
+.empty-box{
+    text-align: center;
+    margin-top: 100rpx;
+}
+.bottom{
+    height: 46rpx;
+}

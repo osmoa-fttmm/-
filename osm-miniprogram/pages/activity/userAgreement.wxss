@@ -1,0 +1,100 @@
+/* ==========================================================
+   用户隐私及使用条款 — userAgreement.wxss
+   设计令牌（与 memberPolicy 品牌同源，但样式独立）:
+     页面背景: #FAF8F5 (暖白)
+     文本主色: #1D1D1F
+     强调色:   #C4A08A (渐变金)
+   ========================================================== */
+
+/* ========== 页面 ========== */
+page {
+  background-color: #FAF8F5;
+}
+
+.agreement-page {
+  background: #FAF8F5;
+  padding: 0 32rpx 80rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: #1D1D1F;
+}
+
+/* ========== Hero 区域 ========== */
+.policy-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0 60rpx;
+}
+
+.policy-hero-en {
+  font-size: 22rpx;
+  color: #999;
+  letter-spacing: 0.35em;
+  font-weight: 400;
+  margin-bottom: 16rpx;
+}
+
+.policy-hero-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #1D1D1F;
+  letter-spacing: 0.02em;
+  margin-bottom: 28rpx;
+}
+
+.policy-hero-divider {
+  width: 200rpx;
+  height: 2rpx;
+  background: linear-gradient(to right, transparent, #C4A08A, transparent);
+}
+
+/* ========== 正文卡片 ========== */
+.policy-body {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 40rpx 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  min-height: 400rpx;
+}
+
+.policy-rich {
+  display: block;
+  font-size: 28rpx;
+  line-height: 1.8;
+  color: #333;
+  word-break: break-all;
+}
+
+/* rich-text 内段落样式（对应 logint.js:150 替换后的 <p class="p-txt">） */
+.p-txt {
+  font-size: 28rpx;
+  line-height: 1.8;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+/* ========== 加载态 ========== */
+.policy-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 0;
+  color: #999;
+  font-size: 26rpx;
+}
+
+/* ========== 空态 / 失败态 ========== */
+.policy-empty {
+  text-align: center;
+  padding: 80rpx 0;
+  color: #999;
+  font-size: 26rpx;
+  border-radius: 12rpx;
+  transition: background-color 0.15s ease;
+}
+
+.policy-empty-active {
+  background-color: rgba(196, 160, 138, 0.08);
+}

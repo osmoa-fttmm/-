@@ -1,0 +1,114 @@
+// ============================================
+// Tailwind-inspired Design Tokens
+// ============================================
+
+// --- Slate Color Scale ---
+$slate-50:  #f8fafc;
+$slate-100: #f1f5f9;
+$slate-200: #e2e8f0;
+$slate-300: #cbd5e1;
+$slate-400: #94a3b8;
+$slate-500: #64748b;
+$slate-600: #475569;
+$slate-700: #334155;
+$slate-800: #1e293b;
+$slate-900: #0f172a;
+
+// --- Indigo Color Scale ---
+$indigo-50:  #eef2ff;
+$indigo-100: #e0e7ff;
+$indigo-200: #c7d2fe;
+$indigo-300: #a5b4fc;
+$indigo-400: #818cf8;
+$indigo-500: #6366f1;
+$indigo-600: #4f46e5;
+$indigo-700: #4338ca;
+
+// --- Semantic Colors ---
+$color-success: #10b981;
+$color-warning: #f59e0b;
+$color-danger:  #ef4444;
+$color-info:    $indigo-500;
+
+// --- Semantic Light Backgrounds ---
+$color-success-light: #ecfdf5;
+$color-warning-light: #fffbeb;
+$color-danger-light:  #fef2f2;
+$color-info-light:    $indigo-50;
+
+// --- Semantic Soft Borders ---
+$color-success-border: #a7f3d0;
+$color-warning-border: #fde68a;
+$color-danger-border:  #fecaca;
+$color-info-border:    $indigo-200;
+
+// --- Gradients ---
+$gradient-indigo: linear-gradient(135deg, $indigo-600 0%, $indigo-500 100%);
+$gradient-indigo-light: linear-gradient(135deg, $indigo-50 0%, #f5f3ff 100%);
+$gradient-success: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+$gradient-warning: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+$gradient-danger: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+
+// --- Spacing Scale ---
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 20px;
+$space-6: 24px;
+
+// --- Border Radius ---
+$radius-sm: 4px;
+$radius-md: 6px;
+$radius-lg: 8px;
+$radius-xl: 12px;
+
+// --- Shadows ---
+$shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+$shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+
+// --- Typography Scale ---
+$font-size-xs: 11px;
+$font-size-sm: 12px;
+$font-size-base: 13px;
+$font-size-md: 14px;
+$font-size-lg: 16px;
+$font-size-xl: 18px;
+$font-size-2xl: 22px;
+$font-size-3xl: 28px;
+
+// --- Legacy Color Aliases (used by btn.scss) ---
+$blue: $slate-700;
+$light-blue: $indigo-400;
+$red: $color-danger;
+$pink: #e65d6e;
+$green: $color-success;
+$tiffany: #4ab7bd;
+$yellow: $color-warning;
+$panGreen: $color-success;
+
+// --- Sidebar Variables ---
+$menuText: $slate-600;
+$menuActiveText: $indigo-600;
+$subMenuActiveText: $indigo-600;
+
+$menuBg: #fff;
+$menuHover: $slate-50;
+
+$subMenuBg: #fff;
+$subMenuHover: $slate-50;
+
+$sideBarWidth: 240px;
+
+// the :export directive is the magic sauce for webpack
+// https://www.bluematador.com/blog/how-to-share-variables-between-js-and-sass
+:export {
+  menuText: $menuText;
+  menuActiveText: $menuActiveText;
+  subMenuActiveText: $subMenuActiveText;
+  menuBg: $menuBg;
+  menuHover: $menuHover;
+  subMenuBg: $subMenuBg;
+  subMenuHover: $subMenuHover;
+  sideBarWidth: $sideBarWidth;
+}

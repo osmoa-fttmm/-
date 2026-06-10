@@ -1,0 +1,415 @@
+.content {
+    display: flex;
+    flex-direction: column;
+}
+.one-box{
+    width: 750rpx;
+    height: 1472rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/9d6be813-1391-476e-8fb6-a0868130dcb3.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+}
+.two-box{
+    width: 750rpx;
+    height: 697rpx;
+    margin-top: -2rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/a0b16aaf-319f-4e5e-a6da-b20e9e23188e.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+}
+.two-top-box{
+    width: 750rpx;
+    height: 228rpx;
+    margin-top: -20rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/bcd70544-9b20-4314-bae6-10a0c6f19326.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+}
+
+.two-bottom-box{
+    width: 697rpx;
+    height: 373rpx;
+    margin-top: -18rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/9084365a-ceda-4cbb-ad5c-1a922045d84b.png) no-repeat;
+    background-size: cover;
+    background-position: center center;  
+    position: relative;
+    margin-left: auto;
+    margin-right: auto;
+}
+.left-icon-box{
+    width: 70rpx;
+    height: 69rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/5169a380-f50b-4cd1-abb5-ecee8b9c7c2a.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    z-index: 10;
+    position: absolute;
+    top: 41rpx;
+    left: 30rpx;
+}
+.right-icon-box{
+    width: 80rpx;
+    height: 51rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/b1193d36-1e1a-4ca4-8d8b-130fdd87c491.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    z-index: 9;
+    position: absolute;
+    top: 24rpx;
+    right: 106rpx;
+}
+.two-bottom-three-box{
+    width: 64rpx;
+    height: 55rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/c0d8a445-36bb-44ec-bed0-4b922197a2f2.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    z-index: 10;
+    position: absolute;
+    top: 41rpx;
+    right: 145rpx;
+}
+
+.two-seventeen-ten-box{
+    width: 70rpx;
+    height: 52rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/2ca1db67-7a53-45ca-b8c9-87ddf327fab0.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    z-index: 9;
+    position: absolute;
+    top: 272rpx;
+    right: 33rpx; 
+}
+
+
+.two-eighteen-ten-box{
+    width: 39rpx;
+    height: 42rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/bc0343b6-f6c8-450b-bec8-a2295d9fc724.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    z-index: 10;
+    position: absolute;
+    top: 82rpx;
+    left: 144rpx; 
+}
+.two-nineteen-ten-box{
+    width: 92rpx;
+    height: 35rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/419c64fd-c418-4d8b-b866-540cf7b47dc7.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    z-index: 10;
+    position: absolute;
+    top: 210rpx;
+    left: 106rpx; 
+}
+.two-twenty-ten-box{
+    width: 48rpx;
+    height: 16rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/4f38ae43-03e3-423e-b79a-0da8c4a44845.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    z-index: 10;
+    position: absolute;
+    top: 272rpx;
+    left: 333rpx; 
+}
+.two-twenty-one-box{
+    width: 54rpx;
+    height: 33rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/9e813460-a8d0-4944-98e7-e49d91c58c9c.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    z-index: 10;
+    position: absolute;
+    top: 234rpx;
+    right: 79rpx; 
+}
+.two-twenty-two-box{
+    width: 61rpx;
+    height: 42rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/35e591b1-94f7-4565-80a2-ab2014787d1c.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    z-index: 10;
+    position: absolute;
+    top: 113rpx;
+    right: 103rpx; 
+}
+.two-twenty-three-box{
+    width: 72rpx;
+    height: 88rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/32bc27b9-8c7b-4d91-bbc0-0f42f222ef6c.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    z-index: 10;
+    position: absolute;
+    top: 96rpx;
+    right: 323rpx; 
+}
+
+
+
+
+/* 绿色底 */
+.two-bottom-four-box{
+    width: 82rpx;
+    height: 12rpx;
+    background-color: #8efd01;
+    z-index: 10;
+    position: absolute;
+    top: 103rpx;
+    left: 257rpx;
+}
+.two-bottom-five-box{
+    position: absolute;
+    width: 94rpx;
+    height: 10rpx;
+    background-color: #8efd01;
+    z-index: 10;
+    top: 186rpx;
+    left: 90rpx;
+}
+.two-bottom-six-box{
+    position: absolute;
+    width: 88rpx;
+    height: 17rpx;
+    background-color: #8efd01;
+    z-index: 10;
+    top: 262rpx;
+    left: 235rpx;
+}
+.two-bottom-seven-box{
+    width: 38rpx;
+    height: 10rpx;
+    background-color: #8efd01;
+    z-index: 10;
+    position: absolute;
+    top: 146rpx;
+    left: 441rpx;
+}
+.two-bottom-eight-box{
+    width: 91rpx;
+    height: 14rpx;
+    background-color: #8efd01;
+    z-index: 10;
+    position: absolute;
+    top: 217rpx;
+    left: 548rpx;
+}
+.two-bottom-nine-box{
+    width: 88rpx;
+    height: 15rpx;
+    background-color: #8efd01;
+    z-index: 10;
+    position: absolute;
+    top: 290rpx;
+    left: 422rpx;
+}
+.two-bottom-ten-box{
+    width: 91rpx;
+    height: 15rpx;
+    background-color: #8efd01;
+    z-index: 10;
+    position: absolute;
+    top: 283rpx;
+    right: -14rpx;
+}
+
+/* 文案 */
+.two-bottom-eleven-box{
+    width: 172rpx;
+    height: 57rpx;
+    background-color: white;
+    border: 1rpx solid #000000;
+    border-radius: 29rpx;
+    text-align: center;
+    z-index: 10;
+    position: absolute;
+    top: 46rpx;
+    left: 196rpx;
+    color: #000000;
+}
+.two-bottom-eleven-active-box{
+    width: 172rpx;
+    height: 57rpx;
+    background-color: #000000;
+    border-radius: 29rpx;
+    text-align: center;
+    z-index: 10;
+    position: absolute;
+    top: 46rpx;
+    left: 196rpx;
+    color: white;
+}
+.two-bottom-twelve-box{
+    width: 172rpx;
+    height: 57rpx;
+    background-color: white;
+    border: 1rpx solid #000000;
+    border-radius: 29rpx;
+    text-align: center;
+    z-index: 10;
+    position: absolute;
+    top: 129rpx;
+    left: 65rpx;
+    color: #000000;
+}
+.two-bottom-twelve-active-box{
+    width: 172rpx;
+    height: 57rpx;
+    background-color: #000000;
+    border-radius: 29rpx;
+    text-align: center;
+    z-index: 10;
+    position: absolute;
+    top: 129rpx;
+    left: 65rpx;
+    color: white;
+}
+.two-bottom-thirteen-box{
+    width: 144rpx;
+    height: 57rpx;
+    background-color: white;
+    border: 1rpx solid #000000;
+    border-radius: 29rpx;
+    text-align: center;
+    z-index: 10;
+    position: absolute;
+    top: 205rpx;
+    left: 204rpx;
+    color: #000000;
+}
+.two-bottom-thirteen-active-box{
+    width: 144rpx;
+    height: 57rpx;
+    background-color: #000000;
+    border-radius: 29rpx;
+    text-align: center;
+    z-index: 10;
+    position: absolute;
+    top: 205rpx;
+    left: 204rpx;
+    color: white;
+}
+.two-bottom-fourteen-box{
+    width: 172rpx;
+    height: 57rpx;
+    background-color: white;
+    border: 1rpx solid #000000;
+    border-radius: 29rpx;
+    text-align: center;
+    z-index: 10;
+    position: absolute;
+    top: 234rpx;
+    left: 387rpx;
+    color: #000000;
+}
+.two-bottom-fourteen-active-box{
+    width: 172rpx;
+    height: 57rpx;
+    background-color: #000000;
+    border-radius: 29rpx;
+    text-align: center;
+    z-index: 10;
+    position: absolute;
+    top: 234rpx;
+    left: 387rpx;
+    color: white;
+}
+.two-bottom-fifteen-box{
+    width: 172rpx;
+    height: 57rpx;
+    background-color: white;
+    border: 1rpx solid #000000;
+    border-radius: 29rpx;
+    text-align: center;
+    z-index: 10;
+    position: absolute;
+    top: 160rpx;
+    left: 508rpx;
+    color: #000000;
+}
+.two-bottom-fifteen-active-box{
+    width: 172rpx;
+    height: 57rpx;
+    background-color: #000000;
+    border-radius: 29rpx;
+    text-align: center;
+    z-index: 10;
+    position: absolute;
+    top: 160rpx;
+    left: 508rpx;
+    color: white;
+}
+.two-bottom-sixteen-box{
+    width: 144rpx;
+    height: 57rpx;
+    background-color: white;
+    border: 1rpx solid #000000;
+    border-radius: 29rpx;
+    text-align: center;
+    z-index: 10;
+    position: absolute;
+    top: 89rpx;
+    left: 381rpx;
+    color: #000000;
+}
+.two-bottom-sixteen-active-box{
+    width: 144rpx;
+    height: 57rpx;
+    background-color: #000000;
+    border-radius: 29rpx;
+    text-align: center;
+    z-index: 10;
+    position: absolute;
+    top: 89rpx;
+    left: 381rpx;
+    color: white;
+}
+
+
+
+.two-bottom-text{
+    font-size: 34rpx;
+    letter-spacing: 0;
+    margin-top: auto;
+    margin-bottom: auto;
+    font-weight: 600;
+}
+.two-bottom-text-active{
+    transform: rotateY(-180deg);
+}
+
+
+
+
+
+
+
+
+
+
+.three-box{
+    width: 750rpx;
+    height: 774rpx;
+    margin-top: -115rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/ffad2c4f-873e-483a-b12c-75a8563bff64.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+}
+
+
+/* 部分动画 */
+@keyframes scale {
+    0% {
+        transform: scale(1.1)
+    }
+
+    100% {
+        transform: scale(1)
+    }
+}

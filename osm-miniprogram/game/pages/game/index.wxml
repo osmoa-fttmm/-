@@ -1,0 +1,198 @@
+<block wx:if="{{showPage}}">
+    <view wx:if="{{isSkeleton}}" class="page-loading">
+      <van-loading size="24px" vertical>加载中...</van-loading>
+    </view>
+    <!-- container -->
+    <view class="container" wx:else>
+        <!-- 左侧悬浮 -->
+        <block>
+            <!-- 主页 -->
+            <view class="home" bindtap="goHome"></view>
+            <!-- 动态 -->
+            <view class="trends" bindtap="getUserDynamicPageList"></view>
+            <!-- 公告 -->
+            <view class="notice" bindtap="getNoticePageList"></view>
+            <!-- 珍珠蚌 -->
+            <view class="mussel-icon">
+                <!-- xx -->
+                <view class="mussel-icon-title">{{clamDetail.stagesIndexName}}</view>
+                <!-- xx -->
+                <view class="process-bg">
+                    <view class="process-bg-after" style="width:{{currentProcess}}rpx;"></view>
+                </view>
+                <!-- xx -->
+                <view class="process-remark">
+                    {{clamDetail.aggregateNumber}}/{{clamDetail.experienceNumber}}
+                </view>
+            </view>
+        </block>
+        <!-- 右侧悬浮 -->
+        <block>
+            <!-- 晒太阳 -->
+            <view class="sun {{sunQuantity != '0' ? '':'gray-image'}}" data-type="1" data-number="{{sunQuantity}}" bindtap="feedItem">
+                <!-- xx -->
+                <view wx:if="{{sunQuantity != '0'}}" class="sun-after">{{sunQuantity}}</view>
+            </view>
+            <!-- 喂食 -->
+            <view class="feed {{algaeQuantity != '0' ? '':'gray-image'}}" data-type="2" data-number="{{algaeQuantity}}" bindtap="feedItem">
+                <!-- xx -->
+                <view wx:if="{{algaeQuantity != '0'}}" class="feed-after">{{algaeQuantity}}</view>
+            </view>
+            <!-- 好友 -->
+            <view class="friend" bindtap="showFriendList">
+                <!-- 食物icon -->
+                <view class="food-icon"></view>
+                <!-- friend-text -->
+                <view class="friend-text">帮好友 ></view>
+            </view>
+        </block>
+        <!-- 珍珠蚌 -->
+        <block>
+            <!-- 草 -->
+            <view class="glass">
+                <!-- 珍珠蚌 -->
+                <view class="mussel">
+                    <image class="mussel-image" src="{{musselImage}}" mode="aspectFit" lazy-load="false" binderror="" bindload=""></image>
+                </view>
+                <!-- 蜻蜓 -->
+                <view class="dragonfly"></view>
+            </view>
+        </block>
+        <!-- xx -->
+        <x-floatmenu btnText="分享" floatType="4">
+            <view slot="item1" class="share-icon float-share-icon">
+                <button class="share-icon" open-type="share">
+                    <van-icon name="share" />
+                </button>
+            </view>
+            <view slot="item2" class="share-icon creat-poster-icon" catchtap="creatPoster">
+                <text>生成\n海报</text>
+            </view>
+            <view slot="mask" wx:if="{{!$.isVip || $.isBan}}" class="btn-mask" catchtap="checkActJoin"></view>
+        </x-floatmenu>
+        <!-- 生成页面分享海报 -->
+        <x-creatSharePoster id="creatSharePoster" shareImage="{{posterImageUrl}}" posterTitle="{{posterTitle}}"></x-creatSharePoster>
+        <!-- 底部任务 -->
+        <block wx:if="{{isShowTask}}">
+            <!-- 任务 -->
+            <view class="task">
+                <!-- left 下拉icon -->
+                <view class="more-icon"></view>
+                <!-- xx -->
+                <view class="task-text">奖励</view>
+                <!-- right 下拉icon -->
+                <view class="more-icon-right"></view>
+            </view>
+        </block>
+    </view>
+    <!-- 申请养蚌 -->
+    <view wx:if="{{!isAdopting}}" class="mongolian-layer">
+        <view class="applying-farming-box">
+            <!-- 顶部图片 -->
+            <view class="applying-farming-box-headimage"></view>
+            <!-- xx -->
+            <view class="applying-farming-clam-title">三角蚌</view>
+            <!-- xx -->
+            <view class="applying-farming-clam-box"></view>
+            <!-- farming-button -->
+            <view class="farming-button" bindtap="adoptClam" data-id="eaa0d730984842a96e73fe2b75a54287">
+                点此领养
+            </view>
+        </view>
+    </view>
+    <!-- 动态 -->
+    <view wx:if="{{isShowDynamicList}}" class="mongolian-layer">
+        <view class="applying-farming-box">
+            <scroll-view class="noticeDetail" scroll-x="false" scroll-y="true" upper-threshold="50" lower-threshold="50" scroll-top="0" scroll-left="0" scroll-into-view="" scroll-with-animation="false" enable-back-to-top="false" bindscrolltoupper="" bindscrolltolower="" bindscroll="">
+                <!-- xx -->
+                <!-- xx -->
+                <block wx:for="{{dynamicList}}" wx:key="index">
+                    <view class="noticeDetail-item-box">
+                        <!-- xx -->
+                        <view class="data-box">
+                            <view class="data-box-button">{{item.dynamicDay}}</view>
+                        </view>
+                        <view class="list-box">
+                            <!-- xx -->
+                            <view class="list-box-time">{{item.dynamicTime}}</view>
+                            <view class="list-box-value">{{item.content}}</view>
+                        </view>
+                    </view>
+                </block>
+                <!-- xx -->
+                <view bindtap="getMoreLog">
+                    <van-divider contentPosition="center">{{dynamicNoticeLoadText}}</van-divider>
+                </view>
+                <view class="noticeDetail-item-box">
+                    <!-- xx -->
+                    <view class="footer"></view>
+                </view>
+                <!-- xx -->
+                <view class="claer"></view>
+            </scroll-view>
+            <view class="close-notice" bindtap="closeShowDynamicList">关闭</view>
+            <view class="claer"></view>
+        </view>
+    </view>
+    <!-- 公告 -->
+    <view wx:if="{{isShowNoticeList}}" class="mongolian-layer">
+        <view class="applying-farming-box">
+            <scroll-view class="noticeDetail" scroll-x="false" scroll-y="true" upper-threshold="50" lower-threshold="50" scroll-top="0" scroll-left="0" scroll-into-view="" scroll-with-animation="false" enable-back-to-top="false" bindscrolltoupper="" bindscrolltolower="" bindscroll="">
+                <!-- xx -->
+                <!-- xx -->
+                <block wx:for="{{noticeList}}" wx:key="index">
+                    <view class="noticeDetail-item-box" data-linkflag="{{item.linkFlag}}" data-linkurl="{{item.linkUrl}}" bindtap="goDetail">
+                        <image class="noticeDetail-item-box-image" src="{{item.content}}" mode="aspectFit" lazy-load="false" binderror="" bindload=""></image>
+                    </view>
+                </block>
+                <!-- xx -->
+                <view bindtap="getMoreNotice">
+                    <van-divider contentPosition="center">{{noticeLoadText}}</van-divider>
+                </view>
+                <view class="noticeDetail-item-box">
+                    <!-- xx -->
+                    <view class="footer"></view>
+                </view>
+                <!-- xx -->
+                <view class="claer"></view>
+            </scroll-view>
+            <view class="close-notice" bindtap="closeShowNoticeList">关闭</view>
+            <view class="claer"></view>
+        </view>
+    </view>
+    <!-- 好友 -->
+    <view wx:if="{{isFriendList}}" class="mongolian-layer">
+        <view class="applying-farming-friend-box">
+            <scroll-view class="noticeDetail-friend" scroll-x="false" scroll-y="true" upper-threshold="50" lower-threshold="50" scroll-top="0" scroll-left="0" scroll-into-view="" scroll-with-animation="false" enable-back-to-top="false" bindscrolltoupper="" bindscrolltolower="" bindscroll="">
+                <!-- xx -->
+                <!-- xx -->
+                <block wx:for="{{friendList}}" wx:key="index">
+                    <block wx:if="{{item.nickName != null}}">
+                        <view class="noticeDetail-item-box" bindtap="goFriend" data-friendopenid="{{item.openid}}" data-nickname="{{item.nickName}}">
+                            <!-- xx -->
+                            <view class="friend-info-box">
+                                <image class="friend-item-box-image" src="{{item.headimgurl}}" mode="aspectFit" lazy-load="false" binderror="" bindload=""></image>
+                                <!-- xx -->
+                                <view class="friend-item-box-name">{{item.nickName}}</view>
+                                <image class="friend-item-box-sun-image {{item.canSun ? '':'gray-image'}}" src="{{sunImage}}" mode="aspectFit" lazy-load="false" binderror="" bindload=""></image>
+                                <image class="friend-item-box-feed-image {{item.canFeed ? '':'gray-image'}}" src="{{feedImage}}" mode="aspectFit" lazy-load="false" binderror="" bindload=""></image>
+                            </view>
+                        </view>
+                    </block>
+                </block>
+                <!-- xx -->
+                <view bindtap="getMoreFriend">
+                    <van-divider contentPosition="center">{{noticeLoadText}}</van-divider>
+                </view>
+                <view class="noticeDetail-item-box">
+                    <!-- xx -->
+                    <view class="footer"></view>
+                </view>
+                <!-- xx -->
+                <view class="claer"></view>
+            </scroll-view>
+            <view class="close-notice" bindtap="closeShowFriendList">关闭</view>
+            <view class="claer"></view>
+        </view>
+    </view>
+</block>

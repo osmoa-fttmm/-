@@ -1,0 +1,4 @@
+<view hidden="{{!showDiv}}" class="more-hint custom-class">
+  <van-loading wx:if="{{!noMores}}" size="24rpx" color="#999" />
+  <text wx:else class="more-end-text">- 到底了 -</text>
+</view>

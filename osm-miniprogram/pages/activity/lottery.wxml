@@ -1,0 +1,92 @@
+<view class="container" style="padding-bottom:{{$.bottomLift}}px">
+  <view class="custom-nav" style="padding-top:{{statusBarHeight}}px;">
+    <view class="custom-nav-back" catchtap="onBack">
+      <van-icon name="arrow-left" size="40rpx" color="#ffffff" />
+    </view>
+  </view>
+  <image wx:if="{{lotteryBg}}" class="lottery-bg" src="{{lotteryBg}}" mode="aspectFill" bindload="showPage"></image>
+  <view class="main-box">
+    <scroll-view type="list" style="height:{{$.screenHeight}}px;" hidden="{{!showDiv}}">
+      <view class="rule-btn" style="top:{{$.topLift}}px" catchtap="showLayer">活动规则</view>
+      <view class="lottery-title {{isShowTitle == '1' ? '' : 'invisible'}}">{{actTitle}}</view>
+      <view class="turn-box">
+        <view class="turn-bg" style="transform: rotate({{lastAngle}}deg)"><image wx:if="{{turnBg}}" src="{{turnBg}}" mode="aspectFill"></image></view>
+        <view class="turn-point" catchtap="clickPoint"><image wx:if="{{turnPoint}}" src="{{turnPoint}}"></image></view>
+      </view>
+      <view class="my-coins" style="color: {{luckyDrawFont}}">
+        <!-- <view wx:if="{{luckyDraw==2}}">今日剩余抽奖机会: {{luckyDrawCount - lotteryDrawCount}}次</view> -->
+        我的珍珠币：{{$.userInfo.integral}}珍珠币
+        <text style="color: {{myFont}}">抽奖：{{lotteryCoins}}珍珠币/次</text>
+      </view>
+      <view class="winlog-list" style="top:{{$.topLift}}px">
+        <view wx:for="{{winerList}}" wx:key="index" class="{{winerIndex == index ? 'on' : (winerIndex - index == 1 ? 'finish' : '')}}">
+          恭喜{{item.nickName}}抽中了{{item.prizeName}}
+        </view>
+      </view>
+      <view class="my-winrecord">
+        <view class="record-tit"><text>我的中奖记录</text></view>
+        <view wx:if="{{myWinRecord.length <= 0}}" class="no-log">暂无中奖记录~</view>
+        <scroll-view type="list" wx:else scroll-y>
+          <view wx:for="{{myWinRecord}}" wx:key="index" class="record-li flex-box flex-center">
+            <view class="flex-1" data-id="{{item.id}}" data-type="{{item.giftType}}" data-goodsexptime="{{item.goodsExpTime}}" data-isexp="{{item.isExpiration}}" data-address="{{item.isFillInAddress}}" bindtap="goDetail">
+              <text>{{item.time}}</text>
+              <view class="{{item.giftType =='1' ? 'matter' : ''}}">获得{{item.gift}}</view>
+            </view>
+            <view wx:if="{{!$.userInfo.csStore && item.giftType =='1'}}" class="li-btn" data-logid="{{item.id}}" catchtap="bindStore">绑定门店</view>
+          </view>
+        </scroll-view>
+      </view>
+    </scroll-view>
+  </view>
+  <!--悬浮分享按钮-->
+  <block wx:if="{{showShareCom}}">
+      <x-floatmenu btnText="分享" floatType="4">
+        <view slot="item1" class="share-icon float-share-icon">
+          <button class="share-icon" open-type="share"><van-icon name="share" /></button>
+        </view>
+        <view slot="item2" class="share-icon creat-poster-icon" catchtap="creatPoster"><text>生成\n海报</text></view>
+        <view slot="mask" wx:if="{{!$.isVip || $.isBan || showIconMask || !$.isWxChat}}" class="btn-mask" catchtap="checkActJoin"></view>
+      </x-floatmenu>
+    </block>
+  <!--生成页面分享海报-->
+  <x-creatSharePoster id="creatSharePoster" shareImage="{{sharePostImage}}" posterTitle="{{sharePostTitle}}"></x-creatSharePoster>
+  <!--活动规则-->
+  <x-rule isShow="{{isLayer}}" ruleTexts="{{ruleTexts}}"></x-rule>
+  <!--填写地址-->
+  <x-address id="addressForm" activityType="1" awardedId="{{awardedId}}"></x-address>
+  <!-- 弹出企业微信二维码弹窗 -->
+  <view class="PopupDialog" wx:if="{{showQrPopup}}">
+    <view class="Popup">
+      <view class="PopupText">
+        <view style="color: {{mainContentColor}}">
+          {{mainContent}}
+        </view>
+        <view class="PopupBlack" style="color:{{secondaryContentColor}}">
+          {{secondaryContent}}
+        </view>
+      </view>
+      <view>
+        <image src="{{QRUrl}}"/>
+      </view>
+      <view class="close" bindtap="closePopup" style="background-color: {{buttonBackgroundColor}};color:{{buttonContentColor}};">
+       <text>{{buttonContent}}</text>
+      </view>
+    </view>
+ </view>
+  <van-toast id="van-toast" />
+  <!--确认门店浮层-->
+  <van-dialog id="van-dialog" />
+  <!-- 跳转兑换浮层 -->
+  <van-dialog
+  title="领取新人福利"
+  use-slot
+  show="{{ showGoExchange }}"
+  show-cancel-button
+  confirmButtonText="立即领取"
+  cancelButtonText="等下再说"
+  bind:cancel="onClose"
+  bind:confirm="goExchange"
+  >
+  <image class="show-goExchange-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/e15c224c-0843-45a8-95f0-61d963f8506d.png" />
+</van-dialog>
+</view>

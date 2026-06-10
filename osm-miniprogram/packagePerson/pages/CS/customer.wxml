@@ -1,0 +1,90 @@
+<block wx:if="{{showPage}}">
+    <view wx:if="{{isSkeleton}}" class="page-loading">
+      <van-loading size="24px" vertical>加载中...</van-loading>
+    </view>
+<view class="container">
+    <!-- 总人数 -->
+    <view class="customer-num" hover-class="none" hover-stop-propagation="false">
+        当前客户总数:{{customerCount}} (不计入散客)
+    </view>
+    <!-- 搜索区 -->
+    <view class="search-card">
+        <!-- 搜索栏 -->
+        <view class="search-bar">
+            <van-search bind:change="nameOnChange" label="姓名" custom-class="search-bar" value="{{ nameValue }}" placeholder="输入姓名后点击搜索" />
+            <van-search bind:change="phoneOnChange" label="手机号" custom-class="search-bar" value="{{ phoneValue }}" placeholder="输入手机号后点击搜索" />
+        </view>
+        <!-- 筛选栏 -->
+        <view class="filter-bar">
+            <van-dropdown-menu>
+                <van-dropdown-item bind:change="onChange1" value="{{ value1 }}" options="{{ option1 }}" />
+                <van-dropdown-item bind:change="onChange2" value="{{ value2 }}" options="{{ option2 }}" />
+                <van-dropdown-item bind:change="onChange3" value="{{ value3 }}" options="{{ option3 }}" />
+            </van-dropdown-menu>
+        </view>
+    </view>
+    <!-- 操作功能区 -->
+    <view class="func-card" >
+        <block wx:for="{{funcList}}">
+            <van-button size="small" bind:click="{{item.func}}" plain="{{item.plain}}" round icon="{{item.icon}}" type="{{item.type}}">{{item.text}}</van-button>
+        </block>
+    </view>
+    <!-- 列表区 -->
+    <block wx:for="{{customerList}}">
+        <view class="list-card" bindtap="goCustomerDetail" data-memberid="{{item.memberId}}">
+            <view class="list-card-user">
+                <view class="list-card-image">
+                    <image class="list-card-baseimage" src="{{iconUrl}}" mode="aspectFit" lazy-load="false" binderror="" bindload=""></image>
+                </view>
+                <view class="list-card-userinfo">
+                    <view class="userinfo-name">{{item.name}}</view>
+                    <view class="userinfo-type">
+                        <view class="userinfo-type-buy {{item.actualtotalprice>0?'haveBuy':''}}">{{item.actualtotalprice>0?'有消费':'未消费'}}</view>
+                        <view class="userinfo-type-level {{item.type == 0?'import-type':''}}">{{item.type_text}}</view>
+                    </view>
+                </view>
+                <view class="list-card-icon" wx:if="{{item.fans.count > 0}}">
+                    <image class="list-card-mini" src="{{miniUrl}}" mode="aspectFit" lazy-load="false" binderror="" bindload="" style="position: relative; left: 46rpx; top: 0rpx"></image>
+                </view>
+                <view class="clean"></view>
+            </view>
+            <view class="list-card-buy">
+                <view class="list-card-buy-list" >
+                    <view class="" >
+                        客户手机号：{{item.phone?item.phone:'暂无手机号'}}    
+                    </view>
+                    <view class="" >
+                        当前积分：{{item.currentScore?item.currentScore:0}}
+                    </view>
+                    <view class="" >
+                        客户注册时间：{{item.createtime_text}}
+                    </view>
+                    <view class="" >
+                        备注：{{item.remark?item.remark:'暂无备注'}}
+                    </view>
+                    <view class="clean"></view>
+                </view>
+                <view class="list-card-buy-money" >
+                    <view class="" >
+                        消费总额
+                    </view>
+                    <view class="money-text" >
+                        ￥{{item.actualtotalprice/100}}
+                    </view>
+                </view>
+            </view>
+            <view class="clean"></view>
+        </view>
+    </block>
+        <view wx:if="{{!isNull}}" style="margin-top:60rpx;text-align:center;">暂无数据</view>
+    <!-- 分页区 -->
+    <view wx:if="{{isNull}}" class="pages">
+        <view wx:if="{{page > 1}}" class="pages-item-button" bindtap="lastPage">上一页</view>
+        <view class="pages-item" style="font-size:25rpx;">
+            {{page}}/{{lastpage}}页,每页最多{{limit}}条
+        </view>
+        <view wx:if="{{page < lastpage}}" class="pages-item-button" bindtap="nextPage">下一页</view>
+    </view>
+    <view class="footer"></view>
+</view>
+</block>

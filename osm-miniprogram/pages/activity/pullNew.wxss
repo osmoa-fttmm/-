@@ -1,0 +1,334 @@
+page{
+  /* overflow: hidden; */
+}
+.container{
+  overflow-x: hidden;
+}
+.main-box{
+  position: relative;
+}
+.main-top{
+  position: relative;
+  width: 100%;
+}
+.bg-img{
+  display: block;
+  z-index: -1;
+}
+.rule-btn{
+  position: absolute;
+  top: 34rpx;
+  right: 10rpx;
+  width: 204rpx;
+  height: 50rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/pull_rule_btn.png') no-repeat;
+  background-size: contain;
+  color: #FFFFFF;
+  font-size: 12px;
+  text-align: center;
+  line-height: 46rpx;
+}
+.handle-icon{
+  position: relative;
+  top: 16rpx;
+  left: 75rpx;
+  width: 196rpx;
+  height: 188rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/pull_handle.png?v=1.0') no-repeat;
+  background-size: contain;
+}
+.pull-num{
+  position: absolute;
+  top: 115rpx;
+  left: 286rpx;
+  color: #FFFFFF;
+  font-size: 46rpx;
+}
+.pull-num text{
+  position: relative;
+  top: -4rpx;
+  font-size: 56rpx;
+  letter-spacing: -2rpx;
+  background-image: linear-gradient(269deg, #FFB000 0%, #FF5C00 100%);
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-fill-color: transparent;
+}
+.step-box{
+  width: 100%;
+  /* height: 60rpx; */
+  border: 2rpx solid #fff;
+  margin-bottom: 50rpx;
+}
+.step-user-box{
+  padding-left: 250rpx;
+  padding-right: 250rpx;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  background-color: white;
+}
+.panel{
+  width: 590rpx;
+  height: 762rpx;
+  background: #FFFFFF;
+  box-shadow: 0 4rpx 20rpx 0 rgba(0,0,0,0.18);
+  border-radius: 28rpx;
+  margin: 25rpx auto 0;
+  padding: 40rpx;
+  box-sizing: border-box;
+}
+.panel .img-box{
+  position: relative;
+  width: 510rpx;
+  height: 442rpx;
+  border-radius: 28rpx;
+  overflow: hidden;
+}
+.panel .img-box .flex-box{
+  position: absolute;
+  left: 24rpx;
+  bottom: 10rpx;
+}
+.panel .img-box .head-img{
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.panel .img-box image{
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.panel .img-box .nick-name{
+  color: #fff;
+  font-size: 24rpx;
+  margin-left: 24rpx;
+}
+.panel .panle-text{
+  color: #52627D;
+  font-size: 24rpx;
+  text-align: center;
+  line-height: 1.6;
+  margin-top: 20rpx;
+}
+.panel .panle-text.h2{
+  position: relative;
+  font-size: 46rpx;
+  margin-top: 0;
+}
+.panel .h2-line{
+  width: 30rpx;
+  height: 2rpx;
+  background-color: #52627D;
+  margin: auto;
+}
+.tip{
+  position: relative;
+  left: 50%;
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+  color: #FFFFFF;
+  font-size: 24rpx;
+  display: inline-block;
+  margin: 32rpx auto 0;
+}
+.tip::before, .tip::after{
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 80rpx;
+  height: 2rpx;
+  background-color: #fff;
+}
+.tip::before{
+  left: -118rpx;
+}
+.tip::after{
+  right: -118rpx;
+}
+.icon-btns{
+  position: relative;
+  text-align: center;
+  margin-top: 36rpx;
+}
+.icon-btns > view{
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  color: #FFFFFF;
+  font-size: 24rpx;
+  margin: 0 93rpx;
+  padding-top: 108rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/pull_wx_icon.png') no-repeat;
+  background-size: contain;
+  background-position: center top;
+}
+.icon-btns > view:last-child{
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/pull_poster_icon.png') no-repeat;
+  background-size: contain;
+  background-position: center top;
+}
+.icon-btns > view button, .icon-btns .mask{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: none;
+  border: 0 none;
+}
+.icon-btns > view button::after{
+  border: 0 none;
+}
+.icon-btns .mask{
+  margin: auto;
+  z-index: 5;
+}
+.bot-btn{
+  width: 750rpx;
+  height: 112rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  color: #000;
+  font-size: 28rpx;
+  margin: 40rpx auto;
+  padding: 0 30rpx;
+  box-sizing: border-box;
+}
+.bot-btn .gray{
+  color: #6D7278;
+}
+.save-poster-box{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.8);
+}
+.save-poster-box .save-cont{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 560rpx;
+  height: auto;
+  -webkit-transform: translate(-50%,-50%);
+  transform: translate(-50%,-50%);
+}
+.save-poster-box image{
+  width: 560rpx;
+  height: 762rpx;
+  display: block;
+  pointer-events: none;
+}
+.save-btn{
+  width: 320rpx;
+  height: 84rpx;
+  border: 2rpx solid #fff;
+  border-radius: 44rpx;
+  color: #fff;
+  font-size: 32rpx;
+  text-align: center;
+  line-height: 80rpx;
+  box-sizing: border-box;
+  margin: 40rpx auto 0;
+}
+button.save-btn{
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  margin-left: -160rpx;
+  margin-top: 0;
+  background: none;
+  border: 0 none;
+  z-index: 10;
+}
+button.save-btn::after{
+  border: 0 none;
+}
+.suc-layer-box{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.8);
+}
+.suc-layer-cont{
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 750rpx;
+  height: 782rpx;
+  margin-top: -391rpx;
+}
+.layer-bg{
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.award{
+  position: absolute;
+  top: 185rpx;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: #df1341;
+  font-size: 44rpx;
+  font-weight: 600;
+}
+.layer-text{
+  position: absolute;
+  top: 440rpx;
+  width: 100%;
+  color: #ffe2c4;
+  font-size: 32rpx;
+  text-align: center;
+  line-height: 1.8;
+}
+.layer-btn{
+  position: absolute;
+  bottom: 80rpx;
+  left: 50%;
+  margin-left: -190.5rpx;
+  width: 381rpx;
+  height: 77rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/layerBtn.png') no-repeat;
+  background-size: cover;
+  background-position: center;
+  color: #c41713;
+  font-size: 36rpx;
+  text-align: center;
+  line-height: 77rpx;
+}
+.storeQr-card{
+  width: 400rpx;
+  height: 400rpx;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 380rpx;
+}
+.Qr-image{
+  width: 100%;
+  height: 100%;
+}
+.storeQr-title{
+  /* background-color: #333333; */
+  text-align: center;
+  display: block;
+  margin-top: 70rpx;
+}
+.storeQr-bg{
+  width: 600rpx;
+  height: 800rpx;
+  /* background-color: #fff; */
+  background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/837e4304-94a1-4eab-8b3f-de8922fca477.png) no-repeat;
+  background-size: cover;
+  background-position: center center;
+  display: flex;
+  flex-direction: column;
+}

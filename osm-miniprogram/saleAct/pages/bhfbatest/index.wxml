@@ -1,0 +1,33 @@
+<view wx:if="{{isSkeleton}}" class="page-loading">
+  <van-loading size="24px" vertical>加载中...</van-loading>
+</view>
+
+<!-- 主内容 -->
+<view wx:else class="container page-content-transition">
+    <!-- 进度条: blur-scale-enter -->
+    <view class="process-box blur-scale-enter">
+        <view class="process">
+            <view class="process-content">
+                <van-progress percentage="{{percentage}}" stroke-width="15" show-pivot="{{false}}" color="#012FA8" track-color="#eeeeee" />
+            </view>
+        </view>
+    </view>
+    <!-- 题目标题: entrance-item -->
+    <view class="title entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0s">{{currentQuestionName}}</view>
+    <text class="question-progress entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.02s">第 {{currentQuestionIndex + 1}}/{{testList.length}} 题</text>
+    <view class="type entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.04s">{{currentQuestionchooseText}}</view>
+    <!-- 选项: entrance-item stagger + touch-feedback -->
+    <view class="{{currentChooseMaxTextLen > 12 ? 'choose-box-sec' : 'choose-box'}}">
+        <block wx:for="{{currentChooseList}}" wx:key="index">
+            <view class="{{currentChooseMaxTextLen > 12 ? 'choose-item-sec' : 'choose-item'}} {{item.isChoose ? 'choose-item-active' : ''}} touch-feedback entrance-item {{questionTransition ? 'entrance-visible' : ''}}"
+                  style="--delay:{{(index + 1) * 0.06}}s"
+                  catchtap="clickChoose" data-id="{{item.chooseId}}">
+                {{item.title}}
+            </view>
+        </block>
+    </view>
+    <!-- 提交按钮: btn-morphing + btn-ripple -->
+    <view class="submit-box" catchtap="goResultPage">
+        <view class="submit btn-morphing btn-ripple {{isSubmitting ? 'btn-loading' : ''}}">点此确认</view>
+    </view>
+</view>

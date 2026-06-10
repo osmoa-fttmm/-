@@ -1,0 +1,43 @@
+<view class="content">
+    <view class="one-box"></view>
+    <view class="two-box">
+        <view class="two-top-box"></view>
+        <view class="two-bottom-box">
+            <view class="left-icon-box"></view>
+            <view class="right-icon-box"></view>
+            <view class="two-bottom-three-box"></view>
+
+            <!-- 绿色底 -->
+            <view class="two-bottom-four-box"></view>
+            <view class="two-bottom-five-box"></view>
+            <view class="two-bottom-six-box"></view>
+            <view class="two-bottom-seven-box"></view>
+            <view class="two-bottom-eight-box"></view>
+            <view class="two-bottom-nine-box"></view>
+            <view class="two-bottom-ten-box"></view>
+
+            <view class="two-seventeen-ten-box"></view>
+
+            <!-- 连线 -->
+            <view class="two-eighteen-ten-box"></view>
+            <view class="two-nineteen-ten-box"></view>
+            <view class="two-twenty-ten-box"></view>
+            <view class="two-twenty-one-box"></view>
+            <view class="two-twenty-two-box"></view>
+            <view class="two-twenty-three-box"></view>
+
+            <!-- 文案 -->
+             <block wx:for="{{items}}" wx:key="index" wx:for-item="item">
+                <view wx:if="{{item.status == 0}}" animation="{{item.animationData}}" data-index="{{index}}" catchtap="execute" class="{{item.defalutcss}}">
+                    <view class="two-bottom-text">{{item.content}}</view>
+                </view>
+                <view wx:if="{{item.status == 1}}" animation="{{item.animationData}}" data-index="{{index}}" catchtap="execute" class="{{item.activecss}}">
+                    <view class="two-bottom-text two-bottom-text-active">{{item.content}}</view>
+                </view>
+             </block>
+
+        </view>
+    </view>
+    <view class="three-box"></view>
+<van-dialog id="van-dialog" />
+</view>

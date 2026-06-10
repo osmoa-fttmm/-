@@ -1,0 +1,83 @@
+<view class="container ab" style="padding-bottom:{{$.bottomLift}}px">
+  <image wx:if="{{pageBackground}}" class="ab page-bg" src="{{pageBackground}}" mode="aspectFill"></image>
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" header-bg="header-bg"/>
+  <view class="tab-btn-box flex-box flex-center" bindtap="clickTabBtn">
+    <view class="tab-btn {{tabIdx == 1 ? 'on' : ''}}" data-id="1">领任务</view>
+    <view class="tab-btn {{tabIdx == 2 ? 'on' : ''}}" data-id="2">已完成</view>
+  </view>
+  <view class="main flex-1">
+    <scroll-view type="list" scroll-y class="ab" scroll-with-animation="{{true}}" lower-threshold="50" bindscrolltolower="getMore">
+      <view wx:if="{{bannerList.length > 0}}" class="banner">
+        <x-banner autoplay="{{true}}" imgs="{{bannerList}}" boxWidth="686" boxHeight="375" swiper-li="swiper-li"/>
+      </view>
+      <view wx:if="{{isLoaded && list[0].length > 0}}" class="list-title">任务得珍珠币/实物奖品</view>
+      <view class="list" bindtap="goDetail">
+        <view wx:if="{{isLoaded && list[0].length <= 0}}" class="no-data">{{ tabIdx == 2 ? '暂未完成任务~' : '暂未发布任务~'}}</view>
+        <block wx:for="{{list}}" wx:key="index" wx:for-item="clist">
+          <view class="li flex-box flex-center" wx:for="{{clist}}" wx:key="index" data-pindex="{{currpage - 1}}" data-index="{{index}}" data-id="{{item.id}}" >
+            <view class="left nohand"><image wx:if="{{item.coverImage}}" class="nohand" src="{{item.coverImage}}" mode="aspectFit"></image></view>
+            <view class="info flex-1 nohand">
+              <view class="name nohand" style="color:{{taskTitleColour ? taskTitleColour : '#140f4b'}}">{{item.mainTitle}}</view>
+              <view class="intro nohand" style="color:{{taskSubTitleColour ? taskSubTitleColour : '#9bb7e7'}}">{{item.subTitle}}</view>
+              <view class="progress nohand" style="color:{{progressValueColor ? progressValueColor : '#8884f5'}}">完成进度：{{item.taskCompleteCount ? (item.taskCompleteCount > item.completionTimes ? item.completionTimes : item.taskCompleteCount) : 0}} / {{item.completionTimes}}</view>
+            </view>
+            <view class="right">
+              <view class="button {{(item.isReceived == 2 || item.isTaskComplete == 2) ? 'actived' : ''}}" data-pindex="{{currpage - 1}}" data-index="{{index}}" data-start="{{item.startTime}}" data-end="{{item.endTime}}" data-status="{{item.status}}" data-isreceived="{{item.isReceived}}" data-id="{{item.id}}" data-type="{{item.taskType}}" data-iscomplete="{{item.isTaskComplete}}" data-link="{{item.buttonLink}}" catchtap="clickLeadTask" style="color:{{taskTypefaceColour ? taskTypefaceColour : '#fff'}};background-color:{{taskButtonColour ? taskButtonColour : '#9bb7e7'}}">{{item.isTaskComplete == 2 ? '已完成' : (item.isReceived == 2 ? '已领取' : (taskButtonCopy ? taskButtonCopy : '领任务'))}}</view>
+              <view class="prize-info flex-box">
+                <view wx:if="{{item.integral}}">珍珠币: <text  style="color:{{prizeCopyColor ? prizeCopyColor : '#000'}}">+{{item.integral}}</text></view>
+                <view wx:if="{{item.prizeName}}">实物奖: <text  style="color:{{prizeCopyColor ? prizeCopyColor : '#000'}}">{{item.prizeName}}</text></view>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+      <!--加载完毕-->
+      <x-more show="{{showMore}}" noMore="{{noMore}}" custom-class="more-bgcolor"/>
+    </scroll-view>
+  </view>
+  <!--详情浮层-->
+  <view class="dialog-box" hidden="{{!showDialog}}">
+    <view class="dialog-cont" style="color:{{prizeCopyColor ? prizeCopyColor : '#000'}}">
+      <view class="dialog-title">详情</view>
+      <view class="dialog-p flex-box flex-center">
+        <view class="label">奖品：</view>
+        {{goodsType == 1 ? '珍珠币' : (goodsType == 2 ? '实物奖励' : '珍珠币+实物奖励')}}
+      </view>
+      <view class="dialog-p flex-box flex-center">
+        <view class="label">珍珠币：</view>
+        {{integral}}
+      </view>
+      <block wx:if="{{prizeName}}">
+        <view class="dialog-p flex-box flex-top">
+          <view class="label">实物：</view>
+          {{prizeName}}
+        </view>
+        <view class="dialog-p flex-box flex-top">
+          <view class="label">实物图片：</view>
+          <view class="goods-img"><image wx:if="{{goodsPicture}}" src="{{goodsPicture}}" mode="aspectFit"></image></view>
+        </view>
+        <view wx:if="{{goodsExplain}}" class="dialog-p flex-box flex-top">
+          <view class="label">实物简介：</view>
+          {{goodsExplain}}
+        </view>
+      </block>
+      <view wx:if="{{taskRule}}" class="dialog-p flex-box flex-top">
+        <view class="label">任务规则：</view>
+        <rich-text nodes="{{taskRule}}" class="flex-1 ofhty"></rich-text>
+      </view>
+      <view class="close-dialog" catchtap="closeDialog"></view>
+    </view>
+  </view>
+  <!--悬浮分享按钮-->
+  <x-floatmenu btnText="分享" floatType="4">
+    <view slot="item1" class="share-icon float-share-icon">
+      <button class="share-icon" open-type="share"><van-icon name="share" /></button>
+    </view>
+    <view slot="item2" class="share-icon creat-poster-icon" catchtap="creatPoster"><text>生成\n海报</text></view>
+    <view slot="mask" wx:if="{{!$.isVip || $.isBan}}" class="btn-mask" catchtap="checkActJoin"></view>
+  </x-floatmenu>
+  <!--生成页面分享海报-->
+  <x-creatSharePoster id="creatSharePoster" shareImage="{{posterShareImage}}" posterTitle="{{posterShareTitle}}"></x-creatSharePoster>
+  <van-toast id="van-toast" />
+  <van-dialog id="van-dialog" />
+</view>

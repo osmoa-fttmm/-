@@ -1,0 +1,175 @@
+@import '../../bargain/index/index.wxss';
+
+.tabs-top{
+  margin-bottom: 16rpx;
+}
+.tab-list-box{
+  width: 750rpx;
+  height: auto;
+  overflow: hidden;
+  padding-left: 20rpx;
+  box-sizing: border-box;
+  margin-top: 20rpx;
+}
+.tab-list{
+  height: 60rpx;
+  white-space: nowrap;
+}
+.tab-item{
+  position: relative;
+  display: inline-block;
+  color: #3c3c3c;
+  font-size: 28rpx;
+  padding: 0 11rpx;
+  margin-right: 29rpx;
+}
+.tab-item text{
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+.tab-item.on{
+  font-size: 36rpx;
+}
+.tab-item.on::after{
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2rpx;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 17rpx;
+  border-radius: 9rpx;
+  background-color: #e1e2f5;
+}
+.banner{
+  width: 686rpx;
+  margin: auto;
+  overflow: hidden;
+}
+.banner .swiper-item{
+  border-radius: 28rpx;
+}
+.bargain-goods-list{
+  padding: 0;
+}
+.li{
+  width: 100%;
+  height: 276rpx;
+  background-color: rgba(255,255,255,0.3);
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  margin-right: 0;
+  padding: 0 32rpx;
+  box-sizing: border-box;
+}
+.li .pro-img-box{
+  width: 277rpx;
+  height: 211rpx;
+  background: none;
+  border-radius: 10rpx;
+  margin-right: 16rpx;
+}
+.pro-img-box image{
+  width: 100%;
+  height: 100%;
+}
+.pro-infos{
+  position: relative;
+  width: 392rpx;
+  height: 211rpx;
+}
+.pro-cutTime{
+  position: absolute;
+  top: 21rpx;
+  left: 50%;
+  width: 254rpx;
+  height: 36rpx;
+  border-radius: 18rpx;
+  background-image: linear-gradient(0deg,#b68ded,#801edc);
+  margin-left: -127rpx;
+}
+.pro-cutTime .cut-times{
+  color: #fff;
+  text-align: center;
+}
+.pro-cutTime .time-item{
+  background-color: transparent;
+  padding: 0 2rpx;
+  margin: 0;
+}
+.pro-title{
+  color: #140f4b;
+  font-size: 32rpx;
+  text-align: left;
+  padding: 0;
+}
+.pro-intro{
+  font-size: 20rpx;
+  text-align: left;
+  white-space: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.prod-bot{
+  position: absolute;
+  bottom: 0;
+}
+.prod-price{
+  color: #bbbbbb;
+  font-size: 20rpx;
+  text-decoration: line-through;
+}
+.prod-disPrice{
+  position: relative;
+  color: #be48a5;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+.prod-disPrice text{
+  font-size: 20rpx;
+}
+.bargain-btn{
+  background-image: linear-gradient(0deg,rgba(0,0,0,0.48),rgba(255,255,255,0.48));
+  box-shadow: 2rpx 2rpx 7rpx rgba(1,30,48,0.3);
+  padding: 2rpx;
+}
+.bargain-btn .button{
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/button_bg6.jpg') no-repeat;
+  background-size: 100% 100%;
+}
+.prod-btn{
+  position: absolute;
+  right: 32rpx;
+  bottom: 32.5rpx;
+  width: 130rpx;
+  height: 68rpx;
+  line-height: 60rpx;
+  margin: auto;
+}
+.prod-btn .button{
+  font-size: 25rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/button_bg4.jpg') no-repeat;
+  background-size: 100% 100%;
+}
+.search-box{
+  width: 686rpx;
+  margin: auto;
+}
+.search-box .van-search{
+  padding: 20rpx 20rpx 20rpx 0;
+}
+.search-btn{
+  width: 120rpx;
+  height: 68rpx;
+  background-color: #8884f5;
+  color: #fff;
+  border-radius: 50rpx;
+  font-size: 28rpx;
+  text-align: center;
+  line-height: 68rpx;
+}

@@ -1,0 +1,66 @@
+<!-- xx -->
+<view class="bg">
+    <view class="functional-region shadow bg-blue">
+        <!-- 标题 -->
+        <view class="functional-region-title">
+            <view class="option-item-icon-bg"></view>
+            <view class="functional-region-title-text">功能栏</view>
+        </view>
+        <!-- 操作盒子 -->
+        <view class="functional-item-list">
+            <!-- 操作按钮 -->
+            <view class="functional-item" bindtap="goRanking">
+                <image class="functional-item-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/%E6%8E%92%E8%A1%8C%E6%A6%9C.png"></image>
+                排行榜
+            </view>
+            <view class="functional-item" bindtap="goFriend">
+                <image class="functional-item-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/%E6%9C%8B%E5%8F%8B%E5%9C%88.png"></image>
+                朋友圈
+            </view>
+            <view class="functional-item" bindtap="goContacts">
+                <image class="functional-item-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/%E9%80%9A%E8%AE%AF%E5%BD%95.png"></image>
+                通讯录
+            </view>
+            <view class="functional-item"></view>
+        </view>
+    </view>
+    <view class="functional-region shadow bg-blue">
+        <!-- 标题 -->
+        <view class="functional-region-title">
+            <view class="option-item-icon-bg"></view>
+            <view class="functional-region-title-text">活动</view>
+        </view>
+        <!-- 操作盒子 -->
+        <view class="functional-item-list">
+            <!-- 操作按钮 -->
+            <view class="functional-item" bindtap="goClockIn">
+                <image class="functional-item-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/%E6%89%93%E5%8D%A1.png"></image>
+                打卡
+            </view>
+            <view class="functional-item" bindtap="goSignin">
+                <image class="functional-item-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/%E7%AD%BE%E5%88%B0%20%281%29.png"></image>
+                签到
+            </view>
+            <view class="functional-item"></view>
+            <view class="functional-item"></view>
+        </view>
+    </view>
+    <view class="functional-region shadow bg-blue">
+        <!-- 标题 -->
+        <view class="functional-region-title">
+            <view class="option-item-icon-bg"></view>
+            <view class="functional-region-title-text">学习</view>
+        </view>
+        <!-- 操作盒子 -->
+        <view class="functional-item-list">
+            <!-- 操作按钮 -->
+            <view class="functional-item" bindtap="goExam">
+                <image class="functional-item-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/%E8%80%83%E8%AF%95%20%281%29.png"></image>
+                考试
+            </view>
+            <view class="functional-item"></view>
+            <view class="functional-item"></view>
+            <view class="functional-item"></view>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,54 @@
+<view class="container" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}"/>
+  <view class="forms">
+    
+    <view class="form-item flex-box flex-center">
+      <view class="label"><text>*</text>省份</view>
+      <view class="flex-1">
+        <picker bindchange="provinceChange" value="{{provinceIndex}}" range="{{provinces}}" range-key="name">
+          <view class="picker">
+            {{provinces[provinceIndex].name}}
+          </view>
+        </picker>
+      </view>
+      <van-icon name="arrow" />
+    </view>
+    <view class="form-item flex-box flex-center">
+      <view class="label"><text>*</text>城市</view>
+      <view class="flex-1">
+        <picker bindchange="cityChange" value="{{cityIndex}}" range="{{citys}}" range-key="name">
+          <view class="picker">
+            {{citys[cityIndex].name || '请选择'}}
+          </view>
+        </picker>
+      </view>
+      <van-icon name="arrow" />
+      <view wx:if="{{provinceIndex<=0}}" class="mask" catchtap="clickCity"></view>
+    </view>
+    <view class="form-item flex-box flex-center">
+      <view class="label"><text>*</text>区</view>
+      <view class="flex-1">
+        <picker bindchange="areaChange" value="{{areaIndex}}" range="{{areas}}" range-key="name">
+          <view class="picker">
+            {{areas[areaIndex].name || '请选择'}}
+          </view>
+        </picker>
+      </view>
+      <van-icon name="arrow" />
+      <view wx:if="{{provinceIndex<=0 || cityIndex<=0}}" class="mask" catchtap="clickArea"></view>
+    </view>
+    <view class="form-item flex-box flex-center">
+      <view class="label"><text>*</text>门店</view>
+      <view class="flex-1">
+        <picker bindchange="storeChange" value="{{storeIndex}}" range="{{stores}}" range-key="name">
+          <view class="picker">
+            {{stores[storeIndex].name || '请选择'}}
+          </view>
+        </picker>
+      </view>
+      <van-icon name="arrow" />
+      <view wx:if="{{provinceIndex<=0 || cityIndex<=0}}" class="mask" catchtap="clickStore"></view>
+    </view>
+    <view class="sub-btn" bindtap="submit">确定</view>
+  </view>
+</view>

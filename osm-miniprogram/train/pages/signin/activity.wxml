@@ -1,0 +1,47 @@
+<block wx:if="{{!currentIsSignin}}">
+    <block wx:if="{{activityDetail.signInMode == '1'}}">
+        <van-cell-group title='扫码签到' inset>
+            <van-cell title="扫描签到二维码" bindtap="scanCode" value="点此扫码" is-link border="{{ false }}" />
+        </van-cell-group>
+    </block>
+    <block wx:if="{{activityDetail.signInMode == '2'}}">
+        <van-cell-group title='口令签到' inset>
+            <van-field required model:value="{{ signInPassword }}" placeholder="请输入口令" border="{{ false }}" />
+        </van-cell-group>
+    </block>
+    <block wx:if="{{activityDetail.signInMode == '3'}}">
+        <van-cell-group title='扫码或口令签到' inset>
+            <van-cell title="扫描签到二维码" value="点此扫码" bindtap="scanCode" is-link />
+            <van-field required model:value="{{ signInPassword }}" placeholder="请输入口令" border="{{ false }}" />
+        </van-cell-group>
+    </block>
+    <!-- sign in button -->
+    <view class="sign-in-box {{currentIsSignin ? 'is-signin' : ''}}" bindtap="clickSignin">
+        {{currentIsSignin ? '已签到' : '点此签到'}}
+    </view>
+</block>
+<block wx:else>
+    <!-- xx -->
+    <view class="is-done">您已完成签到！</view>
+        <!-- 评估 -->
+        <block wx:if="{{!isFeedback}}">
+            <view class="feedback-button" bindtap="goFeedBack">
+            评价一下吧
+             </view>
+        </block>
+        <block wx:else>
+             <view class="feedback-button-done" bindtap="goFeedBack">
+                已评价
+             </view>
+        </block>
+
+</block>
+<!-- rule-label -->
+<view class="label">签到规则说明</view>
+<view class="rule">
+    <block wx:for="{{ruleList}}" wx:key="index">
+        <!-- rule-item -->
+        <view class="rule-item">{{item}}</view>
+    </block>
+</view>
+

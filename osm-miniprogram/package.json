@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "@vant/weapp": "^1.10.14",
+    "dayjs": "^1.11.19",
+    "js-base64": "^3.7.8"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^25.0.7",
+    "@rollup/plugin-node-resolve": "^15.2.3",
+    "rollup": "^4.9.4"
+  }
+}

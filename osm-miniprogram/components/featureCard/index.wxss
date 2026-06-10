@@ -1,0 +1,101 @@
+.text-decoration-style {
+  text-decoration: underline;
+  text-decoration-color: #bce6da;
+  text-decoration-thickness: 10rpx;
+}
+
+.button-build {
+  height: 286rpx;
+  width: 750rpx;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 40rpx;
+  display: flex;
+  flex-direction: row;
+}
+
+.build-left-box {
+  width: 338rpx;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #e4f1ee;
+  margin-left: 24rpx;
+  border-radius: 24rpx;
+}
+
+.build-right-box {
+  width: 338rpx;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-left: 28rpx;
+  border-radius: 24rpx;
+  justify-content: space-between;
+}
+
+.build-right-top-box {
+  width: 100%;
+  height: 137rpx;
+  background-color: #efedec;
+  display: flex;
+  flex-direction: row;
+  border-radius: 24rpx;
+}
+
+.build-right-bottom-box {
+  width: 100%;
+  height: 137rpx;
+  display: flex;
+  flex-direction: row;
+  border-radius: 24rpx;
+  background-color: #e5ebf5;
+}
+
+.build-right-top-box-image {
+  width: 188rpx;
+  height: 123rpx;
+  background: url('https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/%E7%AD%BE%E5%88%B0.png') no-repeat;
+  background-size: cover;
+  border-radius: 24rpx;
+  position: relative;
+  top: 11rpx;
+}
+
+.build-right-bottom-image {
+  width: 188rpx;
+  height: 123rpx;
+  background-size: cover !important;
+  border-radius: 24rpx;
+  position: relative;
+  top: 11rpx;
+}
+
+.build-left-image {
+  width: 292rpx;
+  height: 261rpx;
+  background: url('https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/c212c250-ff94-4524-8a3f-e04d02debeba.png') no-repeat;
+  background-size: cover;
+  position: relative;
+  left: -10rpx;
+  top: -20rpx;
+}
+
+.build-left-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+  left: 20rpx;
+  top: -30rpx;
+}
+
+.build-right-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+  left: 20rpx;
+  top: 50rpx;
+  text-decoration: underline #BCE6DA 10rpx;
+}

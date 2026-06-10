@@ -1,0 +1,159 @@
+.info-box {
+    width: 670rpx;
+    margin-top: 24rpx;
+    margin-left: auto;
+    margin-right: auto;
+    /* height: 25rpx; */
+    display: flex;
+    flex-direction: column;
+}
+
+.result {
+    width: 670rpx;
+    height: 50rpx;
+    display: flex;
+    flex-direction: row;
+    color: #6D7278;
+    letter-spacing: 0;
+    font-weight: 500;
+    font-size: 28rpx;
+    line-height: 55rpx;
+}
+
+.result-text {
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #E02020;
+    line-height: 50rpx;
+
+}
+.result-text-pass{
+    color: #6DD400;
+
+}
+.result-number {
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #E02020;
+    line-height: 50rpx;
+
+}
+
+.result-import {
+    font-weight: 600;
+    color: black;
+}
+
+.question-box{
+    background-color: white;
+    margin-top: 24rpx;
+    width: 670rpx;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 20rpx;
+    padding: 24rpx;
+
+}
+
+.question-info-box {
+    width: 628rpx;
+    margin-top: 24rpx;
+    height: 36rpx;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-direction: row;
+}
+
+.question-info-type {
+    background: #D7EEFF;
+    border-radius: 3px;
+    font-size: 20rpx;
+    padding-left: 12rpx;
+    padding-right: 12rpx;
+    line-height: 36rpx;
+    color: black;
+}
+
+.question-info-score {
+    background: #6DD400;
+    border-radius: 3px;
+    font-size: 20rpx;
+    margin-left: 12rpx;
+    line-height: 36rpx;
+    padding-left: 12rpx;
+    padding-right: 12rpx;
+    color: white;
+}
+
+.question-info-result{
+    color: #6D7278;
+    font-size: 20rpx;
+    margin-left: 12rpx;
+    line-height: 36rpx;
+    display: flex;
+    flex-direction: row;
+}
+.question-info-result-success{
+    color: #6DD400;
+
+}
+
+.question-info-result-error{
+    color: #E02020;
+
+}
+
+.question-title{
+    width: 628rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 24rpx;
+    font-size: 28rpx;
+    font-weight: 600;
+    color: black;
+}
+
+.choose-item-sec{
+    margin-top: 24rpx;
+    width: 600rpx;
+    /* height: 0rpx; */
+    padding: 20rpx;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 40rpx;
+    background-color: #eeeeee;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    text-align: center;
+    border: 4rpx solid #fff;
+    color: darkgray;
+}
+
+
+
+.choose-item-active{
+    background-color: #6DD400;
+    color: #fff;
+    font-weight: 600;
+}
+
+.choose-item-error{
+    background-color: #E02020;
+    color: #fff;
+    font-weight: 600;
+}
+
+.choose-item-active::after{
+    content: "√";
+    float: right;
+    clear: both;
+}
+
+.choose-item-error::after{
+    content: "x";
+    float: right;
+    clear: both;
+}
+.footer{
+    height: 56rpx;
+}

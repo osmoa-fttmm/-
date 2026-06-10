@@ -1,0 +1,139 @@
+<view class="page-container">
+
+  <!-- ========== Step 1: 阅读声明 ========== -->
+  <block wx:if="{{step === 1}}">
+    <!-- 顶部标题区 -->
+    <view class="header-section">
+      <view class="header-icon">
+        <view class="icon-shield"></view>
+      </view>
+      <view class="header-title">会员失效声明</view>
+      <view class="header-subtitle">请仔细阅读以下声明内容</view>
+    </view>
+
+    <!-- 声明文案区 -->
+    <view class="statement-section">
+      <scroll-view
+        class="statement-scroll"
+        scroll-y
+        enhanced
+        show-scrollbar="{{true}}"
+        bind:scrolltolower="onScrollToBottom"
+        lower-threshold="30"
+      >
+        <view class="statement-content">
+          <view class="statement-title">会员失效前，请仔细阅读</view>
+          <view class="statement-body">
+            <view class="statement-intro">为了更好地协助您完成会员失效，请您注意以下事项：</view>
+            <view class="statement-item">
+              <text class="item-num">1</text>
+              <text class="item-text">提交失效申请后，您的欧诗漫百货渠道会员信息即时失效，无冷静期，也无法撤回，请您谨慎申请。</text>
+            </view>
+            <view class="statement-item">
+              <text class="item-num">2</text>
+              <text class="item-text">失效后，您无法继续使用您的账户消费、退货、获取/使用积分、接收短信、获取/使用优惠券，也无法继续使用"欧诗漫美如珍珠"公众号、"欧诗漫珍粉造福社"小程序。</text>
+            </view>
+            <view class="statement-item">
+              <text class="item-num">3</text>
+              <text class="item-text">如无法接收验证码，请与您的导购联系。</text>
+            </view>
+            <view class="statement-item">
+              <text class="item-num">4</text>
+              <text class="item-text">本申请为会员失效申请，与注销有所不同，当您回心转意时，仍可与您的导购联系，重新开启此账户。但已过期的各类礼券、积分无法恢复。</text>
+            </view>
+          </view>
+          <view class="statement-bottom-hint">
+            <text wx:if="{{!scrolledToBottom}}">- 请滚动到底部以继续 -</text>
+            <text wx:else>- 已阅读完毕 -</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 勾选同意区 -->
+    <view class="agree-section" bind:tap="onAgreeChange">
+      <view class="agree-checkbox {{agreed ? 'agree-checkbox--checked' : ''}} {{!scrolledToBottom ? 'agree-checkbox--disabled' : ''}}">
+        <view wx:if="{{agreed}}" class="agree-checkmark"></view>
+      </view>
+      <text class="agree-text {{!scrolledToBottom ? 'agree-text--disabled' : ''}}">我已阅读并同意以上声明内容</text>
+    </view>
+
+    <!-- 下一步按钮 -->
+    <view class="submit-section">
+      <view
+        class="submit-btn {{agreed ? 'submit-btn--active' : ''}}"
+        hover-class="{{agreed ? 'submit-btn--hover' : ''}}"
+        hover-stay-time="100"
+        bind:tap="goNextStep"
+      >
+        下一步
+      </view>
+    </view>
+  </block>
+
+  <!-- ========== Step 2: 手机验证 ========== -->
+  <block wx:if="{{step === 2}}">
+    <!-- 顶部标题区 -->
+    <view class="header-section">
+      <view class="header-icon">
+        <view class="icon-phone"></view>
+      </view>
+      <view class="header-title">手机验证</view>
+      <view class="header-subtitle">请验证您的手机号以确认身份</view>
+    </view>
+
+    <!-- 验证区域 -->
+    <view class="verify-section">
+      <!-- 手机号显示 -->
+      <view class="phone-row">
+        <text class="phone-label">验证手机</text>
+        <text class="phone-value">{{phone || '未绑定手机号'}}</text>
+      </view>
+      <!-- 验证码输入 -->
+      <view class="code-row">
+        <view class="code-input-wrap">
+          <input
+            class="code-input"
+            type="number"
+            maxlength="6"
+            placeholder="{{codeSent ? '请输入验证码' : '请先获取验证码'}}"
+            placeholder-class="code-placeholder"
+            value="{{code}}"
+            bind:input="onCodeInput"
+            disabled="{{!codeSent}}"
+          />
+        </view>
+        <view
+          class="code-btn {{countdown > 0 ? 'code-btn--disabled' : ''}}"
+          bind:tap="sendCode"
+        >
+          <text wx:if="{{countdown > 0}}">{{countdown}}s</text>
+          <text wx:else>获取验证码</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提示 -->
+    <view class="verify-tip">如无法接收验证码，请与您的导购联系</view>
+
+    <!-- 按钮组 -->
+    <view class="submit-section btn-group">
+      <view class="submit-btn submit-btn--active" hover-class="submit-btn--hover" bind:tap="goPrevStep">
+        上一步
+      </view>
+      <view
+        class="submit-btn {{codeReady && !submitting ? 'submit-btn--active' : ''}}"
+        hover-class="{{codeReady && !submitting ? 'submit-btn--hover' : ''}}"
+        hover-stay-time="100"
+        bind:tap="submitApply"
+      >
+        {{submitting ? '提交中...' : '提交失效申请'}}
+      </view>
+    </view>
+  </block>
+
+</view>
+
+<!-- Vant 组件 -->
+<van-toast id="van-toast" />
+<van-dialog id="van-dialog" />

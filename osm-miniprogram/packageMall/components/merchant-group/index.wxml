@@ -1,0 +1,20 @@
+<view class="mg">
+  <view class="mg-header">
+    <view wx:if="{{mode === 'cart'}}" class="mg-check {{selected ? 'mg-check-on' : ''}}" catchtap="onToggleAll">
+      <view wx:if="{{selected}}" class="mg-check-inner"></view>
+    </view>
+    <view class="mg-dot"></view>
+    <text class="mg-name">{{merchantName || merchantCode}}</text>
+    <text wx:if="{{itemCount}}" class="mg-count">· {{itemCount}} 件</text>
+  </view>
+
+  <view class="mg-body">
+    <slot></slot>
+  </view>
+
+  <view wx:if="{{mode !== 'cart'}}" class="mg-subtotal">
+    <text class="mg-subtotal-label">小计</text>
+    <text class="mg-subtotal-sign">¥</text>
+    <text class="mg-subtotal-num">{{subtotalStr}}</text>
+  </view>
+</view>

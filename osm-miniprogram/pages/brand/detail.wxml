@@ -1,0 +1,23 @@
+<import src="../../wxParse/wxParse.wxml"/>
+
+<view class="page-wrap" hidden="{{!showDiv}}">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}"/>
+  <scroll-view
+    class="page-scroll"
+    scroll-y
+    enhanced
+    show-scrollbar="{{false}}"
+  >
+    <view class="page-scroll-content">
+      <video wx:if="{{$.xcxVersion=='release' && video}}" src="{{video}}" object-fit="contain" autoplay="{{true}}" play-btn-position="center"></video>
+      <view class="main">
+        <view class="h1">{{title}}</view>
+        <template is="wxParse" data="{{wxParseData:content1.nodes}}"></template>
+        <video wx:if="{{textVideo && $.xcxVersion=='release'}}" src="{{textVideo}}" object-fit="contain" autoplay="{{video ? false : true}}" play-btn-position="center"></video>
+        <view><template is="wxParse" data="{{wxParseData:content2.nodes}}"></template></view>
+      </view>
+      <image wx:if="{{picture}}" class="bot-img" src="{{picture}}" mode="widthFix"></image>
+      <view class="scroll-safe-bottom" style="height:calc(env(safe-area-inset-bottom) + {{$.bottomLift}}px)"></view>
+    </view>
+  </scroll-view>
+</view>

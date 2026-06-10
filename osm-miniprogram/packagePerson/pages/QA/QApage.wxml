@@ -1,0 +1,83 @@
+<view class="bg">
+    <!-- 顶部规则说明卡片 -->
+    <view class="rule-card" >
+        <text class="rule-title" selectable="false" space="false" decode="false">答题规则说明:</text>
+        <!-- 当前题库 -->
+        <view class="rule-item" >
+            <rich-text nodes="{{quertionbank.rulecontent}}"></rich-text>
+        </view>
+        <view class="radio-footer" ></view>
+        <!-- 清除 -->
+        <view class="clear" ></view>
+    </view>
+    <block wx:if="{{isShow}}">
+        <!-- 题目卡片 -->
+        <view class="QA-card" >
+            <!-- 标题 -->
+            <view class="QA-bank-title" >
+                {{quertionbank.name}}
+            </view>
+            <!-- 标题 -->
+            <view class="QA-title" >
+                {{question.name}}
+            </view>
+            <!-- 副标题 -->
+            <view class="QA-subtitle" >
+                {{question.type_text}}
+            </view>
+            <!-- 选项 -->
+            <view class="QA-choose" >
+                <block wx:if="{{question.type == 1}}">
+                    <van-radio-group value="{{ radio }}" bind:change="onChangeRadio">
+                        <van-cell-group>
+                            <block wx:for="{{chooseList}}">
+                                <van-cell title="{{item.name}}" clickable data-id="{{item.id}}" data-quertionid="{{item.quertion_id}}" data-checklist="{{item.checklist}}" data-status="{{item.status}}" data-value="{{item.name}}">
+                                    <van-radio slot="right-icon" name="{{item.name}}" />
+                                </van-cell>
+                            </block>
+                            <view class="radio-footer" ></view>
+                        </van-cell-group>
+                    </van-radio-group>
+                </block>
+                <block wx:if="{{question.type == 2}}">
+                    <van-checkbox-group value="{{ checkboxResult }}" bind:change="onChangeCheckbox">
+                        <van-cell-group>
+                            <van-cell wx:for="{{ chooseList }}" wx:key="{{ item.id }}" title="{{ item.name }}" value-class="value-class" clickable data-id="{{ item.id }}" data-quertionid="{{item.quertion_id}}" data-checklist="{{item.checklist}}" data-status="{{item.status}}" data-value="{{item.name}}" bind:click="toggle">
+                                <van-checkbox catch:tap="noop" class="checkboxes-{{ item.id }}" name="{{ item.name }}" />
+                            </van-cell>
+                        </van-cell-group>
+                    </van-checkbox-group>
+                </block>
+            </view>
+            <!-- 清除 -->
+            <view class="clear" ></view>
+        </view>
+        <!-- 底部脚注卡片 -->
+        <view class="foot-card" >
+            <view class="submit-button"  bindtap="isCorrect">
+                提交
+            </view>
+        </view>
+    </block>
+    <block wx:else>
+        <view class="QA-card" >
+            <!-- 标题 -->
+            <view class="QA-title-price"  bindtap="toExchange">
+                <!-- {{errorCount >= 3 ? '您已答错3次，无法再参与答题' : '恭喜你获得中样一支'}} 后面再来调整这个答题次数的问题-->
+                恭喜你获得答题奖励，点此查看
+            </view>
+            <!-- 清除 -->
+            <view class="clear" ></view>
+        </view>
+    </block>
+</view>
+<van-popup show="{{ showBindStore }}" round position="bottom">
+  <van-cascader
+    wx:if="{{ showBindStore }}"
+    value="{{ cascaderValue }}"
+    title="请选择所在地区"
+    options="{{ storeOptions }}"
+    bind:close="onClose"
+    bind:finish="onFinish"
+  />
+</van-popup>

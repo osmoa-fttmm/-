@@ -1,0 +1,62 @@
+<!-- components/xx-calendar/xx-calendar.wxml -->
+<!-- 头部 -->
+<view class="title-wrap">
+    <view class="change-date">
+        <view class="prev" bindtap="changeMonthFun" data-type="prev">
+            <image src="../../components/xx-calendar/prev.png" mode="" />
+        </view>
+        <view class="year-mouth">{{year}}年 {{month}}月</view>
+        <view clstyle="next" bindtap="changeMonthFun" data-type="next">
+            <image src="../../components/xx-calendar/next.png" mode="" />
+        </view>
+    </view>
+    <view class="week">
+        <text wx:for="{{weeksArr}}" wx:key="index">{{item}}</text>
+    </view>
+</view>
+<!-- 日期 -->
+<view class="date-wrap">
+    <!-- 上个月日期 -->
+    <view wx:for="{{lastMonthDays}}" wx:key="index" class="mouth-date last-mouth">
+        <text class="day-text">{{item.date}}</text>
+        <!-- 农历还未配置，不用管，你可以二开这个组件，因为我们的设计图不显示上下月的日期，故不渲染也可以 -->
+        <text class="day-nongli">十五</text>
+        <text class="day-dot"></text>
+    </view>
+    <!-- 当月日期 -->
+    <view class="mouth-date current-mouth" wx:for="{{nowMonthDays}}" wx:key="index" bindtap="selectDate" data-item="{{item}}" data-type="nowMonthDays" data-index="{{index}}">
+        <view class="day-box {{item.isNowMonthDay?'active':''}}">
+            <text class="day-text {{item.color?'color':''}}">{{item.date}}</text>
+            <!-- day 后面会换成农历展示 -->
+            <text class="day-nongli">{{item.day}}</text>
+            <text class=" {{item.color?'day-dot':'not-dot'}}"></text>
+        </view>
+    </view>
+    <!-- 下个月日期 -->
+    <view class="mouth-date next-mouth" wx:for="{{nextMonthDays}}" wx:key="index">
+        <text class="day-text">{{item.date}}</text>
+        <!-- 农历还未配置，不用管，你可以二开这个组件，因为我们的设计图不显示上下月的日期，故不渲染也可以 -->
+        <text class="day-nongli">十五</text>
+        <text class="day-dot"></text>
+    </view>
+</view>
+<block wx:if="{{isShowSignin == true}}">
+    <!-- xx -->
+    <view class="is-sign">已签到</view>
+</block>
+<!-- 签到按钮 -->
+<block wx:if="{{isShowSignin == false && isToDay == true}}">
+    <view class="sign-in-box" bindtap="addDailySignInRecord">点此签到</view>
+</block>
+<!-- 签到按钮 -->
+<block wx:if="{{isShowSignin == false && isToDay == false}}">
+    <view class="un-sign">未签到</view>
+</block>
+<!-- rule-label -->
+<view class="label">签到规则说明</view>
+<view class="rule">
+    <block wx:for="{{ruleList}}" wx:key="index">
+        <!-- rule-item -->
+        <view class="rule-item">{{item}}</view>
+    </block>
+</view>

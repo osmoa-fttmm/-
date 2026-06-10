@@ -1,0 +1,448 @@
+.body {
+    display: flex;
+    flex-direction: column;
+    width: 750rpx;
+}
+
+.container {
+    overflow: hidden;
+}
+
+.container .header-bg {
+    background-color: transparent;
+}
+
+.main-box {
+    position: relative;
+}
+
+.no-vip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    z-index: 90;
+}
+
+.main-box .main-cont {
+    position: relative;
+    height: 100%;
+}
+
+.main-cont.op0 {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.container {
+    overflow: hidden;
+}
+
+.container .header-bg {
+    background-color: transparent;
+}
+
+.main-box {
+    position: relative;
+}
+
+.no-vip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    z-index: 90;
+}
+
+.main-box .main-cont {
+    position: relative;
+    height: 100%;
+}
+
+.main-cont.op0 {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.head-box {
+    position: relative;
+    width: 750rpx;
+    padding-top: 20rpx;
+    padding-bottom: 61rpx;
+    box-sizing: border-box;
+}
+
+.head-img {
+    position: relative;
+    width: 174rpx;
+    height: 174rpx;
+    background: #fff;
+    border: 4rpx solid #fff;
+    border-radius: 50%;
+    box-sizing: border-box;
+    margin-right: 25rpx;
+    margin-left: 15rpx;
+}
+
+.head-img image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+
+.login-btn {
+    padding: 20rpx 0;
+}
+
+.head-name {
+    position: relative;
+    color: rgb(226, 210, 210);
+    font-size: 30rpx;
+    font-weight: 500;
+    margin-right: 15rpx;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.head-name>view.flex-box {
+    width: 100%;
+    color: #140f4b;
+    font-size: 24rpx;
+}
+
+.head-name .name {
+    color: #140f4b;
+    font-size: 32rpx;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    margin-right: 5rpx;
+    max-width: 200rpx;
+}
+
+.head-name .tag {
+    height: 39rpx;
+    background: #FFD275;
+    border-radius: 50rpx;
+    color: #fff;
+    font-size: 22rpx;
+    line-height: 39rpx;
+    padding: 0 10rpx;
+    margin-right: 20rpx;
+}
+
+.head-name .tag.talent {
+    background: #32c5ff;
+}
+
+.head-name .tag.win {
+    background: #E02020;
+}
+
+.head-name .tag:last-child {
+    margin-right: 0;
+}
+
+.sex {
+    position: absolute;
+    right: 15rpx;
+    bottom: -5rpx;
+    width: 35rpx;
+    height: 35rpx;
+}
+
+.sex.man {
+    background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/man_icon.png?v=1.1') no-repeat;
+    background-size: contain;
+}
+
+.sex.woman {
+    background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/woman_icon.png?v=1.1') no-repeat;
+    background-size: contain;
+}
+
+.head-name .sign {
+    display: block;
+    max-height: 66rpx;
+    font-size: 24rpx;
+    margin-bottom: 20rpx;
+}
+
+.head-btn {
+    width: 121rpx;
+    height: 39rpx;
+    background-image: linear-gradient(45deg, #9bb7e7, #9294da 126%);
+    border-radius: 100rpx;
+    color: #fff;
+    display: inline-block;
+    font-size: 22rpx;
+    text-align: center;
+    line-height: 39rpx;
+}
+
+.role {
+    padding-right: 12rpx;
+}
+
+.store-name {
+    display: inline-block;
+    max-width: 150rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.count-panel {
+    width: 100%;
+    color: #9bb7e7;
+    font-size: 24rpx;
+    text-align: center;
+    margin-top: 35rpx;
+}
+
+.count-panel text {
+    color: #140f4b;
+    display: block;
+    font-size: 38rpx;
+    font-weight: bolder;
+}
+
+.head-tip {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    color: #666;
+    font-size: 22rpx;
+    padding: 10rpx 20rpx;
+}
+
+.head-tip text {
+    text-decoration: underline;
+}
+
+.jifen-box {
+    position: relative;
+    width: 686rpx;
+    height: 152rpx;
+    flex-shrink: 0;
+    background-image: linear-gradient(120deg, #f6e8e7, #ddeafa 100%);
+    border-radius: 16rpx;
+    margin: auto;
+    line-height: 152rpx;
+}
+
+.pearl-icon {
+    width: 56rpx;
+    height: 56rpx;
+    margin: 0 19rpx 0 64rpx;
+}
+
+.jifen-txt {
+    height: 100%;
+    color: #140f4b;
+    font-weight: 500;
+}
+
+.jifen-num {
+    font-size: 32rpx;
+}
+
+.jifen-tip {
+    width: 160rpx;
+    height: 64rpx;
+    background-color: #9bb7e7;
+    border-radius: 32rpx;
+    color: #fff;
+    font-size: 24rpx;
+    text-align: center;
+    line-height: 64rpx;
+    margin-right: 41rpx;
+}
+
+.list {
+    width: 100%;
+    background-color: #fff;
+    box-sizing: border-box;
+    padding: 133rpx 32rpx 0;
+    margin-top: -76rpx;
+}
+
+.list-group {
+    margin-bottom: 15rpx;
+}
+
+.list-group-title {
+    color: #140f4b;
+    font-size: 32rpx;
+    font-weight: 600;
+    margin-bottom: 38rpx;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.li {
+    position: relative;
+    width: 25%;
+    display: inline-block;
+    vertical-align: top;
+    color: #140f4b;
+    font-size: 28rpx;
+    text-align: center;
+    margin-bottom: 30rpx;
+}
+
+.li image {
+    width: 70rpx;
+    height: 70rpx;
+    display: block;
+    margin: auto;
+}
+
+.li text {
+    position: absolute;
+    top: -10rpx;
+    left: 100rpx;
+    padding: 0 10rpx;
+    background: #f00;
+    border-radius: 100rpx;
+    color: #fff;
+    text-align: center;
+    font-size: 24rpx;
+    -webkit-transform: scale(0.8);
+    transform: scale(0.8);
+}
+
+.li button {
+    width: 100%;
+    margin: 0;
+    border: 0 none;
+    background: none;
+    padding: 0;
+    color: #140f4b;
+    font-size: 28rpx;
+    line-height: initial;
+}
+
+.li button::after {
+    border: 0 none;
+}
+
+.li1 .icons {
+    background-position-y: 4rpx;
+}
+
+.li2 .icons {
+    background-position-y: -42rpx;
+}
+
+.li3 .icons {
+    background-position-y: -84rpx;
+}
+
+.li4 .icons {
+    background-position-y: -124rpx;
+}
+
+.li5 .icons {
+    background-position-y: -170rpx;
+}
+
+.li6 .icons {
+    background-position-y: -214rpx;
+}
+
+.clause-cont {
+    width: 700rpx;
+    height: 1000rpx;
+    padding: 20rpx;
+    box-sizing: border-box;
+}
+
+.clause-cont scroll-view {
+    height: 100%;
+}
+
+.clause-cont .h1 {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 20rpx;
+    margin-bottom: 40rpx;
+}
+
+.clause-cont .p {
+    font-size: 28rpx;
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 20rpx;
+}
+
+.arrow-icon {
+    margin-top: 4rpx;
+}
+
+.edit-icon {
+    width: 35rpx;
+    height: 35rpx;
+    padding: 20rpx;
+}
+
+.edit-icon image {
+    width: 35rpx;
+    height: 35rpx;
+}
+
+.qrcode-box {
+    width: 400rpx;
+    height: 450rpx;
+}
+
+.qrcode-box .qrcode-tit {
+    color: #333;
+    font-size: 32rpx;
+    text-align: center;
+    padding: 30rpx 0;
+}
+
+.qrcode-box image {
+    width: 320rpx;
+    height: 320rpx;
+    display: block;
+    margin: auto;
+}
+.member-box{
+    width: 750rpx;
+    height: 200rpx;
+    background-color: #140f4b;
+}
+.membercard-box{
+    width: 600rpx;
+    height: 400rpx;
+    background-color: #140f4b;
+    margin-top: 40rpx;
+    margin-left: auto;
+    margin-right: auto;
+}
+.integral-box{
+    width: 710rpx;
+    height: 400rpx;
+    background-color: #140f4b;
+    margin-left: auto;
+    margin-right: auto; 
+}
+.operation-box{
+    width: 600rpx;
+    height: 600rpx;
+    background-color: #140f4b;
+    margin-top: 40rpx;
+    margin-left: auto;
+    margin-right: auto;
+}
+.clear {
+    clear: both;
+}

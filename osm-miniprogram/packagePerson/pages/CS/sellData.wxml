@@ -1,0 +1,125 @@
+<view class="title-store" hover-class="none" hover-stop-propagation="false">{{storeName}}</view>
+<van-cell-group title="总订单统计（{{cartsCountInfo.countAll}}）">
+    <view class="padding flex text-center text-grey bg-white shadow-warp">
+        <view class="flex flex-sub flex-direction">
+            <view class="text-xxl text-green">{{cartsCountInfo.countSuccess}}</view>
+            <view class="margin-top-sm">
+                <text class="cuIcon-check"></text>
+                已完成(单)
+            </view>
+        </view>
+        <view class="flex flex-sub flex-direction">
+            <view class="text-xxl text-red">{{cartsCountInfo.countDel}}</view>
+            <view class="margin-top-sm">
+                <text class="cuIcon-close"></text>
+                已取消(单)
+            </view>
+        </view>
+    </view>
+</van-cell-group>
+<van-cell-group title="金额统计（正常订单）">
+    <view class="padding flex text-center text-grey bg-white shadow-warp">
+        <view class="flex flex-sub flex-direction solid-right">
+            <view class="text-xl text-orange text-price">{{cartsCountInfo.totalSuccess}}</view>
+            <view class="margin-top-sm">
+                <text class="cuIcon-time"></text>
+                应收
+            </view>
+        </view>
+        <view class="flex flex-sub flex-direction solid-right">
+            <view class="text-xl text-blue text-price">{{cartsCountInfo.ActualTotalSuccess}}</view>
+            <view class="margin-top-sm">
+                <text class="cuIcon-pay"></text>
+                实收
+            </view>
+        </view>
+    </view>
+    <view class="padding flex text-center text-grey bg-white shadow-warp">
+        <view class="flex flex-sub flex-direction solid-right">
+            <view class="text-xl text-blue">{{cartsCountInfo.NormalNumSuccess}}</view>
+            <view class="margin-top-sm">
+                <text class="cuIcon-pay"></text>
+                卖出正品(件)
+            </view>
+        </view>
+        <view class="flex flex-sub flex-direction solid-right">
+            <view class="text-xl text-blue">{{cartsCountInfo.SentNumSuccess}}</view>
+            <view class="margin-top-sm">
+                <text class="cuIcon-pay"></text>
+                送出赠品(件)
+            </view>
+        </view>
+        <view class="flex flex-sub flex-direction solid-right">
+            <view class="text-xl text-blue">{{cartsCountInfo.AverageNormalNumSuccess}}</view>
+            <view class="margin-top-sm">
+                <text class="cuIcon-pay"></text>
+                每单正品(件)
+            </view>
+        </view>
+        <view class="flex flex-sub flex-direction solid-right">
+            <view class="text-xl text-blue">{{cartsCountInfo.AverageSentNumSuccess}}</view>
+            <view class="margin-top-sm">
+                <text class="cuIcon-pay"></text>
+                每单赠品(件)
+            </view>
+        </view>
+    </view>
+    <view class="padding flex text-center text-grey bg-white shadow-warp">
+        <view class="flex flex-sub flex-direction solid-right">
+            <view class="text-xl text-blue">{{cartsCountInfo.AverageCustomerCountSuccess}}</view>
+            <view class="margin-top-sm">
+                <text class="cuIcon-pay"></text>
+                客户平均累计购买次数
+            </view>
+        </view>
+        <view class="flex flex-sub flex-direction solid-right">
+            <view class="text-xl text-blue text-price">
+                {{cartsCountInfo.AverageCustomerTotalSuccess}}
+            </view>
+            <view class="margin-top-sm">
+                <text class="cuIcon-pay"></text>
+                客户平均累计购买金额（应收）
+            </view>
+        </view>
+        <view class="flex flex-sub flex-direction solid-right">
+            <view class="text-xl text-blue text-price">{{cartsCountInfo.AveragePriceSuccess}}</view>
+            <view class="margin-top-sm">
+                <text class="cuIcon-pay"></text>
+                应收客单价
+            </view>
+        </view>
+    </view>
+</van-cell-group>
+<van-cell-group title="门店总会员">
+    <view class="padding flex text-center text-grey bg-white shadow-warp">
+        <view class="flex flex-sub flex-direction solid-right">
+            <view class="text-xl text-orange">{{cartsCountInfo.storeCountCustomer}}</view>
+            <view class="margin-top-sm">
+                <text class="cuIcon-time"></text>
+                总数量(人)
+            </view>
+        </view>
+        <view class="flex flex-sub flex-direction solid-right">
+            <view class="text-xl text-orange">{{cartsCountInfo.countCustomer}}</view>
+            <view class="margin-top-sm">
+                <text class="cuIcon-time"></text>
+                有消费(人)
+            </view>
+        </view>
+        <view class="flex flex-sub flex-direction solid-right">
+            <view class="text-xl text-orange">{{fansTurn}}%</view>
+            <view class="margin-top-sm">
+                <text class="cuIcon-time"></text>
+                转化率
+            </view>
+        </view>
+    </view>
+</van-cell-group>
+<van-cell-group title="月销售">
+<view class="charts">
+  <canvas canvas-id="jOpQNVcNhPQvcBEKYSjCGUyNqRVoaqMJ" id="jOpQNVcNhPQvcBEKYSjCGUyNqRVoaqMJ" type="2d" class="charts" bindtouchend="tap"/>
+</view>
+<view class="footer" hover-class="none" hover-stop-propagation="false">
+    
+</view>
+</van-cell-group>

@@ -1,0 +1,279 @@
+<import src="../../wxParse/wxParse.wxml" />
+<view class="container {{anyPopup ? 'push-back-active' : ''}}" style="padding-bottom:{{$.bottomLift}}px">
+  <!-- ========== 骨架屏 ========== -->
+  <view wx:if="{{loading}}" class="skeleton-wrap" style="padding-top:{{$.topLift}}px">
+    <!-- 顶栏骨架 -->
+    <view class="skeleton-header">
+      <view class="skeleton-circle skeleton-shimmer" style="width:56rpx;height:56rpx"></view>
+      <view class="skeleton-avatar skeleton-shimmer"></view>
+      <view class="skeleton-line skeleton-shimmer" style="width:140rpx;height:28rpx;margin-left:20rpx"></view>
+      <view style="flex:1"></view>
+      <view class="skeleton-btn skeleton-shimmer"></view>
+    </view>
+    <!-- Banner 骨架 -->
+    <view class="skeleton-banner skeleton-shimmer"></view>
+    <!-- 标题骨架 -->
+    <view style="padding:26rpx">
+      <view class="skeleton-line skeleton-shimmer" style="width:80%;height:36rpx;margin-bottom:20rpx"></view>
+      <view class="skeleton-line skeleton-shimmer" style="width:55%;height:36rpx"></view>
+    </view>
+    <!-- 正文骨架 -->
+    <view style="padding:0 26rpx">
+      <view class="skeleton-line skeleton-shimmer" style="width:100%;height:24rpx;margin-bottom:16rpx"></view>
+      <view class="skeleton-line skeleton-shimmer" style="width:100%;height:24rpx;margin-bottom:16rpx"></view>
+      <view class="skeleton-line skeleton-shimmer" style="width:92%;height:24rpx;margin-bottom:16rpx"></view>
+      <view class="skeleton-line skeleton-shimmer" style="width:100%;height:24rpx;margin-bottom:16rpx"></view>
+      <view class="skeleton-line skeleton-shimmer" style="width:70%;height:24rpx;margin-bottom:30rpx"></view>
+      <view class="skeleton-line skeleton-shimmer" style="width:100%;height:24rpx;margin-bottom:16rpx"></view>
+      <view class="skeleton-line skeleton-shimmer" style="width:85%;height:24rpx;margin-bottom:16rpx"></view>
+    </view>
+    <!-- 标签骨架 -->
+    <view style="padding:30rpx 26rpx;display:flex;gap:16rpx">
+      <view class="skeleton-tag skeleton-shimmer"></view>
+      <view class="skeleton-tag skeleton-shimmer" style="width:120rpx"></view>
+    </view>
+    <!-- 底栏骨架 -->
+    <view class="skeleton-bottom">
+      <view class="skeleton-circle skeleton-shimmer" style="width:44rpx;height:44rpx" wx:for="{{4}}" wx:key="index"></view>
+    </view>
+  </view>
+
+  <!-- ========== 真实顶栏（始终渲染，骨架屏时隐藏） ========== -->
+  <view class="note-header" wx:if="{{!loading}}">
+    <view class="back-icon-box" catch:tap="goBack">
+      <van-icon name="arrow-left" size="18px" />
+    </view>
+    <view class="authorInfos-headimg entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:.05s" catch:tap="goFansDetail">
+      <image class="full-image-box" mode="aspectFill" src="{{authorInfos.headimg || defaultAvatar}}"></image>
+    </view>
+    <view class="authorInfos-name entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:.1s" catch:tap="goFansDetail">{{authorInfos.name}}</view>
+    <view class="flex-1"></view>
+    <view catch:tap="clickFollow" class="btn-morph {{followLoading ? 'btn-loading' : ''}} {{authorInfos.isFollow ? 'authorInfos-follow-box1' : 'authorInfos-follow-box'}} entrance-item {{pageReady ? 'entrance-visible' : ''}}" hover-class="btn-morph-hover" style="--delay:.15s">
+      <van-loading wx:if="{{followLoading}}" size="24rpx" color="{{authorInfos.isFollow ? '#000' : '#ff2442'}}" />
+      <text wx:else>{{authorInfos.isFollow ? '已关注' : '关注'}}</text>
+    </view>
+  </view>
+  <!-- 仅loading时显示返回按钮 -->
+  <view class="note-header" wx:if="{{loading}}" style="background:transparent;box-shadow:none">
+    <view class="back-icon-box" catch:tap="goBack">
+      <van-icon name="arrow-left" size="18px" />
+    </view>
+  </view>
+
+  <view wx:if="{{isNoData}}" class="no-data">文章已下线~</view>
+  <block wx:if="{{!isNoData && showDiv}}">
+    <scroll-view type="list" scroll-y scroll-top='{{scrollTopNum}}' class="main-box {{loading ? 'page-hidden' : ''}}" hover-class="none" scroll-into-view="{{scrollName}}" scroll-with-animation="{{true}}" style="height:{{$.screenHeight - $.bottomLift - $.topLift}}px" lower-threshold="300" bindscrolltolower="getMore">
+      <view class="banner entrance-item {{pageReady ? 'entrance-visible' : ''}} anim-push-back-in" style="--delay:0s">
+        <x-banner id="myBanner" autoplay="{{false}}" dotsmall="{{true}}" showInfo="{{true}}" infos="{{authorInfos}}" imgs="{{bannerList}}" bind:showCancelFollow="showFollowPicker" bind:bannerCurrent="getBannerIndex" bind:bannerLayer="showBannerLayer" />
+      </view>
+      <view class="title entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:.12s">{{title}}</view>
+      <view class="content entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:.2s">
+        <template is="wxParse" data="{{wxParseData:content.nodes}}"></template>
+        <view wx:if="{{officialRelease == 1 && rankingLink}}" class="link-btn" style="background: url('{{rankingPicture}}') no-repeat;background-size:cover;background-position:center" catchtap="goLink"></view>
+        <view wx:if="{{officialRelease == 1 && contentTwo}}" class="content-two">
+          <image class="content-two-image img-fade-in" mode="widthFix" src="{{contentTwo}}" lazy-load></image>
+          <view class="clear"></view>
+        </view>
+        <view wx:if="{{officialRelease == 1 && rankingPictureTwo}}" class="content-two">
+          <image class="content-two-image1 img-fade-in" mode="aspectFit" src="{{rankingPictureTwo}}" bindtap="goLinkTwo" lazy-load></image>
+          <view class="clear"></view>
+        </view>
+        <view class="tags entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:.28s">
+          <navigator class="tag tag-anim" wx:for="{{tags}}" wx:key="index" hover-class="none" url="/pages/home/topics?themeId={{item.id}}&themeName={{item.name}}" style="--tag-delay:{{index * 0.06}}s">
+            # {{item.name}}
+          </navigator>
+          <navigator wx:for="{{pros}}" wx:key="index" class="tag prod-tag tag-anim" hover-class="none" url="/pages/prod/proDetail?id={{item.id}}" style="--tag-delay:{{(tags.length + index) * 0.06}}s">
+            {{item.name}}
+          </navigator>
+        </view>
+        <view class="time entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:.34s">{{time}}</view>
+      </view>
+      <!-- 评论 -->
+      <view wx:if="{{mode == 2}}" class="comms entrance-item {{pageReady ? 'entrance-visible' : ''}}" id="commsBox" style="--delay:.4s">
+        <view class="h1">共{{allcomms}}条评论 <van-icon name="chat-o" size="28rpx" color="#333" style="margin-left:8rpx;vertical-align:middle;" /></view>
+        <view class="comm-input flex-box flex-center">
+          <view class="left comm-avatar-fallback">
+            <image src="{{$.userInfo.headimgurl || defaultAvatar}}" mode="aspectFill" binderror="onCommAvatarError"></image>
+          </view>
+          <view class="right flex-1">
+            <input type="text" focus="{{commInputFocus}}" value="{{commText}}" bindinput="commInput" bindblur="onCommInputBlur" placeholder="{{!topicActive && topicId ? '该话题活动已结束' : (commentDisabled ? commentDisabledReason : '说点什么...')}}" placeholder-style="color:#999" disabled="{{(!topicActive && topicId) || commentDisabled}}"></input>
+            <text catchtap="addComm" class="{{(!topicActive && topicId) || commentDisabled ? 'disabled' : ''}}">发布</text>
+          </view>
+        </view>
+        <block wx:if="{{allcomms > 0}}">
+          <block wx:for="{{comms}}" wx:for-item="citem" wx:key="index" wx:for-index="pindex">
+            <view class="comm-li flex-box flex-top" wx:for="{{citem}}" wx:key="index" hidden="{{pindex > 0 && !openMoreComm}}">
+              <navigator class="left comm-avatar-fallback" hover-class="none" url="/pages/fans/index?id={{item.userId}}">
+                <image src="{{item.headimg || defaultAvatar}}" mode="aspectFill" binderror="onCommItemAvatarError" data-pindex="{{pindex}}" data-idx="{{index}}" data-col="main" lazy-load="{{true}}"></image>
+              </navigator>
+              <view class="right flex-1">
+                <navigator class="uesr-name" hover-class="none" url="/pages/fans/index?id={{item.userId}}">
+                  {{item.name}}
+                </navigator>
+                <view class="comm-cont" data-type="{{item.replyType}}" data-oid="{{item.userId}}" data-id="{{item.id}}" data-name="{{item.name}}" data-cont="{{item.content}}" catchtap="replayComm">
+                  {{item.content}}
+                </view>
+                <view class="comm-time-row">
+                  <text class="comm-time">{{item.time}}</text>
+                  <text class="comm-reply-btn" data-type="{{item.replyType}}" data-oid="{{item.userId}}" data-id="{{item.id}}" data-name="{{item.name}}" data-cont="{{item.content}}" catchtap="replayComm">回复</text>
+                </view>
+                <view class="handle-icon">
+                  <van-icon wx:if="{{!item.voteStatus}}" class="comm-like-icon" name="like-o" data-pindex="{{pindex}}" data-id="{{item.id}}"  data-idx="{{index}}" data-cont="{{item.content}}" data-status="{{item.voteStatus}}" catchtap="clickCommLike" />
+                  <van-icon wx:else class="comm-like-icon-on" name="like" data-id="{{item.id}}" data-pindex="{{pindex}}" data-idx="{{index}}" data-cont="{{item.content}}" data-status="{{item.voteStatus}}" catchtap="clickCommLike" />
+                  <text>{{item.voteNum}}</text>
+                  <van-icon name="warn-o" class="comm-report-icon" data-oid="{{item.userId}}" data-id="{{item.id}}" data-cont="{{item.content}}" catchtap="showReportPopup" />
+                </view>
+                <view class="child-comm" wx:if="{{item.childs.length>0}}">
+                  <view class="child-comm-li flex-box flex-top" wx:for="{{item.childs}}" wx:key="index" wx:for-item="citem">
+                    <navigator class="child-comm-headimg comm-avatar-fallback" hover-class="none" url="/pages/fans/index?id={{citem.userId}}">
+                      <image src="{{citem.headimg || defaultAvatar}}" mode="aspectFill" lazy-load="{{true}}"></image>
+                    </navigator>
+                    <view class="flex-1" data-type="{{citem.replyType}}" data-oid="{{citem.userId}}" data-id="{{citem.id}}" data-name="{{citem.name}}" data-cont="{{citem.content}}" catchtap="replayComm">
+                      <text class="alink" data-playerId="{{citem.userId}}" catchtap="goUser">
+                        {{citem.name}}
+                      </text>
+                      回复
+                      <text class="alink" data-playerId="{{citem.replyOpenid}}" catchtap="goUser">
+                        {{citem.replyUserName}}
+                      </text>
+                      :
+                      <text>{{citem.content}}</text>
+                    </view>
+                  </view>
+                  <view wx:if="{{item.childs.length > 4}}" class="more-child" catchtap="moreChildComm">
+                    {{moreChild ? '收起回复' : '展开更多回复'}}
+                  </view>
+                </view>
+              </view>
+            </view>
+          </block>
+          <view wx:if="{{allcomms>comms[0].length}}" class="comm-load-hint">
+            <van-loading wx:if="{{!moreComm}}" size="24rpx" color="#999" />
+            <text wx:if="{{moreComm}}" class="comm-end-text">- 到底了 -</text>
+          </view>
+        </block>
+      </view>
+      <!-- 相关推荐 -->
+      <!-- <view wx:if="{{recomms.length > 0}}" class="recomms">
+        <view class="h2">相关推荐</view>
+        <x-waterfall id="myWaterfall" datas="{{recomms}}" url="pages/home/detail" />
+      </view> -->
+    </scroll-view>
+    <!-- 话题活动已结束提示 -->
+    <view wx:if="{{!topicActive && topicId}}" class="topic-expired-tip">该话题活动已结束</view>
+    <!-- 底部操作栏 -->
+    <view wx:if="{{mode == 2}}" class="bottom-btns flex-box flex-center entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="padding-bottom:{{$.bottomLift}}px;--delay:.46s">
+      <view class="flex-1 bottom-action {{isPraise ? 'on' : ''}} {{praiseAnim ? 'action-pop' : ''}} {{!topicActive && topicId ? 'disabled' : ''}}" hover-class="bottom-action-hover" bindtap="clickPraise">
+        <view class="icon-praise icons"></view>
+        {{praiseNum}}
+      </view>
+      <view class="flex-1 bottom-action {{isCollect ? 'on' : ''}} {{collectAnim ? 'action-pop' : ''}}" hover-class="bottom-action-hover" bindtap="clickCollect">
+        <view class="icon-collect icons"></view>
+        {{collectNum}}
+      </view>
+      <view class="flex-1 bottom-action {{(!topicActive && topicId) || commentDisabled ? 'disabled' : ''}}" hover-class="bottom-action-hover" bindtap="clickComment">
+        <view class="icon-comment icons"></view>
+        {{allcomms}}
+      </view>
+      <view class="flex-1 bottom-action" hover-class="bottom-action-hover" bindtap="clickShare">
+        <view class="icon-share icons"></view>
+        分享
+      </view>
+    </view>
+  </block>
+         <view wx:if="{{sharePicker}}" class="share-notice">
+        <view class="top-triangle"></view>
+        <view class="">点击</view>
+        <view class="share-icon-box" style="background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfmother/bb4cf519ef24850a954c1e38f11f8864.png) no-repeat;background-size: cover;"></view>
+        <view class="">分享朋友圈</view>
+    </view>
+ 
+  <!-- 选择分享方式（overlay-style 参考 maps 做背景模糊） -->
+  <van-popup show="{{ sharePicker }}" round position="bottom" bind:close="clickCancel"
+    overlay-style="background:rgba(0,0,0,0.4);backdrop-filter:blur(6px);">
+
+    <view class="mypicker-title">请选择分享方式</view>
+    <view class="mypicker-li">
+      <button open-type="share">发送给朋友</button>
+    </view>
+    <view class="mypicker-li no-border" catchtap="creatPoster">生成海报</view>
+    <view class="mypicker-li mypicker-btn" catchtap="clickCancel">取消</view>
+  </van-popup>
+  <!-- 取消关注 -->
+  <van-popup show="{{ followPicker }}" round position="bottom" bind:close="hideFollowPicker"
+    overlay-style="background:rgba(0,0,0,0.4);backdrop-filter:blur(6px);">
+    <view class="mypicker-title">确定取消关注吗？</view>
+    <view class="mypicker-li no-border" catchtap="cancelFollow">确定</view>
+    <view class="mypicker-li mypicker-btn" catchtap="hideFollowPicker">取消</view>
+  </van-popup>
+  <!-- banner浏览浮层（全屏 + 关闭 + 计数器） -->
+  <view hidden="{{!bannerShow}}" class="bannerlayer-box {{bannerShow ? 'banner-layer-enter' : ''}}">
+    <swiper duration="500" current="{{bannerIndex}}" class="banner-layer" bindchange="changeBanner">
+      <block wx:for="{{bannerList}}" wx:key="index">
+        <swiper-item>
+          <view class="swiper-item">
+            <video wx:if="{{item.video}}" id="myvideo" src="{{item.video}}" object-fit="contain" play-btn-position="center" bindloadedmetadata="videoLoaded" style="height:{{videoHight}}rpx"></video>
+            <image wx:else src="{{item.img}}" mode="aspectFit" data-imgsrc="{{item.img}}" bindlongpress="saveImgs" lazy-load="{{true}}"></image>
+          </view>
+        </swiper-item>
+      </block>
+    </swiper>
+    <view class="banner-close-btn" catchtap="hideBannerLayer">
+      <van-icon name="cross" color="white" size="18px" />
+    </view>
+    <view class="banner-counter">{{bannerIndex + 1}} / {{bannerList.length}}</view>
+  </view>
+  <!-- 评论/举报选择弹窗 -->
+  <van-popup show="{{ commTypePopup }}" round position="bottom" bind:close="hidecommTypePopup"
+    overlay-style="background:rgba(0,0,0,0.4);backdrop-filter:blur(6px);">
+    <view class="commpopup-type" catchtap="showcommPopup">回复</view>
+    <view class="commpopup-type" catchtap="showReportPopup">举报</view>
+  </van-popup>
+  <!-- 评论弹窗 -->
+  <van-popup show="{{ commPopup }}" round position="bottom" bind:close="hidecommPopup"
+    overlay-style="background:rgba(0,0,0,0.4);backdrop-filter:blur(6px);">
+    <view class="replay-parent">
+      <view>回复 <text style="color:#0091FF">@{{repliedName}}</text></view>
+    </view>
+    <view class="replay-input">
+      <textarea value="{{childTxt}}" bindinput="inputReplay"></textarea>
+      <view wx:if="{{!childTxt}}" class="placeholder">说些什么吧</view>
+    </view>
+    <view class="mypicker-li sub-btn1 btn-morph {{replyLoading ? 'btn-loading' : ''}}" hover-class="btn-morph-hover" catchtap="subChildComm">
+      <van-loading wx:if="{{replyLoading}}" size="28rpx" color="#fff" />
+      <text wx:else>发送</text>
+    </view>
+  </van-popup>
+  <!-- 举报弹窗 -->
+  <van-popup show="{{ reportPopup }}" round position="bottom" bind:close="hideReportPopup"
+    overlay-style="background:rgba(0,0,0,0.4);backdrop-filter:blur(6px);">
+    <view class="report-tit">举报内容</view>
+    <view bindtap="clickReport">
+      <view wx:for="{{$.siteResources.reports}}" wx:key="index" class="report-li" data-id="{{item.id}}" data-name="{{item.name}}">
+        {{item.name}}
+      </view>
+    </view>
+  </van-popup>
+  <!-- 操作结果反馈动画 -->
+  <view wx:if="{{showOutcome}}" class="outcome-overlay {{showOutcome ? 'outcome-in' : ''}}" bindtap="hideOutcome">
+    <view class="outcome-icon-wrap">
+      <van-icon wx:if="{{outcomeType === 'like'}}" name="like" size="56px" color="#ff2442" class="outcome-bounce" />
+      <van-icon wx:elif="{{outcomeType === 'unlike'}}" name="like-o" size="56px" color="#999" class="outcome-bounce" />
+      <van-icon wx:elif="{{outcomeType === 'collect'}}" name="star" size="56px" color="#f5a623" class="outcome-bounce" />
+      <van-icon wx:elif="{{outcomeType === 'uncollect'}}" name="star-o" size="56px" color="#999" class="outcome-bounce" />
+      <van-icon wx:elif="{{outcomeType === 'success'}}" name="checked" size="56px" color="#07c160" class="outcome-bounce" />
+    </view>
+    <text class="outcome-text">{{outcomeText}}</text>
+  </view>
+
+  <!-- 提醒注册会员浮层 -->
+  <van-dialog id="van-dialog" />
+  <van-toast id="van-toast" />
+</view>
+
+<!-- ISSUE-104 v1.7：合成海报移到 container 外
+     根因：.container 在 anyPopup=true 时加 .push-back-active（含 transform: scale(.96) + overflow:hidden + border-radius），
+     CSS 规范下任何祖先带 transform 会让后代 position:fixed 相对该祖先而非 viewport，
+     导致海报蒙层被 container 裁剪，无法全屏覆盖。
+     修复：把组件从 container 内移出作为 page 直接子节点，position:fixed 相对 viewport 生效 -->
+<x-creatSharePoster id="creatSharePoster" shareImage="{{shareImg}}" posterTitle="{{title}}"></x-creatSharePoster>

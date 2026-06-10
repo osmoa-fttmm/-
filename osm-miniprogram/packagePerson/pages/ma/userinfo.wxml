@@ -1,0 +1,28 @@
+<scroll-view scroll-y class="scrollPage">
+    <view class="UCenter-bg">
+        <image src="{{$.userInfo.headimgurl}}" class="shadow-warp png round margin-bottom" mode="widthFix"></image>
+        <view class="text-black text-xl">{{roleInfo.name}}</view>
+    </view>
+    <van-cell-group inset title="个人资料">
+        <view class=" radius shadow-warp bg-white margin-top">
+            <van-cell title="姓名" value="{{currentRole.userroleInfo.name}}" icon="user-o"></van-cell>
+            <van-cell title="手机号" value="{{currentRole.phone}}" icon="phone-o"></van-cell>
+            <van-cell title="组织层级" value="{{currentRole.roleSortInfo.data_authority}}" icon="friends-o"></van-cell>
+            <van-cell wx:if="{{isJ}}" title="所属门店" value="{{currentRole.storeSortInfo.name}}" icon="shop-o"></van-cell>
+            <van-cell wx:if="{{!isJ}}" title="所属部门" value="{{currentRole.storeSortInfo.sort_name}}" icon="setting-o"></van-cell>
+            <van-cell title="角色编码" value="{{currentRole.roleSortInfo.role_code}}" icon="label-o"></van-cell>
+            <van-cell title="角色" value="{{currentRole.roleSortInfo.role_name}}" icon="manager-o"></van-cell>
+        </view>
+    </van-cell-group>
+
+    <!-- <van-checkbox-group value="{{ result }}" bind:change="onChange">
+        <van-cell-group inset title="权限（暂不可用）">
+            <view class=" radius shadow-warp bg-white margin-top">
+                <van-cell wx:for="{{ list }}" wx:key="index" title="{{item.label}}" value-class="value-class" clickable data-index="{{ index }}" bind:click="toggle">
+                    <van-checkbox catch:tap="noop" class="checkboxes-{{ item.value }}" name="{{ item }}" />
+                </van-cell>
+            </view>
+        </van-cell-group>
+    </van-checkbox-group> -->
+    <view class="cu-tabbar-height"></view>
+</scroll-view>

@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "van-share-sheet": "@vant/weapp/share-sheet/index",
+    "x-creatSharePoster": "/components/creatSharePoster/index",
+    "van-uploader": "@vant/weapp/uploader/index"
+
+  },
+  "navigationBarTitleText": "中秋送好礼"
+}

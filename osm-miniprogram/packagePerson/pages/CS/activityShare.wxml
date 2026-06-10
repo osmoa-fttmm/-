@@ -1,0 +1,44 @@
+<!-- 局部骨架屏占位 -->
+<view wx:if="{{loading}}" class="skeleton-wrapper">
+    <view class="skeleton-cell shimmer"></view>
+    <view class="skeleton-cell shimmer"></view>
+    <view class="skeleton-list">
+        <view class="skeleton-li shimmer" wx:for="{{4}}" wx:key="*this"></view>
+    </view>
+</view>
+
+<!-- 主页面 push-back 过渡 -->
+<view wx:else class="page-wrapper {{ showQrCode ? 'push-back' : '' }}">
+<van-cell-group>
+    <van-cell title="当前门店" value="{{storeIdInfo.contentStore.name}}" />
+    <van-cell title="注意事项" value="" label="如无门店二维码，请联系客服或通过代理商督导上报进行处理" />
+</van-cell-group>
+<view class='nav-list'>
+    <view bindtap="goNav" hover-class='nav-hover' data-link="{{item.path}}" class="nav-li bg-{{item.color}}" wx:for="{{elements}}" wx:key="index" style="animation-delay: {{index * 0.1}}s">
+        <view class="nav-title">{{item.title}}</view>
+        <view class="nav-name">{{item.name}}</view>
+        <text class='cuIcon-{{item.icon}}'></text>
+    </view>
+</view>
+</view>
+
+<van-popup show="{{ showQrCode }}" bind:close="closeQrCode" round closeable custom-style="width: 90%; background: transparent; padding-bottom: 0;" overlay-style="background-color: rgba(0,0,0,0.6); backdrop-filter: blur(8px);">
+    <view class="popup-wrapper {{ showQrCode ? 'popup-in' : '' }}">
+        <view class="qrcode-image-box" hover-class="none" hover-stop-propagation="false">
+            <view wx:if="{{qrLoading}}" class="qr-loading-shimmer shimmer"></view>
+            <image wx:else class="qrcode-image {{ !qrLoading ? 'img-in' : '' }}" src="{{ currentQrcode }}" mode="aspectFit"></image>
+        </view>
+        <view class="save-button text-center">
+            <van-button round 
+                        custom-class="btn-save {{ saveState === 'success' ? 'btn-success' : (saveState === 'error' ? 'btn-error' : '') }}" 
+                        type="info" 
+                        bind:click="saveQrCode" 
+                        loading="{{saveState === 'loading'}}"
+                        disabled="{{saveState !== 'idle' || qrLoading}}">
+                <block wx:if="{{saveState === 'success'}}"><van-icon name="success" size="1.2em" custom-style="vertical-align: -2px; margin-right: 4px;" /> 保存成功</block>
+                <block wx:elif="{{saveState === 'error'}}"><van-icon name="cross" size="1.2em" custom-style="vertical-align: -2px; margin-right: 4px;" /> 保存失败</block>
+                <block wx:else>保存二维码</block>
+            </van-button>
+        </view>
+    </view>
+</van-popup>

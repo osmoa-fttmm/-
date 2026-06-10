@@ -1,0 +1,13 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "x-header": "/components/header/header",
+    "member-card": "/components/member-card/member-card",
+    "store-popup": "/components/store-popup/store-popup",
+    "my-guide-popup": "/components/my-guide-popup/my-guide-popup",
+    "van-popup": "@vant/weapp/popup/index",
+    "van-loading": "@vant/weapp/loading/index",
+    "van-toast": "@vant/weapp/toast/index",
+    "van-dialog": "@vant/weapp/dialog/index"
+  }
+}

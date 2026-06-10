@@ -1,0 +1,172 @@
+.bhfmother-main {
+    width: 100vw;
+    background-position: center center;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #E5A7AA;
+}
+.left-box {
+    position: absolute;
+    top: 125rpx;
+    left: 30rpx;
+    z-index: 2;
+}
+.full-image {
+    width: 100%;
+    height: 100%;
+}
+.lottery-bg{
+    width: 750rpx;
+    height: 969rpx;
+    position: absolute;
+    top: 282rpx;
+    left: 0rpx;
+    z-index: 1;
+}
+.osm-logo{
+    width: 148rpx;
+    height: 86rpx;
+    position: absolute;
+    top: 364rpx;
+    left: 300rpx;
+    z-index: 2; 
+}
+.bottom-bg{
+    width: 750rpx;
+    height: 556rpx;
+    position: absolute;
+    bottom: 0rpx;
+    left:0rpx;
+    z-index: 2;   
+}
+.lottery-button{
+    width: 241rpx;
+    height: 240rpx;
+    position: absolute;
+    bottom: 332rpx;
+    left:254rpx;
+    z-index: 3;   
+}
+.pearl-left-top{
+    width: 80rpx;
+    height: 84rpx;
+    position: absolute;
+    top: 536rpx;
+    left: 108rpx;
+    z-index: 2; 
+}
+.pearl-left-bottom{
+    width: 112rpx;
+    height: 120rpx;
+    position: absolute;
+    top: 886rpx;
+    left: 66rpx;
+    z-index: 2; 
+}
+.pearl-right{
+    width: 106rpx;
+    height: 112rpx;
+    position: absolute;
+    top: 654rpx;
+    right: 50rpx;
+    z-index: 2; 
+}
+.animation-disappear{
+    animation: disappear 0.5s ease-in-out forwards;
+}
+@keyframes disappear {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+}
+.animation-top-fade-out {
+    animation: topFadeOut 1.8s  forwards;
+}
+
+@keyframes topFadeOut {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    60% {
+        opacity: 0.5;
+        transform: translateY(-360px); /* 稍微超过最终位置 */
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-300px);
+    }
+}
+
+.animation-bottom-fade-out {
+    animation: bottomFadeOut 1.8s  forwards;
+}
+@keyframes bottomFadeOut {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(600px);
+    }
+}
+
+.result-content{
+    width: 400rpx;
+    padding:80rpx 40rpx;
+    background-color: #e37687;
+    border-radius: 20rpx;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    text-align: center;
+}
+.result-title{
+    font-size: 28rpx;
+    margin-bottom: 20rpx;
+}
+.result-prize{
+    font-size: 80rpx;
+    font-weight: 600;
+    margin-bottom: 20rpx;
+}
+.result-instruction{
+    font-size: 24rpx;
+    margin-bottom: 20rpx;
+}
+.result-button{
+    width: 200rpx;
+    height: 64rpx;
+    line-height: 64rpx;
+    background-color: #fff;
+    color: #e37687;
+    border-radius: 32rpx;
+    font-size: 28rpx;
+    font-weight: 600;
+    margin-top: 40rpx;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.result-button2{
+    width: 200rpx;
+    height: 64rpx;
+    line-height: 64rpx;
+    color: #fff;
+    border-radius: 32rpx;
+    font-size: 28rpx;
+    font-weight: 600;
+    margin-top: 20rpx;
+    margin-left: auto;
+    margin-right: auto;
+    text-decoration: underline;
+}

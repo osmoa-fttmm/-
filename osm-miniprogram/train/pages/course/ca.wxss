@@ -1,0 +1,21 @@
+.ca{
+    width: 700rpx;
+    height: 991rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 20rpx;
+}
+.download-ca{
+    width: 300rpx;
+    height: 80rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 20rpx;
+    background-color: #5cbea7;
+    border-radius: 20rpx;
+    text-align: center;
+    line-height: 80rpx;
+    font-size: 28rpx;
+    font-weight: 600;
+    color: white;
+}

@@ -1,0 +1,13 @@
+.wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+    margin-top: 100rpx;
+}
+.footer{
+    height: 100rpx;
+}
+.clear{
+    clear: both;
+}

@@ -1,0 +1,16 @@
+.display-flex {
+  display: flex;
+  justify-content: space-between;
+}
+.left-nav{
+    width: 22%;
+    height: 1624rpx;
+    overflow: scroll;
+}
+.content{
+    display:flex;
+    flex-direction: column;
+    width: 78%;
+    height: 1624rpx;
+    overflow: scroll;
+}

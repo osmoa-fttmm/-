@@ -1,0 +1,308 @@
+/* pages/bargain/record/index.wxss */
+
+.container, .container .header-bg{
+  background-color: transparent;
+}
+.container .header-color{
+  color: #000;
+  font-size: 32rpx;
+}
+.main{
+  position: relative;
+  width: 100%;
+}
+.tab-btns{
+  position: relative;
+  width: 100%;
+  height: 80rpx;
+  margin-top: 10rpx;
+  padding-left: 30rpx;
+  box-sizing: border-box;
+  z-index: 5;
+}
+.tab-li{
+  position: relative;
+  height: 80rpx;
+  line-height: 80rpx;
+  display: inline-block;
+  vertical-align: top;
+  padding: 0 40rpx;
+  color: #3c3c3c;
+  font-size: 28rpx;
+}
+.tab-li.on{
+  font-size: 36rpx;
+}
+.tab-li.on::after{
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 16rpx;
+  width: 134rpx;
+  height: 17rpx;
+  margin-left: -67rpx;
+  border-radius: 9rpx;
+  background-color: #e1e2f5;
+  z-index: -1;
+}
+.tab-li:last-child.on::after{
+  width: 165rpx;
+  margin-left: -82.5rpx;
+}
+.list{
+  min-height: 400rpx;
+  padding-top: 100rpx;
+  box-sizing: border-box;
+}
+.li{
+  position: relative;
+  width: 100%;
+  height: auto;
+  background-color: rgba(255,255,255,0.5);
+  padding: 32rpx;
+  box-sizing: border-box;
+  margin-bottom: 16rpx;
+}
+.prod-img{
+  width: 250rpx;
+  height: 250rpx;
+  margin-right: 16rpx;
+}
+.prod-img image{
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.prod-info{
+  width: 405rpx;
+}
+.prod-info .title{
+  color: #140f4b;
+  font-size: 32rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.prod-info .intros{
+  color: #9294da;
+  font-size: 24rpx;
+  max-height: 68rpx;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 8rpx 0 10rpx;
+}
+.prod-info .old-price{
+  color: #bbbbbb;
+  font-size: 24rpx;
+  text-decoration: line-through;
+  margin-top: 10rpx;
+  transform: scale(0.8);
+  transform-origin: left;
+}
+.prod-info .cut-price{
+  position: relative;
+  color: #be48a5;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+.prod-info .cut-price text:first-child{
+  font-size: 24rpx;
+}
+.prod-info .van-count-down{
+  font-size: 18rpx;
+}
+.cut-time-item{
+  height: 36rpx;
+  line-height: 36rpx;
+  background-color: #2c275d;
+  border-radius: 8rpx;
+  color: #fff;
+  font-size: 18rpx;
+  display: inline-block;
+  padding: 0 8rpx;
+  margin: 0 6rpx;
+}
+.cut-time-item:first-child{
+  margin-left: 0;
+}
+.cut-button, .pro-button{
+  width: 274rpx;
+  height: 70rpx;
+  line-height: 70rpx;
+  margin-top: 30rpx;
+}
+.btns{
+  text-align: center;
+}
+.bargain-btn{
+  width: 601rpx;
+  height: 82rpx;
+  border-radius: 24rpx;
+  background-image: linear-gradient(0deg,#708bb0,#d0dcec);
+  padding: 4rpx;
+  box-sizing: border-box;
+  line-height: 74rpx;
+  overflow: hidden;
+  margin: 49rpx 11rpx 24rpx;
+  display: inline-block;
+  vertical-align: top;
+}
+.bargain-btn .button{
+  width: 100%;
+  height: 100%;
+  border-radius: 24rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/button_bg.jpg?v=1.2') no-repeat;
+  background-size: 100% 100%;
+  border: 2rpx solid #fff;
+  box-sizing: border-box;
+  color: #fff;
+  font-size: 31rpx;
+  text-align: center;
+}
+.bargain-btn.long-btn{
+  width: 601rpx;
+}
+.bargain-btn.succuess-btn .button{
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/button_bg2.jpg') no-repeat;
+  background-size: 100% 100%;
+}
+.bargain-btn.finish-btn .button{
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/button_bg3.jpg') no-repeat;
+  background-size: 100% 100%;
+}
+.bargain-btn.continue-btn .button{
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/button_bg4.jpg') no-repeat;
+  background-size: 100% 100%;
+}
+.order-layer{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  z-index: 100;
+}
+.order-layer-cont{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 686rpx;
+  height: auto;
+  min-height: 634rpx;
+  margin-left: -343rpx;
+  transform: translateY(-50%);
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/pop_bg.jpg') no-repeat;
+  background-size: cover;
+  background-position: left bottom;
+  color: #140f4b;
+  border-radius: 24rpx;
+}
+.order-layer-tit{
+  width: 100%;
+  height: 97rpx;
+  border-radius: 32rpx 32rpx 0 0;
+  background-image: linear-gradient(0deg,rgba(168,171,233,0.3),rgba(255,255,255,0.3));
+  font-size: 38rpx;
+  text-align: center;
+  line-height: 97rpx;
+  margin-bottom: 50rpx;
+}
+.order-layer-msg, .order-layer-store{
+  font-size: 32rpx;
+  line-height: 48rpx;
+  padding: 0 59rpx;
+  box-sizing: border-box;
+  text-align: justify;
+}
+.order-layer-store{
+  font-weight: bolder;
+  text-align: center;
+  margin-top: 30rpx;
+}
+.sure-store-btn{
+  width: 320rpx;
+  height: 96rpx;
+  border-radius: 20rpx;
+  display: block;
+  margin: 55rpx auto;
+}
+.sure-store-btn .button{
+  border-radius: 20rpx;
+  font-size: 36rpx;
+  line-height: 88rpx;
+}
+.order-layer-cont .close-btn{
+  position: absolute;
+  left: 50%;
+  bottom: -135rpx;
+  transform: translateX(-50%);
+  width: 78rpx;
+  height: 78rpx;
+  border: 4rpx solid #fff;
+  border-radius: 50%;
+  box-sizing: border-box;
+  color: #fff;
+  font-size: 60rpx;
+  text-align: center;
+  line-height: 60rpx;
+}
+.order-layer-item{
+  width: 569rpx;
+  font-size: 30rpx;
+  font-weight: bolder;
+  border-bottom: 2rpx solid #131c3f;
+  margin: 0 auto 25rpx;
+}
+.order-layer-item text{
+  display: block;
+  font-weight: normal;
+  margin-top: 5rpx;
+  margin-bottom: 25rpx;
+}
+.order-layer-qrcode{
+  position: relative;
+  width: 230rpx;
+  height: 230rpx;
+  background-color: #fff;
+  margin: auto;
+  overflow: hidden;
+}
+.order-layer-qrcode image{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 125%;
+  height: 125%;
+}
+.save-post-btn{
+  position: relative;
+  width: 320rpx;
+  height: 96rpx;
+  line-height: 88rpx;
+  border-radius: 20rpx;
+  display: block;
+  margin: 30rpx auto 60rpx;
+}
+.save-post-btn .button{
+  border-radius: 20rpx;
+}
+.save-post-btn .suclayer-btn{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: none;
+}
+.last-img{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+}

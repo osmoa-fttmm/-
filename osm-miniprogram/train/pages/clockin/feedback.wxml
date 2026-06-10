@@ -1,0 +1,45 @@
+<!-- xx -->
+<view class="">
+    <!-- xx -->
+    <view class="flex-column">
+        <!-- xx -->
+        <view class="info-title">{{trainFeedbackInfo.title}}</view>
+        <view class="info-subtitle">{{trainFeedbackInfo.info}}</view>
+        <!-- xx -->
+        <view class="activity-info">培训：{{trainActivitySignInInfo.title}}</view>
+        <!-- xx -->
+        <view class="activity-subinfo">填写前确认培训活动无误</view>
+    </view>
+    <!-- xx -->
+    <view class="flex-column">
+        <block wx:for="{{trainFeedbackQuestionList}}" wx:key="index">
+            <!-- xx -->
+            <view class="flex-column">
+                <!-- xx -->
+                <view class="quertion-title">{{item.sort}}.{{item.title}}</view>
+                <!-- xx -->
+                <view class="flex-column">
+                    <block wx:if="{{item.type == '1'}}">
+                        <van-cell-group>
+                            <van-field data-id="{{item.id}}" bind:change="onChangeField" model:value="{{ item.answer }}" placeholder="请输入" border="{{ false }}" type="textarea" autosize clearable />
+                        </van-cell-group>
+                    </block>
+                    <block wx:if="{{item.type == '2'}}">
+                        <van-radio-group value="{{ item.answer }}" data-id="{{item.id}}"  bind:change="onChangeRadio">
+                            <block wx:for="{{item.options}}" wx:key="index" wx:for-item="subitem">
+                                <van-radio class="flex-column" name="{{subitem.id}}" shape="square">{{subitem.title}}</van-radio>
+                            </block>
+                        </van-radio-group>
+                    </block>
+                    <block wx:if="{{item.type == '3'}}">
+                        <van-rate color="#ffd21e" void-color="#aaaaaa" void-icon="star" value="{{ item.answer }}" data-id="{{item.id}}" bind:change="onChangeRate" />
+                    </block>
+                </view>
+            </view>
+        </block>
+    </view>
+    <!-- xx -->
+    <view class="submit-button" bindtap="addOne">提交</view>
+    <!-- xx -->
+    <view class="safe-height"></view>
+</view>

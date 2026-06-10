@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "x-floatmenu": "../../../components/floatmenu/index",
+    "x-creatSharePoster": "../../../components/creatSharePoster/index",
+    "van-icon": "@vant/weapp/icon/index",
+    "van-divider": "@vant/weapp/divider/index",
+    "van-loading": "@vant/weapp/loading/index"
+  },
+  "navigationBarTitleText": "一起来养蚌"
+}

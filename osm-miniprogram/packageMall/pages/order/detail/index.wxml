@@ -1,0 +1,139 @@
+<view class="page">
+  <view class="scroll-wrap">
+    <scroll-view scroll-y class="scroller">
+      <view wx:if="{{loading && !order}}" class="loading">加载中…</view>
+
+      <block wx:if="{{order}}">
+        <!-- Status banner -->
+        <view class="status-card">
+          <view class="status-text">{{statusText}}</view>
+          <view wx:if="{{order.status === 'unpaid'}}" class="status-sub">请在 30 分钟内完成支付</view>
+          <view wx:elif="{{order.status === 'paid_pending_verify'}}" class="status-sub">门店出示核销码即可领取</view>
+          <view wx:elif="{{order.status === 'shipped'}}" class="status-sub">商品已发货，请耐心等待</view>
+          <view wx:elif="{{order.status === 'completed' || order.status === 'verified'}}" class="status-sub">感谢您的支持</view>
+          <view wx:elif="{{order.status === 'refunding'}}" class="status-sub">退款处理中，请耐心等待</view>
+          <view wx:elif="{{order.status === 'refunded'}}" class="status-sub">退款已完成</view>
+          <view wx:elif="{{order.status === 'cancelled'}}" class="status-sub">订单已取消</view>
+        </view>
+
+        <!-- Express / pickup panel -->
+        <view wx:if="{{order.express_no}}" class="panel">
+          <view class="panel-row">
+            <text class="panel-label">物流单号</text>
+            <text class="panel-value">{{order.express_no}}</text>
+          </view>
+          <view wx:if="{{order.express_company}}" class="panel-row">
+            <text class="panel-label">物流公司</text>
+            <text class="panel-value">{{order.express_company}}</text>
+          </view>
+          <view class="panel-actions">
+            <view class="panel-btn" bindtap="onTrackExpress" hover-class="panel-btn-hover">查看物流</view>
+          </view>
+        </view>
+
+        <view wx:if="{{isPickup && order.verify_code}}" class="panel">
+          <view class="panel-row">
+            <text class="panel-label">核销码</text>
+            <text class="panel-value panel-value-accent">{{order.verify_code}}</text>
+          </view>
+          <view class="panel-actions">
+            <view class="panel-btn" bindtap="onViewVerify" hover-class="panel-btn-hover">查看二维码</view>
+          </view>
+        </view>
+
+        <!-- Address / pickup store -->
+        <view wx:if="{{order.address}}" class="panel">
+          <view class="panel-row panel-row-col">
+            <text class="panel-label">收货地址</text>
+            <view class="panel-addr">
+              <view class="panel-addr-row">
+                <text class="panel-addr-receiver">{{order.address.receiver}}</text>
+                <text class="panel-addr-mobile">{{order.address.mobile}}</text>
+              </view>
+              <view class="panel-addr-detail">
+                {{order.address.province}} {{order.address.city}} {{order.address.area}} {{order.address.address}}
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view wx:elif="{{isPickup && order.store_name}}" class="panel">
+          <view class="panel-row">
+            <text class="panel-label">自提门店</text>
+            <text class="panel-value">{{order.store_name}}</text>
+          </view>
+          <view wx:if="{{order.store_address}}" class="panel-row">
+            <text class="panel-label">门店地址</text>
+            <text class="panel-value">{{order.store_address}}</text>
+          </view>
+        </view>
+
+        <!-- Merchant + items -->
+        <view class="panel">
+          <view class="panel-merchant">
+            <view class="panel-merchant-dot"></view>
+            <text class="panel-merchant-name">{{order.merchant_name || order.merchant_code}}</text>
+          </view>
+          <view class="od-line" wx:for="{{items}}" wx:key="id">
+            <image class="od-img" src="{{item.image}}" mode="aspectFill"></image>
+            <view class="od-line-body">
+              <view class="od-title">{{item.title}}</view>
+              <view class="od-line-meta">
+                <view class="od-price">
+                  <text class="od-price-sign">¥</text>
+                  <text class="od-price-num">{{item.priceStr}}</text>
+                </view>
+                <text class="od-qty">× {{item.quantity}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- Payment info -->
+        <view class="panel">
+          <view class="panel-row">
+            <text class="panel-label">订单号</text>
+            <view class="panel-value-row" bindtap="onCopyOrderNo" hover-class="panel-btn-hover">
+              <text class="panel-value">{{order.order_no}}</text>
+              <text class="panel-copy">复制</text>
+            </view>
+          </view>
+          <view wx:if="{{order.created_at}}" class="panel-row">
+            <text class="panel-label">下单时间</text>
+            <text class="panel-value">{{order.created_at}}</text>
+          </view>
+          <view wx:if="{{order.paid_at}}" class="panel-row">
+            <text class="panel-label">支付时间</text>
+            <text class="panel-value">{{order.paid_at}}</text>
+          </view>
+          <view wx:if="{{order.pay_channel}}" class="panel-row">
+            <text class="panel-label">支付方式</text>
+            <text class="panel-value">{{order.pay_channel === 'mock' ? '模拟支付' : (order.pay_channel === 'wxpay_v3' ? '微信支付' : order.pay_channel)}}</text>
+          </view>
+          <view class="panel-row">
+            <text class="panel-label">商品金额</text>
+            <text class="panel-value">¥{{itemsAmountStr}}</text>
+          </view>
+          <view class="panel-row panel-row-total">
+            <text class="panel-label">实付金额</text>
+            <text class="panel-total-value">¥{{amountStr}}</text>
+          </view>
+        </view>
+
+        <view class="bottom-spacer"></view>
+      </block>
+    </scroll-view>
+  </view>
+
+  <!-- Bottom action bar -->
+  <view wx:if="{{order && (canCancel || canRefund || canVerify || canTrack || canConfirm || canRepay || canBuyAgain)}}" class="action-bar">
+    <view class="spacer"></view>
+    <view wx:if="{{canCancel}}" class="abtn abtn-ghost" bindtap="onCancel" hover-class="abtn-hover">取消订单</view>
+    <view wx:if="{{canRefund}}" class="abtn abtn-ghost" bindtap="onApplyRefund" hover-class="abtn-hover">申请退款</view>
+    <view wx:if="{{canTrack}}" class="abtn abtn-ghost" bindtap="onTrackExpress" hover-class="abtn-hover">查看物流</view>
+    <view wx:if="{{canConfirm}}" class="abtn abtn-primary" bindtap="onConfirmReceive" hover-class="abtn-hover">确认收货</view>
+    <view wx:if="{{canVerify}}" class="abtn abtn-primary" bindtap="onViewVerify" hover-class="abtn-hover">查看核销码</view>
+    <view wx:if="{{canRepay}}" class="abtn abtn-primary" bindtap="onRepay" hover-class="abtn-hover">去支付</view>
+    <view wx:if="{{canBuyAgain}}" class="abtn abtn-primary" bindtap="onBuyAgain" hover-class="abtn-hover">再次购买</view>
+  </view>
+</view>

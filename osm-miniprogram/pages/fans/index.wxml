@@ -1,0 +1,59 @@
+<view class="container" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}"/>
+
+  <view wx:if="{{isSkeleton}}" class="page-loading">
+    <van-loading size="24px" vertical>加载中...</van-loading>
+  </view>
+
+  <!-- 主内容 -->
+  <block wx:else>
+    <view class="head-box page-content-transition">
+      <view class="info-box flex-box flex-center entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0s">
+        <view class="headimg"><image class="ab" src="{{headimg}}" mode="aspectFill"></image></view>
+        <view class="flex-1">
+          <view class="name-box flex-box flex-center">
+            <text class="name">{{name}}</text>
+            <text class="sex {{sex==1 ? 'man' : (sex==2 ? 'woman' : '')}}"></text>
+          </view>
+          <!-- ISSUE-075 (2026-04-15) 头衔功能下线：前端隐藏 badge，data 绑定保留（后端字段仍返回） -->
+          <view wx:if="{{false}}" class="tag {{tag == '达人' ? 'talent' : (tag == '王者' ? 'win' : '')}}">★{{tag}}</view>
+          <text wx:if="{{signature}}" class="sign">{{signature}}</text>
+        </view>
+        <view class="follow-btn btn-morphing btn-ripple {{followLoading ? 'btn-loading' : ''}}" catchtap="clickFollow">{{isFollow ? '已关注' : '关注'}}</view>
+      </view>
+      <view class="panel flex-box flex-center blur-scale-enter">
+        <view class="num-item flex-1"><text>{{followNum}}</text>关注</view>
+        <view class="num-item flex-1"><text>{{fansNum}}</text>粉丝</view>
+        <view class="num-item flex-1"><text>{{replayNum}}</text>评论</view>
+        <view class="num-item flex-1"><text>{{likeNum}}</text>获赞</view>
+      </view>
+    </view>
+    <view class="tabs flex-box flex-center entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.1s" bindtap="changeTab">
+      <view class="flex-1 tab-li touch-feedback {{tabId == 1 ? 'on' : ''}}" hover-class="touch-feedback-hover" data-id="1" data-name="动态">动态</view>
+      <view class="flex-1 tab-li touch-feedback {{tabId == 2 ? 'on' : ''}}" hover-class="touch-feedback-hover" data-id="2" data-name="收藏">收藏</view>
+      <view class="flex-1 tab-li touch-feedback {{tabId == 3 ? 'on' : ''}}" hover-class="touch-feedback-hover" data-id="3" data-name="赞过">赞过</view>
+    </view>
+    <view wx:if="{{nums>0}}" class="icon flex-box flex-center entrance-item {{pageReady ? 'entrance-visible' : ''}} {{nums>0 ? '' : 'op0'}}" style="--delay:0.16s"><van-icon name="orders-o" /><text>全部{{tabName}}({{nums}})</text></view>
+    <view class="lists entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.2s">
+      <view wx:if="{{dataList.length==0 && isLoaded}}" class="no-data">{{tabId == 1 ? 'TA很懒，还没有发布稿件哦~' : (tabId == 2 ? 'TA很懒，还没有收藏稿件哦~' : 'TA很懒，还没有点赞稿件哦~')}}</view>
+      <x-waterfall wx:else datas="{{dataList}}" typeChange="{{tabChange}}" url="pages/home/detail" partUpdate="{{partUpdate}}"/>
+      <!--加载完毕-->
+      <x-more show="{{showMore}}" noMore="{{noMore}}" />
+    </view>
+  </block>
+
+  <!--取消关注-->
+  <van-popup
+    show="{{ followPicker }}"
+    round
+    position="bottom"
+    bind:close="hideFollowPicker"
+  >
+    <view class="mypicker-title">确定取消关注吗？</view>
+    <view class="mypicker-li no-border btn-ripple" catchtap="setFollow">确定</view>
+    <view class="mypicker-li mypicker-btn btn-ripple" catchtap="hideFollowPicker">取消</view>
+  </van-popup>
+  <!--提醒注册会员浮层-->
+  <van-dialog id="van-dialog" />
+  <van-toast id="van-toast" />
+</view>

@@ -1,0 +1,271 @@
+<!-- 当确认进入加载数据的流程时 showpage -->
+<block wx:if="{{showPage}}">
+    <view wx:if="{{isSkeleton}}" class="page-loading">
+      <van-loading size="24px" vertical>加载中...</van-loading>
+    </view>
+    <view class="head-box">
+        <view class="head-image-box">
+            <image class="head-image" src="{{fansInfo.weworkInfo.external_contact.avatar}}" mode="aspectFill"></image>
+        </view>
+        <view class="head-nickname">{{fansInfo.weworkInfo.external_contact.name}}</view>
+    </view>
+    <view class="tag-box" hover-class="none" hover-stop-propagation="false">
+        <block wx:for="{{tagList}}" wx:key="index">
+            <van-tag plain type="primary">{{item}}</van-tag>
+        </block>
+    </view>
+    <view class="margin-top" hover-class="none" hover-stop-propagation="false">
+        <van-tabs active="{{ active }}" bind:change="onChangeActive">
+            <van-tab title="会员小程序" disabled="{{isShowMiniProgram}}">
+                <block wx:if="{{!isShowMiniProgram}}">
+                    <!-- <view class="margin-top"> -->
+                    <van-cell-group inset title="小程序">
+                        <van-cell title="昵称" value="{{miniProgramInfo.nick_name}}" />
+                        <van-cell title="手机号" value="{{miniProgramInfo.phone}}" is-link label="点击拨打电话或复制" data-type="phone" data-text="{{miniProgramInfo.phone}}" bind:click="doAction"/>
+                        <van-cell title="openid" value="{{miniProgramInfo.openid}}" is-link label="点击复制" data-type="openid" data-text="{{miniProgramInfo.openid}}" bind:click="doAction"/>
+                        <van-cell title="当前持有珍珠币" value="{{miniProgramInfo.integral}}" label="累计已获得：{{miniProgramInfo.scoreSum}}" />
+                        <van-cell title="小程序绑定门店" value="{{miniProgramInfo.cs_store}}" />
+                    </van-cell-group>
+                    <!-- </view> -->
+                    <!-- <view class="margin-top "> -->
+                    <van-cell-group inset title="订单">
+                        <van-tabs active="{{ miniProgramActive }}" bind:change="onChangeMiniProgramActive" swipe-threshold="{{3}}">
+                            <van-tab title="积分兑换">
+                                <block wx:for="{{showList}}" wx:key="id">
+                                    <view class="list-box" data-querytype="11" data-id="{{item.id}}" bindtap="goDetail">
+                                        <view class="product-image-box">
+                                            <image class="product-image" src="{{item.giftInfo.cover_image ? item.giftInfo.cover_image : baseImageUrl}}" mode="aspectFit"></image>
+                                        </view>
+                                        <view class="product-info-box">
+                                            <view class="product-name">{{item.giftInfo.title}}</view>
+                                            <view class="product-name">
+                                                【{{item.is_fill_in_address == '1' ? '快递配送' : '到店核销'}}】
+                                            </view>
+                                            <view class="product-price">{{item.giftInfo.integral}}珍珠币</view>
+                                            <view wx:if="{{item.is_fill_in_address == '1'}}" class="product-status {{item.exchange_status == '2' ? 'product-status-acvite' : ''}}">
+                                                {{item.exchange_status == '2' ? '已配送' : '未发货'}}
+                                            </view>
+                                            <view wx:if="{{item.is_fill_in_address != '1'}}" class="product-status {{item.exchange_status == '2' ? 'product-status-acvite' : ''}}">
+                                                {{item.exchange_status == '2' ? '已核销' : '未核销'}}
+                                            </view>
+                                            <view class="product-time">{{item.create_at}}</view>
+                                            <view class="footer" hover-class="none" hover-stop-propagation="false"></view>
+                                        </view>
+                                        <view class="clear"></view>
+                                    </view>
+                                </block>
+                            </van-tab>
+                            <van-tab title="中奖记录">
+                                <block wx:for="{{showList}}" wx:key="id">
+                                    <view class="list-box">
+                                        <view class="product-image-box">
+                                            <image class="product-image" src="{{item.cover_image ? item.cover_image : baseImageUrl}}" mode="aspectFit"></image>
+                                        </view>
+                                        <view class="product-info-box">
+                                            <view class="product-name">{{item.prize_name}}</view>
+                                            <view wx:if="{{item.gift_type == '1'}}" class="product-name">
+                                                【{{item.is_fill_in_address == '1' ? '快递配送' : '到店核销'}}】
+                                            </view>
+                                            <view wx:if="{{item.gift_type != '1'}}" class="product-name">
+                                                【{{item.is_fill_in_address == '1' ? '快递配送' : '自动发放'}}】
+                                            </view>
+                                            <view class="product-price">
+                                                {{item.gift_type == '1' ? '实物' : '非实物'}}
+                                            </view>
+                                            <view wx:if="{{item.is_fill_in_address == '1'}}" class="product-status {{item.status == '2' ? 'product-status-acvite' : ''}}">
+                                                {{item.status == '2' ? '已配送' : '未发货'}}
+                                            </view>
+                                            <view wx:if="{{item.is_fill_in_address != '1' && item.gift_type == '1'}}" class="product-status {{item.status == '2' ? 'product-status-acvite' : ''}}">
+                                                {{item.status == '2' ? '已核销' : '待核销'}}
+                                            </view>
+                                            <view wx:if="{{item.is_fill_in_address != '1' && item.gift_type != '1'}}" class="product-status {{item.status == '2' ? 'product-status-acvite' : ''}}">
+                                                已发放
+                                            </view>
+                                            <view class="product-time">{{item.create_at}}</view>
+                                            <view class="footer" hover-class="none" hover-stop-propagation="false"></view>
+                                        </view>
+                                        <view class="clear"></view>
+                                    </view>
+                                </block>
+                            </van-tab>
+                            <van-tab title="新品预约">
+                                <block wx:for="{{showList}}" wx:key="id">
+                                    <view class="list-box">
+                                        <view class="product-image-box">
+                                            <image class="product-image" src="{{item.cover_image ? item.cover_image : baseImageUrl}}" mode="aspectFit"></image>
+                                        </view>
+                                        <view class="product-info-box">
+                                            <view class="product-name">{{item.gift_name}}</view>
+                                            <view class="product-name">
+                                                【{{item.is_fill_in_address == '1' ? '快递配送' : '到店核销'}}】
+                                            </view>
+                                            <view class="product-price">
+                                                {{item.lottery_status == '2' ? '已中奖' : item.lottery_status == '1' ? '未中奖' : '待开奖'}}
+                                            </view>
+                                            <view wx:if="{{item.lottery_status == '2'}}" class="product-status {{item.exchange_status == '1' ? 'product-status-acvite' : ''}}">
+                                                {{item.exchange_status == '1' ? '已核销' : '未核销'}}
+                                            </view>
+                                            <view class="product-time">{{item.create_at}}</view>
+                                            <view class="footer" hover-class="none" hover-stop-propagation="false"></view>
+                                        </view>
+                                        <view class="clear"></view>
+                                    </view>
+                                </block>
+                            </van-tab>
+                            <van-tab title="护理预约">
+                                <block wx:for="{{showList}}" wx:key="id">
+                                    <view class="list-box">
+                                        <view class="product-image-box">
+                                            <image class="product-image" src="{{item.cover_image ? item.cover_image : baseImageUrl}}" mode="aspectFit"></image>
+                                        </view>
+                                        <view class="product-info-box">
+                                            <view class="product-name">{{item.gift_name}}</view>
+                                            <view class="product-price">
+                                                预约时间：{{item.booking_date +' '+item.booking_time_slot}}
+                                            </view>
+                                            <view class="product-name">【到店核销】</view>
+                                            <view class="product-status {{item.exchange_status == '1' ? 'product-status-acvite' : ''}}">
+                                                {{item.exchange_status == '1' ? '已核销' : '未核销'}}
+                                            </view>
+                                            <view class="product-time">{{item.create_at}}</view>
+                                            <view class="footer" hover-class="none" hover-stop-propagation="false"></view>
+                                        </view>
+                                        <view class="clear"></view>
+                                    </view>
+                                </block>
+                            </van-tab>
+                            <van-tab title="商城订单">敬请期待</van-tab>
+                            <van-tab title="珍珠币明细">
+                                <block wx:for="{{showList}}" wx:key="id">
+                                    <view class="list-box">
+                                        <view class="product-image-box">
+                                            <image class="product-image" src="{{item.cover_image ? item.cover_image : baseImageUrl}}" mode="aspectFit"></image>
+                                        </view>
+                                        <view class="product-info-box">
+                                            <view class="product-name">{{item.integral_type_text}}</view>
+                                            <view class="product-status {{item.integral_property == '1' ? 'product-status-acvite' : ''}}">
+                                                {{item.integral_property == '1' ? '加珍珠币:' : '减珍珠币:'}}{{item.score}}
+                                            </view>
+                                            <view wx:if="{{item.integral_type == '24'}}" class="product-price">
+                                                {{item.remark}}
+                                            </view>
+                                            <view class="product-time">{{item.create_at}}</view>
+                                            <view class="footer" hover-class="none" hover-stop-propagation="false"></view>
+                                        </view>
+                                        <view class="clear"></view>
+                                    </view>
+                                </block>
+                            </van-tab>
+                            <view class="footer" hover-class="none" hover-stop-propagation="false"></view>
+                        </van-tabs>
+                    </van-cell-group>
+                 </block>
+                 <block wx:else>
+                    <view class="empty-box">
+                        <van-empty class="custom-image" image="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0d6ad662-0c6d-4a18-8a2a-2bb775327c93.png" description="未注册小程序" />
+                    </view> 
+                 </block>
+                <!-- </view> -->
+            </van-tab>
+            <van-tab title="百货专柜" disabled="{{isShowBingkun}}">
+                <!-- <view class="margin-top"> -->
+                <block wx:if="{{!isShowBingkun}}">
+                <van-cell-group inset title="专柜会员信息">
+                    <van-cell title="姓名" value="{{fansInfo.bingkunInfo.name}}" />
+                    <van-cell title="会员卡号" value="{{fansInfo.bingkunInfo.memberCode}}" is-link label="点击复制" data-type="memberid" data-text="{{fansInfo.bingkunInfo.memberCode}}" bind:click="doAction"/>
+                    <van-cell title="手机号" value="{{fansInfo.bingkunInfo.mobilePhone}}" is-link label="点击复制" data-type="phone" data-text="{{fansInfo.bingkunInfo.mobilePhone}}" bind:click="doAction"/>
+                    <van-cell title="会员出生年份" value="{{fansInfo.bingkunInfo.birthYear}}" />
+                    <van-cell title="会员生日" value="{{fansInfo.bingkunInfo.birthDay}}" />
+                    <van-cell title="当前可用积分" value="{{fansInfo.bingkunInfo.totalPoint}}" />
+                    <van-cell title="所属门店" value="{{fansInfo.bingkunInfo.belongCounterName}}" />
+                </van-cell-group>
+                <van-cell-group inset title="订单">
+                    <van-tabs active="{{ bingkunActive }}" bind:change="onChangeBingkunActive">
+                        <van-tab title="订单">
+                            <block wx:for="{{showList}}" wx:key="docNo">
+                                <view class="list-box">
+                                    <view class="product-image-box">
+                                        <image class="product-image" src="{{item.giftInfo.cover_image ? item.giftInfo.cover_image : baseImageUrl}}" mode="aspectFit"></image>
+                                    </view>
+                                    <view class="product-info-box">
+                                        <!-- item.totalAmount 保留 -->
+                                        <view class="product-name">￥{{item.totalAmount}}</view>
+                                        <view class="product-price">{{item.totalQuantity}}件</view>
+                                        <view class="product-status {{item.docType == 'NS' || 'PX' ? 'product-status-acvite' : ''}}">
+                                            {{item.docType == 'NS' ? '销售' : item.docType == 'PX'? '积分兑换' : item.docType == 'SR' ? '退货':'积分兑换退货'}}
+                                        </view>
+                                        <view class="product-time">{{item.docDate}}</view>
+                                        <van-divider contentPosition="center">订单明细缩略</van-divider>
+                                        <block wx:for="{{item.orderDetailList}}" wx:for-item="subitem" wx:key="seqNo">
+                                            <view class="" hover-class="none" hover-stop-propagation="false">
+                                                - {{subitem.productName}}x{{subitem.quantity}}件;总价￥{{subitem.amount}};{{subitem.quantity}}件;
+                                            </view>
+                                        </block>
+                                        <view class="footer" hover-class="none" hover-stop-propagation="false"></view>
+                                    </view>
+                                    <view class="clear"></view>
+                                </view>
+                            </block>
+                        </van-tab>
+                        <van-tab title="优惠券">
+                            <block wx:for="{{showList}}" wx:key="couponCode">
+                                <view class="list-box">
+                                    <view class="product-image-box">
+                                        <image class="product-image" src="{{item.giftInfo.cover_image ? item.giftInfo.cover_image : baseImageUrl}}" mode="aspectFit"></image>
+                                    </view>
+                                    <view class="product-info-box">
+                                        <!-- item.totalAmount 保留 -->
+                                        <view class="product-name">{{item.couponName}}</view>
+                                        <view class="product-name">【{{item.couponStatusLabel}}】</view>
+                                        <view class="product-price">{{item.sendCounterName}}</view>
+                                        <view class="product-normol">
+                                            过期时间：{{item.thruDate}}
+                                        </view>
+                                        <view class="product-time">{{item.docDate}}</view>
+                                        <view class="footer" hover-class="none" hover-stop-propagation="false"></view>
+                                    </view>
+                                    <view class="clear"></view>
+                                </view>
+                            </block>
+                        </van-tab>
+                        <van-tab title="积分明细" >
+                            <block wx:for="{{showList}}" wx:key="organizationId">
+                                <view class="list-box">
+                                    <view class="product-image-box">
+                                        <image class="product-image" src="{{item.cover_image ? item.cover_image : baseImageUrl}}" mode="aspectFit"></image>
+                                    </view>
+                                    <view class="product-info-box">
+                                        <view class="product-name">{{item.businessName}}</view>
+                                        <view class="product-status {{item.adjustType == 'ADD' ? 'product-status-acvite' : ''}}">
+                                            {{item.adjustType == '1' ? '加积分:' : '减积分:'}}{{item.point}}
+                                        </view>
+                                        <view class="product-time">{{item.orderDate}}</view>
+                                        <view class="footer" hover-class="none" hover-stop-propagation="false"></view>
+                                    </view>
+                                    <view class="clear"></view>
+                                </view>
+                            </block>
+                        </van-tab>
+                        <van-tab title="销售统计">敬请期待</van-tab>
+                        <view class="footer" hover-class="none" hover-stop-propagation="false"></view>
+                    </van-tabs>
+                </van-cell-group>
+                </block>
+                <block wx:else>
+                    <view class="empty-box">
+                        <van-empty class="custom-image" image="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0d6ad662-0c6d-4a18-8a2a-2bb775327c93.png" description="非百货会员" />
+                    </view> 
+                 </block>
+                <!-- </view> -->
+            </van-tab>
+        </van-tabs>
+        <!-- 动作面板 -->
+        <van-action-sheet
+            show="{{ showActionSheet }}"
+            actions="{{ actions }}"
+            bind:close="onCloseActionSheet"
+            bind:select="onSelectActionSheet"
+            close-on-click-action="{{ true }}"
+        />
+    </view>
+</block>

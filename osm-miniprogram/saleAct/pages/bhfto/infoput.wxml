@@ -1,0 +1,257 @@
+<!-- 主内容 -->
+<view class="bhfto-infoput-main" style="background: url({{bgUrl}}) no-repeat;background-size: cover;">
+    <!-- 筛选区1 -->
+    <view class="areabox">
+        <view class="areabox-title">省份城市筛选</view>
+        <view class="areabox-subtitle">活动时间：2025.3.1-2025.3.8</view>
+        <view class="areabox-main">
+            <view class="POrCSelect-subtitle2">选择活动省市</view>
+            <view class="select-show">
+                <view class="select-show-text {{isFinshPCSelect ? 'is-set' : ''}}" catch:tap="showPOrCSelect">
+                    {{pOrcText}}
+                </view>
+                <view class="flex-1" catch:tap="showPOrCSelect"></view>
+                <view catch:tap="clearPC" class="select-show-clear" style="background: url({{clearUrl}}) no-repeat;background-size: cover;"></view>
+            </view>
+            <!-- 筛选区2 -->
+            <view class="select-two">
+                <view class="POrCSelect-subtitle2">周边筛选（多选，满足一项即可）</view>
+                <!-- <view class="question-icon">
+                    <van-icon name="question" />
+                </view> -->
+            </view>
+            <view class="gift-select-box">
+                <view class="gift-select-title">3寸小卡</view>
+                <view class="gift-row">
+                    <view class="gift-box" data-id="1" catch:tap="pickGift">
+                        <view class="gift-image" style="background: url({{card1Url}}) no-repeat;background-size: cover;"></view>
+                        <view class="gift-select {{gift1Pick ? 'gift-select-active' : ''}}">
+                            <view wx:if="{{gift1Pick}}" class="gift-select-inner"></view>
+                        </view>
+                    </view>
+                    <view class="gift-box" data-id="2" catch:tap="pickGift">
+                        <view class="gift-image sp-image" style="background: url({{card2Url}}) no-repeat;background-size: cover;"></view>
+                        <view class="gift-select {{gift2Pick ? 'gift-select-active' : ''}}">
+                            <view wx:if="{{gift2Pick}}" class="gift-select-inner"></view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="gift-select-box">
+                <view class="gift-select-title">手持扇子</view>
+                <view class="gift-row">
+                    <view class="gift-box" data-id="3" catch:tap="pickGift">
+                        <view class="gift-image" style="background: url({{shanziUrl}}) no-repeat;background-size: cover;"></view>
+                        <view class="gift-select {{gift3Pick ? 'gift-select-active' : ''}}">
+                            <view wx:if="{{gift3Pick}}" class="gift-select-inner"></view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="gift-select-box">
+                <view class="gift-select-title">冰箱贴</view>
+                <view class="gift-row">
+                    <view class="gift-box" data-id="4" catch:tap="pickGift">
+                        <view class="gift-image" style="background: url({{bxt1Url}}) no-repeat;background-size: cover;"></view>
+                        <view class="gift-select {{gift4Pick ? 'gift-select-active' : ''}}">
+                            <view wx:if="{{gift4Pick}}" class="gift-select-inner"></view>
+                        </view>
+                    </view>
+                    <view class="gift-box" data-id="5" catch:tap="pickGift">
+                        <view class="gift-image" style="background: url({{bxt2Url}}) no-repeat;background-size: cover;"></view>
+                        <view class="gift-select {{gift5Pick ? 'gift-select-active' : ''}}">
+                            <view wx:if="{{gift5Pick}}" class="gift-select-inner"></view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="areabox-subtitle1">当前活动省市查询条件（建议确认到城市级别）：</view>
+            <block wx:if="{{!isFinshPCSelect}}">
+                <view class="areabox-subtitle-blue">全国专柜</view>
+            </block>
+            <block wx:else>
+                <view class="areabox-subtitle-blue">{{pOrcText}}</view>
+            </block>
+            <view class="areabox-subtitle1">当前周边筛选查询条件(满足任一即可)：</view>
+            <block wx:if="{{!gift1Pick && !gift2Pick && !gift3Pick && !gift4Pick && !gift5Pick}}">
+                <view class="areabox-subtitle-blue">未选择</view>
+            </block>
+            <block wx:else>
+                <view class="areabox-subtitle-blue">{{giftText}}</view>
+            </block>
+            <view class="areabox-subtitle">更改筛选条件后请点击查询</view>
+            <view class="operation-button" catch:tap="startQuery">查询</view>
+        </view>
+    </view>
+    <!-- 库存展示区 -->
+    <view class="areabox">
+        <view class="areabox-title">查询结果：周边库存</view>
+        <view class="areabox-main">
+            <block wx:if="{{!startQuery}}">确认查询条件后点击上方查询</block>
+            <block wx:else>
+                <view class="areabox-subtitle1">来源上方选择的省市范围,当前范围</view>
+                <block wx:if="{{!isFinshPCSelect}}">
+                    <view class="areabox-subtitle-blue">全国专柜（当前未选择城市进行查看）</view>
+                </block>
+                <block wx:else>
+                    <view class="areabox-subtitle-blue">{{pOrcTextTmp}}</view>
+                </block>
+                <block wx:if="{{odate.gift1 == '1' || odate.gift2 == '1'}}">
+                    <view class="gift-select-box">
+                        <view class="gift-select-title">3寸小卡周边</view>
+                        <view class="gift-row">
+                            <view class="gift-box" wx:if="{{odate.gift1 == '1'}}">
+                                <view class="gift-image" style="background: url({{card1Url}}) no-repeat;background-size: cover;"></view>
+                                <view class="gift-num  {{ gift1Nums >0 ? 'giftup' : ''}}">
+                                    {{gift1Nums >0 ? "有库存" : '无库存'}}
+                                </view>
+                            </view>
+                            <view class="gift-box" wx:if="{{odate.gift1 == '1'}}">
+                                <view class="gift-image sp-image" style="background: url({{card2Url}}) no-repeat;background-size: cover;"></view>
+                                <view class="gift-num {{ gift2Nums >0 ? 'giftup' : ''}}">
+                                    {{gift2Nums >0 ? "有库存" : '无库存'}}
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </block>
+                <block wx:if="{{odate.gift3 == '1'}}">
+                    <view class="gift-select-box">
+                        <view class="gift-select-title">手持扇子</view>
+                        <view class="gift-row">
+                            <view class="gift-box" wx:if="{{odate.gift3 == '1'}}">
+                                <view class="gift-image" style="background: url({{shanziUrl}}) no-repeat;background-size: cover;"></view>
+                                <view class="gift-num  {{ gift3Nums >0 ? 'giftup' : ''}}">
+                                    {{gift3Nums >0 ? "有库存" : '无库存'}}
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </block>
+                <block wx:if="{{odate.gift4 == '1' || odate.gift5 == '1'}}">
+                    <view class="gift-select-box">
+                        <view class="gift-select-title">冰箱贴</view>
+                        <view class="gift-row">
+                            <view class="gift-box" wx:if="{{odate.gift4 == '1'}}">
+                                <view class="gift-image" style="background: url({{bxt1Url}}) no-repeat;background-size: cover;"></view>
+                                <view class="gift-num  {{ gift4Nums >0 ? 'giftup' : ''}}">
+                                    {{gift4Nums >0 ? "有库存" : '无库存'}}
+                                </view>
+                            </view>
+                            <view class="gift-box" wx:if="{{odate.gift5 == '1'}}">
+                                <view class="gift-image" style="background: url({{bxt2Url}}) no-repeat;background-size: cover;"></view>
+                                <view class="gift-num  {{ gift5Nums >0 ? 'giftup' : ''}}">
+                                    {{gift5Nums >0 ? "有库存" : '无库存'}}
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </block>
+            </block>
+        </view>
+    </view>
+    <!-- 专柜分页区 -->
+    <view class="areabox">
+        <view class="areabox-title">活动专柜清单</view>
+        <block wx:if="{{!startQuery}}">
+            <view class="areabox-main">确认查询条件后点击上方查询</view>
+        </block>
+        <block wx:else>
+            <view class="areabox-subtitle1">来源上方选择的省市范围,当前范围</view>
+            <block wx:if="{{!isFinshPCSelect}}">
+                <view class="areabox-subtitle-blue">全国专柜</view>
+            </block>
+            <block wx:else>
+                <view class="areabox-subtitle-blue">{{pOrcTextTmp}}</view>
+            </block>
+            <block wx:if="{{totalNums == 0}}">
+                <view class="areabox-main">
+                    <van-empty image="search" description="无专柜" />
+                </view>
+            </block>
+            <block wx:else>
+                <block wx:for="{{storeList}}" wx:key="index" wx:for-item="item">
+                    <view class="areabox-main2">
+                        <view class="store-info">
+                            <view class="store-title">专柜名称：</view>
+                            <view class="store-value">{{item.name}}</view>
+                        </view>
+                        <view class="store-info">
+                            <view class="store-title">专柜地址：</view>
+                            <view data-address="{{item.address}}" catch:tap="copyText" class="store-value">
+                                {{item.address}}
+                                <text style="margin-left:12rpx;color:#4791FF;">复制</text>
+                            </view>
+                        </view>
+                        <view class="store-info">
+                            <view class="store-title">美容顾问：</view>
+                            <view class="store-value">
+                                <block wx:if="{{item.baList.total > 0}}">
+                                    <block wx:key="subindex" wx:for-item="subitem" wx:for="{{item.baList.list}}">
+                                        <view class="store-value-item">
+                                            <view class="store-value-item-title">
+                                                {{subitem.phone}}
+                                            </view>
+                                            <view data-phone="{{subitem.phone}}" catch:tap="callPhone" class="store-value-item-icon" style="background: url({{phoneUrl}}) no-repeat;background-size: cover;"></view>
+                                            <view data-phone="{{subitem.phone}}" catch:tap="callPhone" class="store-value-item-subtitle">
+                                                点此拨打
+                                            </view>
+                                        </view>
+                                    </block>
+                                </block>
+                                <block wx:else>暂无相关联系方式</block>
+                            </view>
+                        </view>
+                    </view>
+                </block>
+                <view class="" bindtap="getMoreStoreList">
+                    <van-divider contentPosition="center">{{moreLoadText}}</van-divider>
+                </view>
+            </block>
+        </block>
+    </view>
+    <!-- 底部 -->
+    <view class="footer-box"></view>
+</view>
+<!-- popup -->
+<van-popup show="{{ showPOrCSelect }}" position="bottom" custom-style="height: 50%;" bind:close="onClosePOrCSelect" round closeable close-icon="close">
+    <view class="POrCSelect-main">
+        <view class="areabox-title">查询条件</view>
+        <view class="POrCSelect-subtitle">
+            <text style="color: #e02020;">*</text>
+            活动省份（单选）
+        </view>
+        <view class="select-pc-show">
+            <view class="select-show-text {{isSetP ? 'is-set' : ''}}" catch:tap="showPSelect">
+                {{pText}}
+            </view>
+            <view class="flex-1" catch:tap="showPSelect"></view>
+            <view catch:tap="clearP" class="select-show-clear" style="background: url({{clearUrl}}) no-repeat;background-size: cover;"></view>
+        </view>
+        <view class="POrCSelect-subtitle">活动城市（单选）</view>
+        <view class="select-pc-show">
+            <view class="select-show-text {{isSetC ? 'is-set' : ''}}" catch:tap="showCSelect">
+                {{cText}}
+            </view>
+            <view class="flex-1" catch:tap="showCSelect"></view>
+            <view catch:tap="clearC" class="select-show-clear" style="background: url({{clearUrl}}) no-repeat;background-size: cover;"></view>
+        </view>
+        <view catch:tap="confirmPC" class="operation-button">确认</view>
+    </view>
+</van-popup>
+<van-popup show="{{ showPSelect }}" position="top" custom-style="height: 40%;" round>
+    <van-picker show-toolbar title="请选择省份" columns="{{ columnsP }}" bind:cancel="onClosePSelect" bind:confirm="onChangeP" />
+</van-popup>
+<van-popup show="{{ showCSelect }}" position="top" custom-style="height: 40%;" round>
+    <van-picker show-toolbar title="请选择城市" columns="{{ columnsC }}" bind:cancel="onCloseCSelect" bind:confirm="onChangeC" />
+</van-popup>
+<van-overlay show="{{ subKey }}">
+    <view class="loading-main">
+        <van-loading type="spinner" color="#1989fa" />
+    </view>
+</van-overlay>
+<view class="">
+    <button class="share-chatway-box" open-type="share">
+        分享
+    </button>
+</view>

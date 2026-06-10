@@ -1,0 +1,11 @@
+/* packagePerson/pages/ma/applyLog.wxss */
+.van-cell-text{
+    display: inline-block;
+}
+.empty-box{
+    text-align: center;
+    margin-top: 100rpx;
+}
+.bottom{
+    height: 46rpx;
+}

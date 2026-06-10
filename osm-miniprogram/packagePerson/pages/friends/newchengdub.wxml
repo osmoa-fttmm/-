@@ -1,0 +1,60 @@
+<block wx:if="{{showPage}}">
+  <view wx:if="{{isSkeleton}}" class="page-loading">
+    <van-loading size="24px" vertical>加载中...</van-loading>
+  </view>
+  <view wx:else style="width: 100%;height: 100%;background: url({{pageConfig.imgUrl.backgroudImgUrl}}) no-repeat;background-size: cover;background-position: center top;z-index: -1;overflow-x:hidden;">
+    <!-- placeholder -->
+    <view class="placeholder" hover-class="none" hover-stop-propagation="false"></view>
+    <!-- info card -->
+    <view class="info-card">
+      <!-- upper half -->
+      <view class="sell-info">
+        <view class="sell-info-left" style="width: 304rpx; height: 211rpx; display: block; box-sizing: border-box">
+          <view class="rule-info-title">
+            <text>￥9.9 护肤豪华礼包</text>
+            <view style="margin-top: -22rpx;height: 8rpx;background-color:{{pageConfig.pageProperty.kv}};"></view>
+          </view>
+          <text class="sell-info-subtitle" style="width: 286rpx; height: 50rpx; display: block; box-sizing: border-box">
+            价值48元安瓶面膜1盒+40元无门槛代金券+水乳双件套（新品珍源澈润水20ml+新品珍源澈润乳20ml）
+          </text>
+          <view bindtap="onSubmit" style="width: 290rpx;height: 70rpx;margin-top: 50rpx;background: url({{pageConfig.imgUrl.buttonImgUrl}}) no-repeat;background-size: cover;background-position: center center;"></view>
+        </view>
+        <view style="width: 334rpx;height: 426rpx;background: url({{pageConfig.imgUrl.productImgUrl}}) no-repeat;background-size: cover;background-position: center center;float: right;position: relative;top: -160rpx;"></view>
+      </view>
+      <!-- line -->
+      <view class="line"></view>
+      <!-- lower half -->
+      <view class="rule-info">
+        <view class="rule-info-title">
+          <view class="rule-info-title">
+            <text>领取地点</text>
+            <view style="margin-top: -22rpx;height: 8rpx;background-color:{{pageConfig.pageProperty.kv}};"></view>
+          </view>
+          <view class="store">
+            <text>{{pageConfig.location.storeName}}</text>
+            <view style="height: 15rpx;width: 100%;margin-top: -10rpx;background-color:{{pageConfig.pageProperty.kv}};"></view>
+          </view>
+          <view class="" hover-class="none" hover-stop-propagation="false">
+            <text class="store-subtitle">{{pageConfig.location.search}}</text>
+          </view>
+          <view class="clear"></view>
+        </view>
+        <view class="rule-info-notic">
+          <view class="rule-info-title">
+            <text>注意事项</text>
+            <view style="margin-top: -22rpx;height: 8rpx;background-color:{{pageConfig.pageProperty.kv}};"></view>
+          </view>
+          <view class="rule-info-subtitle">
+            <block wx:for="{{pageConfig.notice}}" wx:key="id">
+              <view>{{ item.content }}</view>
+            </block>
+          </view>
+          <view class="footer-card" hover-class="none" hover-stop-propagation="false"></view>
+          <view class="clear"></view>
+        </view>
+      </view>
+    </view>
+    <!-- footer -->
+    <view class="footer" hover-class="none" hover-stop-propagation="false"></view>
+  </view>
+</block>

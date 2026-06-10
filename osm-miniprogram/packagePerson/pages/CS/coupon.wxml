@@ -1,0 +1,36 @@
+<!-- 导航栏 -->
+<view class="warpper">
+  <view class="navigation-bar">
+    <view class="button-unwritten {{idx == 1 ?'selected':'unselected'}}" bindtap="changeTab" data-id="1">
+      <text>未核销({{totalNum}})</text>
+    </view>
+    <view class="button-written {{idx == 2 ?'selected':'unselected'}}" bindtap="changeTab" data-id="2">
+      <text>已核销({{totalNum2}})</text>
+    </view>
+    <view class="button-expired {{idx == 3 ?'selected':'unselected'}}" bindtap="changeTab" data-id="3">
+      <text>已过期({{totalNum3}})</text>
+    </view>
+  </view>
+  <view wx:if="{{isHaveCoupons}}" wx:for="{{currentArray}}" class="coupon" wx:for-item="coupons">
+    <view bindtap="clickCoupon" data-couponCode="{{coupons.couponCode}}" data-qrCode="{{coupons.qrCode}}">
+      <view class="coupon-status {{idx == 1 ?'coupon-status-unwritten':''}} {{idx == 2 ?'coupon-status-written':''}} {{idx == 3 ?'coupon-status-expired':''}}">
+        <text wx:if="{{idx == 1}}">未核销</text>
+        <text wx:elif="{{idx == 2}}">已核销</text>
+        <text wx:else>已过期</text>
+      </view>
+      <view class="coupon-text">
+        <text class="coupon-text-title">{{coupons.couponName}}\n</text>
+        <text class="coupon-text-expire">有效期：{{coupons.fromDate}}~{{coupons.thruDate}}\n</text>
+        <text class="coupon-text-codetitle">券码：</text>
+        <text class="coupon-text-code">{{coupons.couponCode}}</text>
+      </view>
+      <image class="coupon-qr" src="{{coupons.qrCode}}"></image>
+    </view>
+  </view>
+  <view class="empty-box" wx:if="{{!isHaveCoupons}}">
+    <van-empty class="custom-image" image="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0d6ad662-0c6d-4a18-8a2a-2bb775327c93.png" description="无优惠券" />
+  </view>
+</view>
+<van-dialog use-slot title="{{currentTargetCouponCode}}" show="{{ show }}" confirm-button-text="关闭" confirm-button-open-type="onClose" bind:getuserinfo="onClose">
+  <image src="{{currentTargetQrCode}}" mode="aspectFit" />
+</van-dialog>

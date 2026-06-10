@@ -1,0 +1,135 @@
+.container {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/22d97523-9f11-4fcf-9bcc-657f841e3c22.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    position: fixed;
+}
+.content{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 24rpx;
+}
+.item-box{
+    margin-left: 14rpx;
+    /* margin-right: 14rpx; */
+    width: 354rpx;
+    height: 424rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/02a8ae6c-4680-49cc-8c2a-c6d269ad65ca.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    display: flex;
+    flex-direction: column;
+}
+.title{
+    width: 100%;
+    height: 53rpx;
+    display: flex;
+    flex-direction: row;
+}
+.title-icon{
+    width: 194rpx;
+    height: 53rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/a4af642d-96d9-4c73-b5dd-45895861dd5a.png) no-repeat;
+    background-size: cover;
+    background-position: left center;
+}
+.title-info{
+    font-size: 30rpx;
+    /* 字间距 */
+    letter-spacing: 10rpx;
+    margin-top: 6rpx;
+    margin-left: 40rpx;
+    font-weight: 600;
+}
+.title-number{
+    font-size: 28rpx;
+    font-weight: 600;
+    margin-top: 6rpx;
+    position: relative;
+    left: -20rpx;
+}
+.item-circle{
+    /* width: 80%; */
+    /* height: 100%; */
+    margin-top: 20rpx;
+    margin-left: auto;
+    margin-right: auto;
+}
+.item-circle-box{
+    width: 110rpx;
+    height: 96rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 20rpx;
+}
+.item-circle-box-image{
+    width: 110rpx;
+    height: 96rpx;
+
+}
+.item-circle-box-text{
+    font-size: 30rpx;
+    font-weight: 600;
+}
+.item-detail{
+    width: 320rpx;
+    display: flex;
+    flex-direction: column;
+    margin-left: auto;
+    margin-right: auto;
+}
+.item-detail-one{
+    width: 320rpx;
+    font-size: 20rpx;
+    font-weight: 600;
+    display: flex;
+    flex-direction: row;
+    margin-top: 6rpx;
+
+}
+.item-detail-one-one{
+
+}
+.item-detail-one-two{
+    color: #9bccfd;
+    margin-left: 20rpx;
+}
+.item-detail-one-three{
+    margin-left: 20rpx;
+}
+.item-detail-one-four{
+    color: #9bccfd;
+    margin-left: 20rpx;
+}
+.item-detail-process{
+    width: 300rpx;
+    margin-top: 4rpx;
+}
+.item-detail-two{
+    width: 320rpx;
+    font-size: 20rpx;
+    font-weight: 600;
+    display: flex;
+    flex-direction: row;
+    margin-top: 6rpx;
+
+}
+.item-detail-two-one{
+
+}
+.item-detail-two-two{
+    color: #9bccfd;
+    margin-left: 8rpx;
+}
+.item-detail-two-three{
+    margin-left: 8rpx;
+}
+.item-detail-two-four{
+    color: #9bccfd;
+    margin-left: 8rpx;
+}

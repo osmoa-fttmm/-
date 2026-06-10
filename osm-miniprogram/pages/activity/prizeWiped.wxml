@@ -1,0 +1,66 @@
+<view class="container ab" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" bindclickBack="goback"/>
+  <view class="main" hidden="{{!showDiv}}">
+    <view class="panel panel-1">
+      <view class="status {{exchangeStatus == '2' ? 'finish' : ''}}">{{exchangeStatus == '2' ? '奖品已领取' : '奖品未领取'}}</view>
+    </view>
+    <view class="panel">
+      <view wx:if="{{!isTask && type >= 3 && type < 6}}" class="prod-info-box flex-box flex-center">
+        <view class="prod-img"><image src="{{barginProdImg}}" mode="aspectFit"></image></view>
+        <view class="prod-info">
+          <view class="prod-title">{{giftTitle}}</view>
+          <view class="prod-intro">{{barginProdIntros}}</view>
+          <view wx:if="{{type == 5}}" class="cut-price flex-box flex-center"><text>￥</text>{{oldPrice}}</view>
+          <block wx:else>
+            <view class="prod-price">专柜特价：￥{{oldPrice}}</view>
+            <view class="cut-price flex-box flex-center"><text>￥</text>{{disPrice}} <text class="prod-disPrice-tag">{{ type == 4 ? '当前拼团价' : '最低特价'}}</text></view>
+          </block>
+        </view>
+      </view>
+      <view wx:else class="giftInfo flex-box flex-center">
+        <view class="left"><image wx:if="{{giftImg}}" src="{{giftImg}}" mode="aspectFit"></image></view>
+        <view class="right flex-1">
+          <view class="title">{{giftTitle}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="panel" wx:if="{{exchangeStatus == '2' && expressCompany && expressOrder}}">
+      <view class="h2">快递信息</view>
+      <view class="p flex-box flex-center">
+        <view class="label">快递公司:</view><text class="flex-1">{{expressCompany}}</text>
+        <text class="copy-btn" data-id="{{expressOrder}}" catchtap="goExpress">查看物流</text>
+      </view>
+      <view class="p flex-box flex-center">
+        <view class="label">快递单号:</view><text class="flex-1">{{expressOrder}}</text>
+        <text class="copy-btn" data-id="{{expressOrder}}" catchtap="copyText">点击复制</text>
+      </view>
+    </view>
+    <view class="panel">
+      <view class="h2">领取信息</view>
+      <block wx:if="{{isFillInAddress && receivingMessage}}">
+        <view class="p flex-box flex-center">
+          <view class="label">收件人姓名:</view><text class="flex-1">{{receivingMessage.consigneeName}}</text>
+        </view>
+        <view class="p flex-box flex-center">
+          <view class="label">收件人电话:</view><text class="flex-1">{{receivingMessage.consigneePhone}}</text>
+        </view>
+        <view class="p flex-box flex-center">
+          <view class="label">省市区:</view><text class="flex-1">{{receivingMessage.consigneeProvince == receivingMessage.consigneeCity ? receivingMessage.consigneeCity + receivingMessage.consigneeArea : receivingMessage.consigneeProvince + receivingMessage.consigneeCity + receivingMessage.consigneeArea}}</text>
+        </view>
+        <view class="p flex-box flex-center">
+          <view class="label">详细地址:</view><text class="flex-1">{{receivingMessage.consigneeAddress}}</text>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="p">领取门店<text>{{storeName}}</text></view>
+        <view class="p">门店地址<text>{{address}}</text></view>
+        <view class="p">领取二维码<text>凭此码到店领取</text></view>
+        <view class="qrcode {{exchangeStatus== '2' ? 'finish' : ''}}">
+          <image src="{{qrCode}}" mode="aspectFit"></image>
+          <view wx:if="{{exchangeStatus== '2'}}" class="mask">已领取</view>
+        </view>
+        <view class="tips">到店领取奖品请展示该二维码</view>
+      </block>
+    </view>
+  </view>
+</view>

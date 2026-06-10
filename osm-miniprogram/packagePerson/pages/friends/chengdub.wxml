@@ -1,0 +1,85 @@
+<block wx:if="{{showPage}}">
+  <view wx:if="{{isSkeleton}}" class="page-loading">
+    <van-loading size="24px" vertical>加载中...</van-loading>
+  </view>
+<view wx:else class="body">
+    <!-- Transparent layer -->
+    <view class="transparent-layer"></view>
+    <view class="info-card">
+        <view class="info-card-left">
+            <view class="title-main">
+                <text class="title-main-title">9.9元护肤豪华礼包</text>
+                <view class="underline-diy"></view>
+                <view class="title-sub">价值48元安瓶面膜1盒+40元无门槛代金券+水乳双件套（新品珍源澈润水20ml+新品珍源澈润乳20ml）</view>
+            </view>
+        </view>
+        <view class="info-card-right" style="width: 310rpx; height: 384rpx; display: block; box-sizing: border-box; position: relative; left: 0rpx; top: -98rpx">
+            <image class="info-card-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/594bbd24-0dea-4349-87f4-bc9ebd019e68.png" mode="aspectFit"></image>
+        </view>
+    </view>
+    <view class="intro-one">
+        <image class="info-card-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/55e2bf06-bba3-4ce0-aba3-4af97e0f1ae9.jpg" mode="aspectFit"></image>
+    </view>
+    <view class="intro-two">
+        <image class="info-card-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/00644824-072a-4699-8363-9b501945af3e.jpg" mode="aspectFit"></image>
+    </view>
+    <view class="pay-card">
+        <view class="pay-card-top">
+            <view class="pay-card-left">
+                <view class="pay-card-title1">
+                    <text class="title-main-title">新品上市尝鲜</text>
+                    <view class="underline-diy"></view>
+                </view>
+                <view class="pay-card-title2">
+                    <text class="title-main-title">立减40元</text>
+                    <view class="underline-diy"></view>
+                </view>
+                <view class="pay-card-title3">
+                    <text class="title-main-title">优惠仅此一次</text>
+                    <view class="underline-diy"></view>
+                </view>
+                <view>
+                    <image class="" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/fccedea5-24f7-4281-b98e-c79760823980.png" mode="aspectFit" bindtap="onSubmit" class="pay-card-button" style="width: 296rpx; height: 116rpx; display: block; box-sizing: border-box">
+                        
+                    </image>
+                </view>
+            </view>
+            <view class="pay-card-right">
+                <image class="info-card-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/614e430a-b5ba-4049-a1a0-5bfbc8ceedfa.png" mode="aspectFit"></image>
+            </view>
+        </view>
+        <view class="pay-line"></view>
+        <view class="pay-card-bottom">
+            <view class="rule-info">
+                <view class="rule-info-title">
+                    <view class="rule-info-title">
+                        <text>领取地点</text>
+                        <view class="rule-info-underline-diy"></view>
+                    </view>
+                    <view class="store">
+                        <text>{{pageConfig.location.storeName}}</text>
+                        <view class="store-underline-diy"></view>
+                    </view>
+                    <view class="" hover-class="none" hover-stop-propagation="false">
+                        <text class="store-subtitle">{{pageConfig.location.search}}</text>
+                    </view>
+                    <view class="clear"></view>
+                </view>
+                <view class="rule-info-notic">
+                    <view class="rule-info-title">
+                        <text>注意事项</text>
+                        <view class="rule-info-underline-diy"></view>
+                    </view>
+                    <view class="rule-info-subtitle">
+                        <block wx:for="{{pageConfig.notice}}" wx:key="id">
+                            <view>{{ item.content }}</view>
+                        </block>
+                    </view>
+                    <view class="clear"></view>
+                    <view class="footer-card" hover-class="none" hover-stop-propagation="false"></view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+</block>

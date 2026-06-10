@@ -1,0 +1,545 @@
+.bg-box {
+    width: 750rpx;
+    height: 1624rpx;
+    position: absolute;
+    z-index: 1;
+  }
+  
+  .zhanwei {
+    width: 750rpx;
+    height: 1020rpx;
+    position: relative;
+    z-index: 3;
+  }
+  
+  .role-box {
+    position: absolute;
+    top: 740rpx;
+    width: 313rpx;
+    height: 46rpx;
+  }
+  
+  .record-box {
+    position: absolute;
+    top: 962rpx;
+    right: 36rpx;
+    width: 202rpx;
+    height: 64rpx;
+  }
+  
+  .item-text {
+    position: absolute;
+    top: 880rpx;
+    width: 100%;
+    text-align: center;
+    font-size: 32rpx;
+    font-weight: 600;
+  }
+  
+  .activity-main {
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    position: absolute;
+    padding-bottom: 146rpx;
+  }
+  
+  .blind-box {
+    z-index: 2;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 36rpx;
+    width: 700rpx;
+    padding-left: 32rpx;
+    padding-right: 32rpx;
+    padding-top: 40rpx;
+    padding-bottom: 40rpx;
+    background-color: #fff;
+    border-radius: 24rpx;
+    box-shadow: 1rpx 20rpx 30rpx -6rpx rgba(0, 0, 0, 0.10), 0rpx 8rpx 12rpx -4rpx rgba(0, 0, 0, 0.05);
+  }
+  
+  .blind-title-box {
+    display: flex;
+    flex-direction: row;
+  }
+  
+  .blind-image {
+    width: 130rpx;
+    height: 104rpx;
+    margin-top: auto;
+    margin-bottom: auto;
+    position: relative;
+  }
+  
+  .blind-title {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #000;
+    margin-left: 18rpx;
+    margin-top: auto;
+    margin-bottom: auto;
+    width: max-content;
+  }
+  .navi-box{
+    position: absolute;
+    top: 100rpx;
+    left: 20rpx;
+    width: 54rpx;
+    height: 54rpx;
+    z-index: 20;
+  }
+  .exchange-button {
+    height: 60rpx;
+    width: 240rpx;
+    text-align: center;
+    line-height: 60rpx;
+    font-size: 24rpx;
+    color: white;
+    font-weight: 600;
+    margin-top: auto;
+    margin-bottom: auto;
+    border-radius: 20rpx;
+  }
+  
+  .button-ver {
+    background-color: #0091ff;
+  }
+  
+  .button-done {
+    background-color: #6d7288;
+  }
+  
+  .button-blue {
+    background-color: #7c7184;
+  }
+  
+  .button-red {
+    background-color: #e32e3e;
+  }
+  
+  .flex-1 {
+    flex: 1;
+  }
+  
+  .prize-list-box {
+    margin-top: 24rpx;
+    width: 600rpx;
+    margin-left: auto;
+    margin-right: auto;
+    /* border: 1rpx solid #6d7278; */
+    display: flex;
+    flex-direction: row;
+    position: relative;
+    min-height: 140rpx;
+  }
+  
+  .prize-list {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    font-size: 22rpx;
+    color: #6d7278;
+    /* border: 1rpx solid #6d7278; */
+    max-width: 300rpx;
+  }
+  
+  .prize-text {
+    width: max-content;
+  }
+  
+  .prize-value-box {
+    display: flex;
+    max-width: 300rpx;
+    flex-direction: column;
+    color: #0091ff;
+  }
+  
+  .prize-value {
+    font-size: 24rpx;
+    width: max-content;
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .prize-label {
+    margin-left: 8rpx;
+    font-size: 24rpx;
+    width: max-content;
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .image-shadow {
+    box-shadow: 0rpx 20rpx 30rpx -6rpx rgba(0, 0, 0, 0.10), 0rpx 8rpx 12rpx -4rpx rgba(0, 0, 0, 0.05);
+  }
+  
+  .blind-image-bd-box {
+    position: absolute;
+    /* background-color: rgba(0, 0, 0, 0); */
+    top: 0;
+    left: 0;
+    width: 130rpx;
+    height: 104rpx;
+    /* 模糊
+     */
+    filter: blur(7rpx);
+    border-radius: 50%;
+  }
+  
+  .bottom-box {
+    width: 100%;
+    height: 370rpx;
+    z-index: 3;
+    position: absolute;
+    bottom: 0;
+
+  }
+  .z-index5{
+    position: relative;
+    z-index: 4;
+
+  }
+  .z-index4{
+    position: relative;
+    z-index: 4;
+    background-color: white;
+    width: 700rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: -600rpx;
+    border-radius: 24rpx;
+  }
+  .full-image1 {
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    position: relative;
+
+  }
+  .z-index2 {
+    margin-top: -700rpx;
+    position: relative;
+    z-index: 4;
+  }
+  
+  .z-inde-1 {
+    position: relative;
+    z-index: 3;
+  }
+
+  .base-box {
+    width: 100vw;
+    /* 视口宽度的100% */
+    height: 100vh;
+    position: fixed;
+    /* 视口高度的100% */
+    background-color: rgba(0, 0, 0, 0.70);
+    z-index: 10;
+  }
+  
+  .gift-box {
+    width: 393rpx;
+    height: 426rpx;
+    position: absolute;
+    /* 垂直水平居中 */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  
+  .full-image {
+    width: 100%;
+    height: 100%;
+  }
+
+  .shake-box {
+    animation: shake 0.5s 2;
+    /* 应用动画 */
+  }
+  
+  @keyframes shake {
+  
+    0%,
+    100% {
+      transform: translate(-50%, -50%) translateX(0);
+    }
+  
+    25% {
+      transform: translate(-50%, -50%) translateX(-10rpx);
+      /* 向左晃动 */
+    }
+  
+    50% {
+      transform: translate(-50%, -50%) translateX(10rpx);
+      /* 向右晃动 */
+    }
+  
+    75% {
+      transform: translate(-50%, -50%) translateX(-10rpx);
+      /* 再次向左晃动 */
+    }
+  }
+  
+  .rotate-box {
+    animation: rotate 2s 1;
+    /* 应用动画 */
+  }
+  
+  /* 左右旋转动画 */
+  @keyframes rotate {
+  
+    0%,
+    100% {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+  
+    25% {
+      transform: translate(-50%, -50%) rotate(-15deg);
+    }
+  
+    50% {
+      transform: translate(-50%, -50%) rotate(15deg);
+    }
+  
+    75% {
+      transform: translate(-50%, -50%) rotate(-15deg);
+    }
+  }
+  
+  /* 渐入消失动画 */
+  .fade-out {
+    animation: fadeOut 1s 1;
+    /* 应用动画 */
+  }
+  
+  .fade-out2 {
+    animation: fadeOut 2s 1;
+    /* 应用动画 */
+  }
+  
+  @keyframes fadeOut {
+    0% {
+      opacity: 1;
+    }
+  
+    100% {
+      opacity: 0;
+    }
+  }
+  
+  .card-box {
+    width: 100%;
+    position: absolute;
+    /* 垂直水平居中 */
+    top: 10%;
+  
+  }
+  
+  .card-main {
+    width: max-content;
+    display: flex;
+    flex-direction: row;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .card1-box {
+    width: 281rpx;
+    height: 281rpx;
+    z-index: 11;
+  }
+  
+  .card2-box {
+    width: 196rpx;
+    height: 290rpx;
+    z-index: 22;
+    margin-left: -128rpx;
+  }
+  
+  .card3-box {
+    width: 196rpx;
+    height: 290rpx;
+    z-index: 13;
+    margin-left: -96rpx;
+  }
+  
+  .card4-box {
+    width: 281rpx;
+    height: 281rpx;
+    z-index: 14;
+    margin-left: -126rpx;
+  }
+  
+  /* 渐入的动画 */
+  .fade-in {
+    animation: fadeIn 1s 1;
+    /* 应用动画 */
+  }
+  
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+  
+    100% {
+      opacity: 1;
+    }
+  }
+  
+  .final-box {
+    width: 100%;
+    position: absolute;
+    /* 垂直水平居中 */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .check-box {
+    width: 100%;
+    position: absolute;
+    /* 垂直水平居中 */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .info-box {
+    padding-left: 24rpx;
+    padding-right: 24rpx;
+    padding-top: 40rpx;
+    padding-bottom: 48rpx;
+    background-color: white;
+    border-radius: 24rpx;
+    width: 600rpx;
+    margin-top: 24rpx;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    letter-spacing: 8rpx;
+    font-size: 32rpx;
+    
+  }
+  
+  .cencel-box {
+    width: 640rpx;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .final-title {
+    font-size: 48rpx;
+    color: white;
+    text-align: center;
+    font-weight: 600;
+  }
+  
+  .final-subtitle {
+    font-size: 32rpx;
+    color: white;
+    text-align: center;
+    font-weight: 600;
+    margin-top: 24rpx;
+  }
+  
+  .prize-box {
+    width: 550rpx;
+    border-radius: 24rpx;
+    background-color: white;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 32rpx;
+    padding-top: 24rpx;
+    padding-bottom: 48rpx;
+  }
+  
+  .prize-title {
+    font-size: 32rpx;
+    color: #000;
+    text-align: center;
+    font-weight: 600;
+  }
+  
+  .prize-image {
+    width: 400rpx;
+    height: 400rpx;
+    background-color: #5900ff;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 24rpx;
+  }
+  
+  .operation-box {
+    display: flex;
+    flex-direction: row;
+    width: 500rpx;
+    justify-content: space-between;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 32rpx;
+  }
+  
+  .operation-item1 {
+    border-radius: 24rpx;
+    width: 220rpx;
+    padding-top: 12rpx;
+    padding-bottom: 12rpx;
+    text-align: center;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #5900ff;
+    background-color: white;
+  }
+  
+  .operation-item2 {
+    border-radius: 24rpx;
+    width: 220rpx;
+    padding-top: 12rpx;
+    padding-bottom: 12rpx;
+    text-align: center;
+    font-size: 32rpx;
+    font-weight: 600;
+    background-color: #5900ff;
+    color: white;
+  }
+  
+  .cencel-box {
+    display: flex;
+    flex-direction: row;
+  }
+  
+  .cancel-button {
+    width: 222rpx;
+    height: 68rpx;
+    line-height: 68rpx;
+    text-align: center;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: black;
+    background-color: white;
+    border-radius: 24rpx;
+  }
+  
+  .submit-button {
+    width: 222rpx;
+    height: 68rpx;
+    line-height: 68rpx;
+    text-align: center;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: white;
+    background-color: black;
+    border-radius: 24rpx;
+    margin-left: auto;
+   margin-right: auto; 
+   margin-top: 48rpx;  
+  }

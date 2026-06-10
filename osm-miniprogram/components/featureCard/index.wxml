@@ -1,0 +1,21 @@
+<view class="button-build">
+  <view class="build-left-box" bindtap="goIntegral">
+    <image class="build-left-image" src="" mode="aspectFit"></image>
+    <view class="build-left-text text-decoration-style">积分专区</view>
+  </view>
+  <view class="build-right-box">
+    <view class="build-right-top-box" bindtap="goSignIn">
+      <image class="build-right-top-box-image" src="" mode="aspectFit"></image>
+      <view class="build-right-text text-decoration-style">每日签到</view>
+    </view>
+    <view class="build-right-bottom-box" bindtap="openThird">
+      <image 
+        class="build-right-bottom-image" 
+        style="background-image: url('{{channelType === 'online' ? 'https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/%E8%BF%9B%E7%BE%A4.png' : 'https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/%E8%82%8C%E8%82%A4%E6%A3%80%E6%B5%8B.png'}}');" 
+        src="" 
+        mode="aspectFit"
+      ></image>
+      <view class="build-right-text text-decoration-style">{{channelType === 'online' ? '进群有礼' : '肌肤测试'}}</view>
+    </view>
+  </view>
+</view>

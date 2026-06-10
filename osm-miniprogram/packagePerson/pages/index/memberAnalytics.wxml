@@ -1,0 +1,933 @@
+<wxs src="./memberAnalytics.wxs" module="utils" />
+<!-- 锁页面滚动（van-popup 的 lockScroll 只锁 overlay 区不锁 page，必须由 page-meta 锁 page 自身防止背景穿透）-->
+<page-meta page-style="{{ (faqIndicatorVisible || faqVisible) ? 'overflow: hidden;' : '' }}"></page-meta>
+<!-- 加载失败 -->
+<view wx:if="{{loadError}}" class="page-loading">
+  <van-empty description="加载失败，下拉刷新重试" />
+</view>
+<!-- 主内容 (模块级骨架屏，各自独立撤销) -->
+<view wx:else class="page-container">
+
+  <!-- 模块1: 全局时间筛选器 (吸顶) -->
+  <view class="time-filter-bar">
+    <!-- 模式切换 Tab -->
+    <view class="mode-toggle">
+      <view class="mode-btn {{filterMode === 'recent' ? 'mode-btn-active' : ''}}"
+        bindtap="switchFilterMode" data-mode="recent">
+        近期时段
+      </view>
+      <view class="mode-btn {{filterMode === 'calendar' ? 'mode-btn-active' : ''}}"
+        bindtap="switchFilterMode" data-mode="calendar">
+        年/月
+      </view>
+    </view>
+    <!-- 近期模式: 药丸按钮 -->
+    <view wx:if="{{filterMode === 'recent'}}" class="time-pills">
+      <view class="time-pill {{period === item.value ? 'time-pill-active' : ''}}"
+        wx:for="{{periodOptions}}" wx:key="value"
+        bindtap="switchPeriod" data-period="{{item.value}}">
+        {{item.label}}
+      </view>
+    </view>
+    <!-- 年/月模式: 年月选择器 -->
+    <view wx:if="{{filterMode === 'calendar'}}" class="calendar-pickers">
+      <picker mode="selector" range="{{yearOptions}}" value="{{yearPickerIndex}}" bindchange="onYearChange">
+        <view class="picker-btn">
+          <text class="picker-btn-text">{{selectedYear}}</text>
+          <text class="picker-btn-arrow">▼</text>
+        </view>
+      </picker>
+      <picker mode="selector" range="{{monthOptions}}" range-key="label" value="{{monthPickerIndex}}" bindchange="onMonthChange">
+        <view class="picker-btn">
+          <text class="picker-btn-text">{{monthOptions[monthPickerIndex].label}}</text>
+          <text class="picker-btn-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 模块2: 核心指标概览 4x2 -->
+  <view class="section section-rel">
+    <view class="section-title-row">
+      <view class="section-title" style="margin-bottom:0">核心指标概览</view>
+      <view wx:if="{{!coreLoading}}" class="faq-btn" bindtap="showFaq" data-type="core" hover-class="faq-btn-active">
+        <van-icon name="question-o" size="30rpx" color="#94a3b8" />
+      </view>
+    </view>
+    <!-- 骨架屏 -->
+    <view wx:if="{{coreLoading}}" class="sk-grid-2">
+      <view class="sk-card"><view class="sk-line sk-line-lg"></view><view class="sk-line sk-line-sm"></view></view>
+      <view class="sk-card"><view class="sk-line sk-line-lg"></view><view class="sk-line sk-line-sm"></view></view>
+    </view>
+    <view wx:if="{{posLoading}}" class="sk-grid-2">
+      <view class="sk-card" wx:for="{{[1,2,3,4,5,6]}}" wx:key="*this">
+        <view class="sk-faq-corner"></view>
+        <view class="sk-line sk-line-lg"></view>
+        <view class="sk-line sk-line-sm"></view>
+      </view>
+    </view>
+    <block wx:if="{{!coreLoading}}">
+    <!-- 时段标注 -->
+    <view class="date-range-line" wx:if="{{dateRangeText}}">
+      <text class="date-range-text">统计周期: {{dateRangeText}}</text>
+    </view>
+    <view class="date-range-hint" wx:if="{{dateRangePartialHint}}">
+      <text class="date-range-hint-text">{{dateRangePartialHint}}</text>
+    </view>
+    <view class="section-subtitle">总量为全量统计；消费、新增等指标跟随时段筛选</view>
+    <view class="overview-grid-4">
+      <!-- 第1行: 总量（不显示环比/同比） -->
+      <view class="overview-item">
+        <view class="overview-number">{{overview.pos_member_count || 0}}</view>
+        <view class="overview-label-row">
+          <text class="overview-label">POS会员总数</text>
+        </view>
+      </view>
+      <view class="overview-item">
+        <view class="overview-number">{{overview.mini_member_count || 0}}</view>
+        <view class="overview-label-row">
+          <text class="overview-label">小程序注册数</text>
+        </view>
+      </view>
+      <!-- POS 消费数据小标题 -->
+      <view class="overview-grid-subtitle">
+        <text class="overview-grid-subtitle-text">POS</text>
+        <view class="faq-btn" bindtap="showFaq" data-type="pos" hover-class="faq-btn-active">
+          <van-icon name="question-o" size="30rpx" color="#94a3b8" />
+        </view>
+      </view>
+      <!-- 第2行: 消费会员+新增 -->
+      <view class="overview-item">
+        <view class="overview-number overview-green">{{overview.period_active_count || 0}}</view>
+        <view wx:if="{{filterMode === 'recent'}}" class="comp-row">
+          <text class="comp-label">环比</text>
+          <text class="comp-value {{utils.trendClass(overview.period_active_count, overview.prev_active_count)}}">{{utils.trendDiff(overview.period_active_count, overview.prev_active_count)}}</text>
+        </view>
+        <view class="overview-label-row">
+          <text class="overview-label">消费会员人数</text>
+        </view>
+        <!-- 年/月模式: 环比/同比 -->
+        <block wx:if="{{filterMode === 'calendar' && selectedMonth > 0}}">
+          <view class="comp-row">
+            <text class="comp-label">环比</text>
+            <text class="comp-value {{utils.compColorClass(overview.period_active_count, momData.period_active_count)}}">{{utils.compPercent(overview.period_active_count, momData.period_active_count)}}{{utils.compArrow(overview.period_active_count, momData.period_active_count)}}</text>
+          </view>
+          <view class="comp-row">
+            <text class="comp-label">同比</text>
+            <text class="comp-value {{utils.compColorClass(overview.period_active_count, yoyData.period_active_count)}}">{{utils.compPercent(overview.period_active_count, yoyData.period_active_count)}}{{utils.compArrow(overview.period_active_count, yoyData.period_active_count)}}</text>
+          </view>
+        </block>
+        <block wx:if="{{filterMode === 'calendar' && selectedMonth === 0}}">
+          <view class="comp-row">
+            <text class="comp-label">较上年</text>
+            <text class="comp-value {{utils.compColorClass(overview.period_active_count, lastYearData.period_active_count)}}">{{utils.compPercent(overview.period_active_count, lastYearData.period_active_count)}}{{utils.compArrow(overview.period_active_count, lastYearData.period_active_count)}}</text>
+          </view>
+        </block>
+      </view>
+      <view class="overview-item">
+        <view class="overview-number overview-accent">{{overview.period_new_count || 0}}</view>
+        <view wx:if="{{filterMode === 'recent'}}" class="comp-row">
+          <text class="comp-label">环比</text>
+          <text class="comp-value {{utils.trendClass(overview.period_new_count, overview.prev_new_count)}}">{{utils.trendDiff(overview.period_new_count, overview.prev_new_count)}}</text>
+        </view>
+        <view class="overview-label-row">
+          <text class="overview-label">新人入会</text>
+        </view>
+        <block wx:if="{{filterMode === 'calendar' && selectedMonth > 0}}">
+          <view class="comp-row">
+            <text class="comp-label">环比</text>
+            <text class="comp-value {{utils.compColorClass(overview.period_new_count, momData.period_new_count)}}">{{utils.compPercent(overview.period_new_count, momData.period_new_count)}}{{utils.compArrow(overview.period_new_count, momData.period_new_count)}}</text>
+          </view>
+          <view class="comp-row">
+            <text class="comp-label">同比</text>
+            <text class="comp-value {{utils.compColorClass(overview.period_new_count, yoyData.period_new_count)}}">{{utils.compPercent(overview.period_new_count, yoyData.period_new_count)}}{{utils.compArrow(overview.period_new_count, yoyData.period_new_count)}}</text>
+          </view>
+        </block>
+        <block wx:if="{{filterMode === 'calendar' && selectedMonth === 0}}">
+          <view class="comp-row">
+            <text class="comp-label">较上年</text>
+            <text class="comp-value {{utils.compColorClass(overview.period_new_count, lastYearData.period_new_count)}}">{{utils.compPercent(overview.period_new_count, lastYearData.period_new_count)}}{{utils.compArrow(overview.period_new_count, lastYearData.period_new_count)}}</text>
+          </view>
+        </block>
+      </view>
+      <!-- 第3行: 消费总额+客单价 -->
+      <view class="overview-item">
+        <view class="overview-number overview-green">{{utils.formatAmount(overview.period_amount)}}</view>
+        <view wx:if="{{filterMode === 'recent'}}" class="comp-row">
+          <text class="comp-label">环比</text>
+          <text class="comp-value {{utils.trendClass(overview.period_amount, overview.prev_amount)}}">{{utils.trendPercent(overview.period_amount, overview.prev_amount)}}</text>
+        </view>
+        <view class="overview-label-row">
+          <text class="overview-label">销售金额</text>
+        </view>
+        <block wx:if="{{filterMode === 'calendar' && selectedMonth > 0}}">
+          <view class="comp-row">
+            <text class="comp-label">环比</text>
+            <text class="comp-value {{utils.compColorClass(overview.period_amount, momData.period_amount)}}">{{utils.compPercent(overview.period_amount, momData.period_amount)}}{{utils.compArrow(overview.period_amount, momData.period_amount)}}</text>
+          </view>
+          <view class="comp-row">
+            <text class="comp-label">同比</text>
+            <text class="comp-value {{utils.compColorClass(overview.period_amount, yoyData.period_amount)}}">{{utils.compPercent(overview.period_amount, yoyData.period_amount)}}{{utils.compArrow(overview.period_amount, yoyData.period_amount)}}</text>
+          </view>
+        </block>
+        <block wx:if="{{filterMode === 'calendar' && selectedMonth === 0}}">
+          <view class="comp-row">
+            <text class="comp-label">较上年</text>
+            <text class="comp-value {{utils.compColorClass(overview.period_amount, lastYearData.period_amount)}}">{{utils.compPercent(overview.period_amount, lastYearData.period_amount)}}{{utils.compArrow(overview.period_amount, lastYearData.period_amount)}}</text>
+          </view>
+        </block>
+      </view>
+      <view class="overview-item">
+        <view class="overview-number">{{utils.formatAmount(overview.avg_ticket)}}</view>
+        <view wx:if="{{filterMode === 'recent'}}" class="comp-row">
+          <text class="comp-label">环比</text>
+          <text class="comp-value {{utils.trendClass(overview.avg_ticket, overview.prev_avg_ticket)}}">{{utils.trendPercent(overview.avg_ticket, overview.prev_avg_ticket)}}</text>
+        </view>
+        <view class="overview-label-row">
+          <text class="overview-label">客单价</text>
+        </view>
+        <block wx:if="{{filterMode === 'calendar' && selectedMonth > 0}}">
+          <view class="comp-row">
+            <text class="comp-label">环比</text>
+            <text class="comp-value {{utils.compColorClass(overview.avg_ticket, momData.avg_ticket)}}">{{utils.compPercent(overview.avg_ticket, momData.avg_ticket)}}{{utils.compArrow(overview.avg_ticket, momData.avg_ticket)}}</text>
+          </view>
+          <view class="comp-row">
+            <text class="comp-label">同比</text>
+            <text class="comp-value {{utils.compColorClass(overview.avg_ticket, yoyData.avg_ticket)}}">{{utils.compPercent(overview.avg_ticket, yoyData.avg_ticket)}}{{utils.compArrow(overview.avg_ticket, yoyData.avg_ticket)}}</text>
+          </view>
+        </block>
+        <block wx:if="{{filterMode === 'calendar' && selectedMonth === 0}}">
+          <view class="comp-row">
+            <text class="comp-label">较上年</text>
+            <text class="comp-value {{utils.compColorClass(overview.avg_ticket, lastYearData.avg_ticket)}}">{{utils.compPercent(overview.avg_ticket, lastYearData.avg_ticket)}}{{utils.compArrow(overview.avg_ticket, lastYearData.avg_ticket)}}</text>
+          </view>
+        </block>
+      </view>
+      <!-- 第4行: 复购率+月活消费 -->
+      <view class="overview-item">
+        <view class="overview-number overview-green">{{utils.formatPercent(overview.repurchase_rate)}}%</view>
+        <view wx:if="{{filterMode === 'recent'}}" class="comp-row">
+          <text class="comp-label">环比</text>
+          <text class="comp-value {{utils.trendClass(overview.repurchase_rate, overview.prev_repurchase_rate)}}">{{utils.trendPercent(overview.repurchase_rate, overview.prev_repurchase_rate)}}</text>
+        </view>
+        <view class="overview-label-row">
+          <text class="overview-label">复购率</text>
+        </view>
+        <block wx:if="{{filterMode === 'calendar' && selectedMonth > 0}}">
+          <view class="comp-row">
+            <text class="comp-label">环比</text>
+            <text class="comp-value {{utils.compColorClass(overview.repurchase_rate, momData.repurchase_rate)}}">{{utils.compPercentPP(overview.repurchase_rate, momData.repurchase_rate)}}{{utils.compArrow(overview.repurchase_rate, momData.repurchase_rate)}}</text>
+          </view>
+          <view class="comp-row">
+            <text class="comp-label">同比</text>
+            <text class="comp-value {{utils.compColorClass(overview.repurchase_rate, yoyData.repurchase_rate)}}">{{utils.compPercentPP(overview.repurchase_rate, yoyData.repurchase_rate)}}{{utils.compArrow(overview.repurchase_rate, yoyData.repurchase_rate)}}</text>
+          </view>
+        </block>
+        <block wx:if="{{filterMode === 'calendar' && selectedMonth === 0}}">
+          <view class="comp-row">
+            <text class="comp-label">较上年</text>
+            <text class="comp-value {{utils.compColorClass(overview.repurchase_rate, lastYearData.repurchase_rate)}}">{{utils.compPercentPP(overview.repurchase_rate, lastYearData.repurchase_rate)}}{{utils.compArrow(overview.repurchase_rate, lastYearData.repurchase_rate)}}</text>
+          </view>
+        </block>
+      </view>
+      <view class="overview-item">
+        <view class="overview-number">{{utils.formatAmount(overview.month_active_amount)}}</view>
+        <view class="overview-label-row">
+          <text class="overview-label">月均销售</text>
+        </view>
+        <block wx:if="{{filterMode === 'calendar' && selectedMonth > 0}}">
+          <view class="comp-row">
+            <text class="comp-label">环比</text>
+            <text class="comp-value {{utils.compColorClass(overview.month_active_amount, momData.month_active_amount)}}">{{utils.compPercent(overview.month_active_amount, momData.month_active_amount)}}{{utils.compArrow(overview.month_active_amount, momData.month_active_amount)}}</text>
+          </view>
+          <view class="comp-row">
+            <text class="comp-label">同比</text>
+            <text class="comp-value {{utils.compColorClass(overview.month_active_amount, yoyData.month_active_amount)}}">{{utils.compPercent(overview.month_active_amount, yoyData.month_active_amount)}}{{utils.compArrow(overview.month_active_amount, yoyData.month_active_amount)}}</text>
+          </view>
+        </block>
+        <block wx:if="{{filterMode === 'calendar' && selectedMonth === 0}}">
+          <view class="comp-row">
+            <text class="comp-label">较上年</text>
+            <text class="comp-value {{utils.compColorClass(overview.month_active_amount, lastYearData.month_active_amount)}}">{{utils.compPercent(overview.month_active_amount, lastYearData.month_active_amount)}}{{utils.compArrow(overview.month_active_amount, lastYearData.month_active_amount)}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+    </block>
+  </view>
+
+  <!-- 模块3: 门店健康度评分 -->
+  <view class="section" wx:if="{{health}}">
+    <view class="section-title-row">
+      <view class="section-title" style="margin-bottom:0">门店健康度</view>
+      <view class="faq-btn" bindtap="showFaq" data-type="health" hover-class="faq-btn-active">
+        <van-icon name="question-o" size="30rpx" color="#94a3b8" />
+      </view>
+    </view>
+    <view class="date-range-line" wx:if="{{dateRangeText}}">
+      <text class="date-range-text">统计周期: {{dateRangeText}}</text>
+    </view>
+    <view class="section-subtitle">五维加权综合评分，跟随时段筛选</view>
+    <view class="health-top">
+      <view class="health-meta">
+        <view class="health-level" style="color: {{health.color}}">{{health.level}}</view>
+        <view class="health-reason">{{healthReason}}</view>
+      </view>
+      <view class="health-score-circle" style="border-color: {{health.color}}">
+        <view class="health-score-num" style="color: {{health.color}}">{{health.total_score}}</view>
+        <view class="health-score-unit">分</view>
+      </view>
+    </view>
+    <view class="health-dims">
+      <view class="health-dim-row" wx:for="{{healthDimensions}}" wx:key="key">
+        <view class="health-dim-label">{{item.label}}</view>
+        <view class="health-dim-track">
+          <view class="health-dim-fill" style="width: {{item.score}}%; background-color: {{utils.dimBarColor(item.score)}}"></view>
+        </view>
+        <view class="health-dim-score" style="color: {{utils.dimBarColor(item.score)}}">{{item.score}}</view>
+        <text class="health-dim-warn" wx:if="{{item.score < 60}}">!</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 模块4: 门店AI分析 -->
+  <view class="section">
+    <view class="section-title-row">
+      <view class="section-title" style="margin-bottom: 0">AI 门店诊断</view>
+    </view>
+    <view class="date-range-line" wx:if="{{dateRangeText}}">
+      <text class="date-range-text">分析周期: {{dateRangeText}}</text>
+    </view>
+
+    <!-- AI 加载骨架屏 -->
+    <view wx:if="{{aiLoading}}" class="ai-shimmer-wrap">
+      <view class="ai-shimmer-line ai-shimmer-line-short"></view>
+      <view class="ai-shimmer-line"></view>
+      <view class="ai-shimmer-line"></view>
+      <view class="ai-shimmer-line ai-shimmer-line-medium"></view>
+    </view>
+
+    <!-- AI 错误态 -->
+    <view wx:elif="{{aiError}}" class="ai-error">
+      <text class="ai-error-text">AI分析暂时不可用</text>
+      <view class="ai-retry-btn" bindtap="retryAiAnalysis">重试</view>
+    </view>
+
+    <!-- AI 成功态 -->
+    <view wx:elif="{{aiAnalysis}}" class="ai-result">
+      <!-- 标签+摘要 -->
+      <view class="ai-header">
+        <view class="ai-store-label">{{aiAnalysis.storeLabel}}</view>
+        <text class="ai-summary">{{aiAnalysis.summary}}</text>
+      </view>
+
+      <!-- 优势 -->
+      <view class="ai-section" wx:if="{{aiAnalysis.strengths.length > 0}}">
+        <view class="ai-section-label ai-section-green">优势</view>
+        <view class="ai-tag-list">
+          <view class="ai-tag ai-tag-green" wx:for="{{aiAnalysis.strengths}}" wx:key="*this">{{item}}</view>
+        </view>
+      </view>
+
+      <!-- 风险 -->
+      <view class="ai-section" wx:if="{{aiAnalysis.risks.length > 0}}">
+        <view class="ai-section-label ai-section-red">风险</view>
+        <view class="ai-tag-list">
+          <view class="ai-tag ai-tag-red" wx:for="{{aiAnalysis.risks}}" wx:key="*this">{{item}}</view>
+        </view>
+      </view>
+
+      <!-- 行动计划 -->
+      <view class="ai-section" wx:if="{{aiAnalysis.actionPlan.length > 0}}">
+        <view class="ai-section-label">行动计划</view>
+        <view class="ai-action-list">
+          <view class="ai-action-item" wx:for="{{aiAnalysis.actionPlan}}" wx:key="action">
+            <view class="ai-action-priority {{utils.priorityClass(item.priority)}}">{{item.priority}}</view>
+            <view class="ai-action-body">
+              <view class="ai-action-title">{{item.action}}</view>
+              <view class="ai-action-detail">{{item.detail}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 话术 -->
+      <view class="ai-speech-box" wx:if="{{aiAnalysis.speechTip}}">
+        <view class="ai-speech-header">
+          <text class="ai-speech-label">推荐话术</text>
+          <view class="ai-copy-btn" bindtap="copySpeechTip">复制</view>
+        </view>
+        <text class="ai-speech-text">{{aiAnalysis.speechTip}}</text>
+      </view>
+    </view>
+
+    <!-- AI 未加载 -->
+    <view wx:else class="ai-empty">
+      <text class="ai-empty-text">暂无AI分析数据</text>
+    </view>
+  </view>
+
+  <!-- 模块5: RFM 客户分布矩阵 -->
+  <view class="section" wx:if="{{rfmData.length > 0}}">
+    <view class="section-title-row">
+      <view class="section-title" style="margin-bottom:0">客户价值分布 (RFM)</view>
+      <view class="faq-btn" bindtap="showFaq" data-type="rfm" hover-class="faq-btn-active">
+        <van-icon name="question-o" size="30rpx" color="#94a3b8" />
+      </view>
+    </view>
+    <view class="section-subtitle">基于全量历史消费数据，按最近消费·频次·金额三维分类</view>
+    <view class="rfm-grid">
+      <view class="rfm-card drill-card" wx:for="{{rfmData}}" wx:key="type"
+        bindtap="onDrillTap" data-drill-type="rfm" data-drill-value="{{item.type}}" data-drill-label="{{item.label}}"
+        hover-class="drill-hover">
+        <view class="rfm-card-left" style="background-color: {{item.color}}"></view>
+        <view class="rfm-card-body">
+          <view class="rfm-card-label">{{item.label}}</view>
+          <view class="rfm-card-nums">
+            <text class="rfm-card-count">{{item.count}}</text>
+            <text class="rfm-card-pct">{{utils.formatPercent(item.percent)}}%</text>
+          </view>
+        </view>
+        <van-icon name="arrow" size="24rpx" color="#cbd5e1" custom-class="drill-arrow" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 模块6: 沉睡客户预警 -->
+  <view class="section sleep-section" wx:if="{{sleepWarning}}">
+    <view class="sleep-header">
+      <view class="sleep-icon">!</view>
+      <view class="sleep-title">{{sleepWarning.total}} 位高价值客户待召回</view>
+    </view>
+    <view class="sleep-ranges">
+      <view class="sleep-range-item drill-card" hover-class="drill-hover"
+        bindtap="onDrillTap" data-drill-type="sleep" data-drill-value="-90" data-drill-label="沉睡90-180天">
+        <view class="sleep-range-count sleep-orange">{{sleepWarning.range_90_180}}</view>
+        <view class="sleep-range-label">90-180天</view>
+        <view class="sleep-view-link"><text class="sleep-view-text">查看</text><van-icon name="arrow" size="20rpx" color="#3b82f6" /></view>
+      </view>
+      <view class="sleep-range-item drill-card" hover-class="drill-hover"
+        bindtap="onDrillTap" data-drill-type="sleep" data-drill-value="-180" data-drill-label="沉睡180天-1年">
+        <view class="sleep-range-count sleep-red">{{sleepWarning.range_180_365}}</view>
+        <view class="sleep-range-label">180天-1年</view>
+        <view class="sleep-view-link"><text class="sleep-view-text">查看</text><van-icon name="arrow" size="20rpx" color="#3b82f6" /></view>
+      </view>
+      <view class="sleep-range-item drill-card" hover-class="drill-hover"
+        bindtap="onDrillTap" data-drill-type="sleep" data-drill-value="-365" data-drill-label="沉睡超1年">
+        <view class="sleep-range-count sleep-darkred">{{sleepWarning.range_over_365}}</view>
+        <view class="sleep-range-label">超1年</view>
+        <view class="sleep-view-link"><text class="sleep-view-text">查看</text><van-icon name="arrow" size="20rpx" color="#3b82f6" /></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 模块7: 消费分层分析 -->
+  <view class="section" wx:if="{{spendData.length > 0}}">
+    <view class="section-title-row">
+      <view class="section-title" style="margin-bottom:0">会员入会累计消费分析</view>
+      <view class="faq-btn" bindtap="showFaq" data-type="spend" hover-class="faq-btn-active">
+        <van-icon name="question-o" size="30rpx" color="#94a3b8" />
+      </view>
+    </view>
+    <view class="section-subtitle">基于会员入会至今的全量累计消费数据</view>
+    <!-- 堆叠条 -->
+    <view class="stack-bar">
+      <view wx:for="{{spendData}}" wx:key="tier" class="stack-segment stack-segment-animate" style="flex: {{item._ratio}}; background-color: {{item._color}}"></view>
+    </view>
+    <!-- 图例 -->
+    <view class="legend-row">
+      <view class="legend-item" wx:for="{{spendData}}" wx:key="tier">
+        <view class="legend-dot" style="background: {{item._color}}"></view>
+        <text class="legend-text">{{item._label}}</text>
+      </view>
+    </view>
+    <!-- 明细表 -->
+    <view class="table">
+      <view class="table-header">
+        <text class="table-cell table-cell-name">分层</text>
+        <text class="table-cell">人数</text>
+        <text class="table-cell">总累计消费</text>
+        <text class="table-cell">平均累计消费</text>
+      </view>
+      <view class="table-row drill-row" wx:for="{{spendData}}" wx:key="tier"
+        bindtap="onDrillTap" data-drill-type="spend" data-drill-value="{{item.tier}}" data-drill-label="消费{{item._label}}"
+        hover-class="drill-hover">
+        <view class="table-cell table-cell-name">
+          <view class="legend-dot-sm" style="background: {{item._color}}"></view>
+          <text>{{item._label}}</text>
+        </view>
+        <text class="table-cell">{{item.member_count}}</text>
+        <text class="table-cell">{{utils.formatAmount(item.total_amount)}}</text>
+        <text class="table-cell">{{utils.formatAmount(item.avg_amount)}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 模块7.5: 消费能力分析（全量数据） -->
+  <view class="section" wx:if="{{spendCapability}}">
+    <view class="section-title-row">
+      <view class="section-title" style="margin-bottom:0">消费能力分析</view>
+      <view class="faq-btn" bindtap="showFaq" data-type="spendcap" hover-class="faq-btn-active">
+        <van-icon name="question-o" size="30rpx" color="#94a3b8" />
+      </view>
+    </view>
+    <view class="section-subtitle">基于全量历史数据统计，不受时段筛选影响</view>
+
+    <!-- 核心概览指标 2x2 -->
+    <view class="sc-overview-grid">
+      <view class="sc-overview-item">
+        <view class="sc-overview-num sc-color-blue">{{utils.formatAmount(spendCapability.avgTicket)}}</view>
+        <view class="sc-overview-label">历史客单价</view>
+      </view>
+      <view class="sc-overview-item">
+        <view class="sc-overview-num sc-color-green">{{utils.formatAmount(spendCapability.avgSpendPerMember)}}</view>
+        <view class="sc-overview-label">人均消费额</view>
+      </view>
+      <view class="sc-overview-item">
+        <view class="sc-overview-num sc-color-purple">{{utils.formatPercent(spendCapability.highValueRate)}}%</view>
+        <view class="sc-overview-label">重要客户占比</view>
+      </view>
+      <view class="sc-overview-item">
+        <view class="sc-overview-num sc-color-amber">{{utils.formatPercent(spendCapability.activeRate)}}%</view>
+        <view class="sc-overview-label">会员消费率</view>
+      </view>
+    </view>
+
+    <!-- 客单价分布 水平条形图 -->
+    <view wx:if="{{spendCapability.hasTicketData}}" class="sc-dist-section">
+      <view class="sc-dist-title">客单价分布</view>
+      <view class="sc-bar-list">
+        <view class="sc-bar-row" wx:for="{{spendCapability.ticketData}}" wx:key="key">
+          <view class="sc-bar-label">{{item.label}}</view>
+          <view class="sc-bar-track">
+            <view class="sc-bar-fill" style="width: {{item.percent}}%; background-color: {{item.color}}"></view>
+          </view>
+          <view class="sc-bar-nums">
+            <text class="sc-bar-count">{{item.count}}</text>
+            <text class="sc-bar-pct">{{utils.formatPercent(item.percent)}}%</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 复购频次分布 水平条形图 -->
+    <view wx:if="{{spendCapability.hasFreqData}}" class="sc-dist-section">
+      <view class="sc-dist-title">复购频次分布</view>
+      <view class="sc-bar-list">
+        <view class="sc-bar-row" wx:for="{{spendCapability.freqData}}" wx:key="key">
+          <view class="sc-bar-label">{{item.label}}</view>
+          <view class="sc-bar-track">
+            <view class="sc-bar-fill" style="width: {{item.percent}}%; background-color: {{item.color}}"></view>
+          </view>
+          <view class="sc-bar-nums">
+            <text class="sc-bar-count">{{item.count}}</text>
+            <text class="sc-bar-pct">{{utils.formatPercent(item.percent)}}%</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 模块8: 会员活跃度 -->
+  <view class="section" wx:if="{{activityData.length > 0}}">
+    <view class="section-title-row">
+      <view class="section-title" style="margin-bottom:0">会员消费活跃度</view>
+      <view class="faq-btn" bindtap="showFaq" data-type="activity" hover-class="faq-btn-active">
+        <van-icon name="question-o" size="30rpx" color="#94a3b8" />
+      </view>
+    </view>
+    <view class="section-subtitle">基于全量数据，按最近消费时间距今天数分段</view>
+    <view class="donut-wrap">
+      <view class="donut" style="background: {{donutGradient}}">
+        <view class="donut-hole">
+          <view class="donut-total">{{activityTotal}}</view>
+          <view class="donut-total-label">总会员</view>
+        </view>
+      </view>
+      <view class="donut-legend">
+        <view class="donut-legend-item drill-row" wx:for="{{activityData}}" wx:key="segment"
+          bindtap="onDrillTap" data-drill-type="activity" data-drill-value="{{item.segment}}" data-drill-label="活跃度{{item._label}}"
+          hover-class="drill-hover">
+          <view class="legend-dot" style="background: {{item._color}}"></view>
+          <text class="legend-text-sm">{{item._label}}</text>
+          <text class="legend-count">{{item.member_count}}</text>
+          <text class="legend-pct">({{utils.formatPercent(item._percent)}}%)</text>
+          <van-icon name="arrow" size="20rpx" color="#cbd5e1" custom-class="drill-arrow-sm" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 模块9: 会员等级分布 -->
+  <view class="section" wx:if="{{levelData.length > 0}}">
+    <view class="section-title">会员等级分布</view>
+    <view class="bar-list">
+      <view class="bar-row drill-row" wx:for="{{levelData}}" wx:key="level_code"
+        bindtap="onDrillTap" data-drill-type="level" data-drill-value="{{item.level_code}}" data-drill-label="{{item.level_name}}"
+        hover-class="drill-hover">
+        <view class="bar-label">{{item.level_name || '未知'}}</view>
+        <view class="bar-track">
+          <view class="bar-fill bar-fill-animate" style="width: {{item._percent}}%; background-color: {{item._color}}"></view>
+        </view>
+        <view class="bar-value">{{item.member_count}}</view>
+        <van-icon name="arrow" size="20rpx" color="#cbd5e1" custom-class="drill-arrow-sm" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 模块10: 性别与生日 -->
+  <view class="section">
+    <!-- 生日行动卡片 -->
+    <view class="birthday-action-card" wx:if="{{birthdayAction}}">
+      <view class="birthday-action-icon">{{birthdayEmoji}}</view>
+      <view class="birthday-action-text">
+        本月 <text class="birthday-action-num">{{birthdayAction.current_month_count}}</text> 位会员过生日
+        <text class="birthday-action-sep"> · </text>
+        下月 <text class="birthday-action-num">{{birthdayAction.next_month_count}}</text> 位
+      </view>
+    </view>
+
+    <!-- 性别分布 -->
+    <view class="section-title">性别分布</view>
+    <view class="gender-bar" wx:if="{{genderTotal > 0}}">
+      <view class="gender-segment gender-f" style="flex: {{genderFemale}}"
+        bindtap="onDrillTap" data-drill-type="gender" data-drill-value="F" data-drill-label="女性会员">
+        <text wx:if="{{showFemaleText}}">女 {{genderFemaleCount}}</text>
+      </view>
+      <view class="gender-segment gender-m" style="flex: {{genderMale}}"
+        bindtap="onDrillTap" data-drill-type="gender" data-drill-value="M" data-drill-label="男性会员">
+        <text wx:if="{{showMaleText}}">男 {{genderMaleCount}}</text>
+      </view>
+      <view class="gender-segment gender-u" style="flex: {{genderUnknown}}" wx:if="{{genderUnknown > 0}}">
+        <text wx:if="{{showUnknownText}}">未知 {{genderUnknownCount}}</text>
+      </view>
+    </view>
+    <!-- 生日月份 -->
+    <view class="section-title" style="margin-top: 32rpx">生日月份分布</view>
+    <view class="birthday-chart" wx:if="{{birthdayData.length > 0}}">
+      <view class="birthday-col drill-col" wx:for="{{birthdayData}}" wx:key="month"
+        bindtap="onDrillTap" data-drill-type="birthday" data-drill-value="{{item.month}}" data-drill-label="{{item._monthLabel}}生日">
+        <view class="birthday-bar-wrap">
+          <view class="birthday-bar" style="height: {{item._height}}%; background: {{item._highlight ? '#f59e0b' : '#e2e8f0'}}"></view>
+        </view>
+        <text class="birthday-label {{item._highlight ? 'birthday-label-hl' : ''}}">
+          {{item._monthLabel}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 模块11: 入会趋势 -->
+  <view class="section" wx:if="{{trendLoading || joinTrend.length > 0}}">
+    <view class="section-title">入会趋势（近12个月）</view>
+    <view wx:if="{{trendLoading}}" class="sk-trend">
+      <view class="sk-line sk-line-lg"></view>
+      <view class="sk-trend-canvas"></view>
+    </view>
+    <view wx:elif="{{joinTrend.length > 0}}" class="trend-canvas-wrap">
+      <canvas type="2d" id="joinTrendCanvas" class="trend-canvas"></canvas>
+    </view>
+    <view class="trend-legend">
+      <view class="trend-legend-item">
+        <view class="trend-legend-line trend-legend-data"></view>
+        <text class="trend-legend-text">入会人数</text>
+      </view>
+      <view class="trend-legend-item">
+        <view class="trend-legend-line trend-legend-ma"></view>
+        <text class="trend-legend-text">月均</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="page-bottom-spacer"></view>
+</view>
+
+<!-- 指标级 FAQ 弹窗（van-popup + scroll-view，小尺寸）-->
+<!-- show 绑 faqIndicatorVisible，after-leave 再清空 faqIndicatorKey/Title/Desc，避免关闭瞬间内容闪空 -->
+<van-popup
+  show="{{faqIndicatorVisible}}"
+  round
+  close-on-click-overlay
+  bind:close="hideIndicatorFaq"
+  bind:after-leave="onIndicatorFaqAfterLeave"
+  custom-style="width: 86%; max-width: 640rpx;"
+>
+  <view class="faq-container faq-container-sm">
+    <view class="faq-header">
+      <text class="faq-title">{{faqIndicatorTitle}}</text>
+      <view class="faq-close" bindtap="hideIndicatorFaq">
+        <van-icon name="cross" size="32rpx" color="#94a3b8" />
+      </view>
+    </view>
+    <scroll-view scroll-y class="faq-scroll-body">
+      <view class="faq-list">
+        <view class="faq-item" style="border-bottom: none">
+          <view class="faq-desc">{{faqIndicatorDesc}}</view>
+        </view>
+        <block wx:if="{{filterMode === 'calendar'}}">
+          <view class="faq-divider"></view>
+          <view class="faq-item" wx:if="{{selectedMonth > 0}}">
+            <view class="faq-label" style="font-size: 22rpx">环比</view>
+            <view class="faq-desc">与紧邻的上一时段对比（如本月vs上月）</view>
+          </view>
+          <view class="faq-item" wx:if="{{selectedMonth > 0}}">
+            <view class="faq-label" style="font-size: 22rpx">同比</view>
+            <view class="faq-desc">与去年同一时段对比（如本月vs去年同月）</view>
+          </view>
+          <view class="faq-item" wx:if="{{selectedMonth === 0}}">
+            <view class="faq-label" style="font-size: 22rpx">较上年</view>
+            <view class="faq-desc">与上一年度同指标对比</view>
+          </view>
+        </block>
+      </view>
+    </scroll-view>
+  </view>
+</van-popup>
+
+<!-- 模块级 FAQ 弹窗 (core/pos/health/rfm/spend/spendcap/activity) (van-popup + scroll-view) -->
+<!-- show 绑 faqVisible，after-leave 再清空 faqType，避免关闭瞬间 wx:if/wx:elif 全失败导致空壳闪烁 -->
+<van-popup
+  show="{{faqVisible}}"
+  round
+  close-on-click-overlay
+  bind:close="hideFaq"
+  bind:after-leave="onFaqAfterLeave"
+  custom-style="width: 86%; max-width: 700rpx;"
+>
+  <view class="faq-container">
+    <view class="faq-header">
+      <text class="faq-title" wx:if="{{faqType === 'core'}}">核心指标说明</text>
+      <text class="faq-title" wx:elif="{{faqType === 'pos'}}">POS 指标说明</text>
+      <text class="faq-title" wx:elif="{{faqType === 'health'}}">门店健康度说明</text>
+      <text class="faq-title" wx:elif="{{faqType === 'rfm'}}">RFM 客户分类说明</text>
+      <text class="faq-title" wx:elif="{{faqType === 'spend'}}">会员入会累计消费分析说明</text>
+      <text class="faq-title" wx:elif="{{faqType === 'spendcap'}}">消费能力分析说明</text>
+      <text class="faq-title" wx:elif="{{faqType === 'activity'}}">会员消费活跃度说明</text>
+      <view class="faq-close" bindtap="hideFaq">
+        <van-icon name="cross" size="32rpx" color="#94a3b8" />
+      </view>
+    </view>
+
+    <scroll-view scroll-y class="faq-scroll-body">
+      <!-- core: 核心指标概览 (数据驱动，避免 WXML 实体转义问题) -->
+      <view wx:if="{{faqType === 'core'}}" class="faq-list">
+        <view class="faq-item" wx:for="{{coreFaqItems}}" wx:key="key">
+          <view class="faq-label">{{item.title}}</view>
+          <view class="faq-desc">{{item.desc}}</view>
+        </view>
+      </view>
+
+      <!-- pos: POS 指标 (数据驱动，避免 WXML 实体转义问题) -->
+      <view wx:elif="{{faqType === 'pos'}}" class="faq-list">
+        <view class="faq-item" wx:for="{{posFaqItems}}" wx:key="key">
+          <view class="faq-label">{{item.title}}</view>
+          <view class="faq-desc">{{item.desc}}</view>
+        </view>
+      </view>
+
+      <!-- health: 门店健康度 -->
+      <view wx:elif="{{faqType === 'health'}}" class="faq-list">
+        <view class="faq-scope-note">
+          <text class="faq-scope faq-scope-period">按时段</text>
+          <text class="faq-scope-note-text">健康度评分跟随顶部时间筛选</text>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">综合评分</view>
+          <view class="faq-desc">五维加权总分，圆圈中心显示。85+优秀 / 70+良好 / 55+一般 / 40+预警 / 低于40危险</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">客户活跃度（权重 25%）</view>
+          <view class="faq-desc">近期有消费的会员占总会员比例，越高说明门店客流越健康</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">客户质量（权重 25%）</view>
+          <view class="faq-desc">RFM 模型中"重要价值 + 重要发展"客户的占比，反映高价值客户浓度</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">增长动能（权重 20%）</view>
+          <view class="faq-desc">新增会员的环比增长率，衡量门店拉新能力</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">复购粘性（权重 20%）</view>
+          <view class="faq-desc">本期复购率评分，反映老客回购意愿</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">流失控制（权重 10%）</view>
+          <view class="faq-desc">高价值客户流失率，越低越好；流失率高时该维度会亮红灯</view>
+        </view>
+      </view>
+
+      <!-- rfm: 客户价值分布 -->
+      <view wx:elif="{{faqType === 'rfm'}}" class="faq-list">
+        <view class="faq-scope-note">
+          <text class="faq-scope faq-scope-all">全量</text>
+          <text class="faq-scope-note-text">基于全部历史消费数据，不受时间筛选影响</text>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">什么是 RFM</view>
+          <view class="faq-desc">从 R（最近消费时间）、F（消费频次）、M（消费金额）三个维度对会员进行评分和分类</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">R -- 最近消费</view>
+          <view class="faq-desc">30天内=5 / 90天内=4 / 180天内=3 / 1年内=2 / 超1年=1</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">F -- 消费频次</view>
+          <view class="faq-desc">10次及以上=5 / 6次及以上=4 / 3次及以上=3 / 2次=2 / 1次=1</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">M -- 消费金额</view>
+          <view class="faq-desc">5000及以上=5 / 2000及以上=4 / 500及以上=3 / 100及以上=2 / 100以下=1</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">分类规则</view>
+          <view class="faq-desc">R/F/M 各维度 3 及以上为"高"、低于 3 为"低"，三维组合为 8 类客户</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">重要价值客户</view>
+          <view class="faq-desc">R高 F高 M高 -- 近期活跃、消费频繁且金额高，最核心客户</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">重要发展客户</view>
+          <view class="faq-desc">R高 F低 M高 -- 近期有高额消费但频次不够，需提升到店频率</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">重要保持客户</view>
+          <view class="faq-desc">R低 F高 M高 -- 曾经高频高额但近期未到店，需主动召回</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">重要挽留客户</view>
+          <view class="faq-desc">R低 F低 M高 -- 有过大额消费但已较久未到店，流失风险高</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">一般价值客户</view>
+          <view class="faq-desc">R高 F高 M低 -- 近期活跃且频繁到店，但客单价偏低</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">一般发展客户</view>
+          <view class="faq-desc">R高 F低 M低 -- 近期有到店但频次和金额都较低的新客或浅层客户</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">一般保持客户</view>
+          <view class="faq-desc">R低 F高 M低 -- 曾经常来但近期未到店，消费金额不高</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">一般挽留客户</view>
+          <view class="faq-desc">R低 F低 M低 -- 各维度均低，属于低活跃低价值群体</view>
+        </view>
+      </view>
+
+      <!-- spend: 消费分层分析 -->
+      <view wx:elif="{{faqType === 'spend'}}" class="faq-list">
+        <view class="faq-scope-note">
+          <text class="faq-scope faq-scope-all">全量</text>
+          <text class="faq-scope-note-text">基于会员入会至今的全量累计消费数据，不受时间筛选影响</text>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">未消费</view>
+          <view class="faq-desc">入会至今累计消费金额为 0 的会员</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">0-500</view>
+          <view class="faq-desc">入会至今累计消费 0~500 元的会员</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">500-2k</view>
+          <view class="faq-desc">入会至今累计消费 500~2000 元的会员</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">2k-5k</view>
+          <view class="faq-desc">入会至今累计消费 2000~5000 元的会员</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">5000+</view>
+          <view class="faq-desc">入会至今累计消费超过 5000 元的会员</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">人数</view>
+          <view class="faq-desc">落入该消费区间的独立会员数量</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">总累计消费</view>
+          <view class="faq-desc">该区间所有会员入会至今的优惠后实付总金额</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">平均累计消费</view>
+          <view class="faq-desc">该区间总累计消费 / 该区间人数</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">堆叠条</view>
+          <view class="faq-desc">顶部彩色条按各分层人数占比可视化，直观展示分层结构</view>
+        </view>
+      </view>
+
+      <!-- spendcap: 消费能力分析 -->
+      <view wx:elif="{{faqType === 'spendcap'}}" class="faq-list">
+        <view class="faq-scope-note">
+          <text class="faq-scope faq-scope-all">全量</text>
+          <text class="faq-scope-note-text">基于全部历史消费数据，不受时间筛选影响</text>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">历史客单价</view>
+          <view class="faq-desc">全部历史消费总额 / 全部历史订单数，反映门店整体定价与消费水平</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">人均消费额</view>
+          <view class="faq-desc">全部历史消费总额 / POS会员总数，衡量每位会员的平均贡献</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">重要客户占比</view>
+          <view class="faq-desc">RFM模型中"重要"类客户（重要价值+重要发展+重要保持+重要挽留）占全部会员的比例</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">会员消费率</view>
+          <view class="faq-desc">最近90天内有消费的会员占全部会员的比例，反映门店近期消费活力</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">客单价分布</view>
+          <view class="faq-desc">按历史平均客单价将会员分为4档：100以下 / 100~500 / 500~2000 / 2000+，展示消费层次结构</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">复购频次分布</view>
+          <view class="faq-desc">按历史累计消费次数将会员分为4档：仅1次 / 2~3次 / 4~6次 / 7次+，反映客户粘性</view>
+        </view>
+      </view>
+
+      <!-- activity: 会员活跃度 -->
+      <view wx:elif="{{faqType === 'activity'}}" class="faq-list">
+        <view class="faq-scope-note">
+          <text class="faq-scope faq-scope-all">全量</text>
+          <text class="faq-scope-note-text">基于全部会员数据，不受顶部时间筛选影响</text>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">总会员</view>
+          <view class="faq-desc">环形图中心数字，该门店下所有会员总数</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">近30天</view>
+          <view class="faq-desc">最近一次消费距今 30 天以内的会员</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">30-90天</view>
+          <view class="faq-desc">最近一次消费距今 31~90 天的会员</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">90-180天</view>
+          <view class="faq-desc">最近一次消费距今 91~180 天的会员</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">180天-1年</view>
+          <view class="faq-desc">最近一次消费距今 181~365 天的会员</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">超1年</view>
+          <view class="faq-desc">最近一次消费距今超过 365 天的会员</view>
+        </view>
+        <view class="faq-item">
+          <view class="faq-label">从未消费</view>
+          <view class="faq-desc">注册后从未产生任何消费记录的会员</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</van-popup>

@@ -1,0 +1,69 @@
+<!-- member-card: 高端会员卡组件 -->
+<view class="dark-card member-elite-card" bindtap="onTapCard">
+  <!-- 多层纹理 -->
+  <image class="dark-card-bg-img" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/2026_update/luxury_brand_visual.png" mode="aspectFill"></image>
+  <view class="dark-card-mask-left"></view>
+  <view class="dark-card-mask-top"></view>
+  <view class="dark-card-texture"></view>
+  <view class="dark-card-satin"></view>
+  <!-- 3层光晕 -->
+  <view class="glow-orb glow-orb-1"></view>
+  <view class="glow-orb glow-orb-2"></view>
+  <view class="glow-orb glow-orb-3"></view>
+  <!-- 旋转金光环 -->
+  <view class="golden-halo"></view>
+  <!-- 金色闪光扫过 -->
+  <view class="shimmer-bar shimmer-bar-gold"></view>
+  <!-- 内金色边框 -->
+  <view class="elite-inner-border"></view>
+  <!-- 品牌水印 -->
+  <image class="elite-watermark" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/2026_update/brand_logo_osm.png" mode="aspectFit"></image>
+  <!-- 卡片内容 -->
+  <view class="elite-card-content">
+    <!-- 顶行 -->
+    <view class="elite-top-row">
+      <view class="elite-points-section">
+        <text class="elite-points-label">专柜可用积分</text>
+        <view class="elite-points-value-row">
+          <text class="elite-points-num">{{displayPoints}}</text>
+          <text class="elite-points-unit">POINTS</text>
+        </view>
+      </view>
+      <!-- 等级铭牌 -->
+      <view class="elite-level-nameplate nameplate--{{nameplateKey}}">
+        <view class="nameplate-shine"></view>
+        <text class="nameplate-text">{{memberInfo.levelName || '会员'}}</text>
+      </view>
+    </view>
+    <view class="elite-bottom-section">
+      <!-- 进度条 + 等级里程碑 -->
+      <view class="elite-progress-tier-wrap">
+        <view class="elite-progress-wrap">
+          <view class="elite-progress-track">
+            <view class="elite-progress-fill" style="width:{{progressPercent}}%">
+              <view class="elite-progress-glow"></view>
+            </view>
+          </view>
+        </view>
+        <!-- 等级里程碑 -->
+        <view class="elite-tier-row">
+          <view wx:for="{{tierList}}" wx:key="label" class="elite-tier-item {{item.passed ? 'tier-passed' : ''}} {{item.active ? 'tier-active' : ''}}">
+            <view class="elite-tier-dot"></view>
+            <text class="elite-tier-label">{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+      <!-- 底行 -->
+      <view class="elite-bottom-row">
+        <text class="elite-member-info">{{memberInfo.name}} · {{memberInfo.memberCode}}</text>
+        <text wx:if="{{memberInfo.isMaxLevel}}" class="elite-next-info">已达最高等级</text>
+        <view wx:elif="{{memberInfo.nextLevelName}}" class="elite-next-info-wrap">
+          <text class="elite-next-info">距</text>
+          <text class="elite-next-level">{{memberInfo.nextLevelName}}</text>
+          <text class="elite-next-info">需</text>
+          <text class="elite-next-amount">¥{{memberInfo.nextLevelDiff}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

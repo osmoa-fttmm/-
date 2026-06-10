@@ -1,0 +1,82 @@
+function maskPhone(phone) {
+  if (!phone || phone.length < 7) return phone || ''
+  return phone.substring(0, 3) + '****' + phone.substring(phone.length - 4)
+}
+
+function birthMonth(birthDay) {
+  if (!birthDay || birthDay.length < 2) return ''
+  var m = parseInt(birthDay.substring(0, 2))
+  return m > 0 ? m + '月' : ''
+}
+
+function formatAmount(amount) {
+  if (!amount && amount !== 0) return '0.00'
+  var num = parseFloat(amount)
+  if (isNaN(num)) return '0.00'
+  return num.toFixed(2)
+}
+
+function formatPoint(point) {
+  if (!point && point !== 0) return '0'
+  var num = parseInt(point)
+  if (isNaN(num)) return '0'
+  var negative = num < 0
+  if (negative) num = -num
+  var s = num.toString()
+  var result = ''
+  var count = 0
+  for (var i = s.length - 1; i >= 0; i--) {
+    count++
+    result = s[i] + result
+    if (count % 3 === 0 && i > 0) {
+      result = ',' + result
+    }
+  }
+  return negative ? '-' + result : result
+}
+
+function levelColor(code) {
+  if (code === 'CT0002') return '#3b82f6'
+  if (code === 'CT0003') return '#f59e0b'
+  if (code === 'CT1026') return '#8b5cf6'
+  return '#64748b'
+}
+
+function levelBg(code) {
+  if (code === 'CT0002') return 'rgba(59,130,246,0.1)'
+  if (code === 'CT0003') return 'rgba(245,158,11,0.1)'
+  if (code === 'CT1026') return 'rgba(139,92,246,0.1)'
+  return 'rgba(100,116,139,0.1)'
+}
+
+function shortDate(str) {
+  if (!str) return ''
+  var idx = str.indexOf(' ')
+  return idx > 0 ? str.substring(0, idx) : str
+}
+
+function genderLabel(gender) {
+  if (gender === 'M' || gender === '1' || gender === 1) return '男'
+  if (gender === 'F' || gender === '2' || gender === 2) return '女'
+  return ''
+}
+
+function arrIncludes(arr, val) {
+  if (!arr || !arr.length) return false
+  for (var i = 0; i < arr.length; i++) {
+    if (arr[i] === val) return true
+  }
+  return false
+}
+
+module.exports = {
+  maskPhone: maskPhone,
+  birthMonth: birthMonth,
+  formatAmount: formatAmount,
+  formatPoint: formatPoint,
+  levelColor: levelColor,
+  levelBg: levelBg,
+  shortDate: shortDate,
+  genderLabel: genderLabel,
+  arrIncludes: arrIncludes
+}

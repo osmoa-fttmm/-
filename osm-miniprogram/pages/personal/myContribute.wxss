@@ -1,0 +1,152 @@
+/* ==========================================================
+   我的笔记 — Apple 式安静高级感
+   设计令牌:
+     页面背景: #FAFAF9
+     文本主色: #1D1D1F
+     文本次色: #86868B
+     文本三级: #AEAEB2 / #C7C7CC
+     卡片背景: #FFFFFF
+     边框: #F0F0F0
+     通过: #34C759
+     待审: #AEAEB2
+   ========================================================== */
+
+page {
+  background-color: #FAFAF9;
+}
+
+/* === ISSUE-128: page lockscroll + internal scroll-view === */
+.page-wrap {
+  background-color: #FAFAF9;
+  height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.page-scroll {
+  flex: 1;
+  min-height: 0;
+}
+
+.page-scroll-content {
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.scroll-safe-bottom {
+  height: env(safe-area-inset-bottom);
+}
+
+/* ========== 列表区域 ========== */
+.list-body {
+  padding: 16rpx 32rpx 32rpx;
+}
+
+/* ========== 笔记卡片 ========== */
+.note-card {
+  display: flex;
+  align-items: stretch;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  border: 2rpx solid #F0F0F0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.note-card-hover {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+/* 封面图 */
+.note-cover {
+  position: relative;
+  width: 200rpx;
+  min-height: 200rpx;
+  flex-shrink: 0;
+  background: #F5F5F7;
+  overflow: hidden;
+}
+
+.note-cover image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.note-cover image.img-loaded {
+  opacity: 1;
+}
+
+/* 内容区 */
+.note-content {
+  flex: 1;
+  min-width: 0;
+  padding: 24rpx 28rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.note-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #1D1D1F;
+  line-height: 1.5;
+  letter-spacing: 1rpx;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 底部信息 */
+.note-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+
+.note-time {
+  font-size: 22rpx;
+  color: #C7C7CC;
+  letter-spacing: 1rpx;
+}
+
+.note-status {
+  font-size: 20rpx;
+  font-weight: 500;
+  padding: 4rpx 16rpx;
+  border-radius: 100rpx;
+  letter-spacing: 1rpx;
+}
+
+.note-status.status-pass {
+  color: #34C759;
+  background: rgba(52, 199, 89, 0.08);
+}
+
+.note-status.status-pending {
+  color: #AEAEB2;
+  background: rgba(174, 174, 178, 0.1);
+}
+
+/* ========== 空状态 ========== */
+.empty-state {
+  padding: 160rpx 0;
+  text-align: center;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: #AEAEB2;
+  letter-spacing: 2rpx;
+}

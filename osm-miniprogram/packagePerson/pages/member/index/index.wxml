@@ -1,0 +1,19 @@
+<view class="container ab container2">
+    <x-header bind:goScrollTop="goScrollTop" header-bg="header-bg" />
+    <view class="main-box flex-1">
+        <scroll-view type="list" class="ab" scroll-y="true" scroll-top='{{scrollTopNum}}' scroll-with-animation="{{true}}" style="height:{{$.screenHeight - $.topLift - $.bottomLift}}px">
+            <view class="main-cont flex-box flex-column">
+                <!-- 会员信息盒子 -->
+                <view class="member-box" hover-class="none" hover-stop-propagation="false"></view>
+                <!-- 会员卡盒子 -->
+                <view class="membercard-box" hover-class="none" hover-stop-propagation="false"></view>
+                <!-- 积分转换功能盒子 -->
+                <view class="integral-box" hover-class="none" hover-stop-propagation="false"></view>
+                <!-- 会员操作盒子 -->
+                <view class="operation-box" hover-class="none" hover-stop-propagation="false"></view>
+
+            </view>
+        </scroll-view>
+    </view>
+    <!-- <x-tabbar tabId="5" /> -->
+</view>

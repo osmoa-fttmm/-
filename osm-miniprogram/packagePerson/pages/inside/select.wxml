@@ -1,0 +1,67 @@
+<van-cell-group title="珍白因巡游订单查询">
+  <van-field model:value="{{ ordersn }}" center clearable label="订单号" placeholder="请输入订单号" use-button-slot>
+    <van-button bindtap="goOrderDetail" data-ordersn="{{ ordersn }}" slot="button" size="small" type="primary">点击查询</van-button>
+  </van-field>
+  <van-field model:value="{{ mobile }}" center clearable label="收件手机号" placeholder="请输入订单收件手机号" use-button-slot>
+    <van-button bindtap="goOrderListByMobile" slot="button" size="small" type="primary">
+      点击查询
+    </van-button>
+  </van-field>
+  <van-field model:value="{{ phone }}" center clearable label="小程序手机号" placeholder="请输入小程序手机号" use-button-slot>
+    <van-button bindtap="goOrderListByPhone" slot="button" size="small" type="primary">点击查询</van-button>
+  </van-field>
+  <van-field model:value="{{ emscode }}" center clearable label="快递单号" placeholder="请输入快递单号" border="{{ false }}" use-button-slot>
+    <van-button bindtap="goOrderListByEmscode" slot="button" size="small" type="primary">点击查询</van-button>
+  </van-field>
+</van-cell-group>
+<van-cell-group title="淘宝订单查询">
+  <van-field model:value="{{ taobaophone }}" center clearable label="手机号" placeholder="请输入消费者手机号" border="{{ false }}" use-button-slot>
+    <van-button bindtap="goOrderListByTaobaophone" slot="button" size="small" type="primary">点击查询</van-button>
+  </van-field>
+</van-cell-group>
+<van-cell-group title="有赞订单查询">
+  <van-field model:value="{{ youzanphone }}" center clearable label="手机号" placeholder="请输入消费者手机号" border="{{ false }}" use-button-slot>
+    <van-button bindtap="goOrderListByYouzanphone" slot="button" size="small" type="primary">点击查询</van-button>
+  </van-field>
+</van-cell-group>
+<!-- 订单明细展示 -->
+<van-popup show="{{ showCurrentOrderInfo }}" bind:close="onClickHideCurrentOrderInfo" round closeable custom-style="width:90%;">
+  <view class="wrapper">
+    <van-cell-group title="{{'当前查询（'+currentQueryTypeText + ':'+ currentQuertParam+')'}}">
+      <!-- 订单明细 -->
+      <block wx:if="{{currentQueryOrderInfo.total > 0}}">
+        <van-cell title="订单总数" value="{{currentQueryOrderInfo.total}}单" label="包含待支付、已支付/待发货/待取货、已完成/已核销、已退款4种订单状态" />
+        <view class="radius shadow-warp bg-white margin-top">
+          <van-cell-group title="完整查看">
+            <van-cell 
+              title="一页屏展示全部订单详情" 
+              value="前往" 
+              is-link
+              bindtap="goOrderListDetail"
+            />
+          </van-cell-group>
+        </view>
+       <block wx:for="{{currentQueryOrderInfo.list}}">
+          <view class="radius shadow-warp bg-white margin-top">
+            <van-cell-group title="{{item.amount+'元('+(item.orderstate == 0 ? '待支付' : item.orderstate == 1 ? '已支付/待发货/待取货' :  item.orderstate == 2 ? '已发货' :  item.orderstate == 3 ? '已完成/已核销' : '已退款')+')'}}">
+              <van-cell 
+                title="{{item.order_sn}}" 
+                value="{{item.specification_name}}" 
+                label="{{item.create_at}}" 
+                data-ordersn = "{{item.order_sn}}" 
+                bindtap="goOrderDetail"
+                is-link
+              />
+            </van-cell-group>
+          </view>
+        </block>
+      </block>
+      <!-- 空状态 -->
+      <block wx:else>
+        <van-empty description="查询不到任何订单,请检查是否输入错误" />
+      </block>
+    </van-cell-group>
+    <view class="footer"></view>
+    <view class="clear"></view>
+  </view>
+</van-popup>

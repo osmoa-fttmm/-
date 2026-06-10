@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "van-share-sheet": "@vant/weapp/share-sheet/index",
+    "x-creatSharePoster": "/components/creatSharePoster/index",
+    "van-empty": "@vant/weapp/empty/index"
+  },
+  "navigationBarTitleText": "奖励记录"
+}

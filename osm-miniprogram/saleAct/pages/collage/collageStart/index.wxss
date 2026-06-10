@@ -1,0 +1,64 @@
+@import '../../collage/details/index.wxss';
+
+.prod-title{
+  margin-bottom: 15rpx;
+}
+.prod-price{
+  padding: 0 40rpx;
+  justify-content: space-between;
+}
+.prod-dis-price{
+  color: #140f4b;
+}
+.prod-real-price{
+  color: #bbbbbb;
+  font-size: 24rpx;
+  text-decoration: line-through;
+  padding-left: 40rpx;
+}
+.dis-num{
+  color: #140f4b;
+  font-size: 32rpx;
+  text-align: center;
+}
+.dis-num text{
+  color: #be48a5;
+}
+.groups-list{
+  width: 430rpx;
+  margin: 0 auto 20rpx;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.groups-li{
+  width: 106rpx;
+  margin: 0 18rpx 30rpx;
+  text-align: center;
+  padding: 0;
+}
+.groups-li .head-img{
+  width: 106rpx;
+  height: 106rpx;
+  background-color: #c6dcff;
+  margin: auto;
+}
+.groups-li .head-img text{
+  color: #131c3f;
+  font-size: 60rpx;
+  text-align: center;
+  line-height: 90rpx;
+}
+.groups-li .tag{
+  width: 96rpx;
+  height: 32rpx;
+  background-image: linear-gradient(0deg,#6d9de0,#546adb);
+  border-radius: 16rpx;
+  color: #fff;
+  font-size: 22rpx;
+  margin: -16rpx auto 0;
+}
+.groups-li .head-name{
+  width: 100%;
+  font-size: 20rpx;
+  margin-top: 10rpx;
+}

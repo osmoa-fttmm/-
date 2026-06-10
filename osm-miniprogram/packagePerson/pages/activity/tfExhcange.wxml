@@ -1,0 +1,141 @@
+<view class="bhfmother-main">
+    <block>
+        <view class="left-box" catch:tap="goBack">
+            <van-icon name="arrow-left" size="20px" />
+        </view>
+        <view class="osm-logo-box">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/tfexchange/logo.png" mode="aspectFit"></image>
+        </view>
+        <view class="left-pearl">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/tfexchange/right.png" mode="aspectFit"></image>
+        </view>
+        <view class="right-pearl">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/tfexchange/left.png" mode="aspectFit"></image>
+        </view>
+        <view wx:if="{{isShowGoTop}}" class="go-top-box" catch:tap="goTop">返回顶部</view>
+    </block>
+    <block>
+        <view class="text-box">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/tfexchange/text.png" mode="aspectFit"></image>
+        </view>
+        <view class="product-box">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/tfexchange/product.png" mode="aspectFit"></image>
+        </view>
+        <view class="rule-box" catch:tap="showRule">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/tfexchange/rule.png" mode="aspectFit"></image>
+        </view>
+        <block wx:if="{{mode == 1}}">
+            <view class="time-box">限时：{{acDetail2.start_at}}-{{acDetail2.end_at}}</view>
+        </block>
+        <block wx:if="{{mode == 2}}">
+            <view class="time-box">限时：{{acDetail.start_at}}-{{acDetail.end_at}}</view>
+        </block>
+        <view class="record-box" catch:tap="goExchange">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/tfexchange/record.png" mode="aspectFit"></image>
+        </view>
+    </block>
+    <block wx:if="{{mode == 1}}" wx:for="{{acDetail2.gifts}}" wx:key="index" wx:for-item="item" wx:for-index="index">
+        <view class="gift-box-item">
+            <view class="gift-info">
+                <view class="gift-image">
+                    <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/tfexchange/gift-box.png" mode="aspectFit"></image>
+                </view>
+                <view class="gift-name">{{item.entire_set_name}}</view>
+                <view catch:tap="showExchange" class="gift-exchange-button">兑换</view>
+            </view>
+            <view class="gifts-box">
+                <view class="gifts-details">
+                    <block wx:for="{{item.gift_list}}" wx:key="subIndex" wx:for-item="subitem" wx:for-index="subIndex">
+                        <view class="gift-detail-item">{{subitem.name}}</view>
+                    </block>
+                </view>
+                <view class="gifts-points-box">
+                    {{item.integral}}
+                    <view style="font-size: 24rpx;font-weight: 300;">珍珠币</view>
+                </view>
+            </view>
+        </view>
+    </block>
+    <block wx:if="{{mode == 2}}" wx:for="{{acDetail.gifts}}" wx:key="index" wx:for-item="item" wx:for-index="index">
+        <view class="gift-box-item">
+            <view class="gift-info">
+                <view class="gift-image">
+                    <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/tfexchange/gift-box.png" mode="aspectFit"></image>
+                </view>
+                <view class="gift-name">{{item.entire_set_name}}</view>
+                <view data-currententireset="{{item}}" catch:tap="showExchange" class="gift-exchange-button {{item.is_change_done || !item.need_integral || !item.inventory_enough ? 'bgc-gray' : ''}}">
+                    {{item.is_change_done ? '已兑换' : !item.need_integral ? '积分不足' : !item.inventory_enough ? '库存不足' : '兑换'}}
+                </view>
+            </view>
+            <view class="gifts-box">
+                <view class="gifts-details">
+                    <block wx:for="{{item.gift_list}}" wx:key="subIndex" wx:for-item="subitem" wx:for-index="subIndex">
+                        <view class="gift-detail-item">
+                            {{subitem.name}}{{subitem.inventory_enough ? '' : '(无)'}}
+                        </view>
+                    </block>
+                </view>
+                <view class="gifts-points-box">
+                    {{item.integral}}
+                    <view style="font-size: 24rpx;font-weight: 300;">
+                        珍珠币({{acDetail.currentIntegral}})
+                    </view>
+                </view>
+            </view>
+        </view>
+    </block>
+    <view class="footer-box"></view>
+    <view class="base-box" wx:if="{{showRule}}">
+        <view class="check-box">
+            <view class="cencel-box">
+                <view class="flex-1"></view>
+                <view class="cancel-button" catch:tap="closeRule">关闭</view>
+            </view>
+            <view class="info-box">
+                <view class="rule-title">活动规则</view>
+                <view class="rule-main">{{acDetail.rule}}</view>
+            </view>
+        </view>
+    </view>
+    <view class="base-box" wx:if="{{showExchange}}">
+        <view class="check-box">
+            <view class="cencel-box">
+                <view class="flex-1"></view>
+                <view class="cancel-button" catch:tap="closeExchange">取消</view>
+            </view>
+            <view class="info-box">
+                <view class="rule-title1">
+                    确认花费
+                    <text style="font-size: 40rpx;color:#eea522;font-weight:600;">
+                        {{currentEntireSet.integral}}
+                    </text>
+                    珍珠币兑换
+                </view>
+                <view class="rule-title2">{{currentPickGiftName}}</view>
+                <view class="gift-choose-box">
+                    <block wx:for="{{currentEntireSet.gift_list}}" wx:key="index" wx:for-item="item" wx:for-index="index">
+                        <view class="gift-choose-item" catch:tap="chooseGift" data-currentpickgiftid="{{item.my_gift_id}}" data-inventoryenough="{{item.inventory_enough}}" data-currentpickgiftname="{{item.name}}">
+                            <view class="gift-choose-item-image">
+                                <image class="full-image" src="{{item.image_url}}" mode="aspectFit"></image>
+                            </view>
+                            <view class="{{item.inventory_enough ? 'fontweight' : 'colorgray'}}">
+                                {{item.name}}
+                            </view>
+                            <block wx:if="{{item.my_gift_id == currentPickGiftId}}">
+                                <view class="right-top-mode">
+                                    <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/tfexchange/choose.png" mode="aspectFit"></image>
+                                </view>
+                            </block>
+                            <block wx:if="{{!item.inventory_enough}}">
+                                <view class="right-top-mode">
+                                    <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/tfexchange/none.png" mode="aspectFit"></image>
+                                </view>
+                            </block>
+                        </view>
+                    </block>
+                </view>
+                <view class="rule-title3" catch:tap="doExchange">确认兑换</view>
+            </view>
+        </view>
+    </view>
+</view>

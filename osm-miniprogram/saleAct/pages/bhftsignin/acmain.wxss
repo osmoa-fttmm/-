@@ -1,0 +1,60 @@
+.bhftsignin-acmain-main {
+    width: 100vw;
+    height: 100vh;
+    color: #1A191E;
+    background-position: center center;
+    display: flex;
+    flex-direction: column;
+}
+.logo-box{
+    width: 147rpx;
+    height: 82rpx;
+    background-position: center center;
+    position: absolute;
+    top: 88rpx;
+    left: 106rpx;
+}
+.title-box{
+    width: 771rpx;
+    height: 514rpx;
+    background-position: center center;
+    position: absolute;
+    top: 202rpx;
+    left: 42rpx;
+}
+.chahua-box{
+    width: 734rpx;
+    height: 928rpx;
+    background-position: center center;
+    position: absolute;
+    bottom: 0rpx;
+    right: 0rpx;
+}
+.operation-button{
+    padding-left: 78rpx;
+    padding-right: 78rpx;
+    padding-top: 22rpx;
+    padding-bottom: 22rpx;
+    background-image: linear-gradient(269deg, #2d0c70 0%, #a826d9 100%);
+    border-radius: 36rpx;
+    text-align: center;
+    font-size: 32rpx;
+    color: #fff;
+    letter-spacing: 1.8rpx;
+    text-align: center;
+    width: max-content;
+    position: absolute;
+    top: 622rpx;
+    left: 50%;
+    transform: translateX(-50%);
+
+}
+.navi-box{
+    position: absolute;
+    top: 100rpx;
+    left: 20rpx;
+    width: 54rpx;
+    height: 54rpx;
+    background-position: center center;
+}
+ 

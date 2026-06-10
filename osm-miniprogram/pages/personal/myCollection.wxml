@@ -1,0 +1,26 @@
+<view class="container ab" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" hasBorder="{{true}}" />
+  <view class="list {{lists.length == 0 ? 'no' : ''}}">
+    <view wx:if="{{isLoaded && lists.length == 0}}" class="no-list">暂无收藏……</view>
+    <block wx:if="{{lists.length > 0}}">
+      <block wx:for="{{lists}}" wx:key="index">
+        <view wx:if="{{item.status == 3}}" class="li flex-box flex-top {{item.status == 3 ? 'gray' : ''}}">
+          <view class="left"><image src="{{item.img}}" mode="heightFix"></image></view>
+          <view class="right flex-1">
+            <view class="title">{{item.title}}</view>
+            <view class="author">{{item.author}}</view>
+          </view>
+        </view>
+        <navigator wx:else class="li flex-box flex-top" hover-class="none" url="/pages/home/detail?id={{item.id}}">
+          <view class="left"><image src="{{item.img}}" mode="heightFix"></image></view>
+          <view class="right flex-1">
+            <view class="title">{{item.title}}</view>
+            <view class="author">{{item.author}}</view>
+          </view>
+        </navigator>
+      </block>
+    </block>
+  </view>
+  <!--加载完毕-->
+  <x-more show="{{showMore}}" noMore="{{noMore}}" custom-class="more-bgcolor" />
+</view>

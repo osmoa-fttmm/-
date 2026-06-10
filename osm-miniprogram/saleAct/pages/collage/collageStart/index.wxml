@@ -1,0 +1,73 @@
+<import src="../../../../wxParse/wxParse.wxml"/>
+
+<view class="container container2 ab ofht" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" header-bg="header-bg" title-style="header-color"/>
+  <view class="main flex-1" wx:if="{{showDiv}}">
+    <scroll-view type="list" scroll-y class="ab">
+      <view wx:if="{{status != 2}}" class="panel-box">
+        <van-count-down use-slot time="{{ proInfos.time }}" bind:change="cutTime" bind:finish="actFinish">
+          剩余
+          <text class="cut-time-item">{{ timeData.days < 10 ? '0'+timeData.days : timeData.days }}</text>天
+          <text class="cut-time-item">{{ timeData.hours < 10 ? '0'+timeData.hours : timeData.hours }}</text>时
+          <text class="cut-time-item">{{ timeData.minutes < 10 ? '0'+timeData.minutes : timeData.minutes }}</text>分
+          <text class="cut-time-item">{{ timeData.seconds < 10 ? '0'+timeData.seconds : timeData.seconds }}</text>秒
+          后结束
+        </van-count-down>
+      </view>
+      <view class="panel-box">
+        <view class="panel-title">拼团领奖</view>
+        <view class="prod-infos">
+          <view wx:if="{{status == 2}}" class="dis-num">您已拼团成功</view>
+          <view wx:else class="dis-num">再邀请<text>{{proInfos.maxNumber-groupsList.length}}</text>位好友可得最低拼团价</view>
+          <view class="prod-img"><image src="{{proInfos.img}}" mode="aspectFit"></image></view>
+          <view class="prod-title flex-box flex-center"><text>拼</text> {{proInfos.title}}</view>
+          <view class="prod-price flex-box flex-center">
+            <view>当前拼团价：￥<text>{{proInfos.currentPrice}}</text></view>
+            <view class="prod-dis-price">最低拼团价：￥<text>{{proInfos.disPrice}}</text></view>
+          </view>
+          <view class="prod-real-price gray">专柜价：￥{{proInfos.price}}</view>
+        </view>
+      </view>
+      <view class="panel-box">
+        <view class="panel-title">我的拼团（{{groupsList.length}}人）</view>
+        <view class="groups-list flex-box flex-center {{groupsList.length == 1 ? 'one' : ''}}">
+          <view class="groups-li" wx:for="{{groupsList}}" wx:key="index">
+            <view class="head-img"><image src="{{item.fans.headimgurl}}" mode="aspectFill"></image></view>
+            <view class="tag">{{index == 0 ? '团长' : '团员'}}</view>
+            <view class="head-name">{{item.fans.nickName}}</view>
+          </view>
+          <view wx:if="{{status != 2}}" class="groups-li">
+            <view class="head-img"><text>+</text></view>
+            <view class="tag">团员</view>
+            <view class="head-name">虚位以待</view>
+          </view>
+        </view>
+        <view wx:if="{{status != 2}}" class="bargain-btn"><button class="button" open-type="share"><text>邀请好友</text></button></view>
+      </view>
+      <view class="panel-box rule-box">
+        <view class="panel-title">规则说明</view>
+        <view class="steps-img"></view>
+        <view class="groups-grade flex-box flex-center">
+          <view class="grade-item flex-box flex-center" wx:for="{{ruleList}}" wx:key="index">
+            <text>{{item.number}}人拼团</text>拼团价￥{{item.collagePrice}}
+          </view>
+        </view>
+        <view class="warn-box" wx:if="{{notice}}">
+          <view class="wran-tit">注意事项：</view>
+          <scroll-view type="list" scroll-y class="wran-li"><template is="wxParse" data="{{wxParseData:content.nodes}}"></template></scroll-view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+  <!--悬浮分享按钮-->
+  <x-floatmenu wx:if="{{showDiv}}" btnText="邀请" floatType="4">
+    <view slot="item1" class="share-icon float-share-icon">
+      <button class="share-icon" open-type="share"><van-icon name="share" /></button>
+    </view>
+    <view slot="item2" class="share-icon creat-poster-icon" catchtap="creatPoster"><text>生成\n海报</text></view>
+  </x-floatmenu>
+  <!--生成页面分享海报-->
+  <x-creatSharePoster id="creatSharePoster" shareImage="{{shareImage}}" posterTitle="{{shareTitle}}"></x-creatSharePoster>
+  <van-toast id="van-toast" />
+  <van-dialog id="van-dialog" />
+</view>

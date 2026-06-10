@@ -1,0 +1,31 @@
+<block wx:if="{{showPage}}">
+    <view wx:if="{{isSkeleton}}" class="page-loading">
+      <van-loading size="24px" vertical>加载中...</van-loading>
+    </view>
+    <view class="">
+        <view class="footer" hover-class="none" hover-stop-propagation="false"></view>
+        <block wx:for="{{cartSkuList}}">
+            <van-card num="{{item.nums}}" tag="库存：{{item.goods_sku_info.surplus_stock}}" price="{{item.nums*item.goods_sku_info.price}}" desc="{{'站点：'+item.goods_sku_info.specification_name + '。配送方式：'+item.goods_info.distribution_type_text+'。'}}" title="{{item.goods_info.goods_name}}" thumb="{{ item.goods_info.cover_image }}">
+                <view slot="footer">
+                    <van-button size="mini" round type="info">查看赠品</van-button>
+                    <van-button wx:if="{{item.nums < item.goods_sku_info.surplus_stock}}" size="mini" round type="primary">
+                        +1件
+                    </van-button>
+                    <van-button wx:if="{{item.nums > 1}}" size="mini" round type="warning">
+                        -1件
+                    </van-button>
+                    <van-button size="mini" round type="danger">删除</van-button>
+                </view>
+            </van-card>
+            <view class="footer" hover-class="none" hover-stop-propagation="false"></view>
+        </block>
+        <van-popup z-index="{{101}}" show="{{ showGenderPicker }}" closeable close-icon-position="top-right" position="bottom" custom-style="width: 100%;height: 40%;" bind:close="onClosePopup1">
+            <van-picker columns="{{ columns }}" bind:change="onChangeCity" default-index="{{ 0 }}" />
+        </van-popup>
+        <van-popup z-index="{{101}}" show="{{ showDistributionModePicker }}" closeable close-icon-position="top-right" position="bottom" custom-style="width: 100%;height: 40%;" bind:close="onClosePopup2">
+            <van-picker columns="{{ columns2 }}" bind:change="onChangeDistributionMode" default-index="{{ 0 }}" />
+        </van-popup>
+        <view class="footer"></view>
+    </view>
+    <van-submit-bar price="{{ shopCarTotalPrice*100 }}" button-text="立即下单" bind:submit="onSubmit" />
+</block>

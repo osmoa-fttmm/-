@@ -1,0 +1,23 @@
+<view hidden="{{!showPosterLayer}}" class="poster-box">
+  <view class="poster-cont {{imgMaxH ? 'maxH' : ''}}">
+    <view class="poster-close"><text class="text" catchtap="closePoster"></text></view>
+    <view class="poster-main draw" style="height:{{posterHeight}}rpx">
+      <view class="poster-img draw"><image class="image0 draw" src="{{shareImg ? shareImg : siteResources.shareImg}}" mode="widthFix"></image></view>
+      <view class="poster-bot flex-box flex-center draw">
+        <view class="poster-left flex-1 draw">
+          <view class="poster-tit draw" data-text="{{title}}">{{posterTitle}}</view>
+          <view class="poster-author flex-box flex-center draw">
+            <view class="head-img draw"><image class="image" src="{{userInfo.headimgurl}}" mode="aspectFill"></image></view>
+            <view class="draw" data-text="{{userInfo.nickName}}">{{userInfo.nickName}}</view>
+          </view>
+        </view>
+        <view class="poster-right draw"><image class="image2" src="{{qrCode}}"></image></view>
+      </view>
+      <image class="last-poster ab" src="{{sharePath}}" mode="widthFix"></image>
+    </view>
+    <view class="poster-btn" bindtap="savePoster">保存海报</view>
+    <button bindtap="openSetting" hidden="{{!settingBtnshow}}" class="poster-btn poster-btn-mask"></button>
+  </view>
+</view>
+<!--合成海报-->
+<painter style="position: absolute; top: -9999rpx;" palette="{{imgDraw}}" bind:imgOK="onImgOK" widthPixels="896" />

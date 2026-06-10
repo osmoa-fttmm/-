@@ -1,0 +1,7 @@
+<view class="container ab" hidden="{{!showDiv}}">
+  <image wx:if="{{advertImg}}" class="advert-img ab" src="{{advertImg}}" mode="aspectFill" bindload="imgLoaded"></image>
+  <view wx:if="{{skipShow == 1}}" class="pass-icon {{(skipAxisX && skipAxisY) ? 'position' : (skipAxisX ? 'posi-x' : (skipAxisY ? 'posi-y' : ''))}}" style="top:{{skipAxisY ? skipAxisY : $.topLift + 'px'}};left:{{skipAxisX ? skipAxisX : 'initial'}};background-color:{{skipBackgroundColor}};color:{{skipFontColor}};width:{{skipWidth}}rpx;height:{{skipHeight}}rpx;font-size:{{skipFontSize}}rpx" bindtap="closeAdvert">
+    <text>{{skipTitle}}</text>
+  </view>
+  <view wx:if="{{jumpShow == 1}}" class="button {{(jumpAxisX && jumpAxisY) ? 'position' : (jumpAxisX ? 'posi-x' : (jumpAxisY ? 'posi-y' : ''))}}" style="top:{{jumpAxisY}};left:{{jumpAxisX}};background-color:{{jumpBackgroundColor}};color:{{jumpFontColor}};width:{{jumpWidth}}rpx;height:{{jumpHeight}}rpx;font-size:{{jumpFontSize}}rpx" catchtap="goLink"><text>{{jumpTitle}}</text></view>
+</view>

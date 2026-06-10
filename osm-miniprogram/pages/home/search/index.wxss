@@ -1,0 +1,343 @@
+/* ==========================================================
+   搜索页 — Apple 式安静高级感
+   设计令牌:
+     页面背景: #FAFAF9
+     文本主色: #1D1D1F
+     文本次色: #86868B
+     文本三级: #AEAEB2 / #C7C7CC
+     卡片背景: #FFFFFF
+     边框: #F0F0F0
+     输入框背景: #F5F5F7
+     强调色: #1D1D1F
+   ========================================================== */
+
+page {
+  background-color: #FAFAF9;
+}
+
+.page-wrap {
+  min-height: 100vh;
+  background-color: #FAFAF9;
+}
+
+.page-wrap.search-mode {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.page-wrap .header-bg {
+  background-color: transparent;
+}
+
+/* ========== 搜索栏 ========== */
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 32rpx 24rpx;
+}
+
+.back-icon {
+  width: 20rpx;
+  height: 20rpx;
+  padding: 18rpx 20rpx 18rpx 0;
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+.search-field {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 72rpx;
+  background: #F5F5F7;
+  border-radius: 36rpx;
+  padding: 0 24rpx;
+}
+
+.search-bar-spacer {
+  width: 40rpx;
+  flex-shrink: 0;
+}
+
+.search-icon {
+  width: 28rpx;
+  height: 28rpx;
+  flex-shrink: 0;
+  opacity: 0.35;
+  margin-right: 16rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1D1D1F;
+  letter-spacing: 1rpx;
+}
+
+.search-placeholder {
+  color: #9D9DA3;
+  font-size: 28rpx;
+}
+
+/* ========== 通用分区卡片 ========== */
+.section-card {
+  margin: 0 32rpx 24rpx;
+  padding: 28rpx 32rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  border: 2rpx solid #F0F0F0;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+  letter-spacing: 2rpx;
+}
+
+.section-more {
+  font-size: 22rpx;
+  color: #7C7C82;
+  letter-spacing: 1rpx;
+}
+
+/* ========== 热门标签 ========== */
+.tags-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+
+.tag-item {
+  font-size: 24rpx;
+  color: #6E6E73;
+  background: #F5F5F7;
+  padding: 10rpx 24rpx;
+  border-radius: 100rpx;
+  letter-spacing: 1rpx;
+}
+
+/* ========== 热门话题 ========== */
+.hot-topic-wrap {
+  width: 100%;
+  margin-bottom: 20rpx;
+}
+
+.hot-topic-wrap .hot-padd {
+  margin-top: 8rpx;
+  padding-left: 32rpx;
+  box-sizing: border-box;
+}
+
+/* ========== 搜索结果 Tab ========== */
+.result-tabs {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 32rpx 20rpx;
+  gap: 8rpx;
+}
+
+.tab-item {
+  font-size: 26rpx;
+  color: #7C7C82;
+  padding: 12rpx 28rpx;
+  border-radius: 100rpx;
+  letter-spacing: 2rpx;
+  transition: all 0.2s ease;
+}
+
+.tab-item.tab-active {
+  color: #FFFFFF;
+  background: #1D1D1F;
+  font-weight: 500;
+}
+
+/* ========== 搜索结果区域 ========== */
+.result-body {
+  flex: 1;
+  height: 0;
+  position: relative;
+  width: 100%;
+}
+
+/* 空状态 */
+.empty-state {
+  padding: 160rpx 0;
+  text-align: center;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: #7C7C82;
+  letter-spacing: 2rpx;
+}
+
+/* ========== 用户列表 ========== */
+.user-list {
+  padding: 0 32rpx;
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 2rpx solid #F0F0F0;
+}
+
+.user-card:last-child {
+  border-bottom: none;
+}
+
+.user-avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  margin-right: 24rpx;
+  background: #F5F5F7;
+}
+
+.user-avatar image {
+  width: 100%;
+  height: 100%;
+}
+
+.user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #1D1D1F;
+  letter-spacing: 1rpx;
+}
+
+.user-sign {
+  font-size: 22rpx;
+  color: #7C7C82;
+  margin-top: 6rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.follow-btn {
+  flex-shrink: 0;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #FFFFFF;
+  background: #1D1D1F;
+  padding: 12rpx 32rpx;
+  border-radius: 100rpx;
+  letter-spacing: 2rpx;
+}
+
+.follow-btn.followed {
+  color: #7C7C82;
+  background: #F5F5F7;
+}
+
+/* ========== 话题列表 ========== */
+.topic-list {
+  padding: 12rpx 32rpx 0;
+}
+
+.topic-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 28rpx 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  border: 2rpx solid #F0F0F0;
+}
+
+.topic-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+  letter-spacing: 1rpx;
+}
+
+.topic-intro {
+  font-size: 22rpx;
+  color: #AEAEB2;
+  margin-top: 8rpx;
+  margin-bottom: 20rpx;
+  letter-spacing: 1rpx;
+}
+
+.topic-images {
+  display: flex;
+  gap: 12rpx;
+}
+
+.topic-images > navigator {
+  flex: 1;
+  height: 180rpx;
+  border-radius: 16rpx;
+  background: #F5F5F7;
+  overflow: hidden;
+}
+
+.topic-images > navigator image {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.topic-images > navigator image.img-loaded {
+  opacity: 1;
+}
+
+/* ========== 瀑布流（对齐页面宽度） ========== */
+.waterfall-box {
+  width: 686rpx;
+  margin: 0 auto;
+  min-height: 500rpx;
+}
+
+.water-box {
+  padding: 12rpx 0 0;
+  box-sizing: border-box;
+}
+
+/* ========== 取消关注弹窗 ========== */
+.popup-title {
+  padding: 48rpx 0 32rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #1D1D1F;
+  letter-spacing: 2rpx;
+}
+
+.popup-action {
+  padding: 28rpx 0;
+  text-align: center;
+  font-size: 30rpx;
+  color: #FF3B30;
+  border-top: 2rpx solid #F0F0F0;
+}
+
+.popup-cancel {
+  padding: 28rpx 0 48rpx;
+  text-align: center;
+  font-size: 30rpx;
+  color: #6E6E73;
+  border-top: 2rpx solid #F0F0F0;
+}

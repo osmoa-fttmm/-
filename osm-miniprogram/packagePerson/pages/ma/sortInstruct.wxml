@@ -1,0 +1,59 @@
+ <view class="title margin-top">
+    说明（勿外泄）
+    <view class="subtitle">
+       为了适配各个渠道的需求，满足对全国渠道统一的管理，以下为渠道组织架构的层级关系，可根据实际情况在框架内调整，组织架构涉及到本小程序功能和数据统计的权限。 
+    </view>
+ </view>
+  <van-cell-group inset title="案例">
+    <van-cell title="一、总部" value="厂家总部"/>
+    <van-cell title="二、品牌" value="欧诗漫品牌"/>
+    <van-cell title="三、渠道" value="CS渠道"/>
+    <van-cell title="四、战区/销售部" value="第一战区"/>
+    <van-cell title="五、大区" value="一区"/>
+    <van-cell title="六、省份" value="浙江省"/>
+    <van-cell title="七、城市组/代理商" value="浙江xx商贸"/>
+    <van-cell title="八、城市" value="杭州" label="代理商可新增"/>
+    <van-cell title="九、门店组/代理商督导" value="杭州市区门店张三" label="代理商可新增"/>
+    <van-cell title="十、总店/百货专柜" value="张三美妆总店" label="代理商可新增"/>
+    <van-cell title="十一、分店组" value="西湖片区" label="代理商、总店可新增"/>
+    <van-cell title="十二、分店/门店/专柜" value="西湖1号店" label="代理商、总店、分店组可新增" border="{{ false }}" />
+</van-cell-group>
+ <van-cell-group inset title="一、总部">
+    <van-cell title="【厂家总部】，目前为本小程序维护及运营部门" border="{{ false }}"/>
+</van-cell-group>
+ <van-cell-group inset title="二、品牌">
+    <van-cell title="【欧诗漫】" border="{{ false }}"/>
+</van-cell-group>
+ <van-cell-group inset title="三、渠道">
+    <van-cell title="例如：【CS渠道】、【百货渠道】、【线上渠道】等" border="{{ false }}"/>
+</van-cell-group>
+ <van-cell-group inset title="四、战区/销售部">
+    <van-cell title="例如：【第一战区】、【销售一部】等" border="{{ false }}"/>
+</van-cell-group>
+ <van-cell-group inset title="五、大区">
+    <van-cell title="例如：【一区】、【二区】等" border="{{ false }}"/>
+</van-cell-group>
+ <van-cell-group inset title="六、省份">
+    <van-cell title="例如：【浙江省】、【山东省】等" border="{{ false }}"/>
+</van-cell-group>
+ <van-cell-group inset title="七、城市组/代理商">
+    <van-cell title="例如：【浙江xx商贸公司】、【德州xx商贸公司】" label="一般指具体某代理商" border="{{ false }}"/>
+</van-cell-group>
+ <van-cell-group inset title="八、城市">
+    <van-cell title="例如：【杭州市】、【德州市】" value="代理商可新增" label="一般指某代理商销售的城市范围" border="{{ false }}"/>
+</van-cell-group>
+ <van-cell-group inset title="九、门店组/代理商督导">
+    <van-cell title="例如：【张三】、【市区门店】" value="代理商可新增" label="一般指某代理商在该城市销售的片区，名称可为具体的片区管理人员或者片区的名称" border="{{ false }}"/>
+</van-cell-group>
+ <van-cell-group inset title="十、总店/百货专柜">
+    <van-cell title="例如：【杭州西湖银泰欧诗漫专柜】、【xx美妆总店】" value="代理商可新增" label="其他渠道一般该层级为最后一个层级，CS渠道需拓展至下述十二" border="{{ false }}"/>
+</van-cell-group>
+ <van-cell-group inset title="十一、分店组">
+    <van-cell title="例如：【xx美妆西湖片区】、【xx美妆xx县连锁】" value="代理商、总店可新增" label="一般指总店下的连锁片区名称，系统提供默认分店组" border="{{ false }}"/>
+</van-cell-group>
+ <van-cell-group inset title="十二、分店/门店/专柜">
+    <van-cell title="例如：【西湖1店】" label="一般指具体的门店名称" value="代理商、总店、分店组可新增" border="{{ false }}"/>
+</van-cell-group>
+<view class="footer">
+    
+</view>

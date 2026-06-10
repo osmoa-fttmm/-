@@ -1,0 +1,143 @@
+@import "../../wxParse/wxParse.wxss";
+
+/* ==============================
+   ruleDialog — Apple-style redesign
+   Design tokens:
+     Page BG:    #FAFAF9
+     Text:       #1D1D1F / #86868B / #AEAEB2
+     Card BG:    #FFFFFF
+     Border:     #F0F0F0
+     Input BG:   #F5F5F7
+     Radius:     32rpx (dialog) / 24rpx (card) / 100rpx (button)
+     Shadow:     0 2rpx 12rpx rgba(0,0,0,0.04)
+   ============================== */
+
+/* -- Overlay backdrop -- */
+
+.layer-box {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.35);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* -- Dialog container -- */
+
+.layer-cont {
+  position: relative;
+  width: 88%;
+  height: 70vh;
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  padding: 48rpx 40rpx 36rpx;
+  box-sizing: border-box;
+  box-shadow: 0 8rpx 48rpx rgba(0, 0, 0, 0.08),
+              0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* -- Title -- */
+
+.layer-title {
+  width: 100%;
+  color: #1D1D1F;
+  font-size: 34rpx;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.4;
+  padding-bottom: 28rpx;
+  letter-spacing: 0.5rpx;
+  flex-shrink: 0;
+}
+
+/* -- Content area -- */
+
+.layer-main {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  background: #F5F5F7;
+  border-radius: 24rpx;
+  border: none;
+  color: #1D1D1F;
+  font-size: 28rpx;
+  line-height: 1.8;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* -- Scrollable inner content -- */
+
+.ofhty {
+  width: 100%;
+  height: 100%;
+  padding: 32rpx;
+  box-sizing: border-box;
+}
+
+.layer-main > .ofhty {
+  width: 100%;
+  height: 100%;
+}
+
+/* -- Rich text paragraph spacing -- */
+
+.layer-main .p-txt {
+  margin-bottom: 20rpx;
+  color: #1D1D1F;
+}
+
+.layer-main .p-txt:last-child {
+  margin-bottom: 0;
+}
+
+/* -- wxParse overrides for Apple feel -- */
+
+.layer-main .wxParse-p,
+.layer-main .wxParse-div {
+  color: #1D1D1F !important;
+  font-size: 28rpx !important;
+  line-height: 1.8 !important;
+  margin-bottom: 16rpx;
+}
+
+.layer-main .wxParse-strong,
+.layer-main .wxParse-b {
+  color: #1D1D1F !important;
+  font-weight: 600;
+}
+
+.layer-main .wxParse-span {
+  color: #1D1D1F !important;
+}
+
+/* -- Close button -- */
+
+.layer-close {
+  width: 64rpx;
+  height: 64rpx;
+  background: #F5F5F7;
+  border-radius: 50%;
+  border: none;
+  color: #86868B;
+  text-align: center;
+  line-height: 62rpx;
+  font-size: 36rpx;
+  font-weight: 300;
+  margin: 28rpx auto 0;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.layer-close-hover {
+  background: #E8E8ED;
+  color: #1D1D1F;
+}

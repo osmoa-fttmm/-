@@ -1,0 +1,88 @@
+<wxs src="../../utils/store.wxs" module="storeUtil" />
+<!--pages/home/mapDetail.wxml-->
+<x-header isArrow="{{true}}" headTitle="{{pageTitle}}" header-bg="header-bg"/>
+<view class="ab">
+  <view class="storeSearch">
+    <view class="searchText">
+      <view class="searchDetail">
+        <view class="searchIcon">
+          <van-icon name="search" size="18px" color="rgba(10,36,99,0.4)" />
+        </view>
+        <input class="inStore" focus placeholder="搜索门店名称" value="{{searchValue}}" bindinput="inputSearch" />
+        <view wx:if="{{searchValue}}" class="search-clear" catchtap="onClearSearch">
+          <van-icon name="clear" size="16px" color="rgba(10,36,99,0.3)" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 历史搜索 -->
+    <view wx:if="{{!isSearch}}">
+      <view wx:if="{{historyList.length > 0}}" class="history-text">
+        <text>历史搜索</text>
+        <text class="history-clear-btn" catchtap="clearHistory">清空</text>
+      </view>
+      <scroll-view type="list" scroll-y class="history-scroll">
+        <block wx:for="{{historyList}}" wx:key="index">
+          <view class="history-search">
+            <view class="history-name" catchtap="toStoreFromHistory"
+              data-storeid="{{item.storeId}}" data-storename="{{item.storeName}}"
+              data-lat="" data-lng="">
+              <view class="time-icon">
+                <van-icon name="clock-o" color="rgba(10,36,99,0.4)" size="16px" />
+              </view>
+              <view class="history-store">{{item.storeName}}</view>
+            </view>
+            <view class="delete-icon touch-feedback" hover-class="touch-feedback-hover"
+              catchtap="deleteHistory" data-index="{{index}}" data-id="{{item.id}}">
+              <van-icon name="cross" size="14px" color="rgba(10,36,99,0.3)" />
+            </view>
+          </view>
+        </block>
+      </scroll-view>
+    </view>
+
+    <!-- 搜索结果 -->
+    <view wx:else class="storeList">
+      <!-- 输入不足2字提示 -->
+      <view wx:if="{{searchValue.length < 2}}" class="search-empty">
+        <van-icon name="search" size="40px" color="rgba(10,36,99,0.12)" />
+        <view class="search-empty-text">请输入至少2个字进行搜索</view>
+      </view>
+      <block wx:else>
+      <view class="history-text">
+        <text>搜索结果</text>
+        <text wx:if="{{searchList.length > 0}}" class="search-result-count">{{searchList.length}}家门店</text>
+      </view>
+      <!-- 加载中 -->
+      <view wx:if="{{searchLoading}}" class="search-loading">
+        <van-loading size="20px" color="#0A2463">搜索中...</van-loading>
+      </view>
+      <!-- 无结果 -->
+      <view wx:elif="{{searchList.length === 0}}" class="search-empty">
+        <van-icon name="search" size="40px" color="rgba(10,36,99,0.12)" />
+        <view class="search-empty-text">未找到相关门店</view>
+      </view>
+      <!-- 结果列表 -->
+      <scroll-view wx:else type="list" scroll-y class="store-list">
+        <block wx:for="{{searchList}}" wx:key="index">
+          <view class="list-search touch-feedback" hover-class="touch-feedback-hover"
+            catchtap="toStore" data-id="{{item.id}}" data-name="{{item.name}}"
+            data-lat="{{item.lat}}" data-lng="{{item.lng}}">
+            <view class="search-store-info">
+              <view class="search-store-name">{{item.name}}</view>
+              <view class="search-store-addr">{{storeUtil.fmtArea(item.province, item.city, item.area, ' ')}}</view>
+            </view>
+            <view class="going-icon">
+              <van-icon name="guide-o" size="14px" color="#1F54AE" />
+              <text>前往</text>
+            </view>
+          </view>
+        </block>
+      </scroll-view>
+      </block>
+    </view>
+  </view>
+
+  <map wx:if="{{!isSearch}}" class="maps" latitude="{{latitude}}" longitude="{{longitude}}" show-location>
+  </map>
+</view>

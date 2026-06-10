@@ -1,0 +1,45 @@
+<view class="btn" bindtap="chooseImg">拍照</view>
+<!-- xx -->
+<view class="head" wx:if="{{isLoadImage}}">
+    <image class="head-image" src="{{headimgurl}}" mode="aspectFit" lazy-load="false" binderror="" bindload=""></image>
+</view>
+<!-- xx -->
+<view class="margin-top" wx:if="{{isGetResult}}">
+    <van-cell-group title="AI测肤结果" inset>
+        <van-cell title="请求编号" value="{{skinResult.id}}" label="{{skinResult.request_id}}" />
+        <van-cell title="请求编号" value="{{skinResult.time_used}}" label="分析用时" />
+        <van-cell title="请求编号" value="{{skinResult.warning}}" label="干扰因素" />
+        <van-cell title="人脸定位" 
+            value="{{skinResult.face_rectangle_top}} - {{skinResult.face_rectangle_left}}" 
+            label="{{skinResult.face_rectangle_width}} - {{skinResult.face_rectangle_height}}"
+        />
+        <van-cell title="左眼双眼皮检测结果" 
+        value="{{skinResult.result_left_eyelids_value}} - {{skinResult.result_left_eyelids_value_text}}" 
+        label="置信度{{skinResult.result_left_eyelids_confidence}}" />
+        <van-cell title="右眼双眼皮检测结果" 
+        value="{{skinResult.result_right_eyelids_value}} - {{skinResult.result_right_eyelids_value_text}}" 
+        label="置信度{{skinResult.result_right_eyelids_confidence}}" />
+        <van-cell title="眼袋检测结果" value="{{skinResult.result_eye_pouch_value}} - {{skinResult.result_eye_pouch_value_text}}" label="置信度{{skinResult.result_eye_pouch_confidence}}" />
+        <van-cell title="黑眼圈检测结果" value="{{skinResult.result_dark_circle_value}} - {{skinResult.result_dark_circle_value_text}}" label="置信度{{skinResult.result_dark_circle_confidence}}" />
+        <van-cell title="抬头纹检测结果" value="{{skinResult.result_forehead_wrinkle_value}} - {{skinResult.result_forehead_wrinkle_value_text}}" label="置信度{{skinResult.result_forehead_wrinkle_confidence}}" />
+        <van-cell title="鱼尾纹检测结果" value="{{skinResult.result_crows_feet_value}} - {{skinResult.result_crows_feet_value_text}}" label="置信度{{skinResult.result_crows_feet_confidence}}" />
+        <van-cell title="眼部细纹检测结果" value="{{skinResult.result_eye_finelines_value}} - {{skinResult.result_eye_finelines_value_text}}" label="置信度{{skinResult.result_eye_finelines_confidence}}" />
+        <van-cell title="眉间纹检测结果" value="{{skinResult.result_glabella_wrinkle_value}} - {{skinResult.result_glabella_wrinkle_value_text}}" label="置信度{{skinResult.result_glabella_wrinkle_confidence}}" />
+        <van-cell title="法令纹检测结果" value="{{skinResult.result_nasolabial_fold_value}} - {{skinResult.result_nasolabial_fold_value_text}}" label="置信度{{skinResult.result_nasolabial_fold_confidence}}" />
+        <van-cell title="肤质检测结果" value="{{skinResult.result_skin_type_skin_type}} - {{skinResult.result_skin_type_skin_type_text}}" />
+        <van-cell title="油性皮肤" value="{{skinResult.result_skin_type_details_zore_value}} - {{skinResult.result_skin_type_details_zore_value_text}}" label="置信度{{skinResult.result_skin_type_details_zore_confidence}}" />
+        <van-cell title="干性皮肤" value="{{skinResult.result_skin_type_details_one_value}} - {{skinResult.result_skin_type_details_one_value_text}}" label="置信度{{skinResult.result_skin_type_details_one_confidence}}" />
+        <van-cell title="中性皮肤" value="{{skinResult.result_skin_type_details_two_value}} - {{skinResult.result_skin_type_details_two_value_text}}" label="置信度{{skinResult.result_skin_type_details_two_confidence}}" />
+        <van-cell title="混合性皮肤" value="{{skinResult.result_skin_type_details_three_value}} - {{skinResult.result_skin_type_details_three_value_text}}" label="置信度{{skinResult.result_skin_type_details_three_confidence}}" />
+        <van-cell title="前额毛孔检测结果" value="{{skinResult.result_pores_forehead_value}} - {{skinResult.result_pores_forehead_value_text}}" label="置信度{{skinResult.result_pores_forehead_confidence}}" />
+        <van-cell title="左脸颊毛孔检测结果" value="{{skinResult.result_left_cheek_value}} - {{skinResult.result_left_cheek_value_text}}" label="置信度{{skinResult.result_pores_left_cheek_confidence}}" />
+        <van-cell title="右脸颊毛孔检测结果" value="{{skinResult.result_right_cheek_value}} - {{skinResult.result_right_cheek_value_text}}" label="置信度{{skinResult.result_pores_right_cheek_confidence}}" />
+        <van-cell title="下巴毛孔检测结果" value="{{skinResult.result_jaw_value}} - {{skinResult.result_jaw_value_text}}" label="置信度{{skinResult.result_pores_jaw_confidence}}" />
+        <van-cell title="黑头检测结果" value="{{skinResult.result_blackhead_value}} - {{skinResult.result_blackhead_value_text}}" label="置信度{{skinResult.result_blackhead_confidence}}" />
+        <van-cell title="痘痘检测结果" value="{{skinResult.result_acne_value}} - {{skinResult.result_acne_value_text}}" label="置信度{{skinResult.result_acne_confidence}}" />
+        <van-cell title="痣检测结果" value="{{skinResult.result_mole_value}} - {{skinResult.result_mole_value_text}}" label="置信度{{skinResult.result_mole_confidence}}" />
+        <van-cell title="斑点检测结果" value="{{skinResult.result_skin_spot_value}} - {{skinResult.result_skin_spot_value_text}}" label="置信度{{skinResult.result_skin_spot_confidence}}" />
+    </van-cell-group>
+
+    <!-- border="{{ false }}"  -->
+</view>

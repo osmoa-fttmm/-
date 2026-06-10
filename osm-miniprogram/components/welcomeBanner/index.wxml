@@ -1,0 +1,11 @@
+<view class="banner-swiper">
+  <view class="banner-username">
+    Hi~
+    <view class="nickName-text {{userInfo.nickName ? '' : 'nickName-unlogin'}}" bindtap="goUserInfo">
+      {{userInfo.nickName ? userInfo.nickName : '未登录'}}
+    </view>
+    ，{{week}}好。
+  </view>
+  <view class="banner-text">{{tipText}}</view>
+  <view class="banner-text-n">{{title}}</view>
+</view>

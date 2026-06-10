@@ -1,0 +1,73 @@
+<!-- <import src="../../../wxParse/wxParse.wxml" /> -->
+<block wx:if="{{showPage}}">
+  <view wx:if="{{isSkeleton}}" class="page-loading">
+    <van-loading size="24px" vertical>加载中...</van-loading>
+  </view>
+  <view class="banner-box">
+    <x-banner dotsmall="{{true}}" autoplay="{{true}}" imgs="{{bannerList}}" class="banner" />
+  </view>
+  <view>
+    <view class="price-box">
+      <view class="price-text" hover-class="none" hover-stop-propagation="false">
+        <view class="text-price text-red">{{currentPrice}}</view>
+      </view>
+    </view>
+    <van-cell-group border="{{ false }}">
+      <van-cell custom-class="goods-express" border="{{ false }}">
+        <van-col span="10">{{goodsInfo.goods_name}}</van-col>
+      </van-cell>
+    </van-cell-group>
+    <van-cell-group title="规格" custom-class="goods-cell-group">
+      <van-cell title="请选择数量：{{pickGoodsNum}}件">
+        <van-stepper input-width="40px" button-size="28px" value="{{ 1 }}" integer bind:change="onStepperChange" long-press="{{ false }}" />
+      </van-cell>
+      <van-cell value="规格" is-link bind:click="showSpecificationsPicker" data-specifications="{{ currentSpecificationsInfo }}">
+        <view slot="title">
+          <span class="van-cell-text">站点</span>
+          <van-tag class="goods-tag" type="danger">{{currentSpecificationName}}</van-tag>
+        </view>
+      </van-cell>
+      <!-- <van-cell value="配送" is-link bind:click="showDistributionPicker">
+        <view slot="title">
+          <span class="van-cell-text">配送</span>
+          <van-tag class="goods-tag" type="danger">{{distributionTypeText}}</van-tag>
+        </view>
+      </van-cell> -->
+      <van-cell value="橱窗" is-link bind:click="toListPage">
+        <view slot="title">
+          <span class="van-cell-text">商品橱窗</span>
+          <van-tag class="goods-tag" type="primary">欧诗漫</van-tag>
+        </view>
+      </van-cell>
+    </van-cell-group>
+    <view class="footer"></view>
+  </view>
+  <van-popup show="{{ isShowSpecifications }}" closeable bind:close="onCloseSpecifications" round custom-style="width:80%;">
+    <van-radio-group value="{{ currentSpecificationName }}" bind:change="onChange">
+      <van-cell-group title="站点">
+        <block wx:for="{{specificationsList}}">
+          <van-cell title="{{item.specification_name}}" clickable data-goodsgifts="{{item.goods_gifts}}" data-surplusstock="{{item.surplus_stock}}" data-price="{{item.price}}" data-id="{{item.id}}" data-name="{{item.specification_name}}" bind:click="onClick">
+            <van-radio slot="right-icon" name="{{item.specification_name}}" />
+          </van-cell>
+        </block>
+      </van-cell-group>
+              <van-cell-group wx:if="{{currentGoodsGiftsList.count >0}}" title="赠品">
+            <block  wx:for="{{currentGoodsGiftsList.list}}" wx:for-item="gifstitem">
+                <van-cell title="{{gifstitem.gift_name}}" value="{{gifstitem.gift_quantity}}件" label="{{gifstitem.gift_type_text}}"/>
+            </block>
+        </van-cell-group>
+        <van-cell-group title="库存">
+              <van-cell title="剩余库存" value="{{currentSurplusStock}}件" label="库存若不足无法加购物车" border="{{ false }}" />
+        </van-cell-group>
+
+    </van-radio-group>
+  </van-popup>
+  <!-- <van-popup show="{{ isShowDistribution }}" closeable bind:close="onCloseDistribution" round custom-style="width:80%;">
+    <van-picker title="配送方式" wx:if="{{isShowDistribution}}" columns="{{ distributionColumns }}" bind:change="onChangePickerDistribution" />
+  </van-popup> -->
+  <van-goods-action custom-class='van-goods-action-fixed'>
+    <van-goods-action-icon icon="chat-o" text="客服" bind:click="showCustomerServiceChat" />
+    <van-goods-action-button text="加入购物车" type="warning" bind:click="addGiftBoxToCart"/>
+    <van-goods-action-button color="#0A2140" text="{{ shopCarText }}" bind:click="onClickButton" />
+  </van-goods-action>
+</block>

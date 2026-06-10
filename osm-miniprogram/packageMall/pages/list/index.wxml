@@ -1,0 +1,56 @@
+<!-- Mall product list page. Top: search + category + view switch. Then sort tabs. Then grid body. -->
+<view class="page">
+  <view class="topbar">
+    <view class="search-entry" bindtap="onGoSearch" hover-class="search-entry-hover">
+      <image class="search-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNBRUFFQjIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMSIgY3k9IjExIiByPSI4Ii8+PHBhdGggZD0ibTIxIDIxLTQuMy00LjMiLz48L3N2Zz4=" mode="aspectFit"></image>
+      <text class="search-placeholder">搜索商品</text>
+    </view>
+    <view class="topbar-btn" bindtap="onGoCategory" hover-class="topbar-btn-hover">
+      <image class="ico-category" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDFEMUYiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHdpZHRoPSI3IiBoZWlnaHQ9IjciIHg9IjMiIHk9IjMiIHJ4PSIxIi8+PHJlY3Qgd2lkdGg9IjciIGhlaWdodD0iNyIgeD0iMTQiIHk9IjMiIHJ4PSIxIi8+PHJlY3Qgd2lkdGg9IjciIGhlaWdodD0iNyIgeD0iMTQiIHk9IjE0IiByeD0iMSIvPjxyZWN0IHdpZHRoPSI3IiBoZWlnaHQ9IjciIHg9IjMiIHk9IjE0IiByeD0iMSIvPjwvc3ZnPg==" mode="aspectFit"></image>
+      <text>分类</text>
+    </view>
+    <view class="topbar-btn" bindtap="onSwitchView" hover-class="topbar-btn-hover">
+      <view class="ico-view ico-view-{{viewMode}}"></view>
+    </view>
+  </view>
+
+  <sort-tabs value="{{sortBy}}" bind:change="onSortChange"></sort-tabs>
+
+  <view class="body">
+    <block wx:if="{{viewMode === 'waterfall'}}">
+      <view class="wf">
+        <view class="wf-col">
+          <view class="wf-item" wx:for="{{leftCol}}" wx:key="id">
+            <product-card mode="waterfall" product="{{item}}" bind:tap="onTapProduct"></product-card>
+          </view>
+        </view>
+        <view class="wf-col">
+          <view class="wf-item" wx:for="{{rightCol}}" wx:key="id">
+            <product-card mode="waterfall" product="{{item}}" bind:tap="onTapProduct"></product-card>
+          </view>
+        </view>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="list">
+        <view class="list-item" wx:for="{{listItems}}" wx:key="id">
+          <product-card mode="list" product="{{item}}" bind:tap="onTapProduct"></product-card>
+        </view>
+      </view>
+    </block>
+
+    <view wx:if="{{loading && (leftCol.length + listItems.length) === 0}}" class="loading">加载中…</view>
+    <view wx:elif="{{!hasMore && (leftCol.length + rightCol.length + listItems.length) > 0}}" class="footer-end">已经到底了</view>
+    <view wx:elif="{{loading}}" class="footer-loading">正在加载…</view>
+
+    <empty-state
+      wx:if="{{showEmpty}}"
+      title="暂无商品"
+      subtitle="请换个分类或搜索关键词试试"
+    ></empty-state>
+  </view>
+
+  <view class="cart-fab" bindtap="onGoCart" hover-class="cart-fab-hover">
+    <image class="cart-fab-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjgiIGN5PSIyMSIgcj0iMSIvPjxjaXJjbGUgY3g9IjE5IiBjeT0iMjEiIHI9IjEiLz48cGF0aCBkPSJNMi4wNSAyLjA1aDJsMi42NiAxMi40MmEyIDIgMCAwIDAgMiAxLjU4aDkuNzhhMiAyIDAgMCAwIDEuOTUtMS41N2wxLjY1LTcuNDNINS4xMiIvPjwvc3ZnPg==" mode="aspectFit"></image>
+  </view>
+</view>

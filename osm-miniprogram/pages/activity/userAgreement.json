@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "用户隐私及使用条款",
+  "navigationBarBackgroundColor": "#FAF8F5",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {
+    "van-loading": "@vant/weapp/loading/index"
+  }
+}

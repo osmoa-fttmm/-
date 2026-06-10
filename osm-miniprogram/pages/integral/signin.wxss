@@ -1,0 +1,265 @@
+/* ===== 页面基础 ===== */
+.page-wrap {
+  background: #FAFAF9;
+}
+.scroll-area {
+  padding: 0 32rpx;
+  box-sizing: border-box;
+}
+
+/* ===== 入场动画 ===== */
+.entrance-item {
+  opacity: 0;
+  transform: translateY(24rpx);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  transition-delay: var(--delay, 0s);
+}
+.entrance-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== 签到主卡片 ===== */
+.signin-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fff;
+  border-radius: 32rpx;
+  padding: 48rpx 40rpx 36rpx;
+  margin-top: 24rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.04);
+}
+.hero-avatar {
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4rpx solid rgba(196, 160, 138, 0.2);
+}
+.hero-avatar image {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hero-greeting {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+  margin-top: 16rpx;
+}
+.hero-coin {
+  display: flex;
+  align-items: baseline;
+  margin-top: 20rpx;
+  gap: 8rpx;
+}
+.hero-coin-num {
+  font-size: 64rpx;
+  font-weight: 700;
+  color: #C4A08A;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.hero-coin-label {
+  font-size: 24rpx;
+  color: #86868B;
+  font-weight: 500;
+}
+.hero-btn {
+  margin-top: 28rpx;
+  padding: 18rpx 80rpx;
+  border-radius: 48rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+.hero-btn-active {
+  background: linear-gradient(135deg, #C4A08A, #D4B8A0);
+  color: #fff;
+  box-shadow: 0 8rpx 24rpx rgba(196, 160, 138, 0.35);
+  animation: btnPulse 2s ease-in-out infinite;
+}
+@keyframes btnPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 8rpx 24rpx rgba(196, 160, 138, 0.35); }
+  50% { transform: scale(1.02); box-shadow: 0 12rpx 32rpx rgba(196, 160, 138, 0.5); }
+}
+.hero-btn-done {
+  background: #F5F5F5;
+  color: #AEAEB2;
+}
+.hero-rule {
+  margin-top: 20rpx;
+  font-size: 22rpx;
+  color: #AEAEB2;
+  text-decoration: underline;
+}
+
+/* ===== 签到统计 ===== */
+.stats-row {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 24rpx;
+  margin-top: 20rpx;
+  padding: 32rpx 0;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.03);
+}
+.stat-card {
+  flex: 1;
+  text-align: center;
+}
+.stat-num {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #1D1D1F;
+  line-height: 1.2;
+}
+.stat-label {
+  font-size: 22rpx;
+  color: #86868B;
+  margin-top: 6rpx;
+}
+.stat-divider {
+  width: 2rpx;
+  height: 56rpx;
+  background: #F0F0F0;
+}
+
+/* ===== 日历卡片 ===== */
+.calendar-card {
+  background: #fff;
+  border-radius: 24rpx;
+  margin-top: 20rpx;
+  padding: 16rpx 16rpx 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.03);
+}
+
+/* ===== 底部活动入口 ===== */
+.activity-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 24rpx;
+  margin-top: 20rpx;
+  padding: 28rpx 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.03);
+}
+.activity-entry-hover {
+  opacity: 0.8;
+}
+.activity-entry-text {
+  font-size: 28rpx;
+  color: #1D1D1F;
+  font-weight: 500;
+}
+.activity-entry-arrow {
+  font-size: 32rpx;
+  color: #C7C7CC;
+}
+
+/* ===== 签到成功弹窗 ===== */
+.success-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.success-card {
+  width: 560rpx;
+  background: #fff;
+  border-radius: 32rpx;
+  padding: 56rpx 48rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes popIn {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.success-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1D1D1F;
+}
+.success-score {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #C4A08A;
+  margin-top: 16rpx;
+}
+.success-days {
+  font-size: 26rpx;
+  color: #86868B;
+  margin-top: 12rpx;
+}
+.success-tip {
+  font-size: 24rpx;
+  color: #AEAEB2;
+  margin-top: 16rpx;
+  text-align: center;
+  line-height: 1.6;
+}
+.success-close {
+  margin-top: 32rpx;
+  padding: 16rpx 80rpx;
+  background: linear-gradient(135deg, #C4A08A, #D4B8A0);
+  color: #fff;
+  border-radius: 48rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+/* ===== 分享浮动按钮 ===== */
+.share-float {
+  position: fixed;
+  right: 32rpx;
+  bottom: 120rpx;
+  padding: 16rpx 28rpx;
+  background: #fff;
+  color: #C4A08A;
+  font-size: 24rpx;
+  font-weight: 500;
+  border-radius: 32rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+  border: 2rpx solid rgba(196, 160, 138, 0.2);
+  z-index: 50;
+  min-height: 0;
+  line-height: 1.4;
+  margin: 0;
+}
+.share-float::after {
+  display: none;
+}
+
+/* ===== 签到规则弹窗 ===== */
+.rule-popup {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-top: 16rpx;
+}
+.rule-popup-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1D1D1F;
+  text-align: center;
+  padding: 24rpx 0 20rpx;
+}
+.rule-popup-body {
+  flex: 1;
+  padding: 0 40rpx 40rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.rule-content {
+  font-size: 26rpx;
+  color: #48484A;
+  line-height: 1.8;
+  letter-spacing: 0.5rpx;
+}

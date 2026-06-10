@@ -1,0 +1,52 @@
+<view class="navi-box" catch:tap="backPage">
+    <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/db/back.png" mode="aspectFit"></image>
+</view>
+<view class="bg-box">
+  <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/db/bg2.png" mode="aspectFit"></image>
+</view>
+<view class="activity-main">
+  <view class="zhanwei"></view>
+    <block wx:if="{{!empty}}">
+        <view class="z-index2">
+            <view class="blind-box" wx:for="{{lists}}" wx:key="index" wx:for-item="item">
+            <view class="blind-title-box">
+                <view class="blind-image">
+                <image class="full-image " src="{{item.box_info.cover}}" mode="aspectFit"></image>
+                <view class="blind-image-bd-box image-shadow"></view>
+                </view>
+                <view class="blind-title">{{item.box_info.name}}</view>
+                <view class="flex-1"></view>
+                <view wx:if="{{item.is_ver == 'ver'}}" class="exchange-button button-done" data-id="{{item.exchange_gift}}" catch:tap="toVerification">
+                    已核销
+                </view>
+                <view wx:if="{{item.is_ver == 'unver'}}" class="exchange-button button-ver" data-id="{{item.exchange_gift}}" catch:tap="toVerification">去核销</view>
+            </view>
+            <view class="prize-list-box">
+                <view class="prize-list">
+                <view class="prize-text">
+                    获得了
+                    <text style="font-weight: 600;color:#000;">{{item.relation_info.name}}</text>
+                </view>
+                <view class="prize-text">2024.12.28获得</view>
+                </view>
+                <view class="flex-1"></view>
+                <view class="prize-value-box" wx:if="{{item.is_ver == 'unver'}}">
+                <view class="prize-value">2024.1.10至2024.1.31可</view>
+                <view class="prize-label">前往百货柜台核销</view>
+                </view>
+            </view>
+            </view>
+        </view>
+        <view class="z-index5">
+            <van-divider contentPosition="center">{{moreText}}</van-divider>
+        </view>
+    </block>
+    <block wx:else>
+        <view class="z-index4"><van-empty image="search" description="没有相关记录" />
+        </view>
+    </block>
+
+</view>
+  <view wx:if="{{!empty}}" class="bottom-box">
+    <image class="full-image1" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/db/bottom-bg.png" mode="aspectFit"></image>
+  </view>

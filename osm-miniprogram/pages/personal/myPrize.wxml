@@ -1,0 +1,45 @@
+<view class="container ab" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}"/>
+  <scroll-view type="list" scroll-x>
+    <view class="tabs-box flex-box flex-center" bindtap="clickTab">
+      <view class="tab-item flex-1 {{tabIdx == '' ? 'on' : ''}}" data-idx=""><text>全部奖励</text></view>
+      <view class="tab-item flex-1 {{tabIdx == '5' ? 'on' : ''}}" data-idx="5"><text>盲盒产品</text></view>
+      <view class="tab-item flex-1 {{tabIdx == '4' ? 'on' : ''}}" data-idx="4"><text>拼团产品</text></view>
+      <view class="tab-item flex-1 {{tabIdx == '3' ? 'on' : ''}}" data-idx="3"><text>砍价产品</text></view>
+      <view class="tab-item flex-1 {{tabIdx == '99' ? 'on' : ''}}" data-idx="99"><text>任务奖励</text></view>
+      <view class="tab-item flex-1 {{tabIdx == '0' ? 'on' : ''}}" data-idx="0"><text>其他奖励</text></view>
+    </view>
+  </scroll-view>
+  <view class="main flex-1">
+    <scroll-view type="list" class="ab lists" scroll-y scroll-top="{{scrollTop}}" scroll-with-animation="{{true}}" lower-threshold="100" bindscrolltolower="getMore" bindtap="clickLi">
+      <view wx:if="{{isLoaded && lists[0].length==0}}" class="no-data">{{tabIdx >= 3 ? '暂无商品~' : '暂无奖品~'}}</view>
+      <block wx:for="{{lists}}" wx:key="index" wx:for-item="clists">
+        <view wx:for="{{clists}}" wx:key="index" class="li flex-box flex-center" data-gifttype="{{item.giftType}}" data-id="{{item.id}}" data-type="{{item.type}}" data-storeid="{{item.storeId}}" data-isget="{{item.isGet}}" data-pindex="{{item.pindex}}" data-index="{{index}}" data-goodsexptime="{{item.goodsExpTime}}" data-isexp="{{item.isExpiration}}" data-address="{{item.isFillInAddress}}">
+          <view class="prize-img"><image wx:if="{{item.prizeImg}}" src="{{item.prizeImg}}" mode="aspectFit"></image></view>
+          <view class="prize-right flex-1">
+            <view class="prize-name">{{item.prizeName}}</view>
+            <view class="prize-time">{{item.time}}</view>
+          </view>
+          <view class="prize-status {{item.status == 2 ? 'finish' : ''}}">{{item.awardedRecordStatusText}}</view>
+        </view>
+      </block>
+      <!--加载完毕-->
+      <x-more show="{{showMore}}" noMore="{{noMore}}" custom-class="more-bgcolor" />
+    </scroll-view>
+  </view>
+  <!--确认门店浮层-->
+  <view class="order-layer" wx:if="{{showStore}}">
+    <view class="order-layer-cont">
+      <view class="order-layer-tit">确认特价领取专柜</view>
+      <view class="order-layer-msg">您需要确认预约兑换的百货专柜，确认好专柜后请前往专柜出示特价核销二维码即可享受当前特价购买产品，确认预约的线下门店为</view>
+      <view class="order-layer-store">{{$.userInfo.csStore}}</view>
+      <view class="bargain-btn sure-store-btn" catchtap="sureStore"><view class="button"><text>确认门店</text></view></view>
+      <view class="close-btn" catchtap="closeLayer"></view>
+    </view>
+  </view>
+  <!--提示浮层-->
+  <van-dialog id="van-dialog" />
+  <van-toast id="van-toast" />
+  <!--填写地址-->
+  <x-address id="addressForm" activityType="{{activityType}}" awardedId="{{awardedId}}"></x-address>
+</view>

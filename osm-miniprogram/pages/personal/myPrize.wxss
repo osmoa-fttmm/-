@@ -1,0 +1,188 @@
+.tabs-box{
+  width: 100%;
+  height: 60rpx;
+  background-color:#fff;
+  padding: 10rpx 15rpx 0;
+  box-sizing: border-box;
+}
+.tab-item{
+  position: relative;
+  min-width: 146rpx;
+  color: #3c3c3c;
+  font-size: 28rpx;
+  text-align: center;
+}
+.tab-item text{
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+.tab-item.on{
+  font-size: 34rpx;
+  box-flex: 1.2;
+  -moz-box-flex: 1.2;
+  -ms-flex: 1.2;
+  -webkit-box-flex: 1.2;
+  flex: 1.2;
+}
+.tab-item.on::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2rpx;
+  transform: translateX(-50%);
+  width: 90%;
+  height: 17rpx;
+  border-radius: 9rpx;
+  background-color: #e1e2f5;
+}
+.main{
+  position: relative;
+  width: 100%;
+  margin-top: 20rpx;
+}
+.lists{
+  width: 100%;
+}
+.li{
+  padding: 30rpx;
+  border-bottom: 2rpx solid #eee;
+}
+.li view{
+  pointer-events: none;
+}
+.prize-img{
+  width: 160rpx;
+  height: 160rpx;
+  margin-right: 26rpx;
+}
+.prize-img image{
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.prize-right{
+  position: relative;
+  height: 160rpx;
+}
+.prize-name{
+  color: #333;
+  font-size: 32rpx;
+}
+.prize-time{
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  color: #C1C4CB;
+  font-size: 26rpx;
+}
+.prize-status{
+  color: #333;
+  font-size: 28rpx;
+  margin-left: 30rpx;
+}
+.prize-status.finish{
+  color: #ccc;
+}
+.container .more-bgcolor{
+  margin-top: 20rpx;
+}
+
+.bargain-btn{
+  width: 320rpx;
+  height: 96rpx;
+  border-radius: 20rpx;
+  display: block;
+  margin: 55rpx auto;
+  background-image: linear-gradient(0deg,#708bb0,#d0dcec);
+  padding: 4rpx;
+  box-sizing: border-box;
+  line-height: 88rpx;
+  overflow: hidden;
+}
+.bargain-btn .button{
+  width: 100%;
+  height: 100%;
+  border-radius: 20rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/button_bg.jpg?v=1.2') no-repeat;
+  background-size: 100% 100%;
+  border: 2rpx solid #fff;
+  box-sizing: border-box;
+  color: #fff;
+  font-size: 36rpx;
+  text-align: center;
+}
+.order-layer{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  z-index: 100;
+}
+.order-layer-cont{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 686rpx;
+  height: auto;
+  min-height: 634rpx;
+  margin-left: -343rpx;
+  transform: translateY(-50%);
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/pop_bg.jpg') no-repeat;
+  background-size: cover;
+  background-position: left bottom;
+  color: #140f4b;
+  border-radius: 24rpx;
+}
+.order-layer-tit{
+  width: 100%;
+  height: 97rpx;
+  border-radius: 32rpx 32rpx 0 0;
+  background-image: linear-gradient(0deg,rgba(168,171,233,0.3),rgba(255,255,255,0.3));
+  font-size: 38rpx;
+  text-align: center;
+  line-height: 97rpx;
+  margin-bottom: 50rpx;
+}
+.order-layer-msg, .order-layer-store{
+  font-size: 32rpx;
+  line-height: 48rpx;
+  padding: 0 59rpx;
+  box-sizing: border-box;
+  text-align: justify;
+}
+.order-layer-store{
+  font-weight: bolder;
+  text-align: center;
+  margin-top: 30rpx;
+}
+.order-layer-cont .close-btn{
+  position: absolute;
+  left: 50%;
+  bottom: -135rpx;
+  transform: translateX(-50%) rotate(45deg);
+  width: 78rpx;
+  height: 78rpx;
+  border: 4rpx solid #fff;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.order-layer-cont .close-btn::after, .order-layer-cont .close-btn::before{
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  background-color: #fff;
+}
+.order-layer-cont .close-btn::after{
+  width: 4rpx;
+  height: 38rpx;
+}
+.order-layer-cont .close-btn::before{
+  width: 38rpx;
+  height: 4rpx;
+}

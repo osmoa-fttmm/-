@@ -1,0 +1,129 @@
+<!-- 我的导购弹窗组件 -->
+<van-popup show="{{visible}}" position="bottom" round closeable close-icon-class="mg-close-icon-lg"
+  bind:close="onClose"
+  custom-style="height:65%;background:#FFFFFF;padding-bottom:0;border-radius:32rpx 32rpx 0 0;"
+  z-index="200"
+  overlay-style="background:rgba(0,0,0,0.4);backdrop-filter:blur(6px);">
+  <view class="mg-popup-wrap">
+    <!-- 标题 -->
+    <view class="mg-popup-header">
+      <view class="mg-popup-title">{{source === 'store' ? '门店导购' : '我的导购'}}</view>
+    </view>
+
+    <!-- 加载中 -->
+    <view wx:if="{{loading}}" class="mg-loading-box">
+      <view class="mg-loading-spinner"></view>
+      <view class="mg-loading-text">加载中</view>
+    </view>
+
+    <!-- 加载失败 -->
+    <view wx:elif="{{loadError}}" class="mg-loading-box">
+      <view class="mg-error-text">{{loadError}}</view>
+    </view>
+
+    <!-- 有数据 -->
+    <view wx:elif="{{guideList.length > 0}}" class="mg-content-wrap">
+      <scroll-view scroll-y enhanced class="mg-popup-scroll">
+        <!-- 提示条：非绑定导购时 -->
+        <view wx:if="{{source === 'store'}}" class="mg-tip-bar">
+          <van-icon name="info-o" size="14px" color="#C4A08A" custom-style="flex-shrink:0;margin-right:8rpx;" />
+          <text>暂未绑定专属导购，为您推荐归属门店导购</text>
+        </view>
+
+        <!-- 导购卡片列表 -->
+        <view class="mg-ba-card" wx:for="{{guideList}}" wx:key="index">
+          <!-- 门店名称 -->
+          <view class="mg-store-row" wx:if="{{item.storeName}}">
+            <van-icon name="shop-o" size="12px" color="#C4A08A" custom-style="flex-shrink:0;margin-right:8rpx;" />
+            <text class="mg-store-name">{{item.storeName}}</text>
+          </view>
+          <!-- 导购信息主体 -->
+          <view class="mg-ba-main">
+            <view class="mg-ba-left">
+              <view class="mg-ba-row1">
+                <image class="mg-ba-avatar"
+                  src="{{item.headimgurl || 'https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/avatars/%E4%B8%AD%E6%80%A7_1.png'}}"
+                  mode="aspectFill" lazy-load
+                  binderror="onAvatarError" data-index="{{index}}" data-from="guide" />
+                <view class="mg-ba-info">
+                  <view class="mg-ba-name">{{item.name || '美容顾问'}}</view>
+                  <text class="mg-ba-phone">{{item.telephone}}</text>
+                </view>
+              </view>
+              <view class="mg-ba-actions">
+                <view class="mg-ba-copy" catchtap="onCopyPhone" data-phone="{{item.telephone}}">
+                  <van-icon name="description" size="11px" color="#C4A08A" /> 复制
+                </view>
+                <view class="mg-ba-call" catchtap="onPhoneCall" data-phone="{{item.telephone}}">
+                  <van-icon name="phone-o" size="11px" color="#C4A08A" /> 拨打
+                </view>
+              </view>
+            </view>
+            <view class="mg-ba-qr-side" wx:if="{{item.qrCode}}" catchtap="onPreviewQrCode" data-url="{{item.qrCode}}">
+              <image class="mg-ba-qrcode" src="{{item.qrCode}}"
+                mode="aspectFit" show-menu-by-longpress="{{true}}" lazy-load />
+            </view>
+          </view>
+        </view>
+
+        <!-- 门店其他导购（有专属导购时展示） -->
+        <block wx:if="{{source === 'bound' && storeGuideList.length > 0}}">
+          <view class="mg-divider">
+            <view class="mg-divider-line"></view>
+            <text class="mg-divider-text">门店其他导购</text>
+            <view class="mg-divider-line"></view>
+          </view>
+
+          <view class="mg-ba-card" wx:for="{{storeGuideList}}" wx:key="index">
+            <view class="mg-store-row" wx:if="{{item.storeName}}">
+              <van-icon name="shop-o" size="12px" color="#C4A08A" custom-style="flex-shrink:0;margin-right:8rpx;" />
+              <text class="mg-store-name">{{item.storeName}}</text>
+            </view>
+            <view class="mg-ba-main">
+              <view class="mg-ba-left">
+                <view class="mg-ba-row1">
+                  <image class="mg-ba-avatar"
+                    src="{{item.headimgurl || 'https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/avatars/%E4%B8%AD%E6%80%A7_1.png'}}"
+                    mode="aspectFill" lazy-load
+                    binderror="onAvatarError" data-index="{{index}}" data-from="storeGuide" />
+                  <view class="mg-ba-info">
+                    <view class="mg-ba-name">{{item.name || '美容顾问'}}</view>
+                    <text class="mg-ba-phone">{{item.telephone}}</text>
+                  </view>
+                </view>
+                <view class="mg-ba-actions">
+                  <view class="mg-ba-copy" catchtap="onCopyPhone" data-phone="{{item.telephone}}">
+                    <van-icon name="description" size="11px" color="#C4A08A" /> 复制
+                  </view>
+                  <view class="mg-ba-call" catchtap="onPhoneCall" data-phone="{{item.telephone}}">
+                    <van-icon name="phone-o" size="11px" color="#C4A08A" /> 拨打
+                  </view>
+                </view>
+              </view>
+              <view class="mg-ba-qr-side" wx:if="{{item.qrCode}}" catchtap="onPreviewQrCode" data-url="{{item.qrCode}}">
+                <image class="mg-ba-qrcode" src="{{item.qrCode}}"
+                  mode="aspectFit" show-menu-by-longpress="{{true}}" lazy-load />
+              </view>
+            </view>
+          </view>
+        </block>
+
+        <view class="mg-safe-bottom"></view>
+      </scroll-view>
+    </view>
+
+    <!-- 线上店提示（无导购 + 线上店） -->
+    <view wx:elif="{{onlineStoreHint}}" class="mg-loading-box">
+      <view class="mg-online-hint-wrap">
+        <van-icon name="shop-o" size="48px" color="#C4A08A" />
+        <view class="mg-online-hint-title">专属导购待激活</view>
+        <view class="mg-online-hint-desc">您的导购将在您首次前往线下专柜消费后，为您服务</view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:else class="mg-loading-box">
+      <view class="mg-empty-text">暂无导购信息</view>
+    </view>
+  </view>
+</van-popup>

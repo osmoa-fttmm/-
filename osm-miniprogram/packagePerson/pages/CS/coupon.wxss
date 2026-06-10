@@ -1,0 +1,154 @@
+.warpper{
+    padding: 30rpx;
+    position: absolute;
+    height: 100%;
+    width: 750rpx;
+    
+  }
+  .navigation-bar{
+    position: relative;
+    padding: 0rpx;
+    width: 690rpx;
+    height: 52rpx;
+  }
+  .button-unwritten{
+    position: absolute;
+    text-align:left;
+    width: 230rpx;
+    font-size: 30rpx;
+    color: #6D7278;
+    letter-spacing: 0.4rpx;
+  
+  }
+  .selected{
+    color: #000000 !important;
+    text-decoration: underline;
+    text-decoration-color: #6099EA;
+    text-underline-offset:10rpx;
+  }
+  .unselected{
+  
+  }
+  .button-written{
+    position: absolute;
+    text-align:center;
+    left: 230rpx;
+    width: 230rpx;
+    font-size: 30rpx;
+    color: #6D7278;
+    letter-spacing: 0.4rpx;
+  }
+  .button-expired{
+    position: absolute;
+    text-align:right;
+    left: 460rpx;
+    width: 230rpx;
+    font-size: 30rpx;
+    color: #6D7278;
+    letter-spacing: 0.4rpx;
+  }
+  .coupon{
+    position: relative;
+    background: #FFFFFF;
+    box-shadow: 0px 2px 12px 0px rgba(100,101,102,0.12);
+    border-radius: 14px;
+    padding: 0rpx;
+    top: 30rpx;
+    width: 690rpx;
+    height: 254rpx;
+    margin-bottom:30rpx;
+  }
+  
+  .coupon-status{
+    position: relative;
+    width: 144rpx;
+    height: 48rpx;
+    left: 546rpx;
+    background: #6099EA;
+    border-radius: 0px 12px 0px 12px;
+    font-size: 28rpx;
+    text-align:center;
+    vertical-align:middle;
+    color: white;
+  }
+  .coupon-status-unwritten{
+    background: #6099EA;
+  }
+  
+  .coupon-status-written{
+    background: #52C41A;
+  }
+  
+  .coupon-status-expired{
+    background: #6D7278;
+  }
+  
+  .coupon-text{
+    position: relative; 
+    width: 420rpx;
+    height: 140rpx;
+    /* background: #6099EA; */
+    left: 30rpx;
+    top: 10rpx;
+    font-size: 24rpx;
+    line-height:50rpx
+  }
+  
+  .coupon-qr{
+    position: absolute; 
+    width: 100rpx;
+    height: 100rpx;
+    /* background-color: teal; */
+    left: 530rpx;
+    top: 80rpx;
+  
+  }
+  
+  .coupon-text-title{
+    font-size: 30rpx;
+    width: 400rpx;
+    color: #000000;
+    letter-spacing: 0.4rpx;
+    text-align: left;
+    overflow:hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    display: -moz-box;
+    -webkit-line-clamp: 1;
+    -moz-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    -moz-box-orient: vertical;
+  }
+  
+  .coupon-text-expire{
+    font-size: 24rpx;
+    color: #6D7278;
+    letter-spacing: 0.32rpx;
+  }
+  .coupon-text-codetitle{
+    font-size: 24rpx;
+    color: #6D7278;
+    letter-spacing: 0.32rpx;
+    line-height: 34rpx;
+  }
+  .coupon-text-code{
+    font-size: 24rpx;
+    color: #000000;
+    letter-spacing: 0.32rpx;
+    line-height: 34rpx;
+  }
+  
+  .nullStatus{
+    position: absolute; 
+    width: 500rpx;
+    height: 500rpx;
+    /* background-color: teal; */
+    top: 200rpx;
+    left: 125rpx;
+  }
+  
+  .empty-box{
+    text-align: center;
+    margin-top: 100rpx;
+  }
+  

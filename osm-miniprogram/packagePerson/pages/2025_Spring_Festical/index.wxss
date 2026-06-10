@@ -1,0 +1,356 @@
+page {
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* #18: 固定定位背景图层，替代内联 background 样式 */
+.page-bg-img{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+}
+
+.page-container{
+    width: 100vw;
+    height: 100vh;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+}
+
+.shell-shaking{
+    animation: shellShake 3s ease-in-out;
+}
+
+@keyframes shellShake {
+    0% { transform: rotate(0deg); }
+    10% { transform: rotate(-15deg); }
+    20% { transform: rotate(15deg); }
+    30% { transform: rotate(-12deg); }
+    40% { transform: rotate(12deg); }
+    50% { transform: rotate(-8deg); }
+    60% { transform: rotate(8deg); }
+    70% { transform: rotate(-4deg); }
+    80% { transform: rotate(4deg); }
+    90% { transform: rotate(-2deg); }
+    100% { transform: rotate(0deg); }
+}
+
+
+/* 吸顶导航栏 */
+.sticky-header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    z-index: 100;
+    transition: background-color 0.3s ease;
+}
+
+.sticky-header.scrolled{
+    background-color: #fff;
+    box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.status-bar-placeholder{
+    width: 100%;
+    height: 88rpx;
+}
+
+.custom-top-bar{
+    width: 100vw;
+    height: 88rpx;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.left-icon{
+    position: absolute;
+    left: 32rpx;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.subtitle-image{
+    width: 172rpx;
+    height: 32rpx;
+}
+
+.title-box{
+    width: 490rpx;
+    height: 262rpx;
+    position: absolute;
+    top: 226rpx;
+    right: 116rpx;
+    z-index: 2;
+}
+
+.shell-box{
+    width: 786rpx;
+    height: 984rpx;
+    position: absolute;
+    top: 140rpx;
+    left: 0rpx;
+    z-index: 1; 
+}
+
+.button-bg{
+    width: 546rpx;
+    height: 124rpx;
+    position: absolute;
+    top: 1148rpx;
+    left: 102rpx;
+    z-index: 1;
+}
+
+.button-text{
+    position: absolute;
+    top: 28rpx;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 42rpx;
+    color: #980D15;
+    letter-spacing: 1rpx;
+    text-align: center;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.note-text{
+    font-size: 24rpx;
+    color: #CC7B33;
+    letter-spacing: 0.6rpx;
+    text-align: center;
+}
+
+.note-text-1{
+    position: absolute;
+    top: 1288rpx;
+    left: 0rpx;
+    width: 100%;
+}
+
+.note-text-2{
+    position: absolute;
+    top: 1326rpx;
+    left: 0rpx;
+    width: 100%;
+}
+
+.logo-box{
+    width: 186rpx;
+    height: 104rpx;
+    position: absolute;
+    top: 1436rpx;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* 摇一摇遮罩 */
+.shake-overlay{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shake-hint-box{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.shake-icon{
+    font-size: 120rpx;
+    animation: shake 0.5s ease-in-out infinite;
+}
+
+@keyframes shake {
+    0%, 100% { transform: rotate(-15deg); }
+    50% { transform: rotate(15deg); }
+}
+
+.shake-text{
+    color: #fff;
+    font-size: 40rpx;
+    font-weight: bold;
+    margin-top: 40rpx;
+}
+
+.shake-sub-text{
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 28rpx;
+    margin-top: 20rpx;
+}
+
+.shake-mock-hint{
+    color: #FFD700;
+    font-size: 24rpx;
+    margin-top: 30rpx;
+    padding: 10rpx 20rpx;
+    border: 1rpx dashed #FFD700;
+    border-radius: 8rpx;
+}
+
+/* 结果弹窗 */
+.result-overlay{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loading-overlay{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 300;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.loading-text{
+    color: #4F0103;
+    font-size: 26rpx;
+    margin-top: 16rpx;
+}
+.result-dialog{
+    width: 534rpx;
+    height: 464rpx;
+    border-radius: 32rpx;
+    padding: 60rpx 40rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: popIn 0.4s ease-out;
+}
+
+@keyframes popIn {
+    0% { 
+        transform: scale(0.5); 
+        opacity: 0; 
+    }
+    70% { 
+        transform: scale(1.05); 
+    }
+    100% { 
+        transform: scale(1); 
+        opacity: 1; 
+    }
+}
+
+.result-icon{
+    font-size: 100rpx;
+    animation: bounce 0.6s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20rpx); }
+}
+
+.result-message{
+    font-size: 36rpx;
+    font-weight: bold;
+    color: #333;
+    margin-top: 30rpx;
+}
+
+.result-buttons{
+    display: flex;
+    flex-direction: row;
+    margin-top: 50rpx;
+    width: 100%;
+    justify-content: space-around;
+}
+
+.result-btn{
+    width: 200rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    text-align: center;
+    border-radius: 40rpx;
+    font-size: 30rpx;
+    color: #666;
+    background-color: #f5f5f5;
+}
+
+.result-btn.primary{
+    background: linear-gradient(135deg, #ff6b4a 0%, #ff4757 100%);
+    color: #fff;
+}
+
+.dialog-text{
+    font-size: 34rpx;
+    color: #DFB178;
+    letter-spacing: 1rpx;
+    text-align: center;
+}
+
+.button-bg-2{
+    width: 248rpx;
+    height: 72rpx;
+    position: relative;
+}
+
+.button-text-2{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28rpx;
+    color: #980D15;
+    letter-spacing: 1rpx;
+    text-align: center;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* #7: 摇一摇遮罩关闭按钮 */
+.shake-close-btn{
+    position: absolute;
+    top: 120rpx;
+    right: 40rpx;
+    width: 64rpx;
+    height: 64rpx;
+    line-height: 64rpx;
+    text-align: center;
+    font-size: 48rpx;
+    color: rgba(255, 255, 255, 0.8);
+    z-index: 201;
+}
+
+/* #9: 弹窗“去兑换”链接 */
+.dialog-link{
+    margin-top: 20rpx;
+    font-size: 26rpx;
+    color: #DFB178;
+    text-decoration: underline;
+    letter-spacing: 1rpx;
+}

@@ -1,0 +1,2193 @@
+/* packagePerson/pages/muyu/index.wxss */
+
+/* ============================================
+   1. 游戏风格加载屏（春日油菜花色调）
+   ============================================ */
+.loading-wrap {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 999;
+}
+.loading-fade-out {
+    animation: loadingOut 0.6s ease-in forwards;
+    animation-delay: 0.2s;
+}
+@keyframes loadingOut {
+    0%   { opacity: 1; }
+    100% { opacity: 0; pointer-events: none; }
+}
+.loading-bg {
+    width: 100%; height: 100%;
+    background: linear-gradient(180deg, #8ec5e8 0%, #b5ddf0 30%, #f5ecc6 65%, #e8c84a 85%, #d4a832 100%);
+    overflow: hidden;
+}
+
+/* 浮动花瓣粒子 */
+.loading-particle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0;
+    animation: particleFloat 4s ease-in-out infinite;
+}
+.lp-1 { width: 14rpx; height: 10rpx; background: #f5d76e; left: 12%; top: 75%; animation-delay: 0s; animation-duration: 3.5s; border-radius: 60% 40% 60% 40%; }
+.lp-2 { width: 10rpx; height: 10rpx; background: #fff; left: 78%; top: 35%; animation-delay: 0.8s; animation-duration: 4.2s; }
+.lp-3 { width: 12rpx; height: 8rpx; background: #f0c040; left: 25%; top: 82%; animation-delay: 1.5s; animation-duration: 3.8s; border-radius: 60% 40% 60% 40%; }
+.lp-4 { width: 8rpx; height: 8rpx; background: rgba(255,255,255,0.8); left: 65%; top: 30%; animation-delay: 0.3s; animation-duration: 4.5s; }
+.lp-5 { width: 14rpx; height: 10rpx; background: #e8b830; left: 88%; top: 70%; animation-delay: 2s; animation-duration: 3.2s; border-radius: 60% 40% 60% 40%; }
+.lp-6 { width: 10rpx; height: 10rpx; background: #f5d76e; left: 45%; top: 78%; animation-delay: 1.2s; animation-duration: 4s; border-radius: 60% 40% 60% 40%; }
+@keyframes particleFloat {
+    0%   { opacity: 0; transform: translateY(0) scale(0.5) rotate(0deg); }
+    20%  { opacity: 0.8; }
+    80%  { opacity: 0.5; }
+    100% { opacity: 0; transform: translateY(-180rpx) scale(1.1) rotate(30deg); }
+}
+
+/* 中央内容 */
+.loading-center {
+    position: absolute;
+    top: 46%; left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 蚌壳图标 + 光晕 */
+.loading-icon-wrap {
+    position: relative;
+    width: 220rpx; height: 220rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.loading-glow {
+    position: absolute;
+    width: 260rpx; height: 260rpx;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(141, 197, 232, 0.4) 0%, rgba(141, 197, 232, 0) 70%);
+    animation: glowPulse 2s ease-in-out infinite;
+}
+@keyframes glowPulse {
+    0%, 100% { transform: scale(0.9); opacity: 0.4; }
+    50%      { transform: scale(1.15); opacity: 1; }
+}
+.loading-icon {
+    width: 170rpx; height: 170rpx;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 4rpx 16rpx rgba(100, 160, 200, 0.4));
+}
+.loading-breathe {
+    animation: iconBreathe 2s ease-in-out infinite;
+}
+@keyframes iconBreathe {
+    0%, 100% { transform: scale(1) translateY(0); }
+    50%      { transform: scale(1.05) translateY(-10rpx); }
+}
+
+/* 标题 */
+.loading-title {
+    margin-top: 40rpx;
+    font-size: 40rpx;
+    font-weight: 600;
+    color: #3a2e1a;
+    letter-spacing: 8rpx;
+    text-shadow: 0 2rpx 8rpx rgba(255, 255, 255, 0.6);
+}
+
+/* 进度条 */
+.loading-bar-wrap {
+    margin-top: 60rpx;
+    width: 400rpx;
+}
+.loading-bar-track {
+    width: 100%; height: 12rpx;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 6rpx;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 1rpx 3rpx rgba(0,0,0,0.08);
+}
+.loading-bar-fill {
+    height: 100%;
+    border-radius: 6rpx;
+    background: linear-gradient(90deg, #7bb8d8, #a8d8ea, #f0c040, #e8b830);
+    background-size: 200% 100%;
+    animation: barFill 2.5s ease-out forwards, barShift 1.5s linear infinite;
+}
+@keyframes barFill {
+    0%   { width: 0%; }
+    30%  { width: 40%; }
+    60%  { width: 70%; }
+    85%  { width: 88%; }
+    100% { width: 95%; }
+}
+@keyframes barShift {
+    0%   { background-position: 0% 0; }
+    100% { background-position: 200% 0; }
+}
+.loading-bar-shine {
+    position: absolute;
+    top: 0; left: -30%;
+    width: 30%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+    animation: barShine 2s ease-in-out infinite;
+}
+@keyframes barShine {
+    0%   { left: -30%; }
+    100% { left: 130%; }
+}
+
+/* 提示文字 */
+.loading-tip {
+    margin-top: 24rpx;
+    font-size: 24rpx;
+    color: rgba(80, 65, 40, 0.5);
+    letter-spacing: 2rpx;
+}
+
+/* ============================================
+   1.5 返回按钮
+   ============================================ */
+.back-btn {
+    position: fixed;
+    left: 30rpx;
+    top: 100rpx;
+    width: 64rpx;
+    height: 64rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    z-index: 100;
+}
+.back-btn:active {
+    opacity: 0.7;
+}
+
+/* ============================================
+   2. 页面入场过渡
+   ============================================ */
+.page-hidden {
+    opacity: 0;
+}
+.page-fade-in {
+    animation: pageFadeIn 0.6s ease-out forwards;
+}
+@keyframes pageFadeIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* ============================================
+   3. 分步入场动画
+   ============================================ */
+.entry-slide-down {
+    animation: entrySlideDown 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.entry-scale-in {
+    animation: entryScaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.entry-slide-up {
+    animation: entrySlideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.entry-delay-1 { animation-delay: 0.1s; }
+.entry-delay-2 { animation-delay: 0.25s; }
+.entry-delay-3 { animation-delay: 0.4s; }
+
+@keyframes entrySlideDown {
+    from { opacity: 0; transform: translateY(-40rpx); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes entryScaleIn {
+    from { opacity: 0; transform: translateX(-50%) scale(0.6); }
+    to   { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+@keyframes entrySlideUp {
+    from { opacity: 0; transform: translateY(60rpx); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 侧边按钮弹性入场 */
+.side-bounce {
+    animation: sideBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.side-delay-1 { animation-delay: 0.3s; }
+.side-delay-2 { animation-delay: 0.4s; }
+.side-delay-3 { animation-delay: 0.5s; }
+.side-delay-4 { animation-delay: 0.6s; }
+
+@keyframes sideBounce {
+    from { opacity: 0; transform: translateX(-30rpx) scale(0.7); }
+    to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* ============================================
+   4. 主布局样式
+   ============================================ */
+.bg {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    color: #000;
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    overflow: hidden;
+}
+/* 视频背景层 */
+.bg-video {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    object-fit: cover;
+    pointer-events: none;
+}
+.data-p {
+    position: absolute;
+    top: 6%;
+    left: calc(50% - 30%);
+    width: 60%;
+    height: 80rpx;
+    border-radius: 30rpx;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+.clam-icon {
+    width: 50%;
+    height: 60rpx;
+}
+.clam-icon-image {
+    width: 79rpx;
+    height: 60rpx;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 计数器 — 弹跳动效 */
+.clam-click-num {
+    width: 50%;
+    font-size: 36rpx;
+    font-weight: 600;
+    line-height: 60rpx;
+    text-align: center;
+    color: #000;
+    transition: transform 0.15s ease;
+}
+.counter-bounce {
+    animation: counterBounce 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes counterBounce {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.35); color: #F25A47; }
+    100% { transform: scale(1); }
+}
+
+/* ============================================
+   5. 蚌壳区域 — 核心交互动效
+   ============================================ */
+.clam-container {
+    position: absolute;
+    width: 350rpx;
+    height: 320rpx;
+    top: calc(55% + 50rpx);
+    left: 53%;
+    transform: translateX(-50%);
+}
+.clam {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.08s ease-out;
+}
+/* 序列帧双层交叉淡入淡出 */
+.clam-frame {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border-radius: inherit;
+    transition: opacity 0.08s ease-in-out;
+    will-change: opacity;
+}
+.clam-frame-front {
+    opacity: 1;
+    z-index: 1;
+}
+.clam-frame-back {
+    opacity: 0;
+    z-index: 0;
+}
+
+/* 按压缩放 */
+.clam-press {
+    transform: scale(0.88) !important;
+}
+/* 回弹 */
+.clam-bounce-back {
+    animation: clamBounceBack 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes clamBounceBack {
+    0%   { transform: scale(0.88); }
+    50%  { transform: scale(1.06); }
+    100% { transform: scale(1); }
+}
+
+/* 呼吸光晕 */
+.clam-glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 340rpx; height: 260rpx;
+    border-radius: 50%;
+    z-index: 1;
+    pointer-events: none;
+}
+.clam-glow-pulse {
+    background: radial-gradient(ellipse, rgba(242, 90, 71, 0.15) 0%, transparent 70%);
+    animation: glowPulse 2.5s ease-in-out infinite;
+}
+@keyframes glowPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+    50%      { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+}
+
+/* 涟漪扩散 */
+.ripple-ring {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 200rpx; height: 200rpx;
+    border-radius: 50%;
+    border: 4rpx solid rgba(242, 90, 71, 0.6);
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+.ripple-active {
+    animation: rippleExpand 0.6s ease-out forwards;
+}
+@keyframes rippleExpand {
+    0%   { transform: translate(-50%, -50%) scale(0); opacity: 1; border-width: 6rpx; }
+    100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; border-width: 1rpx; }
+}
+
+/* 粒子爆裂 */
+.particle {
+    position: absolute;
+    width: 10rpx; height: 10rpx;
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    z-index: 4;
+    pointer-events: none;
+}
+.particle-1 { background: #FFD700; animation: particleBurst1 0.6s ease-out forwards; }
+.particle-2 { background: #F25A47; animation: particleBurst2 0.6s ease-out forwards; }
+.particle-3 { background: #FFD700; animation: particleBurst3 0.6s ease-out forwards; }
+.particle-4 { background: #F25A47; animation: particleBurst4 0.6s ease-out forwards; }
+.particle-5 { background: #FFD700; animation: particleBurst5 0.6s ease-out forwards; }
+.particle-6 { background: #FF8C00; animation: particleBurst6 0.6s ease-out forwards; }
+
+@keyframes particleBurst1 {
+    0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(-80rpx, -100rpx) scale(0); opacity: 0; }
+}
+@keyframes particleBurst2 {
+    0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(90rpx, -80rpx) scale(0); opacity: 0; }
+}
+@keyframes particleBurst3 {
+    0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(-100rpx, 50rpx) scale(0); opacity: 0; }
+}
+@keyframes particleBurst4 {
+    0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(80rpx, 70rpx) scale(0); opacity: 0; }
+}
+@keyframes particleBurst5 {
+    0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(-40rpx, -120rpx) scale(0); opacity: 0; }
+}
+@keyframes particleBurst6 {
+    0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(60rpx, -110rpx) scale(0); opacity: 0; }
+}
+
+/* ============================================
+   6. 功德文字上浮
+   ============================================ */
+.gongde {
+    position: absolute;
+    left: 80%;
+    top: 34%;
+    transform: translateX(-50%);
+    width: 200rpx;
+    height: 60rpx;
+    font-size: 36rpx;
+    font-weight: 600;
+    color: #f43f3b;
+}
+@keyframes textMove {
+    0%   { top: 34%; opacity: 1; transform: translateX(-50%) scale(0.8); }
+    30%  { opacity: 1; transform: translateX(-50%) scale(1.1); }
+    100% { top: 24%; opacity: 0; font-size: 44rpx; transform: translateX(-50%) scale(1); }
+}
+.gongdejiayi {
+    animation: textMove 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.gongde-pearl {
+    color: #ffffff;
+    left: calc(80% - 50rpx);
+    top: calc(34% + 250rpx);
+    text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.3);
+    animation: textMovePearl 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes textMovePearl {
+    0%   { top: calc(34% + 250rpx); opacity: 1; transform: translateX(-50%) scale(0.8); }
+    30%  { opacity: 1; transform: translateX(-50%) scale(1.1); }
+    100% { top: calc(24% + 250rpx); opacity: 0; font-size: 44rpx; transform: translateX(-50%) scale(1); }
+}
+
+/* ============================================
+   7. 引导手指
+   ============================================ */
+.click-gif {
+    width: 200rpx;
+    height: 154rpx;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    top: -250rpx;
+    left: 100rpx;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+}
+
+/* ============================================
+   8. 积攒福运按钮 — 形态变换
+   ============================================ */
+.btn-wrap {
+    display: flex;
+    justify-content: center;
+}
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10rpx;
+    width: max-content;
+    height: 80rpx;
+    padding-left: 30rpx;
+    padding-right: 30rpx;
+    line-height: 80rpx;
+    font-weight: 600;
+    background-color: #F25A47;
+    color: #fff;
+    border-radius: 40rpx;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+}
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+.btn:active::after {
+    left: 100%;
+}
+.top {
+    margin-top: 120rpx;
+}
+.btn-text {
+    transition: all 0.3s ease;
+}
+.btn-badge {
+    display: inline-block;
+    min-width: 40rpx;
+    height: 40rpx;
+    line-height: 40rpx;
+    text-align: center;
+    background: rgba(255,255,255,0.3);
+    border-radius: 20rpx;
+    font-size: 24rpx;
+    padding: 0 8rpx;
+    transition: all 0.3s ease;
+}
+.badge-pop {
+    animation: badgePop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes badgePop {
+    0%   { transform: scale(0.5); }
+    60%  { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* 按钮加载形变 */
+.btn-morphing {
+    width: 80rpx !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    pointer-events: none;
+}
+.btn-morphing .btn-text { opacity: 0; width: 0; }
+.btn-morphing .btn-badge { opacity: 0; width: 0; }
+.btn-morphing::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 40rpx; height: 40rpx;
+    margin: -20rpx 0 0 -20rpx;
+    border: 4rpx solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 按钮成功态 */
+.btn-success {
+    background-color: #52c41a !important;
+}
+
+/* 按钮通用按压效果 */
+.btn-press-effect:active {
+    transform: scale(0.95);
+    opacity: 0.85;
+}
+
+button {
+    padding: 0;
+    height: 90rpx;
+}
+
+/* ============================================
+   9. 侧边功能按钮
+   ============================================ */
+.trends {
+    width: 80rpx;
+    height: 82rpx;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    position: fixed;
+    left: 60rpx;
+    top: 180rpx;
+    transition: transform 0.2s ease;
+}
+.trends:active { transform: scale(0.88); }
+
+.notice {
+    width: 80rpx;
+    height: 81rpx;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    position: fixed;
+    left: 60rpx;
+    top: 330rpx;
+    transition: transform 0.2s ease;
+}
+.notice:active { transform: scale(0.88); }
+
+.rule {
+    width: 130rpx;
+    height: 41rpx;
+    background-color: #d0f7fb;
+    border: 2rpx solid #2dc2bb;
+    position: fixed;
+    right: 30rpx;
+    top: 330rpx;
+    font-size: 24rpx;
+    border-radius: 20rpx;
+    font-weight: 600;
+    color: darkgray;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+.rule:active { transform: scale(0.92); }
+
+.mussel-icon {
+    width: 171rpx;
+    height: 70rpx;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    position: fixed;
+    right: 30rpx;
+    bottom: 180rpx;
+    transition: transform 0.2s ease;
+}
+.mussel-icon:active { transform: scale(0.92); }
+
+/* ============================================
+   10. 中奖弹窗 — Blur + Scale 过渡
+   ============================================ */
+.card-text-box-popup {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 100;
+}
+.card-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+.popup-blur-in .card-overlay {
+    animation: overlayBlurIn 0.4s ease-out forwards;
+}
+@keyframes overlayBlurIn {
+    from { opacity: 0; backdrop-filter: blur(0); }
+    to   { opacity: 1; backdrop-filter: blur(8rpx); }
+}
+
+.card-content-wrap {
+    position: relative;
+    z-index: 2;
+    width: 100%; height: 100%;
+}
+.popup-scale-in {
+    animation: popupScaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes popupScaleIn {
+    from { opacity: 0; transform: scale(0.5); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+.card-text-box {
+    width: 500rpx;
+    height: 500rpx;
+    position: absolute;
+    left: calc(50% - 250rpx);
+    top: 20%;
+    border-radius: 20rpx;
+}
+/* 卡片悬浮动效 */
+.card-float {
+    animation: cardFloat 2.5s ease-in-out infinite;
+}
+@keyframes cardFloat {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50%      { transform: translateY(-20rpx) rotate(1deg); }
+}
+
+.card-text-box-score {
+    width: 500rpx;
+    height: 100rpx;
+    position: absolute;
+    left: calc(50% - 250rpx);
+    top: 45%;
+    color: #ffd869;
+    font-size: 40rpx;
+    text-align: center;
+    line-height: 100rpx;
+    background-color: #F25A47;
+    border-radius: 30rpx;
+}
+/* 积分计数入场 */
+.score-count-up {
+    animation: scoreCountUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes scoreCountUp {
+    from { transform: scale(0.3) translateY(40rpx); opacity: 0; }
+    to   { transform: scale(1) translateY(0); opacity: 1; }
+}
+/* 祝福语发光 */
+.bless-glow {
+    animation: blessGlow 0.6s ease-out, blessShine 2s ease-in-out 0.6s infinite;
+}
+@keyframes blessGlow {
+    from { transform: scale(0.3); opacity: 0; text-shadow: 0 0 0 transparent; }
+    to   { transform: scale(1); opacity: 1; text-shadow: 0 0 20rpx rgba(255,216,105,0.5); }
+}
+@keyframes blessShine {
+    0%, 100% { text-shadow: 0 0 10rpx rgba(255,216,105,0.3); }
+    50%      { text-shadow: 0 0 30rpx rgba(255,216,105,0.7); }
+}
+
+.card-save-box {
+    width: 240rpx;
+    height: 80rpx;
+    position: absolute;
+    left: calc(50% - 120rpx);
+    top: 65%;
+    border-radius: 20rpx;
+    font-size: 30rpx;
+    font-weight: 600;
+    text-align: center;
+    line-height: 80rpx;
+    letter-spacing: 6rpx;
+    transition: transform 0.2s ease;
+}
+.card-save-box:active {
+    transform: scale(0.92);
+}
+/* 收下心意脉冲 */
+.btn-pulse {
+    animation: btnPulse 2s ease-in-out 1s infinite;
+}
+@keyframes btnPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(242, 90, 71, 0.4); }
+    50%      { box-shadow: 0 0 0 16rpx rgba(242, 90, 71, 0); }
+}
+
+/* ============================================
+   11. 动态记录弹窗 — Pop-back 过渡
+   ============================================ */
+.notice-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 90;
+}
+.overlay-fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+}
+.overlay-fade-out {
+    animation: fadeOut 0.25s ease-in forwards;
+}
+@keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+}
+@keyframes fadeOut {
+    from { opacity: 1; } to { opacity: 0; }
+}
+
+.notice-detail-box {
+    width: 680rpx;
+    height: 1050rpx;
+    position: fixed;
+    top: calc(200rpx);
+    left: calc(50% - 340rpx);
+    border-radius: 70px;
+    border: 3px solid #fbe79e;
+    background-image: linear-gradient(180deg, rgb(160, 225, 229) 18%, rgb(197, 247, 246) 63%, rgb(223, 255, 252) 100%);
+    box-shadow: 0px 8px 20.79px 0.21px rgba(139, 163, 144, 0.36);
+    z-index: 91;
+}
+.notice-pop-in {
+    animation: noticePopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.notice-pop-out {
+    animation: noticePopOut 0.25s ease-in forwards;
+}
+@keyframes noticePopIn {
+    from { opacity: 0; transform: scale(0.7) translateY(60rpx); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes noticePopOut {
+    from { opacity: 1; transform: scale(1) translateY(0); }
+    to   { opacity: 0; transform: scale(0.85) translateY(40rpx); }
+}
+
+/* 记录条目逐条入场 */
+.log-item-entry {
+    animation: logItemSlide 0.35s ease-out both;
+}
+@keyframes logItemSlide {
+    from { opacity: 0; transform: translateX(-30rpx); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+.noticeDetail {
+    width: 90%;
+    height: 700rpx;
+    overflow: hidden;
+    position: relative;
+    margin-top: 50rpx;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #fff;
+    border-radius: 30rpx;
+}
+.noticeDetail-item-box {
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 20rpx;
+    display: flex;
+    flex-direction: row;
+}
+.data-box {
+    width: 24%;
+    height: 40rpx;
+    margin-top: 30rpx;
+}
+.data-box-button {
+    width: 80%;
+    height: 100%;
+    background-color: #428675;
+    border-radius: 30rpx;
+    color: #ffd869;
+    font-size: 24rpx;
+    font-weight: 600;
+    text-align: center;
+    line-height: 40rpx;
+}
+.list-box {
+    width: 76%;
+    margin-top: 5rpx;
+    background-color: #F25A47;
+    border-radius: 10rpx;
+    display: flex;
+    flex-direction: column;
+}
+.list-box-time {
+    width: 100%;
+    color: #ffd869;
+    font-size: 24rpx;
+    font-weight: 300;
+    text-align: left;
+    padding-left: 10rpx;
+    padding-top: 10rpx;
+}
+.list-box-value {
+    width: 100%;
+    color: #ffd869;
+    font-size: 24rpx;
+    font-weight: 300;
+    text-align: left;
+    padding-left: 10rpx;
+    padding-top: 20rpx;
+    line-height: 40rpx;
+    margin-bottom: 10rpx;
+}
+.footer {
+    width: 100%;
+    height: 50rpx;
+}
+.head-icon {
+    width: 200rpx;
+    height: 200rpx;
+    border: 6px solid #fff;
+    border-radius: 50%;
+    background-color: #edce95;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: -100rpx;
+}
+.head-icon-image {
+    width: 188rpx;
+    height: 150rpx;
+}
+.close-notice {
+    background-color: #F25A47;
+    width: 200rpx;
+    height: 80rpx;
+    margin-top: 36rpx;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 30rpx;
+    border: 6px solid #651921;
+    font-size: 30rpx;
+    font-weight: 600;
+    text-align: center;
+    line-height: 80rpx;
+    letter-spacing: 6rpx;
+    color: #ffd869;
+    transition: transform 0.2s ease;
+}
+.close-notice:active {
+    transform: scale(0.92);
+}
+.claer {
+    clear: both;
+}
+
+/* ============================================
+   12. 分享按钮区
+   ============================================ */
+.share {
+    width: 200rpx;
+    height: 80rpx;
+    border-radius: 40rpx 0 0 40rpx;
+    background-color: #FBAB7E;
+    background-image: linear-gradient(62deg, #FBAB7E 0%, #F7CE68 100%);
+    border: 2rpx solid #fff;
+    text-align: center;
+    position: fixed;
+    right: 0rpx;
+    top: 1100rpx;
+    font-size: 28rpx;
+    font-weight: 600;
+    line-height: 80rpx;
+    color: #fff;
+    display: flex;
+    flex-direction: row;
+}
+.share-icon-box {
+    width: 30rpx;
+}
+
+/* ============================================
+   13. 彩带庆祝
+   ============================================ */
+.wrapper {
+    position: relative;
+    min-height: 100vh;
+    pointer-events: none;
+}
+[class|=confetti] {
+    position: absolute;
+}
+
+.confetti-0 { width: 3px; height: 1.2px; background-color: #263672; top: -10%; left: 98%; opacity: 0.95; transform: rotate(44.28deg); animation: drop-0 4.65s 0.16s infinite; }
+@keyframes drop-0 { 100% { top: 110%; left: 100%; } }
+.confetti-1 { width: 1px; height: 0.4px; background-color: #ffbf00; top: -10%; left: 23%; opacity: 1.29; transform: rotate(240.44deg); animation: drop-1 4.02s 0.87s infinite; }
+@keyframes drop-1 { 100% { top: 110%; left: 26%; } }
+.confetti-2 { width: 5px; height: 2px; background-color: #ffbf00; top: -10%; left: 54%; opacity: 0.95; transform: rotate(139deg); animation: drop-2 4.01s 0.95s infinite; }
+@keyframes drop-2 { 100% { top: 110%; left: 68%; } }
+.confetti-3 { width: 6px; height: 2.4px; background-color: #263672; top: -10%; left: 82%; opacity: 1.09; transform: rotate(122.76deg); animation: drop-3 4.05s 0.61s infinite; }
+@keyframes drop-3 { 100% { top: 110%; left: 91%; } }
+.confetti-4 { width: 4px; height: 1.6px; background-color: #263672; top: -10%; left: 74%; opacity: 1.19; transform: rotate(261.85deg); animation: drop-4 4.59s 0.53s infinite; }
+@keyframes drop-4 { 100% { top: 110%; left: 88%; } }
+.confetti-5 { width: 7px; height: 2.8px; background-color: #ffbf00; top: -10%; left: 100%; opacity: 0.73; transform: rotate(205.74deg); animation: drop-5 4.47s 0.53s infinite; }
+@keyframes drop-5 { 100% { top: 110%; left: 107%; } }
+.confetti-6 { width: 8px; height: 3.2px; background-color: #263672; top: -10%; left: 8%; opacity: 1.30; transform: rotate(79.17deg); animation: drop-6 4.81s 0.89s infinite; }
+@keyframes drop-6 { 100% { top: 110%; left: 11%; } }
+.confetti-7 { width: 4px; height: 1.6px; background-color: #d13447; top: -10%; left: 55%; opacity: 1.08; transform: rotate(296.65deg); animation: drop-7 4.19s 0.11s infinite; }
+@keyframes drop-7 { 100% { top: 110%; left: 68%; } }
+.confetti-8 { width: 5px; height: 2px; background-color: #d13447; top: -10%; left: 16%; opacity: 1.43; transform: rotate(191.69deg); animation: drop-8 4.75s 0.14s infinite; }
+@keyframes drop-8 { 100% { top: 110%; left: 20%; } }
+.confetti-9 { width: 8px; height: 3.2px; background-color: #263672; top: -10%; left: 11%; opacity: 1.47; transform: rotate(178.55deg); animation: drop-9 4.07s 0.13s infinite; }
+@keyframes drop-9 { 100% { top: 110%; left: 18%; } }
+.confetti-10 { width: 2px; height: 0.8px; background-color: #263672; top: -10%; left: 93%; opacity: 0.99; transform: rotate(82.88deg); animation: drop-10 4.41s 0.50s infinite; }
+@keyframes drop-10 { 100% { top: 110%; left: 95%; } }
+.confetti-11 { width: 3px; height: 1.2px; background-color: #d13447; top: -10%; left: 66%; opacity: 0.52; transform: rotate(242.57deg); animation: drop-11 4.62s 0.33s infinite; }
+@keyframes drop-11 { 100% { top: 110%; left: 75%; } }
+.confetti-12 { width: 3px; height: 1.2px; background-color: #ffbf00; top: -10%; left: 2%; opacity: 0.62; transform: rotate(265.41deg); animation: drop-12 4.12s 0.86s infinite; }
+@keyframes drop-12 { 100% { top: 110%; left: 7%; } }
+.confetti-13 { width: 7px; height: 2.8px; background-color: #d13447; top: -10%; left: 59%; opacity: 1.44; transform: rotate(87.74deg); animation: drop-13 4.14s 0.81s infinite; }
+@keyframes drop-13 { 100% { top: 110%; left: 70%; } }
+.confetti-14 { width: 2px; height: 0.8px; background-color: #d13447; top: -10%; left: 9%; opacity: 1.43; transform: rotate(98.05deg); animation: drop-14 4.67s 1.00s infinite; }
+@keyframes drop-14 { 100% { top: 110%; left: 17%; } }
+.confetti-15 { width: 6px; height: 2.4px; background-color: #263672; top: -10%; left: 84%; opacity: 1.13; transform: rotate(10.59deg); animation: drop-15 4.52s 0.63s infinite; }
+@keyframes drop-15 { 100% { top: 110%; left: 89%; } }
+.confetti-16 { width: 7px; height: 2.8px; background-color: #d13447; top: -10%; left: 54%; opacity: 0.54; transform: rotate(254.73deg); animation: drop-16 4.40s 0.60s infinite; }
+@keyframes drop-16 { 100% { top: 110%; left: 63%; } }
+.confetti-17 { width: 5px; height: 2px; background-color: #ffbf00; top: -10%; left: 38%; opacity: 0.88; transform: rotate(167.32deg); animation: drop-17 4.33s 0.72s infinite; }
+@keyframes drop-17 { 100% { top: 110%; left: 47%; } }
+.confetti-18 { width: 4px; height: 1.6px; background-color: #263672; top: -10%; left: 45%; opacity: 1.21; transform: rotate(312.45deg); animation: drop-18 4.58s 0.29s infinite; }
+@keyframes drop-18 { 100% { top: 110%; left: 55%; } }
+.confetti-19 { width: 6px; height: 2.4px; background-color: #d13447; top: -10%; left: 71%; opacity: 0.78; transform: rotate(198.63deg); animation: drop-19 4.25s 0.45s infinite; }
+@keyframes drop-19 { 100% { top: 110%; left: 80%; } }
+.confetti-20 { width: 3px; height: 1.2px; background-color: #ffbf00; top: -10%; left: 15%; opacity: 1.35; transform: rotate(73.21deg); animation: drop-20 4.68s 0.38s infinite; }
+@keyframes drop-20 { 100% { top: 110%; left: 22%; } }
+.confetti-21 { width: 7px; height: 2.8px; background-color: #263672; top: -10%; left: 87%; opacity: 0.91; transform: rotate(145.87deg); animation: drop-21 4.12s 0.76s infinite; }
+@keyframes drop-21 { 100% { top: 110%; left: 93%; } }
+.confetti-22 { width: 2px; height: 0.8px; background-color: #d13447; top: -10%; left: 31%; opacity: 1.18; transform: rotate(289.54deg); animation: drop-22 4.45s 0.19s infinite; }
+@keyframes drop-22 { 100% { top: 110%; left: 39%; } }
+.confetti-23 { width: 5px; height: 2px; background-color: #ffbf00; top: -10%; left: 62%; opacity: 0.65; transform: rotate(56.89deg); animation: drop-23 4.31s 0.92s infinite; }
+@keyframes drop-23 { 100% { top: 110%; left: 71%; } }
+.confetti-24 { width: 4px; height: 1.6px; background-color: #263672; top: -10%; left: 5%; opacity: 1.42; transform: rotate(334.12deg); animation: drop-24 4.55s 0.67s infinite; }
+@keyframes drop-24 { 100% { top: 110%; left: 12%; } }
+.confetti-25 { width: 8px; height: 3.2px; background-color: #d13447; top: -10%; left: 41%; opacity: 0.83; transform: rotate(112.34deg); animation: drop-25 4.18s 0.51s infinite; }
+@keyframes drop-25 { 100% { top: 110%; left: 49%; } }
+.confetti-26 { width: 3px; height: 1.2px; background-color: #ffbf00; top: -10%; left: 78%; opacity: 1.11; transform: rotate(223.67deg); animation: drop-26 4.72s 0.34s infinite; }
+@keyframes drop-26 { 100% { top: 110%; left: 85%; } }
+.confetti-27 { width: 6px; height: 2.4px; background-color: #263672; top: -10%; left: 19%; opacity: 0.96; transform: rotate(178.93deg); animation: drop-27 4.29s 0.83s infinite; }
+@keyframes drop-27 { 100% { top: 110%; left: 26%; } }
+.confetti-28 { width: 5px; height: 2px; background-color: #d13447; top: -10%; left: 52%; opacity: 1.37; transform: rotate(67.45deg); animation: drop-28 4.63s 0.25s infinite; }
+@keyframes drop-28 { 100% { top: 110%; left: 60%; } }
+.confetti-29 { width: 4px; height: 1.6px; background-color: #ffbf00; top: -10%; left: 89%; opacity: 0.71; transform: rotate(301.23deg); animation: drop-29 4.08s 0.58s infinite; }
+@keyframes drop-29 { 100% { top: 110%; left: 96%; } }
+.confetti-30 { width: 7px; height: 2.8px; background-color: #263672; top: -10%; left: 33%; opacity: 1.25; transform: rotate(156.78deg); animation: drop-30 4.42s 0.41s infinite; }
+@keyframes drop-30 { 100% { top: 110%; left: 41%; } }
+.confetti-31 { width: 2px; height: 0.8px; background-color: #d13447; top: -10%; left: 67%; opacity: 0.89; transform: rotate(245.12deg); animation: drop-31 4.56s 0.73s infinite; }
+@keyframes drop-31 { 100% { top: 110%; left: 74%; } }
+.confetti-32 { width: 6px; height: 2.4px; background-color: #ffbf00; top: -10%; left: 12%; opacity: 1.15; transform: rotate(89.34deg); animation: drop-32 4.21s 0.16s infinite; }
+@keyframes drop-32 { 100% { top: 110%; left: 19%; } }
+.confetti-33 { width: 3px; height: 1.2px; background-color: #263672; top: -10%; left: 95%; opacity: 0.76; transform: rotate(312.56deg); animation: drop-33 4.74s 0.88s infinite; }
+@keyframes drop-33 { 100% { top: 110%; left: 101%; } }
+.confetti-34 { width: 8px; height: 3.2px; background-color: #d13447; top: -10%; left: 48%; opacity: 1.32; transform: rotate(134.89deg); animation: drop-34 4.15s 0.62s infinite; }
+@keyframes drop-34 { 100% { top: 110%; left: 56%; } }
+.confetti-35 { width: 4px; height: 1.6px; background-color: #ffbf00; top: -10%; left: 76%; opacity: 0.94; transform: rotate(201.45deg); animation: drop-35 4.48s 0.37s infinite; }
+@keyframes drop-35 { 100% { top: 110%; left: 83%; } }
+.confetti-36 { width: 5px; height: 2px; background-color: #263672; top: -10%; left: 27%; opacity: 1.08; transform: rotate(278.67deg); animation: drop-36 4.35s 0.54s infinite; }
+@keyframes drop-36 { 100% { top: 110%; left: 34%; } }
+.confetti-37 { width: 7px; height: 2.8px; background-color: #d13447; top: -10%; left: 58%; opacity: 0.67; transform: rotate(45.23deg); animation: drop-37 4.61s 0.79s infinite; }
+@keyframes drop-37 { 100% { top: 110%; left: 66%; } }
+.confetti-38 { width: 3px; height: 1.2px; background-color: #ffbf00; top: -10%; left: 83%; opacity: 1.39; transform: rotate(167.89deg); animation: drop-38 4.09s 0.22s infinite; }
+@keyframes drop-38 { 100% { top: 110%; left: 90%; } }
+.confetti-39 { width: 6px; height: 2.4px; background-color: #263672; top: -10%; left: 7%; opacity: 0.82; transform: rotate(323.45deg); animation: drop-39 4.52s 0.95s infinite; }
+@keyframes drop-39 { 100% { top: 110%; left: 14%; } }
+.confetti-40 { width: 2px; height: 0.8px; background-color: #d13447; top: -10%; left: 42%; opacity: 1.22; transform: rotate(112.78deg); animation: drop-40 4.28s 0.48s infinite; }
+@keyframes drop-40 { 100% { top: 110%; left: 50%; } }
+.confetti-41 { width: 8px; height: 3.2px; background-color: #ffbf00; top: -10%; left: 69%; opacity: 0.73; transform: rotate(256.34deg); animation: drop-41 4.66s 0.31s infinite; }
+@keyframes drop-41 { 100% { top: 110%; left: 77%; } }
+.confetti-42 { width: 4px; height: 1.6px; background-color: #263672; top: -10%; left: 36%; opacity: 1.46; transform: rotate(78.56deg); animation: drop-42 4.19s 0.69s infinite; }
+@keyframes drop-42 { 100% { top: 110%; left: 43%; } }
+.confetti-43 { width: 5px; height: 2px; background-color: #d13447; top: -10%; left: 91%; opacity: 0.58; transform: rotate(189.23deg); animation: drop-43 4.53s 0.85s infinite; }
+@keyframes drop-43 { 100% { top: 110%; left: 97%; } }
+.confetti-44 { width: 7px; height: 2.8px; background-color: #ffbf00; top: -10%; left: 21%; opacity: 1.12; transform: rotate(334.67deg); animation: drop-44 4.37s 0.43s infinite; }
+@keyframes drop-44 { 100% { top: 110%; left: 28%; } }
+.confetti-45 { width: 3px; height: 1.2px; background-color: #263672; top: -10%; left: 63%; opacity: 0.87; transform: rotate(123.45deg); animation: drop-45 4.71s 0.56s infinite; }
+@keyframes drop-45 { 100% { top: 110%; left: 71%; } }
+.confetti-46 { width: 6px; height: 2.4px; background-color: #d13447; top: -10%; left: 14%; opacity: 1.28; transform: rotate(267.89deg); animation: drop-46 4.24s 0.78s infinite; }
+@keyframes drop-46 { 100% { top: 110%; left: 21%; } }
+.confetti-47 { width: 2px; height: 0.8px; background-color: #ffbf00; top: -10%; left: 50%; opacity: 0.95; transform: rotate(56.12deg); animation: drop-47 4.59s 0.15s infinite; }
+@keyframes drop-47 { 100% { top: 110%; left: 58%; } }
+.confetti-48 { width: 8px; height: 3.2px; background-color: #263672; top: -10%; left: 80%; opacity: 1.34; transform: rotate(198.34deg); animation: drop-48 4.13s 0.91s infinite; }
+@keyframes drop-48 { 100% { top: 110%; left: 87%; } }
+.confetti-49 { width: 4px; height: 1.6px; background-color: #d13447; top: -10%; left: 29%; opacity: 0.69; transform: rotate(312.56deg); animation: drop-49 4.46s 0.27s infinite; }
+@keyframes drop-49 { 100% { top: 110%; left: 37%; } }
+.confetti-50 { width: 5px; height: 2px; background-color: #ffbf00; top: -10%; left: 73%; opacity: 1.17; transform: rotate(145.78deg); animation: drop-50 4.32s 0.64s infinite; }
+@keyframes drop-50 { 100% { top: 110%; left: 81%; } }
+.confetti-51 { width: 7px; height: 2.8px; background-color: #263672; top: -10%; left: 4%; opacity: 0.81; transform: rotate(234.12deg); animation: drop-51 4.64s 0.82s infinite; }
+@keyframes drop-51 { 100% { top: 110%; left: 11%; } }
+.confetti-52 { width: 3px; height: 1.2px; background-color: #d13447; top: -10%; left: 57%; opacity: 1.41; transform: rotate(89.45deg); animation: drop-52 4.17s 0.36s infinite; }
+@keyframes drop-52 { 100% { top: 110%; left: 65%; } }
+.confetti-53 { width: 6px; height: 2.4px; background-color: #ffbf00; top: -10%; left: 85%; opacity: 0.64; transform: rotate(301.67deg); animation: drop-53 4.49s 0.53s infinite; }
+@keyframes drop-53 { 100% { top: 110%; left: 92%; } }
+.confetti-54 { width: 2px; height: 0.8px; background-color: #263672; top: -10%; left: 39%; opacity: 1.23; transform: rotate(167.89deg); animation: drop-54 4.26s 0.71s infinite; }
+@keyframes drop-54 { 100% { top: 110%; left: 46%; } }
+.confetti-55 { width: 8px; height: 3.2px; background-color: #d13447; top: -10%; left: 17%; opacity: 0.92; transform: rotate(45.34deg); animation: drop-55 4.58s 0.18s infinite; }
+@keyframes drop-55 { 100% { top: 110%; left: 24%; } }
+.confetti-56 { width: 4px; height: 1.6px; background-color: #ffbf00; top: -10%; left: 65%; opacity: 1.36; transform: rotate(278.56deg); animation: drop-56 4.11s 0.89s infinite; }
+@keyframes drop-56 { 100% { top: 110%; left: 73%; } }
+.confetti-57 { width: 5px; height: 2px; background-color: #263672; top: -10%; left: 46%; opacity: 0.74; transform: rotate(123.78deg); animation: drop-57 4.43s 0.42s infinite; }
+@keyframes drop-57 { 100% { top: 110%; left: 54%; } }
+.confetti-58 { width: 7px; height: 2.8px; background-color: #d13447; top: -10%; left: 25%; opacity: 1.19; transform: rotate(212.23deg); animation: drop-58 4.67s 0.66s infinite; }
+@keyframes drop-58 { 100% { top: 110%; left: 33%; } }
+.confetti-59 { width: 3px; height: 1.2px; background-color: #ffbf00; top: -10%; left: 92%; opacity: 0.86; transform: rotate(356.45deg); animation: drop-59 4.22s 0.33s infinite; }
+@keyframes drop-59 { 100% { top: 110%; left: 99%; } }
+.confetti-60 { width: 6px; height: 2.4px; background-color: #263672; top: -10%; left: 35%; opacity: 1.43; transform: rotate(134.12deg); animation: drop-60 4.54s 0.57s infinite; }
+@keyframes drop-60 { 100% { top: 110%; left: 42%; } }
+.confetti-61 { width: 2px; height: 0.8px; background-color: #d13447; top: -10%; left: 71%; opacity: 0.68; transform: rotate(289.67deg); animation: drop-61 4.16s 0.81s infinite; }
+@keyframes drop-61 { 100% { top: 110%; left: 79%; } }
+.confetti-62 { width: 8px; height: 3.2px; background-color: #ffbf00; top: -10%; left: 10%; opacity: 1.14; transform: rotate(56.89deg); animation: drop-62 4.38s 0.24s infinite; }
+@keyframes drop-62 { 100% { top: 110%; left: 17%; } }
+.confetti-63 { width: 4px; height: 1.6px; background-color: #263672; top: -10%; left: 60%; opacity: 0.93; transform: rotate(198.34deg); animation: drop-63 4.62s 0.47s infinite; }
+@keyframes drop-63 { 100% { top: 110%; left: 68%; } }
+.confetti-64 { width: 5px; height: 2px; background-color: #d13447; top: -10%; left: 88%; opacity: 1.31; transform: rotate(323.56deg); animation: drop-64 4.23s 0.74s infinite; }
+@keyframes drop-64 { 100% { top: 110%; left: 95%; } }
+.confetti-65 { width: 7px; height: 2.8px; background-color: #ffbf00; top: -10%; left: 43%; opacity: 0.77; transform: rotate(112.78deg); animation: drop-65 4.51s 0.39s infinite; }
+@keyframes drop-65 { 100% { top: 110%; left: 51%; } }
+.confetti-66 { width: 3px; height: 1.2px; background-color: #263672; top: -10%; left: 77%; opacity: 1.38; transform: rotate(245.23deg); animation: drop-66 4.14s 0.63s infinite; }
+@keyframes drop-66 { 100% { top: 110%; left: 84%; } }
+.confetti-67 { width: 6px; height: 2.4px; background-color: #d13447; top: -10%; left: 22%; opacity: 0.85; transform: rotate(67.45deg); animation: drop-67 4.47s 0.86s infinite; }
+@keyframes drop-67 { 100% { top: 110%; left: 29%; } }
+.confetti-68 { width: 2px; height: 0.8px; background-color: #ffbf00; top: -10%; left: 53%; opacity: 1.26; transform: rotate(178.89deg); animation: drop-68 4.34s 0.52s infinite; }
+@keyframes drop-68 { 100% { top: 110%; left: 61%; } }
+.confetti-69 { width: 8px; height: 3.2px; background-color: #263672; top: -10%; left: 34%; opacity: 0.79; transform: rotate(301.12deg); animation: drop-69 4.57s 0.28s infinite; }
+@keyframes drop-69 { 100% { top: 110%; left: 41%; } }
+
+/* ============================================
+   14. 废弃但保留兼容的样式
+   ============================================ */
+.muyu {
+    margin-left: 250rpx;
+    margin-top: 60%;
+    background-color: #fff;
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: cover;
+}
+.qiaoji {
+    margin-top: 10%;
+    width: 100%;
+    height: 100rpx;
+    text-align: center;
+    font-weight: 600;
+    font-size: 30rpx;
+}
+.box {
+    width: 300rpx;
+    height: 225rpx;
+}
+.result-box {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+.result-cont {
+    position: absolute;
+    top: 300rpx;
+    left: 50%;
+    width: 853rpx;
+    height: 1143rpx;
+    background-size: contain;
+    margin-left: -422.5rpx;
+}
+
+/* ============================================
+   15. 珍珠模式 — 库存区域
+   ============================================ */
+.pearl-stock {
+    position: absolute;
+    top: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 30rpx;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10rpx);
+    border-radius: 40rpx;
+    padding: 16rpx 40rpx;
+    box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+.pearl-merge-wrap {
+    position: absolute;
+    left: 48rpx;
+    top: 250rpx;
+    width: 250rpx;
+    height: 66rpx;
+    z-index: 10;
+    transform: scale(0.85);
+    transform-origin: left top;
+}
+.pearl-merge-btn {
+    width: 100%;
+    height: 100%;
+}
+/* ============================================
+   合成奖励弹窗 — Apple 风格
+   色彩：#1D1D1F / #86868B / #77ABEA
+   圆角：32rpx   留白：48rpx
+   ============================================ */
+/* 珍珠模式敲蚌引导按钮 — 手绘水彩风叠层 */
+.pearl-guide-wrap {
+    position: absolute;
+    top: calc(55% + 390rpx);
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    white-space: nowrap;
+}
+/* 暗黄底层（偏移阴影层） */
+.pearl-guide-shadow {
+    position: absolute;
+    top: 8rpx;
+    left: 6rpx;
+    width: 100%;
+    height: 100%;
+    background: #C9A84C;
+    border-radius: 32rpx;
+    filter: blur(2rpx);
+}
+/* 明黄主按钮 */
+.pearl-guide-btn {
+    position: relative;
+    padding: 22rpx 56rpx;
+    background-image: linear-gradient(112deg, #F9D880 0%, #F9EDCB 100%);
+    color: #5D4037;
+    font-size: 28rpx;
+    font-weight: 600;
+    border-radius: 32rpx;
+    letter-spacing: 3rpx;
+    text-align: center;
+}
+.pearl-guide-btn:active {
+    transform: scale(0.96);
+    box-shadow:
+        inset 0 2rpx 8rpx rgba(184, 134, 11, 0.3),
+        0 2rpx 8rpx rgba(184, 134, 11, 0.2);
+}
+.guide-fade-out {
+    animation: guideFadeOut 0.5s ease-out forwards;
+    pointer-events: none;
+}
+@keyframes guideFadeOut {
+    0%   { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(40rpx); }
+}
+
+.mr-scroll-body {
+    max-height: calc(75vh - 160rpx);
+    padding-bottom: 0;
+}
+.mr-scroll-bottom-spacer {
+    height: calc(140rpx + env(safe-area-inset-bottom));
+}
+.mr-bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    background: #FAFBFD;
+    padding: 20rpx 48rpx 0;
+    border-top: 1rpx solid #F2F2F7;
+    box-sizing: border-box;
+    z-index: 10;
+}
+.mr-bottom-btn {
+    margin: 0 auto;
+    width: 100%;
+    text-align: center;
+    padding: 24rpx 0;
+    background: #77ABEA;
+    color: #FFFFFF;
+    font-size: 30rpx;
+    font-weight: 500;
+    border-radius: 24rpx;
+    letter-spacing: 2rpx;
+}
+.mr-bottom-btn:active {
+    opacity: 0.7;
+}
+.mr-bottom-btn-disabled {
+    background: #E5E5EA;
+    color: #AEAEB2;
+}
+.mr-bottom-btn-disabled:active {
+    opacity: 1;
+}
+.lottery-guide-text {
+    display: block;
+    font-size: 22rpx;
+    color: #999;
+    font-weight: 400;
+    margin-top: 4rpx;
+    text-align: center;
+}
+.mr-bottom-btn-drawn {
+    background: #FFFFFF;
+    color: #77ABEA;
+    border: 2rpx solid #77ABEA;
+}
+.mr-bottom-btn-drawn:active {
+    opacity: 0.7;
+}
+.mr-panel {
+    padding: 0 48rpx;
+    position: relative;
+}
+.mr-handle {
+    width: 72rpx;
+    height: 8rpx;
+    border-radius: 4rpx;
+    background: #D1D1D6;
+    margin: 20rpx auto 32rpx;
+}
+.mr-title {
+    font-size: 36rpx;
+    font-weight: 600;
+    color: #1D1D1F;
+    text-align: center;
+    letter-spacing: 2rpx;
+    margin-bottom: 40rpx;
+}
+
+/* 珍珠库存卡片 */
+.mr-stock-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    background: #FFFFFF;
+    border-radius: 32rpx;
+    padding: 36rpx 0;
+    box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.04);
+    margin-bottom: 40rpx;
+}
+.mr-stock-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8rpx;
+    flex: 1;
+}
+.mr-pearl-icon {
+    width: 56rpx;
+    height: 56rpx;
+    margin-bottom: 4rpx;
+}
+.mr-stock-num {
+    font-size: 40rpx;
+    font-weight: 600;
+    color: #1D1D1F;
+    line-height: 1.2;
+}
+.mr-stock-label {
+    font-size: 22rpx;
+    color: #86868B;
+    letter-spacing: 1rpx;
+}
+.mr-stock-divider {
+    width: 1rpx;
+    height: 64rpx;
+    background: #E5E5EA;
+}
+
+/* 区块 */
+.mr-section {
+    margin-bottom: 32rpx;
+}
+.mr-section-label {
+    display: block;
+    font-size: 24rpx;
+    font-weight: 500;
+    color: #86868B;
+    text-transform: uppercase;
+    letter-spacing: 2rpx;
+    margin-bottom: 16rpx;
+}
+
+/* 兑换行 */
+.mr-exchange-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #FFFFFF;
+    border-radius: 24rpx;
+    padding: 28rpx 28rpx;
+    margin-bottom: 16rpx;
+    box-shadow: 0 1rpx 8rpx rgba(0, 0, 0, 0.03);
+}
+.mr-exchange-desc {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+}
+.mr-exchange-group {
+    display: flex;
+    align-items: center;
+    gap: 6rpx;
+    background: rgba(0, 0, 0, 0.03);
+    border-radius: 16rpx;
+    padding: 8rpx 16rpx;
+}
+.mr-exchange-pearl-icon {
+    width: 48rpx;
+    height: 48rpx;
+}
+.mr-exchange-num {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #1D1D1F;
+}
+.mr-exchange-arrow-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40rpx;
+    height: 40rpx;
+}
+.mr-exchange-arrow {
+    font-size: 24rpx;
+    color: #AEAEB2;
+    font-weight: 600;
+}
+.mr-exchange-btn {
+    padding: 12rpx 36rpx;
+    border-radius: 20rpx;
+    font-size: 26rpx;
+    font-weight: 500;
+    background: #77ABEA;
+    color: #FFFFFF;
+    letter-spacing: 1rpx;
+    transition: opacity 0.15s;
+}
+.mr-exchange-btn:active {
+    opacity: 0.7;
+}
+.mr-btn-disabled {
+    background: #E5E5EA;
+    color: #AEAEB2;
+}
+.mr-btn-disabled:active {
+    opacity: 1;
+}
+
+/* 奖品列表 */
+.mr-prize-list {
+    background: #FFFFFF;
+    border-radius: 24rpx;
+    overflow: hidden;
+    box-shadow: 0 1rpx 8rpx rgba(0, 0, 0, 0.03);
+    margin-bottom: 24rpx;
+}
+.mr-prize-row {
+    display: flex;
+    align-items: center;
+    gap: 20rpx;
+    padding: 24rpx 28rpx;
+    border-bottom: 1rpx solid #F2F2F7;
+}
+.mr-prize-row:last-child {
+    border-bottom: none;
+}
+.mr-prize-tag {
+    font-size: 22rpx;
+    font-weight: 600;
+    padding: 6rpx 18rpx;
+    border-radius: 8rpx;
+    white-space: nowrap;
+    color: #AEAEB2;
+    background: rgba(174, 174, 178, 0.08);
+    border: 1rpx solid rgba(174, 174, 178, 0.15);
+}
+.mr-prize-tag-1 {
+    color: #C8902E;
+    background: rgba(212, 160, 23, 0.1);
+    border-color: rgba(212, 160, 23, 0.25);
+}
+.mr-prize-tag-2 {
+    color: #5B8EC9;
+    background: rgba(91, 142, 201, 0.1);
+    border-color: rgba(91, 142, 201, 0.25);
+}
+.mr-prize-tag-3 {
+    color: #8B7355;
+    background: rgba(139, 115, 85, 0.1);
+    border-color: rgba(139, 115, 85, 0.25);
+}
+.mr-prize-tag-4 {
+    color: #AEAEB2;
+    background: rgba(174, 174, 178, 0.08);
+    border-color: rgba(174, 174, 178, 0.15);
+}
+.mr-prize-name {
+    font-size: 26rpx;
+    color: #1D1D1F;
+    flex: 1;
+}
+
+/* 抽奖状态 */
+.mr-lottery-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8rpx;
+    padding: 20rpx 0;
+}
+.mr-lottery-done-text {
+    font-size: 26rpx;
+    color: #77ABEA;
+}
+.mr-lottery-hint {
+    font-size: 26rpx;
+    color: #86868B;
+    text-align: center;
+}
+.mr-lottery-action {
+    text-align: center;
+    padding: 8rpx 0;
+}
+.mr-lottery-btn {
+    display: inline-block;
+    padding: 24rpx 100rpx;
+    background: #77ABEA;
+    color: #FFFFFF;
+    font-size: 30rpx;
+    font-weight: 500;
+    border-radius: 24rpx;
+    letter-spacing: 2rpx;
+    box-shadow: 0 4rpx 20rpx rgba(119, 171, 234, 0.3);
+    transition: opacity 0.15s;
+}
+.mr-lottery-btn:active {
+    opacity: 0.7;
+}
+.mr-lottery-cost {
+    display: block;
+    margin-top: 12rpx;
+    font-size: 22rpx;
+    color: #AEAEB2;
+}
+/* 抽奖条件珍珠展示 */
+.mr-lottery-cost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12rpx;
+    padding: 20rpx 0;
+    margin-bottom: 12rpx;
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 16rpx;
+}
+.mr-lottery-cost-item {
+    display: flex;
+    align-items: center;
+    gap: 6rpx;
+}
+.mr-lottery-cost-icon {
+    width: 44rpx;
+    height: 44rpx;
+}
+.mr-lottery-cost-num {
+    font-size: 26rpx;
+    font-weight: 600;
+}
+.mr-cost-ok {
+    color: #34C759;
+}
+.mr-cost-lack {
+    color: #FF3B30;
+}
+.mr-lottery-cost-plus {
+    font-size: 24rpx;
+    color: #AEAEB2;
+    font-weight: 500;
+}
+/* 已抽奖结果展示 */
+.mr-lottery-result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32rpx 0;
+    gap: 12rpx;
+}
+.mr-lottery-result-tag {
+    font-size: 24rpx;
+    font-weight: 600;
+    padding: 8rpx 24rpx;
+    border-radius: 8rpx;
+}
+.mr-lottery-result-name {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #1D1D1F;
+}
+.mr-lottery-result-hint {
+    font-size: 22rpx;
+    color: #AEAEB2;
+}
+.mr-lottery-note {
+    display: block;
+    margin-top: 20rpx;
+    font-size: 22rpx;
+    color: #C7C7CC;
+    text-align: center;
+}
+/* 活动规则 Apple 风格 */
+.mr-rule-scroll {
+    max-height: 60vh;
+    background: #FFFFFF;
+    border-radius: 24rpx;
+    padding: 32rpx;
+    box-shadow: 0 1rpx 8rpx rgba(0, 0, 0, 0.03);
+    margin-bottom: 20rpx;
+}
+.mr-rule-content {
+    font-size: 26rpx;
+    color: #1D1D1F;
+    line-height: 1.8;
+    word-break: break-all;
+    overflow: hidden;
+    max-width: 100%;
+}
+.mr-rule-content rich-text {
+    display: block;
+    overflow: hidden;
+    max-width: 100%;
+}
+.pearl-rule-wrap {
+    position: absolute;
+    left: 48rpx;
+    top: 195rpx;
+    width: 128rpx;
+    height: 44rpx;
+    z-index: 10;
+}
+.pearl-rule-btn {
+    width: 100%;
+    height: 100%;
+}
+.pearl-music-wrap {
+    position: fixed;
+    right: 30rpx;
+    bottom: 130rpx;
+    width: 176rpx;
+    height: 75rpx;
+    z-index: 10;
+}
+.pearl-music-btn {
+    width: 100%;
+    height: 100%;
+}
+.pearl-logo {
+    position: absolute;
+    right: 30rpx;
+    top: 190rpx;
+    width: 104rpx;
+    height: 58rpx;
+    z-index: 10;
+}
+.pearl-slogan-wrap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    top: 360rpx;
+    width: 394rpx;
+    height: 386rpx;
+}
+.pearl-slogan {
+    width: 100%;
+    height: 100%;
+}
+.pearl-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4rpx;
+}
+.pearl-icon {
+    width: 48rpx;
+    height: 48rpx;
+    border-radius: 50%;
+    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+}
+.pearl-icon-img {
+    width: 48rpx;
+    height: 48rpx;
+}
+.pearl-icon-white {
+    background: radial-gradient(circle at 35% 35%, #fff 0%, #e8e8e8 50%, #c0c0c0 100%);
+    border: 2rpx solid rgba(255, 255, 255, 0.8);
+}
+.pearl-icon-gold {
+    background: radial-gradient(circle at 35% 35%, #fff9c4 0%, #ffd700 50%, #b8860b 100%);
+    border: 2rpx solid rgba(255, 215, 0, 0.5);
+}
+.pearl-icon-black {
+    background: radial-gradient(circle at 35% 35%, #666 0%, #333 50%, #111 100%);
+    border: 2rpx solid rgba(100, 100, 100, 0.5);
+}
+.pearl-count {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #333;
+    line-height: 1.2;
+}
+.pearl-label {
+    font-size: 20rpx;
+    color: #999;
+    line-height: 1;
+}
+
+/* ============================================
+   16. 珍珠获得动画
+   ============================================ */
+/* +1 文字上浮消散 */
+.pearl-text-float {
+    position: fixed;
+    top: calc(33% + 200rpx);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 52;
+    pointer-events: none;
+    animation: pearlTextFloat 1.2s ease-out forwards;
+}
+.pearl-anim-text {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.5);
+    white-space: nowrap;
+}
+@keyframes pearlTextFloat {
+    0%   { opacity: 0; transform: translateX(-50%) translateY(20rpx) scale(0.6); }
+    15%  { opacity: 1; transform: translateX(-50%) translateY(0) scale(1.1); }
+    30%  { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateX(-50%) translateY(-120rpx); }
+}
+
+/* 珍珠飞行外层 — 控制水平位移（ease-in：启动慢，结束快） */
+.pearl-fly-arc {
+    position: fixed;
+    top: calc(35% + 200rpx);
+    left: 50%;
+    z-index: 51;
+    pointer-events: none;
+    transition: transform 0.7s cubic-bezier(0.55, 0, 1, 0.45);
+}
+/* 珍珠飞行内层 — 控制垂直位移 + 缩放（ease-out：启动快，结束慢） */
+.pearl-fly-inner {
+    transform: translateX(-50%);
+    transition: transform 0.7s cubic-bezier(0, 0.55, 0.45, 1), opacity 0.7s ease;
+}
+.pearl-fly-ball {
+    width: 80rpx;
+    height: 80rpx;
+    animation: pearlBounceIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    filter: drop-shadow(0 4rpx 12rpx rgba(0, 0, 0, 0.3));
+}
+@keyframes pearlBounceIn {
+    0%   { transform: scale(0); }
+    60%  { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* 合成按钮接收脉冲 */
+.merge-receive {
+    animation: mergeReceivePulse 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+@keyframes mergeReceivePulse {
+    0%   { transform: scale(1); }
+    35%  { transform: scale(1.2); }
+    65%  { transform: scale(0.92); }
+    100% { transform: scale(1); }
+}
+
+/* ============================================
+   17. 珍珠模式 — 侧边按钮
+   ============================================ */
+.pearl-side-btn {
+    position: fixed;
+    left: 60rpx;
+    width: 80rpx;
+    height: 80rpx;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22rpx;
+    font-weight: 600;
+    color: #fff;
+    box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+}
+.pearl-side-btn:active {
+    transform: scale(0.88);
+}
+.pearl-exchange-btn {
+    top: 180rpx;
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+}
+.pearl-lottery-btn {
+    top: 290rpx;
+    background: linear-gradient(135deg, #F25A47 0%, #E91E63 100%);
+}
+.side-delay-5 { animation-delay: 0.7s; }
+
+/* ============================================
+   18. 珍珠兑换弹窗
+   ============================================ */
+.exchange-panel {
+    padding: 40rpx 30rpx;
+    position: relative;
+}
+.exchange-title {
+    font-size: 36rpx;
+    font-weight: 700;
+    color: #333;
+    text-align: center;
+    margin-bottom: 30rpx;
+}
+.exchange-stock {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 40rpx;
+    padding: 24rpx 0;
+    background: #f8f8f8;
+    border-radius: 20rpx;
+}
+.exchange-stock-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8rpx;
+}
+.exchange-stock-num {
+    font-size: 36rpx;
+    font-weight: 700;
+    color: #333;
+}
+.exchange-stock-label {
+    font-size: 22rpx;
+    color: #999;
+}
+.exchange-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24rpx 20rpx;
+    margin-bottom: 20rpx;
+    background: #fafafa;
+    border-radius: 16rpx;
+    border: 2rpx solid #eee;
+}
+.exchange-option-info {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+}
+.exchange-option-text {
+    font-size: 28rpx;
+    color: #333;
+}
+.exchange-arrow {
+    font-size: 28rpx;
+    color: #999;
+}
+.exchange-btn {
+    padding: 12rpx 30rpx;
+    border-radius: 30rpx;
+    font-size: 26rpx;
+    font-weight: 600;
+}
+.exchange-btn.active {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    color: #fff;
+}
+.exchange-btn.disabled {
+    background: #e0e0e0;
+    color: #999;
+}
+
+/* 珍珠兑换弹窗 — 库存区珍珠图片 */
+.exchange-pearl-img {
+    width: 56rpx;
+    height: 56rpx;
+}
+
+/* 珍珠兑换弹窗 — 兑换行内联珍珠图片 */
+.exchange-inline-pearl {
+    width: 40rpx;
+    height: 40rpx;
+    vertical-align: middle;
+    margin: 0 4rpx;
+}
+
+/* ============================================
+   19. 抽奖弹窗
+   ============================================ */
+.lottery-panel {
+    width: 600rpx;
+    background: linear-gradient(180deg, #fff5f5 0%, #fff 30%);
+    border-radius: 30rpx;
+    padding: 50rpx 30rpx 40rpx;
+    position: relative;
+}
+.lottery-close {
+    position: absolute;
+    top: 16rpx;
+    right: 16rpx;
+    padding: 10rpx;
+}
+.lottery-title {
+    font-size: 40rpx;
+    font-weight: 700;
+    color: #F25A47;
+    text-align: center;
+    margin-bottom: 30rpx;
+}
+.prize-list {
+    margin-bottom: 30rpx;
+}
+.prize-item {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+    padding: 16rpx 20rpx;
+    margin-bottom: 12rpx;
+    border-radius: 12rpx;
+    background: #f8f8f8;
+}
+.prize-level-1 { background: linear-gradient(90deg, #fff9c4 0%, #fff 100%); }
+.prize-level-2 { background: linear-gradient(90deg, #e8f5e9 0%, #fff 100%); }
+.prize-level-3 { background: linear-gradient(90deg, #e3f2fd 0%, #fff 100%); }
+.prize-level {
+    font-size: 24rpx;
+    font-weight: 600;
+    color: #F25A47;
+    white-space: nowrap;
+}
+.prize-name {
+    font-size: 24rpx;
+    color: #666;
+    flex: 1;
+}
+.lottery-status {
+    text-align: center;
+    padding: 24rpx 0;
+}
+.lottery-status-icon {
+    font-size: 60rpx;
+    color: #52c41a;
+    margin-bottom: 8rpx;
+}
+.lottery-status-text {
+    font-size: 28rpx;
+    color: #666;
+    display: block;
+}
+.lottery-ineligible .lottery-status-text {
+    color: #F25A47;
+}
+.lottery-stock-hint {
+    display: flex;
+    justify-content: center;
+    gap: 30rpx;
+    margin-top: 12rpx;
+    font-size: 24rpx;
+    color: #999;
+}
+.lottery-ready {
+    text-align: center;
+    padding: 10rpx 0;
+}
+.lottery-btn {
+    display: inline-block;
+    padding: 20rpx 80rpx;
+    background: linear-gradient(135deg, #F25A47 0%, #E91E63 100%);
+    color: #fff;
+    font-size: 32rpx;
+    font-weight: 600;
+    border-radius: 40rpx;
+    box-shadow: 0 6rpx 24rpx rgba(242, 90, 71, 0.4);
+}
+.lottery-tip {
+    display: block;
+    margin-top: 12rpx;
+    font-size: 22rpx;
+    color: #999;
+}
+
+/* ============================================
+   20. 中奖结果弹窗
+   ============================================ */
+.result-panel {
+    width: 560rpx;
+    background: linear-gradient(180deg, #fff5f5 0%, #fff 40%);
+    border-radius: 30rpx;
+    padding: 60rpx 30rpx 50rpx;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.result-level {
+    font-size: 48rpx;
+    font-weight: 800;
+    margin-bottom: 20rpx;
+    animation: resultBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.result-level-1 {
+    color: #FFD700;
+    text-shadow: 0 4rpx 12rpx rgba(255, 215, 0, 0.5);
+}
+.result-level-2 {
+    color: #52c41a;
+    text-shadow: 0 4rpx 12rpx rgba(82, 196, 26, 0.4);
+}
+.result-level-3 {
+    color: #1890ff;
+    text-shadow: 0 4rpx 12rpx rgba(24, 144, 255, 0.4);
+}
+.result-level-4 {
+    color: #F25A47;
+    text-shadow: 0 4rpx 12rpx rgba(242, 90, 71, 0.4);
+}
+.result-name {
+    font-size: 30rpx;
+    color: #666;
+    margin-bottom: 40rpx;
+    animation: resultFadeIn 0.5s ease-out 0.3s both;
+}
+.result-btn {
+    display: inline-block;
+    padding: 20rpx 80rpx;
+    background: linear-gradient(135deg, #F25A47 0%, #ff7043 100%);
+    color: #fff;
+    font-size: 32rpx;
+    font-weight: 600;
+    border-radius: 40rpx;
+    animation: resultFadeIn 0.5s ease-out 0.5s both;
+}
+@keyframes resultBounce {
+    0%   { transform: scale(0); opacity: 0; }
+    60%  { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+@keyframes resultFadeIn {
+    from { opacity: 0; transform: translateY(20rpx); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 结果弹窗内的迷你彩带 */
+.result-confetti {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+.result-confetti-piece {
+    position: absolute;
+    width: 8rpx;
+    height: 8rpx;
+    border-radius: 50%;
+    top: -10%;
+}
+.result-confetti-0  { background: #FFD700; left: 10%; animation: miniDrop 2s 0.1s infinite; }
+.result-confetti-1  { background: #F25A47; left: 20%; animation: miniDrop 2.2s 0.3s infinite; }
+.result-confetti-2  { background: #263672; left: 30%; animation: miniDrop 1.8s 0.5s infinite; }
+.result-confetti-3  { background: #FFD700; left: 40%; animation: miniDrop 2.1s 0.2s infinite; }
+.result-confetti-4  { background: #d13447; left: 50%; animation: miniDrop 1.9s 0.4s infinite; }
+.result-confetti-5  { background: #ffbf00; left: 60%; animation: miniDrop 2.3s 0.6s infinite; }
+.result-confetti-6  { background: #F25A47; left: 70%; animation: miniDrop 2.0s 0.15s infinite; }
+.result-confetti-7  { background: #263672; left: 80%; animation: miniDrop 2.4s 0.35s infinite; }
+.result-confetti-8  { background: #FFD700; left: 90%; animation: miniDrop 1.7s 0.55s infinite; }
+.result-confetti-9  { background: #d13447; left: 15%; animation: miniDrop 2.2s 0.7s infinite; }
+.result-confetti-10 { background: #ffbf00; left: 25%; animation: miniDrop 1.8s 0.25s infinite; }
+.result-confetti-11 { background: #F25A47; left: 35%; animation: miniDrop 2.0s 0.45s infinite; }
+.result-confetti-12 { background: #263672; left: 45%; animation: miniDrop 2.3s 0.65s infinite; }
+.result-confetti-13 { background: #FFD700; left: 55%; animation: miniDrop 1.9s 0.1s infinite; }
+.result-confetti-14 { background: #d13447; left: 65%; animation: miniDrop 2.1s 0.3s infinite; }
+.result-confetti-15 { background: #ffbf00; left: 75%; animation: miniDrop 2.4s 0.5s infinite; }
+.result-confetti-16 { background: #F25A47; left: 85%; animation: miniDrop 1.7s 0.8s infinite; }
+.result-confetti-17 { background: #263672; left: 5%;  animation: miniDrop 2.0s 0.4s infinite; }
+.result-confetti-18 { background: #FFD700; left: 95%; animation: miniDrop 2.2s 0.6s infinite; }
+.result-confetti-19 { background: #d13447; left: 48%; animation: miniDrop 1.8s 0.2s infinite; }
+
+@keyframes miniDrop {
+    0%   { top: -5%; opacity: 1; }
+    100% { top: 110%; opacity: 0; }
+}
+
+/* ============================================
+   21. 弹窗关闭按钮 — 统一样式
+   ============================================ */
+.popup-close-btn {
+    position: absolute;
+    width: 64rpx;
+    height: 64rpx;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.35);
+    color: #fff;
+    font-size: 36rpx;
+    line-height: 64rpx;
+    text-align: center;
+    z-index: 100;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.popup-close-btn:active {
+    opacity: 0.6;
+    transform: scale(0.88);
+}
+
+/* 中奖弹窗（集卡模式）— 卡片内容区上方偏右 */
+.popup-close-btn-card {
+    top: 14%;
+    right: calc(50% - 270rpx);
+}
+
+/* 动态记录弹窗 — 弹窗容器右上角外侧 */
+.popup-close-btn-notice {
+    top: -20rpx;
+    right: -10rpx;
+    z-index: 100;
+}
+
+/* 底部弹出面板（合成奖励/珍珠兑换/活动规则）— 面板内右上角 */
+.popup-close-btn-sheet {
+    position: absolute;
+    top: 20rpx;
+    right: 24rpx;
+}
+
+/* 居中弹窗外层包裹（避免 overflow:hidden 裁切关闭按钮） */
+.result-close-wrap {
+    position: relative;
+}
+
+/* 居中弹窗（中奖结果）— 内容区右上角上方 */
+.popup-close-btn-center {
+    top: -80rpx;
+    right: 0;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================
+   注册弹窗（操作前守卫）
+   ============================================ */
+.reg-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1000; display: flex; align-items: center; justify-content: center;
+}
+.reg-overlay-bg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.55); animation: fadeIn 0.3s ease-out forwards;
+}
+.reg-popup-wrap {
+    position: relative; z-index: 1; width: 640rpx; max-height: 90vh;
+    background: #FAFAF9; border-radius: 32rpx; padding: 48rpx 40rpx 40rpx;
+    box-sizing: border-box; box-shadow: 0 16rpx 60rpx rgba(0, 0, 0, 0.2);
+    animation: popupScaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; overflow-y: auto;
+}
+.reg-popup-close {
+    position: absolute; top: 24rpx; right: 24rpx;
+    width: 56rpx; height: 56rpx; display: flex; align-items: center; justify-content: center; z-index: 2;
+}
+.reg-popup-header { display: flex; flex-direction: column; align-items: center; padding-bottom: 16rpx; }
+.reg-popup-logo { height: 36rpx; margin-bottom: 24rpx; }
+.reg-popup-title { font-size: 34rpx; font-weight: 600; color: #1D1D1F; letter-spacing: 4rpx; }
+.reg-popup-subtitle { font-size: 22rpx; color: #7C7C82; letter-spacing: 2rpx; margin-top: 8rpx; }
+.reg-popup-card {
+    background: #FFFFFF; border-radius: 24rpx; padding: 36rpx;
+    box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04); border: 2rpx solid #F0F0F0; margin-top: 32rpx;
+}
+.reg-field-group { margin-bottom: 24rpx; }
+.reg-field-group:last-child { margin-bottom: 0; }
+.reg-field-label { font-size: 22rpx; color: #6E6E73; letter-spacing: 2rpx; font-weight: 500; margin-bottom: 12rpx; }
+.reg-field-row { display: flex; align-items: center; background: #F5F5F7; border-radius: 20rpx; padding: 0 24rpx; height: 80rpx; }
+.reg-field-icon { width: 28rpx; height: 28rpx; flex-shrink: 0; margin-right: 20rpx; }
+.reg-field-input { flex: 1; min-width: 0; font-size: 26rpx; color: #1D1D1F; letter-spacing: 2rpx; background: transparent; }
+.reg-field-placeholder { color: #9D9DA3; letter-spacing: 2rpx; }
+.reg-field-value { flex: 1; min-width: 0; font-size: 26rpx; color: #9D9DA3; letter-spacing: 2rpx; }
+.reg-field-value-filled { color: #1D1D1F; }
+.reg-field-arrow { flex-shrink: 0; margin-left: 8rpx; font-size: 32rpx; color: #7C7C82; font-weight: 300; line-height: 1; }
+.reg-field-auth-btn {
+    display: inline-flex !important; align-items: center; justify-content: center;
+    background: #1D1D1F !important; color: #FFFFFF !important; font-size: 20rpx; font-weight: 500;
+    letter-spacing: 2rpx; padding: 10rpx 20rpx !important; border-radius: 14rpx !important;
+    line-height: 1.2; flex-shrink: 0; margin: 0 !important; min-height: 0 !important;
+    border: none !important; box-sizing: border-box;
+    width: auto !important; height: auto !important;
+}
+.reg-field-auth-btn::after { display: none !important; }
+.reg-field-disabled { background-color: #EAEAEC; }
+.reg-field-disabled .reg-field-input, .reg-field-disabled .reg-field-value { color: #7C7C82; }
+.reg-field-pos-tag {
+    font-size: 18rpx; color: #fff; background: linear-gradient(135deg, #E8B67A, #D4A06A);
+    padding: 4rpx 10rpx; border-radius: 14rpx; white-space: nowrap; margin-left: 10rpx; flex-shrink: 0;
+}
+.reg-agree-row { display: flex; align-items: flex-start; margin-top: 28rpx; padding: 0 4rpx; }
+.reg-agree-checkbox {
+    width: 32rpx; height: 32rpx; border-radius: 8rpx; border: 2rpx solid #D4D4D4;
+    background: #FFFFFF; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2rpx; margin-right: 16rpx; transition: all 0.2s ease;
+}
+.reg-agree-checked { background: #1D1D1F; border-color: #1D1D1F; }
+.reg-agree-check-icon { width: 22rpx; height: 22rpx; }
+.reg-agree-text { font-size: 20rpx; color: #6E6E73; line-height: 1.6; letter-spacing: 2rpx; }
+.reg-agree-link { color: #1D1D1F; font-weight: 500; }
+.reg-popup-btn {
+    width: 100%; height: 84rpx; border-radius: 20rpx; font-size: 28rpx; font-weight: 600;
+    letter-spacing: 3rpx; margin-top: 28rpx; background: #E5E5E5; color: #7C7C82; border: none; transition: all 0.2s ease;
+}
+.reg-popup-btn::after { border: none; }
+.reg-popup-btn-active { background: #1D1D1F; color: #FFFFFF; box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15); }
+.moments-hint-wrap {
+    position: relative; z-index: 1; width: 560rpx; background: #FFFFFF; border-radius: 32rpx;
+    padding: 60rpx 48rpx 48rpx; box-sizing: border-box; text-align: center;
+    box-shadow: 0 16rpx 60rpx rgba(0, 0, 0, 0.2);
+    animation: popupScaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.moments-hint-logo { height: 36rpx; margin-bottom: 32rpx; }
+.moments-hint-title { font-size: 32rpx; font-weight: 600; color: #1D1D1F; letter-spacing: 3rpx; margin-bottom: 16rpx; }
+.moments-hint-desc { font-size: 24rpx; color: #6E6E73; line-height: 1.6; letter-spacing: 2rpx; margin-bottom: 40rpx; }
+.moments-hint-btn {
+    width: 100%; height: 84rpx; border-radius: 20rpx; font-size: 28rpx; font-weight: 600;
+    letter-spacing: 3rpx; background: #1D1D1F; color: #FFFFFF; border: none;
+}
+.moments-hint-btn::after { border: none; }

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "等待审核",
+  "usingComponents": {
+    "van-toast": "/miniprogram_npm/@vant/weapp/toast/index",
+    "van-button": "/miniprogram_npm/@vant/weapp/button/index",
+    "van-icon": "/miniprogram_npm/@vant/weapp/icon/index"
+  }
+}

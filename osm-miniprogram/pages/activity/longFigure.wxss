@@ -1,0 +1,36 @@
+/* pages/activity/longFigure.wxss */
+
+.image1{
+  position: relative;
+}
+.sginin{
+  /* background-color: aqua; */
+  position:absolute;
+  top:1390rpx;
+  width: 750rpx;
+  height: 150rpx;
+}
+
+.punchCard{
+  /* background-color: aqua; */
+  position:absolute;
+  top:1680rpx;
+  width: 750rpx;
+  height: 190rpx;
+}
+
+.share{
+  /* background-color: aqua; */
+  position:absolute;
+  top:2250rpx;
+  width: 750rpx;
+  height: 210rpx;
+}
+
+.note{
+  /* background-color: aqua; */
+  position:absolute;
+  top:3280rpx;
+  width: 750rpx;
+  height: 230rpx;
+}

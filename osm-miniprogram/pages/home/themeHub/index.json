@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "van-icon": "@vant/weapp/icon/index",
+    "x-waterfall": "/components/waterFall/waterfall",
+    "x-more": "/components/more/index",
+    "x-creatSharePoster": "/components/creatSharePoster/index",
+    "van-toast": "@vant/weapp/toast/index",
+    "van-dialog": "@vant/weapp/dialog/index"
+  }
+}

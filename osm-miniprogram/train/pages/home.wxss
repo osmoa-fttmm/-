@@ -1,0 +1,42 @@
+
+.container {
+    width: 100%;
+    height: 100%;
+    min-height: 1624rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/22d97523-9f11-4fcf-9bcc-657f841e3c22.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    display: flex;
+    flex-direction: column;
+}
+.image-box{
+   width: 650rpx;
+   height: 365rpx;
+   margin-left: auto;
+    margin-right: auto; 
+    margin-top: 50rpx;
+}
+.image-content{
+    width: 650rpx;
+    height: 365rpx;
+    border-radius: 25rpx;
+    box-shadow: rgba(60, 64, 67, 0.1) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+}
+.text-box{
+    border-radius: 25rpx;
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;
+}
+
+.text-content-title{
+    font-size: 40rpx;
+    color: black;
+    font-weight: 600;
+    letter-spacing: 4rpx;
+}
+.text-content-subtitle{
+    font-size: 36rpx;
+    color: #666666;
+    font-weight: 400;
+    margin-top: 20rpx;
+    /* letter-spacing: 2rpx; */
+}

@@ -1,0 +1,243 @@
+<!-- 个人详情页面 -->
+<view class="container" hover-class="none" hover-stop-propagation="false">
+    <!-- tag-box -->
+    <view class="tag-box">
+        <!-- tag-item -->
+        <view class="tag-item tag-show-model-one"></view>
+        <view class="tag-item tag-show-model-two"></view>
+        <view class="tag-item tag-show-model-three"></view>
+        <view class="tag-item tag-show-model-four"></view>
+        <view class="tag-item tag-show-model-five"></view>
+        <view class="tag-item tag-show-model-six"></view>
+    </view>
+    <!-- user-box -->
+    <view class="user-box">
+        <!-- 头像 -->
+        <view class="user-head shadow bg-blue">
+            <image class="user-head-image" src="{{headimgurl}}" mode="aspectFill" lazy-load="false" binderror="" bindload=""></image>
+        </view>
+        <!-- 姓名 -->
+        <view class="user-name">{{name}}</view>
+        <!-- 角色信息 -->
+        <view class="user-role-info">
+            <!-- 角色名称 -->
+            <view class="user-role">{{belongDept}}-{{ruleName}}</view>
+            <block wx:for="{{agentList}}" wx:key="index">
+                <view class="user-role">关联：{{item.sub_sort_name}}</view>
+            </block>
+            <!-- 切换按钮 -->
+            <!-- <view class="user-role-change">
+                <image class="user-role-change-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/807f72a4-a1e4-4017-8b47-5ba1129fa571.png" mode="aspectFill"></image>
+            </view> -->
+        </view>
+        <!-- xx -->
+        <view class="safe-height"></view>
+    </view>
+    <!-- options-box -->
+    <view class="options-box">
+        <!-- item -->
+        <view class="options-item shadow bg-blue" bindtap="goStudyhisPage">
+            <!-- icon -->
+            <view class="course-plan-icon"></view>
+            <!-- 名称信息 -->
+            <view class="option-item-icon">
+                <!-- 前缀 -->
+                <view class="option-item-icon-bg"></view>
+                <!-- 名称 -->
+                <view class="option-item-icon-text">课程计划</view>
+            </view>
+            <!-- 数值 -->
+            <view class="option-number">{{dataOver.total}}</view>
+            <!-- xx -->
+            <view class="clear"></view>
+        </view>
+        <!-- item -->
+        <view class="options-item shadow bg-blue" bindtap="goPointlistPage">
+            <!-- icon -->
+            <view class="course-point-icon"></view>
+            <!-- 名称信息 -->
+            <view class="option-item-icon">
+                <!-- 前缀 -->
+                <view class="option-item-icon-bg"></view>
+                <!-- 名称 -->
+                <view class="option-item-icon-text">完课积分</view>
+            </view>
+            <!-- 数值 -->
+            <view class="option-number">{{userPoint}}</view>
+            <!-- xx -->
+            <view class="clear"></view>
+        </view>
+        <view class="options-item shadow bg-blue" bindtap="goCaListPage">
+            <!-- icon -->
+            <view class="course-ca-icon"></view>
+            <!-- 名称信息 -->
+            <view class="option-item-icon">
+                <!-- 前缀 -->
+                <view class="option-item-icon-bg"></view>
+                <!-- 名称 -->
+                <view class="option-item-icon-text">证书夹</view>
+            </view>
+            <!-- 数值 -->
+            <view class="option-number"></view>
+            <!-- xx -->
+            <view class="clear"></view>
+        </view>
+        <!-- xx -->
+        <view class="options-item-empty"></view>
+        <!-- item -->
+        <!-- <view class="options-item shadow bg-blue" bindtap="goMistakePage">
+     
+            <view class="course-erroe-icon">
+                <image class="course-erroe-icon-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/da76abee-2374-4773-97cb-fc12ac87f7fd.png"></image>
+            </view>
+
+            <view class="option-item-icon">
+
+                <view class="option-item-icon-bg"></view>
+        
+                <view class="option-item-icon-text">错题本</view>
+            </view>
+     
+            <view class="option-number"></view>
+
+            <view class="clear"></view>
+        </view> -->
+    </view>
+    <!-- 考试记录 -->
+    <view class="functional-region shadow bg-blue">
+        <!-- 标题 -->
+        <view class="functional-region-title">
+            <view class="option-item-icon-bg"></view>
+            <!-- xx -->
+            <view class="functional-region-title-text">我的考试</view>
+        </view>
+        <!-- 操作盒子 -->
+        <view class="functional-item-list">
+            <!-- 操作按钮 -->
+            <view class="functional-item" bindtap="goExamRecordHistoryPage">
+                <image class="functional-item-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/88a0b545-0a6a-4483-9e44-6a74692aca8b.png"></image>
+                考试记录
+            </view>
+            <view class="functional-item" bindtap="goMistakePage">
+                <image class="functional-item-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/da76abee-2374-4773-97cb-fc12ac87f7fd.png"></image>
+                错题本
+            </view>
+            <!-- xx -->
+            <view class="functional-item-empty"></view>
+            <view class="functional-item-empty"></view>
+        </view>
+    </view>
+    <!-- <view class="functional-region shadow bg-blue">
+        <view class="functional-region-title">
+             <view class="option-item-icon-bg"></view>
+            <view class="functional-region-title-text">
+                功能栏
+            </view>
+        </view>
+        <view class="functional-item-list">
+            <view class="functional-item" bindtap="goRanking">
+                <image class="functional-item-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/%E6%8E%92%E8%A1%8C%E6%A6%9C.png"></image>
+                排行榜
+            </view>
+            <view class="functional-item" bindtap="goFriend">
+                <image class="functional-item-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/%E6%9C%8B%E5%8F%8B%E5%9C%88.png"></image>
+                朋友圈
+            </view>
+          <view class="functional-item" bindtap="goContacts">
+                <image class="functional-item-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/%E9%80%9A%E8%AE%AF%E5%BD%95.png"></image>
+                通讯录
+            </view>
+          <view class="functional-item" bindtap="unReady">
+                <image class="functional-item-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/more.png"></image>
+                更多
+            </view>
+        </view>
+    </view> -->
+    <!-- 分隔 -->
+    <view class="subtitle-box">
+        <view class="subtitle-box-icon"></view>
+        <view class="subtitle-box-text">全部课程完成统计</view>
+    </view>
+    <!-- process-box -->
+    <view class="finish-box">
+        <view class="finish-title">当前全部课程完成情况</view>
+        <view class="progress-box">
+            <view class="progress">
+                <van-progress percentage="{{dataOver.study_percent}}" track-color="#f5f8fe" stroke-width="6" color="#5a6aaa" show-pivot="{{false}}" />
+            </view>
+            <view class="progress-number">{{dataOver.is_study}}/{{dataOver.total}}</view>
+        </view>
+    </view>
+    <view class="finish-box">
+        <view class="finish-title">当前全部课程考试情况</view>
+        <view class="progress-box">
+            <view class="progress">
+                <van-progress percentage="{{dataOver.exam_percent}}" track-color="#f5f8fe" stroke-width="6" color="#5a6aaa" show-pivot="{{false}}" />
+            </view>
+            <view class="progress-number">{{dataOver.is_exam}}/{{dataOver.total}}</view>
+        </view>
+    </view>
+    <!-- 分隔 -->
+    <view class="subtitle-box">
+        <view class="subtitle-box-icon"></view>
+        <view class="subtitle-box-text">学习中课程清单</view>
+    </view>
+    <!-- screen-box -->
+    <!-- <view class="screen-box">
+
+        <view class="screen-item">
+
+            <view class="screen-item-text">全部状态</view>
+
+            <view class="screen-item-icon">
+                <van-icon name="arrow-down" />
+            </view>
+        </view>
+    </view> -->
+    <!-- course-box -->
+    <block wx:for="{{courseList}}" wx:key="index">
+        <view class="course-box" catchtap="goCourse" data-id="{{item.id}}">
+            <!-- 封面图 -->
+            <view class="course-image"></view>
+            <!-- 积分 -->
+            <view class="course-inte">
+                <view class="course-inte-icon"></view>
+                <view class="course-inte-number">x{{item.pointNumber}}</view>
+            </view>
+            <!-- 内容 -->
+            <view class="course-content">
+                <view class="course-content-one">{{item.title}}</view>
+                <view class="course-content-two">主讲老师：{{item.lecturerName}}</view>
+                <view class="course-content-three">
+                    {{item.statusMode == '1' ? '未开始学习' : item.statusMode == '2' ? '学习中' : item.statusMode == '3' ? '已学习未完成考试' : '已完成考试'}}
+                </view>
+                <view class="course-content-four">预计需要时间：{{item.reqNeedLearnTime}}</view>
+            </view>
+            <!-- 状态 -->
+            <view class="course-status">
+                <!-- 未学习 -->
+                <block wx:if="{{item.statusMode == '1'}}">
+                    <view class="course-status-one"></view>
+                </block>
+                <!-- 学习中 -->
+                <block wx:if="{{item.statusMode == '2'}}">
+                    <view class="course-status-two-one"></view>
+                    <view class="course-status-two-two"></view>
+                </block>
+                <!-- 已学习未完成考试 -->
+                <block wx:if="{{item.statusMode == '3'}}">
+                    <view class="course-status-three-one"></view>
+                    <view class="course-status-three-two"></view>
+                </block>
+                <!-- 已完成考试 -->
+                <block wx:if="{{item.statusMode == '4'}}">
+                    <view class="course-status-four-one"></view>
+                    <view class="course-status-four-two"></view>
+                </block>
+            </view>
+        </view>
+    </block>
+    <van-divider contentPosition="center">没有更多了~</van-divider>
+    <!-- footer -->
+    <view class="footer"></view>
+</view>

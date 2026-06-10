@@ -1,0 +1,190 @@
+<view class="container ab">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" header-bg="header-bg" bind:goScrollTop="goScrollTop"/>
+  <view class="tab-btns-box flex-box flex-center" bindtap="clickTab">
+    <view wx:for="{{tabList}}" wx:key="index" class="tab-btn flex-1 {{tabIdx == item.value ? 'on' : ''}}" data-idx="{{item.value}}">{{item.label}}</view>
+  </view>
+  <view class="main flex-1">
+    <scroll-view type="list" hidden="{{!hideDetail}}" class="scroll-box ab" scroll-y="true" scroll-with-animation="{{true}}">
+      <!--用户级别详情-->
+      <view class="panel flex-box flex-column role-info">
+          <view class="panel-title">级别详情</view>
+          <view class="panel-top no-margin">
+            <view class="panel-label flex-box flex-center"><text>区域范围：</text>{{$.userInfo.dataAuthorityName || '未绑定'}}</view>
+            <view wx:if="{{$.userIdentity == 1 || $.userIdentity == 3}}" class="panel-label flex-box flex-center"><text>所属门店：</text>{{$.userInfo.csStore || '暂无'}}</view>
+            <view class="panel-label flex-box flex-center"><text>用户角色：</text>{{myRole || '未绑定'}}</view>
+            <view class="panel-label flex-box flex-center"><text>用户姓名：</text>{{$.userInfo.barealName || $.userInfo.nickName  || '暂无'}}</view>
+          </view>
+        </view>
+      <!--门店会员-->
+      <block wx:if="{{tabIdx == 1}}">
+        <view class="panel flex-box flex-column">
+          <view class="panel-title">{{$.userInfo.channelType == '1' ? '百货' : '线上'}}渠道</view>
+          <view class="panel-top flex-box flex-center no-margin">
+            <view class="panel-label">会员范围</view>
+            <view class="flex-1">
+              <view class="on">{{nowStoreName ? nowStoreName : ($.userIdentity > 3 ? ($.userIdentity > 6 ? '全部代理商' : '全部门店组') : $.userInfo.csStore)}}</view>
+              <picker wx:if="{{$.userIdentity > 3}}" bindchange="bindMemberChange" value="{{nowMemberIdx}}" range="{{customerList}}" range-key="label">
+                <view class="picker">自定义</view>
+              </picker>
+            </view>
+          </view>
+          <x-table colums="{{menberColums}}" datas="{{menberDatas}}" isLoaded="{{isLoaded}}"></x-table>
+        </view>
+        <view class="panel flex-box flex-column">
+          <view class="panel-title">{{$.userInfo.channelType == '1' ? '百货' : '线上'}}中台门店拉新</view>
+          <view class="panel-top flex-box flex-center no-margin">
+            <view class="panel-label">{{$.userIdentity > 3 ? '门店' : 'BA'}}范围</view>
+            <view class="flex-1">
+              <view class="on">{{nowPullStoreName ? nowPullStoreName : ($.userIdentity > 3 ? ($.userIdentity > 6 ? '全部代理商' : '全部门店组') : $.userInfo.csStore)}}</view>
+              <picker wx:if="{{$.userIdentity > 3}}" bindchange="bindPullNewChange" value="{{nowPullNewIdx}}" range="{{customerList}}" range-key="label">
+                <view class="picker">自定义</view>
+              </picker>
+            </view>
+          </view>
+          <x-table colums="{{pullnewColums}}" datas="{{pullnewDatas}}" isLoaded="{{isLoaded}}" bindclickHandle="clickPullDetail"></x-table>
+        </view>
+      </block>
+      <!--中台活动-->
+      <block wx:if="{{tabIdx == 2}}">
+        <view class="panel flex-box flex-column">
+          <view class="panel-title">活动数据</view>
+          <view class="panel-top flex-box flex-center">
+            <view class="panel-label">活动类型</view>
+            <view class="flex-1">
+              <view class="on">{{activityTypeList[activityTypeIndex].label}}</view>
+              <picker bindchange="changeActivityType" value="{{activityTypeIndex}}" range="{{activityTypeList}}" range-key="label">
+                <view class="picker">自定义</view>
+              </picker>
+            </view>
+          </view>
+          <view class="panel-top flex-box flex-center">
+            <view class="panel-label">时间周期</view>
+            <view class="flex-1">
+              <view class="now-date {{nowDataType == 1 ? 'on' : ''}}" catchtap="clickNowDate">本月</view>
+              <view class="date-range {{(startDate && endDate) ? 'on' : ''}}">
+                <picker bindchange="startDateChange" value="{{startDate}}" mode="date">
+                  <view class="picker">{{startDate ? startDate : '起始时间'}}</view>
+                </picker>
+                <view>-</view>
+                <picker bindchange="endDateChange" value="{{endDate}}" mode="date">
+                  <view class="picker">{{endDate ? endDate : '结束时间'}}</view>
+                </picker>
+              </view>
+            </view>
+          </view>
+          <view class="panel-top flex-box flex-center no-margin">
+            <view class="panel-label">活动名称</view>
+            <view class="flex-1">
+              <view class="on">{{activityNameList[activityNameIndex].label}}</view>
+              <picker bindchange="changeActivityName" value="{{activityNameIndex}}" range="{{activityNameList}}" range-key="label">
+                <view class="picker">自定义</view>
+              </picker>
+            </view>
+          </view>
+          <x-table colums="{{activityColums}}" datas="{{activityDatas}}" isLoaded="{{isLoaded}}" bindclickHandle="clickActivityDetail"></x-table>
+        </view>
+        <view class="panel flex-box flex-column">
+          <view class="panel-title">核销数据</view>
+          <view class="panel-top flex-box flex-center no-margin">
+            <view class="panel-label">门店范围</view>
+            <view class="flex-1">
+              <view class="on">{{nowWriteOffStore ? nowWriteOffStore : ($.userIdentity > 3 ? ($.userIdentity > 6 ? '全部代理商' : '全部门店组') : $.userInfo.csStore)}}</view>
+              <picker wx:if="{{$.userIdentity > 3}}" bindchange="bindWriteoffChange" value="{{nowWriteOffIndex}}" range="{{customerList}}" range-key="label">
+                <view class="picker">自定义</view>
+              </picker>
+            </view>
+          </view>
+          <x-table colums="{{activityColums}}" datas="{{writeOffDatas}}" isLoaded="{{isLoaded}}" bindclickHandle="clickWriteOffDetail"></x-table>
+        </view>
+      </block>
+      <!--日常销售-->
+      <block wx:if="{{tabIdx == 3}}">
+        <view class="panel flex-box flex-column daily-sale">
+          <view class="panel-title">销售数据</view>
+          <view class="panel-top flex-box flex-center {{$.userIdentity <= 6 ? 'no-margin' : ''}}">
+            <view class="panel-label">时间周期</view>
+            <view class="flex-1">
+              <view class="now-date {{nowDataType == 1 ? 'on' : ''}}" catchtap="clickNowDate">本月</view>
+              <view class="date-range {{(startDate && endDate) ? 'on' : ''}}">
+                <picker bindchange="startDateChange" value="{{startDate}}" mode="date">
+                  <view class="picker">{{startDate ? startDate : '起始时间'}}</view>
+                </picker>
+                <view>-</view>
+                <picker bindchange="endDateChange" value="{{endDate}}" mode="date">
+                  <view class="picker">{{endDate ? endDate : '结束时间'}}</view>
+                </picker>
+              </view>
+            </view>
+          </view>
+          <view class="panel-top flex-box flex-center no-margin" wx:if="{{$.userIdentity > 6}}">
+            <view class="panel-label">代理商</view>
+            <view class="flex-1">
+              <view class="on">{{nowSaleStore ? nowSaleStore : '全部代理商'}}</view>
+              <picker bindchange="bindSaleChange" value="{{saleIndex}}" range="{{agentList}}" range-key="sortName">
+                <view class="picker">自定义</view>
+              </picker>
+            </view>
+          </view>
+          <x-table colums="{{saleColums}}" datas="{{saleDatas}}" isLoaded="{{isLoaded}}" bindclickHandle="clickSaleDetail"></x-table>
+        </view>
+      </block>
+    </scroll-view>
+    <!--数据明细-->
+    <view wx:if="{{!hideDetail}}" class="panel-detail">
+      <view class="back flex-box flex-center" bindtap="goBack"><van-icon name="arrow-left" />返回</view>
+      <!--拉新明细-->
+      <view hidden="{{detailType != 'pullnew'}}" class="panel flex-box flex-column">
+        <view class="panel-title">门店拉新明细</view>
+        <view class="panel-top flex-box flex-center">
+          <view class="panel-label">BA范围</view>
+          <view class="flex-1">
+            <view class="on">{{nowBaName}}</view>
+          </view>
+        </view>
+        <view class="panel-top flex-box flex-center no-margin">
+          <view class="panel-label">拉新明细</view>
+          <view class="flex-1">
+            <view class="nobg">{{nowPullnewNum}}人</view>
+          </view>
+        </view>
+        <x-table colums="{{pullDetailColums}}" datas="{{pullDetailDatas}}" isLoaded="{{isLoaded}}" isDetail="{{true}}" bindgetMore="getMorePullnewDetail"></x-table>
+      </view>
+      <!--活动明细-->
+      <view hidden="{{detailType != 'activity'}}" class="panel flex-box flex-column">
+        <view class="panel-title">{{activityTypeList[activityTypeIndex].label}}活动明细</view>
+        <view class="panel-top flex-box flex-center no-margin">
+          <view class="panel-label">{{nowActNumType}}</view>
+          <view class="flex-1">
+            <view class="nobg">{{nowActNum}} {{nowActNumType == '参与人次' ? '次' : '人'}}</view>
+          </view>
+        </view>
+        <x-table colums="{{actDetailColums}}" datas="{{actDetailDatas}}" isLoaded="{{isLoaded}}" isDetail="{{true}}" bindgetMore="getMoreActDetail"></x-table>
+      </view>
+      <!--核销明细-->
+      <view hidden="{{detailType != 'verfication'}}" class="panel flex-box flex-column">
+        <view class="panel-title">核销明细</view>
+        <view class="panel-top flex-box flex-center">
+          <view class="panel-label">{{writeOffStatus}}</view>
+        </view>
+        <view class="panel-top flex-box flex-center no-margin">
+          <view class="panel-label">{{writeOffStatus == '核销总数' ? writeOffStatus : writeOffStatus + '总数'}}</view>
+          <view class="flex-1">
+            <view class="nobg">{{writeOffNum}}</view>
+          </view>
+        </view>
+        <x-table colums="{{writeDetailColums}}" datas="{{writeDetailDatas}}" isLoaded="{{isLoaded}}" isDetail="{{true}}" bindgetMore="getMoreWriteOffDetail"></x-table>
+      </view>
+      <!--销售明细-->
+      <view hidden="{{detailType != 'sale'}}" class="panel flex-box flex-column">
+        <view class="panel-title">销售明细</view>
+        <view class="panel-top flex-box flex-center no-margin">
+          <view class="panel-label">{{saleDetailType}}</view>
+          <view class="flex-1">
+            <view class="nobg">{{saleStoreNum}}</view>
+          </view>
+        </view>
+        <x-table colums="{{saleDetailColums}}" datas="{{saleDetailDatas}}" isLoaded="{{isLoaded}}" isDetail="{{true}}" bindgetMore="getMoreSaleDetail"></x-table>
+      </view>
+    </view>
+  </view>
+</view>

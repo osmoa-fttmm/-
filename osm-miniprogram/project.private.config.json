@@ -1,0 +1,2000 @@
+{
+  "setting": {
+    "compileHotReLoad": true,
+    "lazyloadPlaceholderEnable": true,
+    "urlCheck": true,
+    "preloadBackgroundData": false,
+    "autoAudits": false,
+    "bigPackageSizeSupport": true
+  },
+  "condition": {
+    "miniprogram": {
+      "list": [
+        {
+          "name": "pages/integral/changeDetail",
+          "pathName": "pages/integral/changeDetail",
+          "query": "id=a769feeb6b3b45359940139512ef4dc4",
+          "scene": null,
+          "launchMode": "default"
+        },
+        {
+          "name": "saleAct/pages/bhsl/index",
+          "pathName": "saleAct/pages/bhsl/index",
+          "query": "activity_id=88e22d2d-4647-492a-86ba-9fdc1c0e31d9",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "25年3月签到礼-主页",
+          "pathName": "saleAct/pages/bhftsignin/acmain",
+          "query": "scene=PMTEST124PREVIEW00000000000000",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "saleAct/pages/bhftsignin/acmain",
+          "pathName": "saleAct/pages/bhftsignin/acmain",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/activity/lottery",
+          "pathName": "pages/activity/lottery",
+          "query": "id=318c8bcb344f4201a6cc8545b0c74b5d",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "/packageMall/pages/list/index",
+          "pathName": "/packageMall/pages/list/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/home/index",
+          "pathName": "pages/home/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/activity/index",
+          "pathName": "pages/activity/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/activity/memberPolicy",
+          "pathName": "pages/activity/memberPolicy",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/home/index",
+          "pathName": "pages/home/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/personal/index",
+          "pathName": "pages/personal/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/integral/signin",
+          "pathName": "pages/integral/signin",
+          "query": "pageSource=WD&id=b66947b069d8497e9d964fb2c8fcf482",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/activity/index",
+          "pathName": "pages/activity/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/personal/updateHead",
+          "pathName": "pages/personal/updateHead",
+          "query": "id=3a230cd46dd241adb1c4088ff8b53c08&img=https%3A%2F%2Fosm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com%2Fuploadfiles-uat%2F053a6cf6-c2ac-4bac-8354-80a9606ac86e.png",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/muyu/index",
+          "pathName": "packagePerson/pages/muyu/index",
+          "query": "activityId=45fcd586c4efe5dc3cf20802990b8964",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/activity/memberPolicy",
+          "pathName": "pages/activity/memberPolicy",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/index/customerDetail",
+          "pathName": "packagePerson/pages/index/customerDetail",
+          "query": "member_code=900436953&from=store",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "game/pages/match3/index",
+          "pathName": "game/pages/match3/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/preview/memberCard",
+          "pathName": "pages/preview/memberCard",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/home/index",
+          "pathName": "pages/home/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/integral/prefecture",
+          "pathName": "pages/integral/prefecture",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/brand/index",
+          "pathName": "pages/brand/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/personal/index",
+          "pathName": "pages/personal/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/integral/index",
+          "pathName": "pages/integral/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/home/maps",
+          "pathName": "pages/home/maps",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/personal/index",
+          "pathName": "pages/personal/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/fans/exchangeLog",
+          "pathName": "pages/fans/exchangeLog",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/coupon/index",
+          "pathName": "pages/coupon/index",
+          "query": "tab=gift",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/home/maps",
+          "pathName": "pages/home/maps",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/index/index",
+          "pathName": "packagePerson/pages/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/index/customerList",
+          "pathName": "packagePerson/pages/index/customerList",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "/pages/home/index",
+          "pathName": "pages/activity/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": 1001
+        },
+        {
+          "name": "packagePerson/pages/muyu/index",
+          "pathName": "packagePerson/pages/muyu/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "企业聊天页面打开",
+          "pathName": "packagePerson/pages/Custom/wecom",
+          "query": "",
+          "launchMode": "default",
+          "scene": 1120
+        },
+        {
+          "name": "pages/index/logint",
+          "pathName": "pages/index/logint",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/home/index",
+          "pathName": "pages/home/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/home/maps",
+          "pathName": "pages/home/maps",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/brand/list",
+          "pathName": "pages/brand/list",
+          "query": "id=ff19dbe8487e4632b418f172550bdd8e&type=1",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/prod/list",
+          "pathName": "pages/prod/list",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/fans/index",
+          "pathName": "pages/fans/index",
+          "query": "id=oD4jk5CbQw8oD1P1sc96OAGbfwZo",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/brand/index",
+          "pathName": "pages/brand/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/home/themePlaza/index",
+          "pathName": "pages/home/themePlaza/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/2026_03_Share/index",
+          "pathName": "packagePerson/pages/2026_03_Share/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/integral/exchange",
+          "pathName": "pages/integral/exchange",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/integral/exchange",
+          "pathName": "pages/integral/exchange",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/2025-Spring-Festical/index",
+          "pathName": "packagePerson/pages/2025_Spring_Festical/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/home/detail",
+          "pathName": "pages/home/detail",
+          "query": "id=1d8fa29ef4a5480a84cf845ab2549710&pidx=0&idx=0&col=undefined",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/prod/proDetail",
+          "pathName": "pages/prod/proDetail",
+          "query": "id=8e65d769e0ba4cefad1e4fc38fe28524",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/integral/signin",
+          "pathName": "pages/integral/signin",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/home/index",
+          "pathName": "pages/home/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "2025元旦跨年活动_打卡活动主页",
+          "pathName": "packagePerson/pages/2025_NewYear_Event/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "2025元旦跨年活动_打卡记录",
+          "pathName": "packagePerson/pages/2025_NewYear_Event/record",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "2025元旦跨年活动_活动规则",
+          "pathName": "packagePerson/pages/2025_NewYear_Event/rule",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/activity/tfExhcange",
+          "pathName": "packagePerson/pages/activity/tfExhcange",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/activity/tf",
+          "pathName": "packagePerson/pages/activity/tf",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "/pages/activity/lottery",
+          "pathName": "/pages/activity/lottery",
+          "query": "id=5a7f2a8f0b184810ab83c8a57ed08199",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/activity/sweepCodeLottery",
+          "pathName": "packagePerson/pages/activity/sweepCodeLottery",
+          "query": "scene=0097lw88Fdcqise291",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/personal/newContribute",
+          "pathName": "pages/personal/newContribute",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "saleAct/pages/bhembj/index",
+          "pathName": "saleAct/pages/bhembj/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "ar/pages/index",
+          "pathName": "ar/pages/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/home/detail",
+          "pathName": "pages/home/detail",
+          "query": "id=cefea07fa7d04c4da7fe89beb72c4350&pidx=0&idx=0&col=undefined",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "saleAct/pages/bhsl/punchcard",
+          "pathName": "saleAct/pages/bhsl/punchcard",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "saleAct/pages/bhsl/index",
+          "pathName": "saleAct/pages/bhsl/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "saleAct/pages/bhfmother/index",
+          "pathName": "saleAct/pages/bhfmother/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "saleAct/pages/bhfbatest/result",
+          "pathName": "saleAct/pages/bhfbatest/result",
+          "query": "id=a60b19ab-c8a5-4b87-93ad-4ba8474764fc",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "saleAct/pages/bhfbatest/preview",
+          "pathName": "saleAct/pages/bhfbatest/preview",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "saleAct/pages/bhfbatest/index",
+          "pathName": "saleAct/pages/bhfbatest/index",
+          "query": "id=1&examuserid=1",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "saleAct/pages/bhfbatest/star",
+          "pathName": "saleAct/pages/bhfbatest/star",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "saleAct/pages/bhfqa/index",
+          "pathName": "saleAct/pages/bhfqa/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/home/detail",
+          "pathName": "pages/home/detail",
+          "query": "id=b14e94fcdd9d46e89565a6d029cc5c0d&inviteOpenid=oD4jk5CbQw8oD1P1sc96OAGbfwZo&storeId=6ed285c66a8b40db9be2812f6320502b&sampshare=%7B%22i%22%3A%2213821610652%22%2C%22p%22%3A%22pages%2Fhome%2Fdetail%22%2C%22d%22%3A0%2C%22m%22%3A%22%E6%9C%8B%E5%8F%8B%E5%9C%88%E5%88%86%E4%BA%AB%22%7D",
+          "launchMode": "default",
+          "scene": 1154
+        },
+        {
+          "name": "25/4-踏春礼",
+          "pathName": "saleAct/pages/bhff/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": 1000
+        },
+        {
+          "name": "25年3月签到礼-BA",
+          "pathName": "saleAct/pages/bhftsignin/adminmain",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "25年3月周边抽奖-钥匙扣",
+          "pathName": "saleAct/pages/bhfto/ba2",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "25年3月周边抽奖-ba赠送记录",
+          "pathName": "saleAct/pages/bhfto/bacrecord",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "25年3月周边抽奖-BA创建",
+          "pathName": "saleAct/pages/bhfto/ba",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "25年3月周边抽奖-活动主页",
+          "pathName": "saleAct/pages/bhfto/acmian",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "25年3月周边抽奖-库存查询",
+          "pathName": "saleAct/pages/bhfto/infoput",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "用户取货",
+          "pathName": "packagePerson/pages/vmc/index",
+          "query": "id=187fa058-476c-48db-a154-6f9dc2bfb09e",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/home/detail",
+          "pathName": "pages/home/detail",
+          "query": "redirectUrl=%2Fpages%2Fhome%2Fdetail&id=8fb2a6af9bf44147a813eacdc547b06f&inviteOpenid=oD4jk5CbQw8oD1P1sc96OAGbfwZo&storeId=1e9ba0d96f7b4d52a6ff477a503bb77f&sampshare=%7B%22i%22%3A%2213821610652%22%2C%22p%22%3A%22packagePerson%2Fpages%2Fpfglonye%2Fre%22%2C%22d%22%3A0%2C%22m%22%3A%22%E8%BD%AC%E5%8F%91%E6%B6%88%E6%81%AF%E5%8D%A1%E7%89%87%22%7D",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "祈福红包",
+          "pathName": "packagePerson/pages/pfglonye/re",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "绮梦新岁祈福",
+          "pathName": "packagePerson/pages/pfglonye/pfgl",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "取货码记录",
+          "pathName": "packagePerson/pages/vmc/record",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "派样机管理",
+          "pathName": "packagePerson/pages/vmc/admin",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "双旦兑换记录",
+          "pathName": "packagePerson/pages/db/record",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "百货双旦盲盒首页",
+          "pathName": "packagePerson/pages/db/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/unbind/index",
+          "pathName": "packagePerson/pages/unbind/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/redrain/game",
+          "pathName": "packagePerson/pages/redrain/game",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/redrain/index",
+          "pathName": "packagePerson/pages/redrain/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "礼品赠送",
+          "pathName": "packagePerson/pages/transfer/index",
+          "query": "gift_id=ea2b38b158884488b176ff2fc9727555",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "扭蛋",
+          "pathName": "packagePerson/pages/kaluli/activityga",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "游泳",
+          "pathName": "packagePerson/pages/kaluli/gameswimming",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "射箭",
+          "pathName": "packagePerson/pages/kaluli/gamearchery",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "双十一游戏-跑步",
+          "pathName": "packagePerson/pages/kaluli/gamerun",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "双十一首页",
+          "pathName": "packagePerson/pages/kaluli/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/nationalday/index",
+          "pathName": "packagePerson/pages/nationalday/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "24年中秋",
+          "pathName": "packagePerson/pages/midautumnfestival/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "转赠礼品核销",
+          "pathName": "pages/integral/changeDetail",
+          "query": "id=ac3bfc2b94dd49fdbfffb4283e61b67c&idx=0",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "礼品领取",
+          "pathName": "packagePerson/pages/transfer/gift",
+          "query": "redirectUrl=%252FpackagePerson%252Fpages%252Ftransfer%252Fgift&pageSource=SHARE&id=a9dcf675-d1bb-4ae9-aaf4-3a5f42463627&inviteOpenid=oD4jk5CbQw8oD1P1sc96OAGbfwZo",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "七夕-数据",
+          "pathName": "packagePerson/pages/qixi/data",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "七夕-结果",
+          "pathName": "packagePerson/pages/qixi/result",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "七夕-初始页",
+          "pathName": "packagePerson/pages/qixi/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/activity/pullNew",
+          "pathName": "pages/activity/pullNew",
+          "query": "id=9652f4701e9a484ba238a55ddcbc92b0",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/ai/picturn",
+          "pathName": "packagePerson/pages/ai/picturn",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/ba/ranking",
+          "pathName": "packagePerson/pages/ba/ranking",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/ma/flowdata",
+          "pathName": "packagePerson/pages/ma/flowdata",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/ma/newoadetail",
+          "pathName": "packagePerson/pages/ma/newoadetail",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/ma/flow",
+          "pathName": "packagePerson/pages/ma/flow",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/ma/flowdatadetail",
+          "pathName": "packagePerson/pages/ma/flowdatadetail",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/ma/flowdata",
+          "pathName": "packagePerson/pages/ma/flowdata",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/shop/pay",
+          "pathName": "packagePerson/pages/shop/pay",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/wxpay/index/index",
+          "pathName": "pages/wxpay/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/ba/ranking",
+          "pathName": "packagePerson/pages/ba/ranking",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "train/pages/train/fuclist",
+          "pathName": "train/pages/train/fuclist",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "train/pages/friend/userdetail",
+          "pathName": "train/pages/friend/userdetail",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/ma/index",
+          "pathName": "packagePerson/pages/ma/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "train/pages/user/studyhis",
+          "pathName": "train/pages/user/studyhis",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "train/pages/user/studyhis",
+          "pathName": "train/pages/user/studyhis",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "train/pages/clockin/preFeedback",
+          "pathName": "train/pages/clockin/preFeedback",
+          "query": "recordid=6dc4cef547608f7726fd4141880c2eac&id=708212469a28ff8a737aa47cfd8d3fc6",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "train/pages/clockin/preDetail",
+          "pathName": "train/pages/clockin/preDetail",
+          "query": "recordid=6dc4cef547608f7726fd4141880c2eac&id=708212469a28ff8a737aa47cfd8d3fc6",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "train/pages/clockin/feedback",
+          "pathName": "train/pages/clockin/feedback",
+          "query": "id=708212469a28ff8a737aa47cfd8d3fc6",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "train/pages/clockin/preDetail",
+          "pathName": "train/pages/clockin/preDetail",
+          "query": "id=a49ce763e5e2b4cea33d9fb6e697e4c8",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "train/pages/clockin/history",
+          "pathName": "train/pages/clockin/history",
+          "query": "id=eb243f7256c741338b0b34352102da97",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "train/pages/user/index",
+          "pathName": "train/pages/user/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "train/pages/user/calist",
+          "pathName": "train/pages/user/calist",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "train/pages/clockin/detail",
+          "pathName": "train/pages/clockin/detail",
+          "query": "id=eb243f7256c741338b0b34352102da97",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "train/pages/user/pointlist",
+          "pathName": "train/pages/user/pointlist",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "train/pages/user/ranking",
+          "pathName": "train/pages/user/ranking",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/ba/ranking",
+          "pathName": "packagePerson/pages/ba/ranking",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/subscribe/forms/index",
+          "pathName": "pages/subscribe/forms/index",
+          "query": "id=c25ed083d675433e9bec55b5a2f40bde&name=%E7%8F%8D%E7%8F%A0%E7%88%B7%E7%88%B7%E7%9A%84%E7%A4%BC%E7%89%A9&isFillInAddress=1&orderIntegral=1&type=1",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "train/pages/exam/history",
+          "pathName": "train/pages/exam/history",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "考试结果",
+          "pathName": "train/pages/exam/result",
+          "query": "id=c7a4b0436b321bef07ec3efc1d6ef4e2",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "train/pages/course/ca",
+          "pathName": "train/pages/course/ca",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "train/pages/exam/result",
+          "pathName": "train/pages/exam/result",
+          "query": "id=e382182c3bb25ee27c7a9b46b8e5ba89",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "【肌肤测试】结果",
+          "pathName": "skinTest/pages/skinTest/result",
+          "query": "id=50483c4799e341c69a04215fae58bd02",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "train/pages/signin/normal",
+          "pathName": "train/pages/signin/normal",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/activity/dzcj",
+          "pathName": "packagePerson/pages/activity/dzcj",
+          "query": "scene=3FY01vX60e34UnjF27",
+          "launchMode": "default",
+          "scene": 1047
+        },
+        {
+          "name": "packagePerson/pages/activity/surpriseLo",
+          "pathName": "packagePerson/pages/activity/surpriseLo",
+          "query": "scene=K3izCHskXIZj17rVAr",
+          "launchMode": "default",
+          "scene": 1047
+        },
+        {
+          "name": "pages/activity/lottery",
+          "pathName": "pages/activity/lottery",
+          "query": "id=72c5fc213325458c90f545bf41c9a925",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "【肌肤测试】--AI测肤",
+          "pathName": "skinTest/pages/skinTest/aiskin",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "【我敲蚌】--赠送记录",
+          "pathName": "packagePerson/pages/muyu/sendLog",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "【我敲蚌】--首页",
+          "pathName": "packagePerson/pages/muyu/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packagePerson/pages/Custom/wecom",
+          "pathName": "packagePerson/pages/Custom/wecom",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "【我敲蚌】--卡包",
+          "pathName": "packagePerson/pages/muyu/card",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/share/index",
+          "query": "scene=xpB3zWa2l7YbKWqPZu",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/activity/valentineDay",
+          "query": "baOpenid=123&belongStoreId=321",
+          "launchMode": "default",
+          "scene": 1011
+        },
+        {
+          "name": "",
+          "pathName": "pages/personal/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/activity/valentineDay",
+          "query": "scene=BZqdc6dZAjiZNu5f",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/counterfeiting/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/home/maps",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/personal/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/externalLink/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/liveBroadcast/index",
+          "query": "isFrom=20230303BH",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/wxpay/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/share/index",
+          "query": "scene=stKN0GTKC4HEQSFf2n",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/share/index",
+          "query": "scene=stKN0GTKC4HEQSFf2n",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/home/index",
+          "query": "redirectUrl=%2Fpages%2Fsubscribe%2FnewProduct%2Findex&inviteOpenid=oD4jk5Fbvzsn8EjSb2msvACrg4Co&storeid=155aa309618b45e9b3edb97dc4162d98",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/materual/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/integral/giftDetail",
+          "query": "id=b9a9da6bf55e49eb926741b650386f8f&ifFrom=zhibo&storeId=8e5972cc2ea6450ea75ce7c7117a2bb9",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/integral/giftDetail",
+          "query": "id=b9a9da6bf55e49eb926741b650386f8f&ifFrom=zhibo&storeId=fe9996f615814e8d80955aa758ba8b06",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/integral/giftDetail",
+          "query": "id=5f8c40dc752346c1a57b9ba127ac80f5&isFrom=zhibo&storeId=fe9996f615814e8d80955aa758ba8b06",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/shop/order",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/friends/order",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/CS/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/activity/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/activity/questionList",
+          "query": "isFrom=BHMBWJ20230317",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/interaction/CheckAddToMyMiniprogram",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/Epay/list",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/liveBroadcast/index",
+          "query": "isFrom=20230328RJL",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/home/index",
+          "query": "redirectUrl=%2Fpages%2FliveBroadcast%2Findex&isFrom=20230328RJL",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/liveBroadcast/index",
+          "query": "isFrom=20230328RJL",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/personal/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/integral/prefecture",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/shop/list",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/shop/shopcar",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/shop/order",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/friends/chengduf",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/shop/limit",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/shop/top",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/storeQrcode/index",
+          "query": "scene=Yro7Awu3Hj1cl73yMb",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/CS/nav",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/CS/addOrder",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/CS/order",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/CS/customer",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/CS/addCustomer",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/QA/QApage",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/douyin/hjhjz",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/douyin/hjhjzo",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/douyin/hjhjzi",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/share/index",
+          "query": "scene=beEnj7xGItajxSq2py",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/share/index",
+          "query": "scene=UtU24lZGCZjAzeeRe0",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/integral/prefecture",
+          "query": "isFrom=weibo0428",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/douyin/polymerization",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/friends/chengduf",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/activity/leaderBoard",
+          "query": "pageSource=HD&id=068b21b08f8043719fa2f1b1fef88b28",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/home/topics",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/share/index",
+          "query": "scene=Mp047V8gBe0qvTIADz",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "saleAct/pages/myAddress/add",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "saleAct/pages/myAddress/list",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/douyin/polymerization",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/activity/surpriseLo",
+          "query": "scene=618BUYCHECK&BAopenid=123&StoreId=800fd354559f4577ba6e5ec15c726a4c",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/activity/surpriseLo",
+          "query": "scene=W9PEvS2Vsb8kZzFa",
+          "launchMode": "default",
+          "scene": 1047
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/activity/surpriseLo",
+          "query": "scene=GIM2HjA7nBZ31DkY",
+          "launchMode": "default",
+          "scene": 1047
+        },
+        {
+          "name": "",
+          "pathName": "pages/storeQrcode/index",
+          "query": "scene=cIaeNoB97KDoZRRrmT",
+          "launchMode": "default",
+          "scene": 1047
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/friends/chengduf",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/share/index",
+          "query": "scene=1C6VaXUlMQ194fTqQE",
+          "launchMode": "default",
+          "scene": 1047
+        },
+        {
+          "name": "",
+          "pathName": "pages/subscribe/newProduct/index",
+          "query": "inviteOpenid=oD4jk5CbQw8oD1P1sc96OAGbfwZo&storeid=155aa309618b45e9b3edb97dc4162d98",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/index/logint",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/member/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/shop/pay",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/CS/customerDetail",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/CS/nav",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/CS/followUp",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "saleAct/pages/promotion/profit/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/wecom/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/poll/index",
+          "query": "nu=74100326043921",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/live/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/friends/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "/pages/integral/giftDetail",
+          "query": "id=45260707ff244c97b04283051919b4f7",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/douyin/index",
+          "query": "storeid=5f1b8488fdfc4d6a885d187b002764bc",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/QA/QApage",
+          "query": "scene=nWKUGtoywXUV3QLa7O",
+          "launchMode": "default",
+          "scene": 1047
+        },
+        {
+          "name": "",
+          "pathName": "/pages/home/index",
+          "query": "redirectUrl=%2Fpages%2FstoreQrcode%2Findex&scene=5IYE9h0plmuuOY5cAg",
+          "launchMode": "default",
+          "scene": 1194
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/douyin/index",
+          "query": "storeid=1023e8752af742d88e6b901018d894fd",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/douyin/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/index/payMallOrder",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/CS/addOrder",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/live/index",
+          "query": "roomid=57",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/CS/activityOrder",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/CS/addOrder",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/index/signintoast",
+          "query": "scene=0097lw88Fdcqise291",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/CS/activityShare",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/activity/dzcj",
+          "query": "scene=0097lw88Fdcqise291",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/live/pricerecord",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/CS/activitySignRecord",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/activity/pullNew",
+          "query": "id=9da7088ecc874f5fbe0c6827e85ffebd",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/inside/select",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/activity/dzcj",
+          "query": "scene=EGWA8yIQ6HOTUZWiK1",
+          "launchMode": "default",
+          "scene": 1047
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/selfShop/shop",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "管理通-首页",
+          "pathName": "packagePerson/pages/ma/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/ma/storeJoin",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "CS积分商城",
+          "pathName": "packagePerson/pages/CS/integralMall",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/ma/applyLog",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "活跃排行榜",
+          "pathName": "packagePerson/pages/activity/top",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/home/themeHub/index?id=ffd7b56d75bc43b386531e708ea9ab7f",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/activity/dzcj",
+          "query": "scene=uJVy06NZVfZi6nflRg",
+          "launchMode": "default",
+          "scene": 1047
+        },
+        {
+          "name": "开单助手-销售分析",
+          "pathName": "packagePerson/pages/CS/sellData",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "开单助手主界面",
+          "pathName": "packagePerson/pages/CS/nav",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "门店通",
+          "pathName": "packagePerson/pages/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/activity/top",
+          "query": "id=5eae8102f77f45279c7b58b41fbfdc97",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "[内部]开单助手数据统计",
+          "pathName": "packagePerson/pages/CS/sellDataAdmin",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "培训通首页",
+          "pathName": "train/pages/train/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "问卷列表",
+          "pathName": "pages/activity/questionList",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "培训通-讲师",
+          "pathName": "train/pages/lecturer/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/ma/storeUserList",
+          "query": "id=8e91afe2b80049f896c271d50bf55a3f",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/CS/brandProduct",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packagePerson/pages/CS/brandProduct",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "train/pages/course/index",
+          "query": "id=eb79779e7bfd3267ad1f2774eeb670e5",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "train/pages/search/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "train/pages/course/path",
+          "query": "id=b76610653e5d22efbac76063215e5cd4",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "train/pages/train/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "train/pages/user/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "train/pages/lecturer/index",
+          "query": "id=4651d4dfdf8a1671ce51089c7644cc0a",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "【肌肤测试】登录",
+          "pathName": "skinTest/pages/skinTest/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "【肌肤测试】答题",
+          "pathName": "skinTest/pages/skinTest/test",
+          "query": "resultId=778f65f310154cdeaf8ffba25f17d806",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "【肌肤测试】测肤记录",
+          "pathName": "skinTest/pages/skinTest/record",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "train/pages/friend/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "train/pages/friend/add",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "train/pages/search/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "train/pages/search/result",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "train/pages/course/detail",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "train/pages/clockin/detail",
+          "query": "id=37b0987bed9947f285d979094bdcd675",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "train/pages/clockin/list",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "train/pages/exam/list",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "train/pages/signin/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "train/pages/signin/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "train/pages/signin/list",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "train/pages/classification/list",
+          "query": "id=34aa6fe99f963875e95c6b06efba4143",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "【养蚌游戏】-首页",
+          "pathName": "game/pages/game/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "train/pages/course/detail",
+          "query": "id=d83c6327cdaf262dd5403e6d402c0d29",
+          "launchMode": "default",
+          "scene": null
+        }
+      ]
+    }
+  },
+  "description": "项目私有配置文件。此文件中的内容将覆盖 project.config.json 中的相同字段。项目的改动优先同步到此文件中。详见文档：https://developers.weixin.qq.com/miniprogram/dev/devtools/projectconfig.html",
+  "projectname": "%E6%AC%A7%E8%AF%97%E6%BC%AB%E4%B8%89%E6%9C%9F",
+  "libVersion": "3.13.2"
+}

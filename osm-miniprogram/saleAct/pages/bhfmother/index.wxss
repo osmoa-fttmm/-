@@ -1,0 +1,348 @@
+.choose-text {
+    font-size: 28rpx;
+    color: #333;
+    margin-top: 24rpx;
+    margin-left: 30rpx;
+}
+
+.operate-button {
+    padding-top: 24rpx;
+    padding-bottom: 24rpx;
+    padding-left: 30rpx;
+    padding-right: 30rpx;
+    border-radius: 24rpx;
+    background-color: pink;
+    color: white;
+    font-weight: 600;
+    font-size: 28rpx;
+    width: max-content;
+    margin-top: 36rpx;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.bhfmother-main {
+    width: 100vw;
+    height: 100vh;
+}
+
+.choose-popup {
+    /* 内容水平垂直居中 */
+    width: max-content;
+    height: max-content;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+}
+
+.choose-left-text {
+    margin-top: 38rpx;
+    padding-left: 30rpx;
+    display: flex;
+    flex-direction: row;
+    padding-top: 20rpx;
+    padding-bottom: 20rpx;
+    border-radius: 24rpx;
+    background-color: white;
+    color: #d7586f;
+    gap: 20rpx;
+    font-weight: 600;
+    min-width: 600rpx;
+    margin-left: -50rpx;
+}
+
+.choose-left-right {
+    margin-top: 38rpx;
+    padding-right: 30rpx;
+    width: 620rpx;
+    display: flex;
+    flex-direction: row;
+    /* 右对齐 */
+    justify-content: flex-end;
+    padding-top: 20rpx;
+    padding-bottom: 20rpx;
+    border-radius: 24rpx;
+    background-color: white;
+    color: #d7586f;
+    gap: 20rpx;
+    font-weight: 600;
+    min-width: 600rpx;
+    margin-right: -50rpx;
+
+}
+
+
+.choose-radio {
+    width: 28rpx;
+    height: 28rpx;
+    border-radius: 50%;
+    border: 2rpx solid #d7586f;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.overlay-close-icon {
+    margin-top: 24rpx;
+    width: max-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.choose-radio-checked {
+    background-color: #d7586f;
+}
+
+.share-notice{
+    position: absolute;
+    top: 200rpx;
+    right: 30rpx;
+    display: flex;
+    flex-direction: row;
+    gap: 16rpx;
+    padding-left: 28rpx;
+    padding-right: 28rpx;
+    padding-top: 22rpx;
+    padding-bottom: 22rpx;
+    border-radius: 24rpx;
+    background-color: white;
+    box-shadow: 0 8rpx 46rpx 0 rgba(0,0,0,0.11);
+    color: #D7586F;
+    z-index: 2;
+
+}
+.share-icon-box{
+    width: 32rpx;
+    height: 32rpx;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+.top-triangle{
+    position: absolute;
+    top: -15rpx;
+    right: 100rpx;
+    width: 0;
+    height: 0;
+    border-left: 20rpx solid transparent;
+    border-right: 20rpx solid transparent;
+    border-bottom: 20rpx solid white;
+    transform: translateX(50%);
+    z-index: 3;
+
+}
+.base-box {
+    /* width: 100vw;
+    height: 100vh;
+    position: fixed;
+    background-color: rgba(0, 0, 0, 0.70);
+    z-index: 10; */
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    background-color: rgba(0, 0, 0, 0.70);
+    z-index: 10;
+  }
+  
+  .gift-box1 {
+    width: 393rpx;
+    height: 426rpx;
+    position: absolute;
+    /* 垂直水平居中 */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  
+  .full-image {
+    width: 100%;
+    height: 100%;
+  }
+  .final-box {
+    width: 100%;
+    position: absolute;
+    /* 垂直水平居中 */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    /* 背景 */
+  }
+  .final-title {
+    font-size: 48rpx;
+    color: white;
+    text-align: center;
+    font-weight: 600;
+  }
+  
+  .final-subtitle {
+    font-size: 32rpx;
+    color: white;
+    text-align: center;
+    font-weight: 600;
+    margin-top: 24rpx;
+  }
+  
+  .prize-box {
+    width: 550rpx;
+    border-radius: 24rpx;
+    background-color: white;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 32rpx;
+    padding-top: 24rpx;
+    padding-bottom: 48rpx;
+  }
+  
+  .prize-title {
+    font-size: 32rpx;
+    color: #000;
+    text-align: center;
+    font-weight: 600;
+  }
+  
+  .prize-image {
+    width: 400rpx;
+    height: 400rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 24rpx;
+  }
+  
+  .operation-box1 {
+    display: flex;
+    flex-direction: row;
+    width: 500rpx;
+    justify-content: space-between;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 32rpx;
+  }
+  
+  .operation-item1 {
+    border-radius: 24rpx;
+    width: 220rpx;
+    padding-top: 12rpx;
+    padding-bottom: 12rpx;
+    text-align: center;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #d7586f;
+    background-color: white;
+  }
+  
+  .operation-item2 {
+    border-radius: 24rpx;
+    width: 220rpx;
+    padding-top: 12rpx;
+    padding-bottom: 12rpx;
+    text-align: center;
+    font-size: 32rpx;
+    font-weight: 600;
+    background-color: #d7586f;
+    color: white;
+  }
+  .bhfmother-top-box{
+    position: absolute;
+    top: 0;
+    left: -42rpx;
+    width: 792rpx;
+    height: 678rpx;
+    z-index: 1;
+  }
+  .bhfmother-top-right-box{
+    width: 490rpx;
+    height: 148rpx;
+    position: absolute;
+    top:602rpx;
+    right: 0;
+    background-color: #d7586f;
+    z-index: 2;
+    
+  }
+  .bhfmother-top-right-image{
+    width: 351rpx;
+    height: 88rpx;
+    position: absolute;
+    top: 32rpx;
+    left: 88rpx;
+  }
+  .bhfmother-bottom-box{
+    width: 564rpx;
+    height: 260rpx;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+  }
+  .bhfmother-bottom-people{
+    width: 333rpx;
+    height: 627rpx;
+    position: absolute;
+    bottom: -20rpx;
+    right: 0;
+  }
+  .bhfmother-bottom-eng{
+    width: 516rpx;
+    height: 287rpx;
+    position: absolute;
+    bottom: 0;
+    left: 12rpx;
+  }
+  .bhfmother-bottom-beng{
+    width: 435rpx;
+    height: 608rpx;
+    position: absolute;
+    bottom:304rpx;
+    right: 0;
+  }
+  .bhfmother-bottom-choose{
+    width: 419rpx;
+    height: 466rpx;
+    position: absolute;
+    bottom: 330rpx;
+    left: 0;
+  }
+  .bhfmother-bottom-pe{
+    width: 70rpx;
+    height: 70rpx;
+    position: absolute;
+    bottom: 174rpx;
+    left: 348rpx;
+  }
+  .bhfmother-bottom-pd{
+    width: 199rpx;
+    height: 284rpx;
+    position: absolute;
+    bottom: 20rpx;
+    right: 18rpx;
+  }
+  .bhfmother-bottom-choosehd{
+    width: 140rpx;
+    height: 186rpx;
+    position: absolute;
+    bottom: 450rpx;
+    left: 346rpx;
+  }
+  .choose-done-text {
+    padding-left: 30rpx;
+    padding-right: 30rpx;
+    padding-top: 20rpx;
+    padding-bottom: 20rpx;
+    border-radius: 24rpx;
+    background-color: white;
+    color: #d7586f;
+    font-weight: 600;
+    position: absolute;
+    top: 452rpx;
+    left: 12rpx;
+    z-index: 2;
+}
+.bhfmother-top-choosehd{
+    width: 153rpx;
+    height: 98rpx;
+    position: absolute;
+    top: 50rpx;
+    right: 188.6rpx;
+  }

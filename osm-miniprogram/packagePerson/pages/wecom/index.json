@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "wecom-cell": "plugin://contactPlugin/cell"
+  }
+}

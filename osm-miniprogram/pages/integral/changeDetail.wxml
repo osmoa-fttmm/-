@@ -1,0 +1,216 @@
+<!-- skeleton screen shimmer 骨架屏流光 -->
+<view wx:if="{{!showDiv}}" class="skeleton-wrapper">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" />
+  <!-- panel-1: 状态栏 -->
+  <view class="skeleton-panel sk-status">
+    <view class="sk-line shimmer" style="width:200rpx;height:40rpx;"></view>
+    <view class="sk-line shimmer" style="width:140rpx;height:32rpx;margin-top:16rpx;"></view>
+  </view>
+  <!-- panel-2: 礼品信息 -->
+  <view class="skeleton-panel sk-gift">
+    <view class="sk-gift-img shimmer"></view>
+    <view class="sk-gift-info">
+      <view class="sk-line shimmer" style="width:280rpx;height:32rpx;"></view>
+      <view class="sk-line shimmer" style="width:160rpx;height:28rpx;margin-top:16rpx;"></view>
+    </view>
+  </view>
+  <!-- panel-3: 快递/收货信息 -->
+  <view class="skeleton-panel sk-detail">
+    <view class="sk-line shimmer" style="width:140rpx;height:36rpx;"></view>
+    <view class="sk-sep shimmer"></view>
+    <view class="sk-row">
+      <view class="sk-line shimmer" style="width:130rpx;height:28rpx;"></view>
+      <view class="sk-line shimmer" style="width:240rpx;height:28rpx;"></view>
+    </view>
+    <view class="sk-row">
+      <view class="sk-line shimmer" style="width:130rpx;height:28rpx;"></view>
+      <view class="sk-line shimmer" style="width:300rpx;height:28rpx;"></view>
+    </view>
+  </view>
+  <!-- panel-4: 领取信息 -->
+  <view class="skeleton-panel sk-detail">
+    <view class="sk-line shimmer" style="width:140rpx;height:36rpx;"></view>
+    <view class="sk-sep shimmer"></view>
+    <view class="sk-addr-card shimmer"></view>
+  </view>
+</view>
+
+<view wx:else class="container ab {{ showChooseStore ? 'push-back' : '' }}" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" />
+  <block>
+    <!-- staggerd entrance 分步入场 -->
+    <view class="panel panel-1 fade-in-up" style="animation-delay: 0.1s">
+      <view class="status {{exchangeStatus == '2' ? 'finish' : ''}}">
+        {{exchangeStatus == '2' ? '礼品已领取' : '兑换成功'}}
+      </view>
+      <!-- 邮寄类奖品：显示发货状态标签 -->
+      <view wx:if="{{isFillInAddress}}" class="mail-status-tag {{expressOrder ? 'mailed' : 'pending'}}">
+        <van-icon name="{{expressOrder ? 'logistics' : 'clock-o'}}" size="14px" color="{{expressOrder ? '#07c160' : '#faad14'}}" />
+        <text>{{expressOrder ? '已发货' : '待发货'}}</text>
+      </view>
+    </view>
+    <view class="panel fade-in-up" style="animation-delay: 0.2s">
+      <view class="giftInfo flex-box {{integral ? 'flex-top' : 'flex-center'}}">
+        <view class="left">
+          <image class="gift-img-fade" src="{{giftImg}}" mode="aspectFit"></image>
+        </view>
+        <view class="right flex-1 {{type != 1 ? 'auto-height' : ''}}">
+          <view class="title">{{giftTitle}}</view>
+          <view wx:if="{{integral}}" class="integral">
+            {{integral}}
+            <text>珍珠币</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <!-- 快递信息：邮寄类奖品始终显示 -->
+    <view class="panel fade-in-up" style="animation-delay: 0.3s" wx:if="{{isFillInAddress}}">
+      <view class="h2">快递信息</view>
+      <block wx:if="{{expressCompany && expressOrder}}">
+        <view class="p flex-box flex-center">
+          <view class="label">快递公司:</view>
+          <text class="flex-1">{{expressCompany}}</text>
+          <view class="copy-btn" hover-class="copy-btn-hover" hover-stay-time="100" data-id="{{expressOrder}}" catchtap="goExpress">查看物流</view>
+        </view>
+        <view class="p flex-box flex-center">
+          <view class="label">快递单号:</view>
+          <text class="flex-1">{{expressOrder}}</text>
+          <view class="copy-btn" hover-class="copy-btn-hover" hover-stay-time="100" data-id="{{expressOrder}}" catchtap="copyText">复制单号</view>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="mail-empty-hint">
+          <van-icon name="info-o" size="16px" color="#c8c9cc" />
+          <text class="mail-empty-text">奖品尚未发货，发货后可查看物流信息</text>
+        </view>
+        <view class="p flex-box flex-center">
+          <view class="label">快递公司:</view>
+          <text class="flex-1 text-placeholder">待发货</text>
+          <text class="copy-btn copy-btn-disabled">查看物流</text>
+        </view>
+        <view class="p flex-box flex-center">
+          <view class="label">快递单号:</view>
+          <text class="flex-1 text-placeholder">待发货</text>
+          <text class="copy-btn copy-btn-disabled">复制单号</text>
+        </view>
+      </block>
+    </view>
+    <view class="panel fade-in-up" style="animation-delay: 0.4s">
+      <view class="h2">收货信息</view>
+      <block wx:if="{{isFillInAddress && receivingMessage}}">
+        <view class="address-card" hover-class="address-card-hover" hover-stay-time="100">
+          <view class="address-card-row address-card-name">
+            <text class="address-name">{{receivingMessage.consigneeName}}</text>
+            <text class="address-phone">{{receivingMessage.consigneePhone}}</text>
+          </view>
+          <view class="address-card-row address-card-detail">
+            {{receivingMessage.consigneeProvince == receivingMessage.consigneeCity ? receivingMessage.consigneeCity + receivingMessage.consigneeArea : receivingMessage.consigneeProvince + receivingMessage.consigneeCity + receivingMessage.consigneeArea}} {{receivingMessage.consigneeAddress}}
+          </view>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="p">
+          {{!is_change && !isReceive && !isExpira && fieldValue != '' ? '原核销' : ''}}领取门店
+          <text>{{ isShowStore ? storeName : customStoreName}}</text>
+        </view>
+        <block wx:if="{{ !is_change && !isReceive && !isExpira}}">
+          <view class="p">
+            你可更改核销门店（一次）
+            <text class="text-blue" catch:tap="showHide">点此选择可更改的门店</text>
+          </view>
+          <block wx:if="{{fieldValue != ''}}">
+            <view class="p">
+              选择变更的核销门店
+              <text>{{fieldValue}}</text>
+            </view>
+            <view class="p">
+              <van-icon name="warning" color="red" />
+              是否将小程序的绑定门店一同变更为：{{fieldValue}}
+            </view>
+            <view class="p">
+              <van-switch checked="{{ checked }}" bind:change="onChangeChecked" />
+            </view>
+            <!-- button state morphing -->
+            <view class="wrapper-submit {{ submitState === 'loading' ? 'is-loading' : (submitState === 'success' ? 'btn-success' : (submitState === 'error' ? 'btn-error' : ''))}}" catch:tap="changeExchangeStore">
+                <view wx:if="{{submitState === 'loading'}}" class="loading-ring"></view>
+                <block wx:elif="{{submitState === 'success'}}">已变更</block>
+                <block wx:elif="{{submitState === 'error'}}">变更失败</block>
+                <block wx:else>确认变更</block>
+            </view>
+          </block>
+        </block>
+        <!-- <view wx:if="{{giftId == '36177e78bcaf44fca1ef46f4d3dd190f' && !changeOnce}}" class="p">你可更改一次门店<text class="text-blue" catch:tap="">点此选择可更改的门店</text></view> -->
+        <view class="p">
+          {{!is_change && !isReceive && !isExpira && fieldValue != '' ? '原核销' : ''}}门店地址
+          <text>{{isShowStore ? address : customStoreAddress}}</text>
+        </view>
+        <view wx:if="{{goodsExpirationTime != ''}}" class="p">
+          过期核销时间
+          <text>{{goodsExpirationTime ? goodsExpirationTime : ""}}</text>
+          <block wx:if="{{exchangeStatus == '1' && isExpira}}">
+            <van-tag type="danger" custom-class="outcome-pulse">已过期</van-tag>
+          </block>
+        </view>
+        <!-- 2024百货礼品转赠定制 -->
+        <view wx:if="{{giftId == '36177e78bcaf44fca1ef46f4d3dd190f'}}" class="p">
+          过期核销时间
+          <text>自领取之日起3个月可用，领取时间{{createAt}}</text>
+        </view>
+        <view wx:if="{{beAc}}" class="p">
+          核销时间
+          <text>2025年10月26日-2025年11月30日，可前往百货专柜核销,核销码将在此期间展示</text>
+        </view>
+        <block wx:if="{{!is618Price}}">
+          <view class="p">
+            {{ isShowStore ? "领取二维码" : "周边核销二维码"}}
+            <text>{{ isShowStore ? extraText ? extraText : "凭此码到店领取" : "凭此码核销周边"}}</text>
+          </view>
+          <view class="qrcode {{exchangeStatus== '2' || isExpira ? 'finish' : 'qr-glow'}}">
+            <image src="{{qrCode}}" mode="aspectFit"></image>
+            <view wx:if="{{exchangeStatus== '2'}}" class="mask">
+              {{ isShowStore ? "已领取" : isExpira ? "已过期" : "已核销"}}
+            </view>
+          </view>
+          <view class="tips">{{ isShowStore ? "领取礼品到店请展示该二维码" : "核销周边请到店出示该二维码"}}</view>
+          <!--  -->
+          <view class="tips">{{ isShowStore ? extraText ? extraText : "" : ""}}</view>
+        </block>
+        <block wx:else>
+          <block wx:if="{{isShow618}}">
+            <view class="p">
+              {{ isShowStore ? "领取二维码" : "周边核销二维码"}}
+              <text>{{ isShowStore ? extraText ? extraText : "凭此码到店领取" : "凭此码核销周边"}}</text>
+            </view>
+            <view class="qrcode {{exchangeStatus== '2' || isExpira ? 'finish' : 'qr-glow'}}">
+              <image src="{{qrCode}}" mode="aspectFit"></image>
+              <view wx:if="{{exchangeStatus== '2'}}" class="mask">
+                {{ isShowStore ? "已领取" : isExpira ? "已过期" : "已核销"}}
+              </view>
+            </view>
+            <view class="tips">{{ isShowStore ? "领取礼品到店请展示该二维码" : "核销周边请到店出示该二维码"}}</view>
+            <!--  -->
+          </block>
+        </block>
+      </block>
+    </view>
+  </block>
+</view>
+<!-- Blur & Scale Transition -->
+<van-popup show="{{ showChooseStore }}" position="bottom" custom-style="height: 60%; background: transparent; transition: all 0.3s;" overlay-style="background-color: rgba(0,0,0,0.6); backdrop-filter: blur(8px);" bind:close="onClickHide">
+  <!-- Use a custom wrapper inside the popup to animate blur/scale up -->
+  <view class="popup-wrapper {{ showChooseStore ? 'popup-in' : '' }}">
+    <view class="wrapper-label">请选择你想核销的门店</view>
+    <van-cascader wx:if="{{ showChooseStore }}" value="{{ chooseStoreId }}" title="请选择核销门店（仅可选择一次）" options="{{ chooseStoreColumns }}" bind:close="onClickHide" bind:finish="onFinishChooseStore" />
+    <!-- <van-radio-group value="{{chooseStoreId }}" bind:change="onChangeStore">
+      <van-cell-group title="可选门店清单" inset>
+        <van-cell wx:for="{{chooseStoreList}}" wx:key="index" title="{{item.name}}" clickable data-name="{{item.id}}" bind:click="onClickStore">
+          <van-radio slot="right-icon" name="{{item.id}}" />
+        </van-cell>
+      </van-cell-group>
+    </van-radio-group> -->
+    <!-- <view class="wrapper-button">
+      <view class="wrapper-cencel" catch:tap="onClickHide">取消选择</view>
+      
+    </view> -->
+  </view>
+</van-popup>

@@ -1,0 +1,17 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "van-popup": "@vant/weapp/popup/index",
+    "van-cell": "@vant/weapp/cell/index",
+    "van-cell-group": "@vant/weapp/cell-group/index",
+    "van-icon": "@vant/weapp/icon/index",
+    "x-rule": "/components/muyuRuleDialog/index",
+    "x-privacy-rule": "/components/ruleDialog/index",
+    "van-divider": "@vant/weapp/divider/index",
+    "van-datetime-picker": "@vant/weapp/datetime-picker/index",
+    "van-share-sheet": "@vant/weapp/share-sheet/index",
+    "x-floatmenu": "/components/floatmenu/index",
+    "x-creatSharePoster": "/components/creatSharePoster/index"
+  },
+  "navigationBarTitleText": "一起来敲蚌"
+}

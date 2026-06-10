@@ -1,0 +1,168 @@
+<view class="container ab container2">
+  <x-header isArrow="{{true}}"  headTitle="{{pageTitle}}" header-bg="header-bg" />
+  <block wx:if="{{showPage}}">
+    <view wx:if="{{bannerList.length > 0}}" class="banner"><x-banner autoplay="{{true}}" imgs="{{bannerList}}" boxWidth="722" boxHeight="380" swiper-li="swiper-li"/></view>
+    <view class="tab-boxs flex-box flex-center" bindtap="clickTab">
+      <view class="tab-btn {{tabIdx == '1' ? 'on' : ''}}" data-id="1">新品预约</view>
+      <view class="tab-btn {{tabIdx == '2' ? 'on' : ''}}" data-id="2">预约记录</view>
+    </view>
+    <view class="main flex-1">
+      <scroll-view type="list" scroll-y class="ab" scroll-with-animation="{{true}}" lower-threshold="50" bindscrolltolower="getMoreLog">
+        <view class="list" bindtap="clickItem">
+          <view wx:if="{{lists[0].length <= 0 && isLoaded}}" class="no-data">暂无{{tabIdx == 1 ? '可预约新品' : '新品预约记录'}}~</view>
+          <block wx:for="{{lists}}" wx:key="index" wx:for-item="clist" wx:for-index="pindex">
+            <view wx:for="{{clist}}" wx:key="index" class="panel" data-pindex="{{pindex}}" data-index="{{index}}" data-isaddress="{{item.isFillInAddress}}" data-exstatus="{{item.exchangeStatus}}" data-islottery="{{item.isLottery}}" data-awarded="{{item.isAwarded}}" data-id="{{item.id}}">
+              <!--新品列表-->
+              <block wx:if="{{tabIdx == 1}}">
+                <view wx:if="{{item.isReserve == 1}}" class="status-icon new-prod" src="/images/icon_subscribe.png"></view>
+                <view class="panel-img">
+                  <image src="{{item.picture}}" mode="aspectFill"></image>
+                  <!-- <view class="time-status">{{item.status == 1 ? item.startTime+' 开始申请' : (item.status == 2 ? item.endTime+' 停止申请' : '已停止申请')}}</view> -->
+                  <view class="time-status">{{item.status == 1 ? item.startTime+' 开始申请' : (item.status == 2 ? item.lotteryTime+' 开奖' : '已停止申请')}}</view>
+                </view>
+                <view class="panel-info flex-box flex-top">
+                  <view class="panel-name flex-1">{{item.prizeName}}</view>
+                  <view class="reserved-number">{{item.reservedNumber}}人已申请</view>
+                </view>
+                <view class="orderIntegral">{{item.consumeIntegral}}珍珠币申请</view>
+                <view class="panel-bottom flex-box flex-bot">
+                  <view class="limit-num flex-1">限量{{item.stockNum}}份</view>
+                  <view class="panel-btn {{(item.status != 2 || item.isReserve == 1) ? 'gray' : ''}}" data-status="{{item.status}}" data-isreserve="{{item.isReserve}}" data-isaddress="{{item.isFillInAddress}}" data-limit="{{item.isUpperLimit}}" data-guidejoin="{{item.guidePartake}}" data-id="{{item.id}}" data-name="{{item.prizeName}}" data-rules="{{item.orderRule}}" data-userintegral="{{item.currentIntegral}}" data-orderintegral="{{item.consumeIntegral}}" catchtap="clickNewProdBtn">{{item.status == 1 ? '未开始' : (item.status == 3 ? (item.isReserve == 1 ? (item.isLottery ? '已开奖' : '等待开奖') : '停止申请') : (item.isReserve == 1 ? '等待开奖' : '立即申请'))}}</view>
+                </view>
+              </block>
+              <!--预约列表-->
+              <block wx:if="{{tabIdx == 2}}">
+                <view wx:if="{{item.isCustomizedActivity}}" class="status-customized-icon nohand {{item.isLottery != 2 ? 'no-lottery' : (item.isAwarded == 2 ? 'is-awarded' : 'no-awarded')}}"></view>
+                <view wx:if="{{!item.isCustomizedActivity}}" class="status-icon nohand {{item.isLottery != 2 ? 'no-lottery' : (item.isAwarded == 2 ? 'is-awarded' : 'no-awarded')}}"></view>
+                <view class="panel-img nohand">
+                  <image class="nohand" src="{{item.newOrderGoods.picture}}" mode="aspectFill"></image>
+                  <view wx:if="{{tabIdx == 2 && lotteryTimeText}}" class="time-status nohand">{{item.isLottery == 1 ? '预估开奖时间：'+item.lotteryTimeText : (item.isAwarded == 1 ? '很遗憾，未中奖' : '恭喜你，中奖了')}}</view>
+                </view>
+                <view class="panel-info flex-box flex-top nohand">
+                  <view class="panel-name flex-1 nohand">{{item.newOrderGoods.prizeName}}</view>
+                  <view class="reserved-number nohand">{{item.reservedNumber}}人已申请</view>
+                </view>
+                <view class="panel-bottom flex-box flex-bot nohand">
+                  <view class="limit-num flex-1 nohand">限量{{item.newOrderGoods.stockNum}}份</view>
+                  <view class="panel-btn gray nohand">{{item.isLottery == 1 ? '等待开奖' : '已开奖'}}</view>
+                </view>
+              </block>
+            </view>
+          </block>
+        </view>
+        <!--加载完毕-->
+        <x-more show="{{showMore}}" noMore="{{noMore}}" custom-class="more-bgcolor"/>
+      </scroll-view>
+    </view>
+    <view wx:if="{{!$.isVip || $.isBan}}" class="page-mask" bindtap="clickPageMask"></view>
+  </block>
+  <!--记录信息浮层-->
+  <view class="dialog-box" wx:if="{{showDialog}}">
+    <view class="dialog-cont">
+      <view class="close-dialog" catchtap="closeDialog"></view>
+      <view class="info-title">申请信息</view>
+      <!--未开奖-->
+      <block wx:if="{{logInfo.isLottery != 2}}">
+        <view class="info-item flex-box flex-center">
+          <text class="label">新品名称:</text>
+          <text class="flex-1">{{logInfo.giftName}}</text>
+        </view>
+        <view class="info-item flex-box flex-center">
+          <text class="label">联系人:</text>
+          <text class="flex-1">{{logInfo.contactName}}</text>
+        </view>
+        <view class="info-item flex-box flex-center">
+          <text class="label">手机号:</text>
+          <text class="flex-1">{{logInfo.contactPhone}}</text>
+        </view>
+        <block wx:if="{{logInfo.isFillInAddress == 1 && logInfo.receivingMessage}}">
+          <view class="info-item flex-box flex-center">
+            <text class="label">省-市-区:</text>
+            <text class="flex-1">{{logInfo.receivingMessage.consigneeProvince == logInfo.receivingMessage.consigneeCity ? logInfo.receivingMessage.consigneeCity + '-' + logInfo.receivingMessage.consigneeArea : logInfo.receivingMessage.consigneeProvince + '-' + logInfo.receivingMessage.consigneeCity + '-' + logInfo.receivingMessage.consigneeArea}}</text>
+          </view>
+          <view class="info-item flex-box flex-center">
+            <text class="label">详细地址:</text>
+            <text class="flex-1">{{logInfo.receivingMessage.consigneeAddress}}</text>
+          </view>
+        </block>
+        <view class="info-item flex-box flex-center" wx:if="{{logInfo.remark}}">
+          <text class="label">备注:</text>
+          <text class="flex-1">{{logInfo.remark}}</text>
+        </view>
+      </block>
+      <!--已开奖未中奖-->
+      <block wx:if="{{logInfo.isLottery == 2 && logInfo.isAwarded != 2}}">
+        <scroll-view type="list" scroll-y class="winer-list" scroll-with-animation="{{true}}" lower-threshold="50" bindscrolltolower="getMoreWiner">
+          <block wx:for="{{awardedList}}" wx:key="index" wx:for-item="clist">
+            <view wx:for="{{clist}}" wx:key="index" class="winer-li flex-box flex-center">
+              <view class="winer-num">No{{index+1}}</view>
+              <view class="winer-headimg"><image src="{{item.fans.headimgurl}}" mode="aspectFill"></image></view>
+              <view class="flex-1">{{item.fans.nickName}}</view>
+            </view>
+          </block>
+        </scroll-view>
+      </block>
+      <!--中奖-->
+      <block wx:if="{{logInfo.isLottery == 2 && logInfo.isAwarded == 2}}">
+        <block wx:if="{{logInfo.isFillInAddress == 1 && logInfo.receivingMessage}}">
+          <view class="info-item flex-box flex-center">
+            <text class="label">收件人姓名:</text>
+            <text class="flex-1">{{logInfo.contactName}}</text>
+          </view>
+          <view class="info-item flex-box flex-center">
+            <text class="label">收件人电话:</text>
+            <text class="flex-1">{{logInfo.contactPhone}}</text>
+          </view>
+          <view class="info-item flex-box flex-center">
+            <text class="label">省-市-区:</text>
+            <text class="flex-1">{{logInfo.receivingMessage.consigneeProvince == logInfo.receivingMessage.consigneeCity ? logInfo.receivingMessage.consigneeCity + '-' + logInfo.receivingMessage.consigneeArea : logInfo.receivingMessage.consigneeProvince + '-' + logInfo.receivingMessage.consigneeCity + '-' + logInfo.receivingMessage.consigneeArea}}</text>
+          </view>
+          <view class="info-item flex-box flex-center">
+            <text class="label">详细地址:</text>
+            <text class="flex-1">{{logInfo.receivingMessage.consigneeAddress}}</text>
+          </view>
+        </block>
+        <block wx:else>
+          <view class="info-item flex-box flex-center">
+            <text class="label">领取门店:</text>
+            <text class="flex-1">{{logInfo.store.name}}</text>
+          </view>
+          <view class="info-item flex-box flex-center">
+            <text class="label">门店地址:</text>
+            <text class="flex-1">{{logInfo.store.address}}</text>
+          </view>
+        </block>
+        <block wx:if="{{logInfo.expressCompany && logInfo.expressOrder}}">
+          <view class="info-item flex-box flex-center">
+            <text class="label">快递公司:</text>
+            <text class="flex-1">{{logInfo.expressCompany}}</text>
+          </view>
+          <view class="info-item flex-box flex-center">
+            <text class="label">快递单号:</text>
+            <text class="flex-1">{{logInfo.expressOrder}}</text>
+            <text class="copy-btn" data-id="{{logInfo.expressOrder}}" catchtap="copyText">点击复制</text>
+          </view>
+        </block>
+        <block wx:if="{{logInfo.isFillInAddress == 2}}">
+          <view class="info-item">核销二维码(凭此码到店核销)</view>
+          <view class="info-item qr-code {{logInfo.exchangeStatus== '2' ? 'finish' : ''}}">
+            <image src="{{qrCode}}" mode="aspectFit"></image>
+            <view wx:if="{{logInfo.exchangeStatus== '2'}}" class="mask">已核销</view>
+          </view>
+        </block>
+      </block>
+    </view>
+  </view>
+  <!--悬浮分享按钮-->
+  <x-floatmenu btnText="分享" floatType="4">
+    <view slot="item1" class="share-icon float-share-icon">
+      <button class="share-icon" open-type="share"><van-icon name="share" /></button>
+    </view>
+    <view slot="item2" class="share-icon creat-poster-icon" catchtap="creatPoster"><text>生成\n海报</text></view>
+    <view slot="mask" wx:if="{{!$.isVip || $.isBan}}" class="btn-mask" catchtap="checkActJoin"></view>
+  </x-floatmenu>
+  <!--生成页面分享海报-->
+  <x-creatSharePoster id="creatSharePoster" shareImage="{{sharePosterImg}}" posterTitle="{{sharePosterTitle}}"></x-creatSharePoster>
+  <van-dialog id="van-dialog" />
+  <van-toast id="van-toast" />
+</view>

@@ -1,0 +1,40 @@
+<view class="page wrap-fix" data-weui-theme="{{theme}}">
+  <view class="canvas-wrap" style="width: {{widthScale * 100}}%; height: {{heightScale * 100}}%">
+    <canvas type="webgl" id="canvas"></canvas>
+    
+    <!-- AR叠加层图片 -->
+    <image class="ar-overlay ar-image" src="https://fch-video.osmyxy.com/video/back_01.png" 
+      style="position: absolute; top: {{frameY}}px; left: {{frameX}}px; width: {{frameWidth}}px; height: {{frameHeight}}px; z-index: 2; opacity: {{frameShow ? 1 : 0}}; transition: opacity 0.1s ease-in-out;"></image>
+    <image class="ar-overlay ar-image" src="https://fch-video.osmyxy.com/video/cry-min1.gif" 
+      style="position: absolute; top: {{frameY * 2.02}}px; left: {{frameX * 1.3}}px; width: {{frameWidth * 0.9}}px; height: {{frameHeight * 0.6}}px; z-index: 3; opacity: {{frameShow ? 1 : 0}}; transition: opacity 0.1s ease-in-out;"></image>
+    
+    <!-- 视频播放器 -->
+    <video 
+      id="video"
+      src="https://fch-video.osmyxy.com/hls_output/master.m3u8" 
+      autoplay="{{false}}"
+      loop="{{true}}"
+      muted="{{false}}"
+      controls="{{false}}"
+      show-center-play-btn="{{false}}"
+      custom-cache="{{false}}"
+      show-play-btn="{{false}}"
+      show-fullscreen-btn="{{false}}"
+      show-progress="{{false}}"
+      object-fit="cover"
+      enable-play-gesture="{{true}}"
+      enable-progress-gesture="{{false}}"
+      direction="0"
+      show-casting-button="{{false}}"
+      picture-in-picture-mode="[]"
+      bindload="onVideoLoad"
+      bindplay="onVideoPlay"
+      class="ar-overlay ar-video"
+      style="position: absolute; top: {{videoY}}px; left: {{videoX - 10}}px; width: {{videoWidth}}px; height: {{videoHeight}}px; z-index: 1; opacity: {{frameShow && videoShow ? 1 : 0}};"
+      playsinline
+      data-resolution="[[480, 720], [720, 1080], [1080, 9999]]"
+      preload="auto"
+    >
+    </video>
+  </view>
+</view>

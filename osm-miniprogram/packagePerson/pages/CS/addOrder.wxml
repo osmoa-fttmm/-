@@ -1,0 +1,195 @@
+<block wx:if="{{showPage}}">
+    <view wx:if="{{isSkeleton}}" class="page-loading">
+      <van-loading size="24px" vertical>加载中...</van-loading>
+    </view>
+    <view class="container">
+        <!-- 步骤条区 -->
+    
+        <view class="steps-box">    
+            <van-sticky>
+                <van-steps steps="{{ steps }}" active="{{ stepsActive }}" />
+            </van-sticky>
+        </view>
+    
+        <!-- 功能区 -->
+        <view wx:if="{{stepsActive == 1}}" class="func-card">
+            <view class="func-card-grid-row">
+                <block wx:for="{{addWay}}">
+                    <view class="func-card-grid-item" bindtap="{{item.funcName}}">
+                        <image class="func-card-grid-item-icon" src="{{item.icon}}" mode="aspectFit"></image>
+                        <text class="func-card-grid-item-text">{{item.name}}</text>
+                    </view>
+                </block>
+            </view>
+            <view class="clean"></view>
+        </view>
+        <!-- 缓冲区 -->
+        <view class="trans-crad"></view>
+        <!-- 顾客信息区 -->
+        <view wx:if="{{stepsActive == 0}}" class="custom-card">
+            <van-cell-group title="顾客信息（不填将无法为消费者提供积分、权益等功能）">
+                <van-field bind:blur="checkPhone" label="手机号" model:value="{{ customerPhone }}" placeholder="请输入消费者手机号" />
+                <van-field label="姓名(若有误请修改)" model:value="{{ customerName }}" placeholder="请输入消费者姓名" />
+                注：如果顾客手机号已存在于门店顾客列表中，将自动填充顾客姓名。但是，如果修改了系统自动填充的顾客姓名后保存销售单，将会更新当前的客户姓名及其所有销售单中的姓名。
+            </van-cell-group>
+            <view class="clean"></view>
+        </view>
+        <!-- 商品信息区 -->
+        <view wx:if="{{stepsActive == 1}}" class="product-card">
+            <van-cell-group title="销售单清单（{{productList.length}}）件">
+                <block wx:for="{{productList}}">
+                    <van-card custom-class="product" num="{{item.num}}" price="{{item.price}}" tag="{{item.type == 2 ? '赠品' : ''}}" desc="品牌：{{item.brand_name}}、\n系列：{{item.series_name}}、\n69编码：{{item.code_69}}" title="{{item.item_name}}" thumb="{{ iconUrl }}">
+                        <view slot="footer">
+                            <view class="button-margin">
+                                <van-button size="small" round type="danger" data-productId="{{item.id}}" bind:click="deleteProduct">
+                                    删 除
+                                </van-button>
+                                <van-button wx:if="{{item.type ==1 }}" size="small" round type="info" data-productId="{{item.id}}" bind:click="setProductSent">
+                                    设 为 赠 品
+                                </van-button>
+                                <van-button wx:if="{{item.type ==2 }}" size="small" round type="info" data-productId="{{item.id}}" bind:click="setProductNormal">
+                                    设 为 正 品
+                                </van-button>
+                                <van-button wx:if="{{item.num >1 }}" size="small" round type="warning" data-productId="{{item.id}}" bind:click="cutOneProduct">
+                                    减 一 件
+                                </van-button>
+                                <van-button size="small" round type="primary" data-productId="{{item.id}}" bind:click="addOneProduct">
+                                    加 一 件
+                                </van-button>
+                            </view>
+                        </view>
+                    </van-card>
+                </block>
+            </van-cell-group>
+            <view class="clean"></view>
+        </view>
+        <!-- 活动信息区 -->
+        <block wx:if="{{stepsActive == 2}}">
+            <!-- <view class="activity-card" wx:if="{{isShowActicity}}">
+                <van-radio-group value="{{ radio }}" bind:change="onChangeInActivity">
+                    <van-cell-group title="活动清单（已满足以下活动，选择是否参与）">
+                        <block>
+                            <van-cell label="2023-08-17-2023-08-30" clickable data-name="1" bind:click="onClick">
+                                <view slot="title">
+                                    <view class="van-cell-text">两个同行，一人免单</view>
+                                    <van-tag type="danger">进行中</van-tag>
+                                </view>
+                                <van-radio slot="right-icon" name="1">参加</van-radio>
+                                <van-radio slot="right-icon" name="2">不参加</van-radio>
+                            </van-cell>
+                            <van-collapse value="{{ activeNames }}" bind:change="onChangeCollapse">
+                                <van-collapse-item title="活动规则" name="1">
+                                    <view class="rule-text">
+                                        1、购买欧诗漫任意产品实付满299元，同行人员即可免费享受同等金额欧诗漫任选产品
+                                    </view>
+                                    <view class="rule-text">2、该消费者可额外获得50元优惠券1张（二次返店时满399元使用）</view>
+                                    <view class="rule-text">3、该消费者可额外欧诗漫特色珍珠膜敷护理1次</view>
+                                    <view class="rule-text">4、沁润修护系列产品不参与此活动</view>
+                                </van-collapse-item>
+                                <van-collapse-item title="请填写活动信息" name="2" wx:if="{{radio == '1'}}">
+                                    <van-cell-group>
+                                        <van-cell title="活动订单录入">
+                                            <van-button type="{{ isSetactivityOrderNo == true ?  'primary' : 'danger'}}" bindtap="goActivityOrder">
+                                                {{ isSetactivityOrderNo == true ?  '已录入' : '点此录入'}}
+                                            </van-button>
+                                        </van-cell>
+                                    </van-cell-group>
+                                </van-collapse-item>
+                            </van-collapse>
+                        </block>
+                    </van-cell-group>
+                </van-radio-group>
+                <view class="clear"></view>
+            </view> -->
+            <view class="" hover-class="none" hover-stop-propagation="false">
+                暂无活动
+            </view>
+        </block>
+        <!-- 优惠券信息区 -->
+        <block wx:if="{{stepsActive == 3}}">
+            <view class="coupon-card">
+                <block wx:if="{{ couponInfo.total > 0}}">
+                    <van-radio-group value="{{ radioCoupon }}" bind:change="onPickCoupon">
+                        <van-cell-group title="可用如下优惠券（{{ isPickCoupon == true ? '已选择' : '未选择'}}）">
+                            <block wx:for="{{couponInfo.list}}">
+                                <block wx:if="{{totalPrice>item.threshold}}">
+                                    <van-cell 
+                                        title="{{ item.name }}" 
+                                        label="有效期：至{{ item.end_at }}"  
+                                        data-id="{{ item.id }}" 
+                                        data-title="{{ item.name }}" 
+                                        data-name="{{ item.id }}" 
+                                        data-threshold="{{ item.threshold }}" 
+                                        data-cut="{{ item.cut }}" 
+                                        bind:click="onClickCoupon"
+                                    >
+                                        <van-radio slot="right-icon" name="{{ item.id }}" />
+                                    </van-cell>
+                               </block>
+                                <block wx:else>
+                                    <van-cell 
+                                        title="{{ item.name }}" 
+                                        label="有效期：至{{ item.end_at }}"  
+                                        data-name="{{ item.id }}" 
+                                    >
+                                        <van-radio disabled slot="right-icon" name="{{ item.id }}" />
+                                    </van-cell>
+                                </block>
+                              
+                            </block>
+                        </van-cell-group>
+                    </van-radio-group>
+                </block>
+                <block wx:else>
+                    <van-cell-group title="暂无可用优惠券">
+                        <van-cell title="暂无可用优惠券" />
+                    </van-cell-group>
+                </block>
+            </view>
+        </block>
+        <!-- 销售信息区 -->
+        <view wx:if="{{stepsActive == 4}}" class="sell-card">
+            <van-cell-group title="销售单信息（请确认实收金额无误）">
+                <van-cell title="正品" value="{{normalNum}}件" />
+                <van-cell title="赠品" value="{{sentNum}}件" />
+                <van-cell title="应收金额" value="￥{{totalPrice}}" />
+                <!-- 优惠金额显示格式保留小数点后两位小数 -->
+                <van-cell title="优惠金额" value="￥{{(totalPrice*100-actualTotalPrice*100)/100}}" />
+                <van-field use-button-slot required label="实收金额" type="number" model:value="{{ actualTotalPrice }}" placeholder="请输入实收金额">
+                    <van-button bind:click="actualTotalPriceChange" slot="button" size="small" type="primary">
+                        等于应收金额
+                    </van-button>
+                </van-field>
+            </van-cell-group>
+            <view class="clean"></view>
+        </view>
+        <view class="steps-operate">
+            <van-button bindtap="BackStep" wx:if="{{stepsActive != 0}}" type="default" block>
+                上一步
+            </van-button>
+            <view class="margin-top"></view>
+            <van-button bindtap="NextStep" wx:if="{{stepsActive != 4}}" type="primary" block>
+                下一步
+            </van-button>
+        </view>
+        <!-- 底高 -->
+        <view class="bottom-height"></view>
+        <block wx:if="{{stepsActive == 4}}">
+            <block wx:if="{{productList.length > 0}}">
+                <van-submit-bar label="实收合计:" disabled="{{actualTotalPrice > totalPrice}}" tip="{{actualTotalPrice > totalPrice ?'实收金额不能大于应收金额':false}}" price="{{ actualTotalPrice*100 }}" button-text="保存销售单" bind:submit="checkOrder" />
+            </block>
+            <block wx:else>
+                <van-submit-bar label="实收合计:" disabled="{{true}}" tip="请添加商品" button-text="保存销售单" bind:submit="checkOrder" />
+            </block>
+        </block>
+        <!-- 扫码返回多个产品时，选择一项 -->
+        <van-popup position="bottom" z-index="{{1001}}" show="{{ showSelectProduct }}" bind:close="hideSelectProduct">
+            <van-cell-group title="请选择一项">
+                <block wx:for="{{selectProductList}}">
+                    <van-cell data-itemname="{{item.item_name}}" data-price="{{item.price}}" data-brandname="{{item.brand_name}}" data-seriesname="{{item.series_name}}" data-code69="{{item.code_69}}" data-itemname="{{item.item_name}}" data-itemcode="{{item.item_code}}" title="{{item.item_name}}" value="￥{{item.price? item.price : 0}}" label="{{item.brand_name}}、{{item.series_name}}、{{item.code_69}}" bind:click="selectProduct" />
+                </block>
+            </van-cell-group>
+        </van-popup>
+        <!-- 手动录入商品信息 -->
+    </view>
+</block>

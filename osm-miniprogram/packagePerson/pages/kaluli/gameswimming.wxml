@@ -1,0 +1,61 @@
+<view class="container" style="background: url({{mode == 0 ? bgUrl : bgTwoUrl}}) no-repeat;background-size: cover;">
+    <!-- 未开始 -->
+    <block wx:if="{{mode == 0}}">
+        <view class="titleBox" style="background: url({{titleUrl}}) no-repeat;background-size: cover;"></view>
+        <view class="ruleBox" style="background: url({{ruleUrl}}) no-repeat;background-size: cover;"></view>
+        <view catch:tap="starGame" class="startTheGame" style="background: url({{startTheGameUrl}}) no-repeat;background-size: cover;"></view>
+        <view class="canJoinNumText">剩余次数 {{canJoinNum}}</view>
+        <view catch:tap="goBackHome" class="return-box2" style="background: url({{returnUrl}}) no-repeat;background-size: cover;"></view>
+    </block>
+    <block wx:if="{{mode == 1}}">
+        <view class="infoBox">
+            <view class="infoBox-left">
+                <view class="boxTitle">得分</view>
+                <view class="boxValue">{{score}}</view>
+            </view>
+            <view class="infoBox-right">
+                <view class="boxTitle">倒计时</view>
+                <view class="boxValue">{{time}}</view>
+            </view>
+        </view>
+        <block wx:if="{{leftFrame}}">
+            <view class="framebox" style="background: url({{leftFrameUrl}}) no-repeat;background-size: cover;"></view>
+        </block>
+        <block wx:else>
+            <view class="framebox" style="background: url({{rightFrameUrl}}) no-repeat;background-size: cover;"></view>
+        </block>
+        <view class="opera-box" hover-class="none" hover-stop-propagation="false">
+            <block wx:if="{{leftFrame}}">
+                <view data-type="right" catch:tap="changeFrame" class="clickbox" style="background: url({{leftUnClickUrl}}) no-repeat;background-size: cover;"></view>
+                <view class="clickbox" style="background: url({{rightClickUrl}}) no-repeat;background-size: cover;"></view>
+            </block>
+            <block wx:else>
+                <view class="clickbox" style="background: url({{leftClickUrl}}) no-repeat;background-size: cover;"></view>
+                <view data-type="left" catch:tap="changeFrame" class="clickbox" style="background: url({{rightUnClickUrl}}) no-repeat;background-size: cover;"></view>
+            </block>
+        </view>
+    </block>
+    <block wx:if="{{mode == 2}}">
+        <van-overlay show="{{ mode == 2 }}" z-index="120">
+            <view class="result-content">
+                <view class="timeOut" style="background: url({{timeOutUrl}}) no-repeat;background-size: cover;"></view>
+                <view class="info-main">
+                    <view class="info-main-label">分数</view>
+                    <view class="info-main-value">{{score}}</view>
+                    <view class="info-main-info">获得{{score >= 20 ? '500' : '300'}}卡路里值</view>
+                </view>
+                <view catch:tap="goBackHome" class="return-box" style="background: url({{returnUrl}}) no-repeat;background-size: cover;"></view>
+            </view>
+        </van-overlay>
+        <view class="infoBox">
+            <view class="infoBox-left">
+                <view class="boxTitle">得分</view>
+                <view class="boxValue">{{score}}</view>
+            </view>
+            <view class="infoBox-right">
+                <view class="boxTitle">倒计时</view>
+                <view class="boxValue">{{time}}</view>
+            </view>
+        </view>
+    </block>
+</view>

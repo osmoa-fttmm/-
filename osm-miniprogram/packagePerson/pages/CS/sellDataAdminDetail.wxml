@@ -1,0 +1,104 @@
+<view class="container">
+    <!-- 门店区块 -->
+    <view class="store-box">
+        <view class="store-name">
+            <view class="name sell-name">销售</view>
+            <view class="sell-fillter"  bindtap="onShowTimePicker">
+                {{timeText}}
+                <view class="middle-icon">
+                    <image class="middle-icon-image" src="{{pickerIcon}}" mode="aspectFill"></image>
+                </view>
+             </view>
+        </view>
+        <view class="subtitle">应收销售收入</view>
+        <view class="primary-data">
+            <view class="money-icon">￥</view>
+            <view class="momey">{{sellData.totalSuccess}}</view>
+            <block wx:if="{{sellData.chainTotalSuccess != 0}}">
+                <view class="compare-text">{{timeText == '今日' ? '环比昨日' : '环比上个周期'}}</view>
+                <view class="chain-ratio-icon">
+                    <image class="chain-ratio-icon-image" src="{{sellData.chainTotalSuccess > sellData.totalSuccess ? downIcon : upIcon}}" mode="aspectFill"></image>
+                </view>
+                <view class="percent {{sellData.chainTotalSuccess > sellData.totalSuccess ? 'text-green' : ''}}">{{sellData.chainRate}}</view>
+            </block>
+            <block wx:else>
+                <view class="percent">上个周期无数据</view>
+            </block>
+        </view>
+        <view class="secondary-data">
+            <view class="title">实收</view>
+            <view class="value">￥{{sellData.ActualTotalSuccess}}</view>
+            <view class="title">实收客单</view>
+            <view class="value">￥{{sellData.AveragePriceSuccess}}</view>
+        </view>
+        <view class="secondary-data">
+            <view class="title">单数</view>
+            <view class="value">{{sellData.countSuccess}}</view>
+            <view class="title">会员单</view>
+            <view class="value">{{sellData.countSuccessCustomerphone}}</view>
+        </view>
+        <view class="secondary-data">
+            <view class="title">正品</view>
+            <view class="value">{{sellData.NormalNumSuccess}}</view>
+            <view class="title">赠品</view>
+            <view class="value">{{sellData.SentNumSuccess}}</view>
+        </view>
+        <view class="safe-altitude-store"></view>
+        <view class="clear"></view>
+    </view>
+    <!-- 会员区块 -->
+    <view class="store-box">
+        <view class="store-name">
+            <view class="name">会员</view>
+        </view>
+        <view class="subtitle">存在消费记录</view>
+        <view class="primary-data">
+            <view class="momey text-customer">{{sellData.countCustomer}}</view>
+        </view>
+        <view class="secondary-data">
+            <view class="title">开单助手</view>
+            <view class="value">{{sellData.storeCountCustomer}}</view>
+            <view class="title">小程序</view>
+            <view class="value">{{sellData.fansCount}}</view>
+        </view>
+        <view class="safe-altitude-store"></view>
+        <view class="clear"></view>
+    </view>
+    <!-- 积分区块 -->
+    <view class="store-box">
+        <view class="store-name">
+            <view class="name">积分</view>
+        </view>
+        <view class="subtitle">当前门店持有</view>
+        <view class="primary-data">
+            <view class="momey text-points more-width">{{sellData.currentScore}}</view>
+        </view>
+        <view class="secondary-data">
+            <view class="title">累计获得</view>
+            <view class="value">{{sellData.totalGet}}</view>
+        </view>
+        <view class="secondary-data">
+            <view class="title">累计消耗</view>
+            <view class="value">{{sellData.totalConsume}}</view>
+        </view>
+        <view class="safe-altitude-store"></view>
+        <view class="clear"></view>
+    </view>
+    <view class="chart-box" wx:if="{{!showTimePicker}}">
+        <view class="store-name">
+            <view class="name">2023年销售趋势</view>
+        </view>
+        <view class="charts" hover-class="none" hover-stop-propagation="false">
+            <canvas canvas-id="jOpQNVcNhPQvcBEKYSjCGUyNqRVoaqMJ" id="jOpQNVcNhPQvcBEKYSjCGUyNqRVoaqMJ" type="2d" class="charts" bindtouchend="tap" />
+        </view>
+        <view class="safe-altitude-store"></view>
+        <view class="clear"></view>
+    </view>
+    <view class="clear"></view>
+</view>
+<view class="zindex-high">
+    
+
+<van-action-sheet show="{{ showTimePicker }}" actions="{{ timeActions }}" bind:close="onCloseTimePicker" bind:select="onSelectTimePicker" />
+</view>
+<view class="safe-altitude"></view>

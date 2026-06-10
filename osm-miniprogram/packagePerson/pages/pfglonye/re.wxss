@@ -1,0 +1,161 @@
+.container-box {
+    width: 100vw;
+    min-height: 100vh;
+    max-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-color: #ae0814;
+}
+.main-box{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background-color: #ff424f;
+    top: 0;
+    left: 0;
+}
+.brand-box{
+    width: 750rpx;
+    height: 1192rpx;
+}
+.open-box{
+    width: 190rpx;
+    height: 190rpx;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    top: -95rpx;
+    z-index: 2;
+    
+}
+.info-box{
+    text-align: center;
+    font-size: 32rpx;
+    color: #edcd9a;
+}
+.record-box{
+    text-align: center;
+    font-size: 32rpx;
+    font-weight: 600;
+    text-decoration: underline;
+    margin-top: 12rpx;
+    color: #edcd9a;
+}
+.prize-box{
+    width: 700rpx;
+    height: 950rpx;
+    position: relative;
+    left: 52%;
+    transform: translateX(-50%);
+    top: 300rpx;
+    z-index: 2; 
+    position: relative;
+}
+.share-chatway-box{
+    width: 440rpx;
+    height: 96rpx;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 196rpx;
+    z-index: 3;
+    background-color: rgba(0, 0, 0, 0);
+}
+.shareicon-box{
+    width: 100%;
+    height: 100%;
+
+}
+.ver-box{
+    width: 340rpx;
+    height: 120rpx;
+    position: absolute;
+    left:47%;
+    transform: translateX(-50%);
+    bottom: 100rpx;
+    z-index: 3; 
+
+}
+.prize-info{
+    width: 340rpx;
+    height: 320rpx;
+    position: absolute;
+    top: 150rpx;
+    left: 47%;
+    transform: translateX(-50%);
+}
+.prize-info-text-1{
+    font-size: 20rpx;
+    font-weight: 600;
+    color: #c00000;
+    text-align: center;
+}
+.prize-info-text-2{
+    font-size: 80rpx;
+    font-weight: 600;
+    color: #c00000;
+    text-align: center;
+}
+.prize-info-text-3{
+    font-size: 26rpx;
+    font-weight: 600;
+    color: #c00000;
+    text-align: center;
+    text-decoration: underline;
+    margin-top: 48rpx;
+}
+.prize-info-text-4{
+    font-size: 20rpx;
+    font-weight: 600;
+    color: #c00000;
+    text-align: center;
+    margin-top: 48rpx;
+}
+.prize-info-text-5{
+    font-size: 20rpx;
+    font-weight: 600;
+    color: #c00000;
+    text-align: center;
+}
+.loading-box{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.7);
+    top: 0;
+    left: 0;
+    z-index: 100;
+
+    /* 内容水平垂直居中 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.empty-box{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background-color: rgb(255, 255, 255 );
+    top: 0;
+    left: 0;
+    z-index: 100;
+
+    /* 内容水平垂直居中 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.navi-box{
+    position: absolute;
+    top: 100rpx;
+    left: 20rpx;
+    width: 54rpx;
+    height: 54rpx;
+    z-index: 200;
+  }
+  .full-image {
+    width: 100%;
+    height: 100%;
+    z-index: 200;
+  }

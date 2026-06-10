@@ -1,0 +1,12 @@
+<view class="list_li" catchtap="onTap">
+  <view class="listLi_image">
+    <image wx:if="{{item.coverImage}}" class="{{imgLoaded ? 'img-loaded' : ''}}" mode="aspectFill" src="{{item.coverImage}}" lazy-load bindload="onImgLoad"></image>
+  </view>
+  <!-- 倒计时插槽 -->
+  <slot name="countdown"></slot>
+  <!-- 状态标签 -->
+  <view wx:if="{{item.status == 3}}" class="join-num finish">活动已结束</view>
+  <view wx:elif="{{item.status != 1}}" class="join-num">
+    已有{{type === 'sign' ? item.participateCount : item.joinNum}}人参与
+  </view>
+</view>

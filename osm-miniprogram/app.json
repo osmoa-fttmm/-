@@ -1,0 +1,491 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/index/login",
+    "pages/index/logint",
+    "pages/activity/index",
+    "pages/home/index",
+    "pages/home/detail",
+    "pages/home/topics",
+    "pages/home/advert",
+    "pages/home/search/index",
+    "pages/home/themePlaza/index",
+    "pages/home/themeHub/index",
+    "pages/home/maps",
+    "pages/home/mapDetail",
+    "pages/home/storeDetail",
+    "pages/activity/lottery",
+    "pages/activity/gatherLike",
+    "pages/activity/pullNew",
+    "pages/activity/leaderBoard",
+    "pages/activity/memberPolicy",
+    "pages/activity/userAgreement",
+    "pages/activity/questionList",
+    "pages/activity/questionnaire",
+    "pages/activity/inviteLog",
+    "pages/activity/prizeWiped",
+    "pages/activity/qwqrcode",
+    "pages/activity/longFigure",
+    "pages/brand/index",
+    "pages/brand/list",
+    "pages/brand/detail",
+    "pages/personal/index",
+    "pages/personal/myContribute",
+    "pages/personal/myFollow",
+    "pages/personal/myFans",
+    "pages/personal/myCollection",
+    "pages/personal/myNotice",
+    "pages/personal/myPrize",
+    "pages/personal/noticeDetail",
+    "pages/personal/newContribute",
+    "pages/personal/tags",
+    "pages/personal/sharePro",
+    "pages/personal/editMyInfo",
+    "pages/personal/updateHead",
+    "pages/personal/help",
+    "pages/personal/privacy",
+    "pages/personal/feedback",
+    "pages/personal/deactivate/index",
+    "pages/personal/deactivate/pending",
+    "pages/personal/deactivated/index",
+    "pages/share/index",
+    "pages/weblink/index",
+    "pages/integral/index",
+    "pages/integral/prefecture",
+    "pages/integral/posPrefecture",
+    "pages/integral/exchange",
+    "pages/integral/giftDetail",
+    "pages/integral/changeDetail",
+    "pages/integral/signin",
+    "pages/integral/verification"
+  ],
+  "subpackages": [
+    {
+      "root": "pages/fans",
+      "name": "packageFans",
+      "pages": [
+        "index",
+        "appeal",
+        "stores",
+        "exchangeLog"
+      ]
+    },
+    {
+      "root": "pages/prod",
+      "name": "packageProd",
+      "pages": [
+        "list",
+        "proDetail"
+      ]
+    },
+    {
+      "root": "pages/subscribe",
+      "name": "packageSubscribe",
+      "pages": [
+        "newProduct/index",
+        "nurse/index",
+        "forms/index"
+      ]
+    },
+    {
+      "root": "pages/coupon",
+      "name": "packageCoupon",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "pages/liveBroadcast",
+      "name": "packageLive",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "pages/storeQrcode",
+      "name": "packageQrcode",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "pages/games",
+      "name": "packageGames",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "pages/taskCenter",
+      "name": "packageTask",
+      "pages": [
+        "index/index"
+      ]
+    },
+    {
+      "root": "pages/wxpay",
+      "name": "packageWxpay",
+      "pages": [
+        "index/index"
+      ]
+    },
+    {
+      "root": "pages/companyWx",
+      "name": "packageCompanyWx",
+      "pages": [
+        "index/index"
+      ]
+    },
+    {
+      "root": "pages/preview",
+      "name": "packagePreview",
+      "pages": [
+        "memberCard"
+      ]
+    },
+    {
+      "root": "saleAct",
+      "pages": [
+        "pages/bargain/index/index",
+        "pages/bargain/detail/index",
+        "pages/bargain/helper/index",
+        "pages/bargain/record/index",
+        "pages/bargain/productDetail/index",
+        "pages/bargain/recordDetail/index",
+        "pages/collage/index/index",
+        "pages/collage/details/index",
+        "pages/collage/collageStart/index",
+        "pages/collage/joins/index",
+        "pages/collage/orders/index",
+        "pages/collage/orderDetail/index",
+        "pages/collage/productDetail/index",
+        "pages/blindBox/index/index",
+        "pages/blindBox/orders/index",
+        "pages/blindBox/orderDetail/index",
+        "pages/blindBox/productDetail/index",
+        "pages/myAddress/add",
+        "pages/myAddress/list",
+        "pages/myAddress/edit",
+        "pages/bhfto/infoput",
+        "pages/bhfto/acmian",
+        "pages/bhfto/ba",
+        "pages/bhfto/bacrecord",
+        "pages/bhfto/ba2",
+        "pages/bhftsignin/acmain",
+        "pages/bhftsignin/adminmain",
+        "pages/bhff/index",
+        "pages/bhfqa/index",
+        "pages/bhfbatest/index",
+        "pages/bhfbatest/star",
+        "pages/bhfbatest/preview",
+        "pages/bhfbatest/result",
+        "pages/bhfmother/index",
+        "pages/bhsl/index",
+        "pages/bhsl/punchcard",
+        "pages/bhembj/index"
+      ]
+    },
+    {
+      "root": "train",
+      "pages": [
+        "pages/train/index",
+        "pages/lecturer/index",
+        "pages/search/index",
+        "pages/classification/index",
+        "pages/course/index",
+        "pages/course/path",
+        "pages/user/index",
+        "pages/course/detail",
+        "pages/friend/index",
+        "pages/friend/add",
+        "pages/search/result",
+        "pages/clockin/list",
+        "pages/clockin/detail",
+        "pages/exam/list",
+        "pages/signin/index",
+        "pages/signin/list",
+        "pages/classification/list",
+        "pages/exam/test",
+        "pages/exam/detail",
+        "pages/signin/activity",
+        "pages/signin/normal",
+        "pages/home",
+        "pages/exam/result",
+        "pages/course/ca",
+        "pages/user/mistake",
+        "pages/course/calist",
+        "pages/exam/history",
+        "pages/user/ranking",
+        "pages/user/pointlist",
+        "pages/user/calist",
+        "pages/clockin/history",
+        "pages/clockin/preDetail",
+        "pages/clockin/feedback",
+        "pages/clockin/preFeedback",
+        "pages/user/studyhis",
+        "pages/friend/userdetail",
+        "pages/train/fuclist"
+      ]
+    },
+    {
+      "root": "skinTest",
+      "pages": [
+        "pages/skinTest/index",
+        "pages/skinTest/test",
+        "pages/skinTest/result",
+        "pages/skinTest/record",
+        "pages/skinTest/aiskin"
+      ]
+    },
+    {
+      "root": "game",
+      "pages": [
+        "pages/game/index",
+        "pages/game/friend",
+        "pages/match3/index"
+      ]
+    },
+    {
+      "root": "packagePerson",
+      "pages": [
+        "pages/baReward/index/index",
+        "pages/actApply/index/index",
+        "pages/statistics/index/index",
+        "pages/offlineMember/index/index",
+        "pages/offlineMember/coupon/index",
+        "pages/muyu/index",
+        "externalLink/webView",
+        "externalLink/index",
+        "pages/CS/index",
+        "pages/Custom/userInfo",
+        "pages/interaction/CheckAddToMyMiniprogram",
+        "pages/shop/list",
+        "pages/shop/product",
+        "pages/shop/shopcar",
+        "pages/shop/order",
+        "pages/shop/orderDetail",
+        "pages/shop/pay",
+        "pages/friends/jinanb",
+        "pages/friends/jinanf",
+        "pages/friends/chengdub",
+        "pages/friends/chengduf",
+        "pages/friends/order",
+        "pages/friends/orderDetail",
+        "pages/shop/baorder",
+        "pages/friends/newjinanb",
+        "pages/friends/newchengdub",
+        "pages/shop/baorderDetail",
+        "pages/shop/limit",
+        "pages/shop/top",
+        "pages/CS/nav",
+        "pages/CS/addOrder",
+        "pages/CS/manualInput",
+        "pages/CS/order",
+        "pages/CS/orderDetail",
+        "pages/CS/customer",
+        "pages/CS/addCustomer",
+        "pages/QA/QApage",
+        "pages/friends/huanyangb",
+        "pages/activity/surpriseLo",
+        "pages/member/index/index",
+        "pages/CS/customerDetail",
+        "pages/CS/followUp",
+        "pages/home/home",
+        "pages/index/index",
+        "pages/basics/home/home",
+        "pages/wecom/index",
+        "pages/index/storeMana",
+        "pages/poll/index",
+        "pages/index/retention",
+        "pages/index/retentionaddress",
+        "pages/friends/index",
+        "pages/friends/indext",
+        "pages/live/index",
+        "pages/shop/settlement",
+        "pages/index/payMallOrder",
+        "pages/index/payMallOrderDetail",
+        "pages/CS/activityOrder",
+        "pages/index/signintoast",
+        "pages/CS/activityShare",
+        "pages/activity/dzcj",
+        "pages/live/pricerecord",
+        "pages/CS/activitySignRecord",
+        "pages/inside/orderDetail",
+        "pages/inside/select",
+        "pages/inside/orderListDetail",
+        "pages/selfShop/shop",
+        "pages/ma/index",
+        "pages/ma/userinfo",
+        "pages/ma/userlist",
+        "pages/ma/apply",
+        "pages/ma/userjoin",
+        "pages/ma/storeJoin",
+        "pages/CS/integralMall",
+        "pages/CS/giftDetail",
+        "pages/Custom/wecom",
+        "pages/ma/applyLog",
+        "pages/inside/taobaoOrder",
+        "pages/activity/top",
+        "pages/ma/addUser",
+        "pages/ma/oaDetail",
+        "pages/ma/flow",
+        "pages/ma/customerList",
+        "pages/ma/editOa",
+        "pages/CS/sellData",
+        "pages/CS/activityList",
+        "pages/index/customerList",
+        "pages/index/customerDetail",
+        "pages/index/memberAnalytics",
+        "pages/Custom/detail",
+        "pages/CS/sellDataAdmin",
+        "pages/CS/sellDataAdminDetail",
+        "pages/ma/sortInstruct",
+        "pages/activity/vote",
+        "pages/ma/storeUserList",
+        "pages/CS/editMyInfo",
+        "pages/CS/sellRecord",
+        "pages/CS/coupon",
+        "pages/CS/brandProduct",
+        "pages/CS/storeProduct",
+        "pages/muyu/card",
+        "pages/muyu/sendLog",
+        "pages/ba/ranking",
+        "pages/ma/flowdata",
+        "pages/ma/flowdatadetail",
+        "pages/ma/newoadetail",
+        "pages/ai/picturn",
+        "pages/transfer/index",
+        "pages/transfer/gift",
+        "pages/transfer2/index",
+        "pages/transfer2/gift",
+        "pages/redrain/index",
+        "pages/redrain/game",
+        "pages/unbind/index",
+        "pages/db/index",
+        "pages/db/record",
+        "pages/vmc/index",
+        "pages/vmc/admin",
+        "pages/vmc/record",
+        "pages/pfglonye/pfgl",
+        "pages/pfglonye/re",
+        "pages/activity/dzcjkey",
+        "pages/activity/sweepCodeLottery",
+        "pages/activity/tf",
+        "pages/activity/tfExhcange",
+        "pages/2026_03_Share/index",
+        "pages/staffLeaderboard/index"
+      ]
+    },
+    {
+      "root": "ar",
+      "pages": [
+        "pages/index"
+      ]
+    },
+    {
+      "root": "packageMall",
+      "name": "packageMall",
+      "pages": [
+        "pages/list/index",
+        "pages/category/index",
+        "pages/search/index",
+        "pages/detail/index",
+        "pages/cart/index",
+        "pages/confirm/index",
+        "pages/pay-result/index",
+        "pages/order/list/index",
+        "pages/order/detail/index",
+        "pages/refund/apply/index",
+        "pages/verify-code/index"
+      ]
+    }
+  ],
+  "preloadRule": {
+    "pages/activity/index": {
+      "network": "all",
+      "packages": ["saleAct"]
+    },
+    "pages/personal/index": {
+      "network": "all",
+      "packages": ["packagePerson", "packageFans", "packageMall"]
+    },
+    "pages/brand/index": {
+      "network": "all",
+      "packages": ["packageProd"]
+    }
+  },
+  "plugins": {
+    "live-player-plugin": {
+      "version": "1.3.5",
+      "provider": "wx2b03c6e691cd7370"
+    },
+    "contactPlugin": {
+      "version": "1.4.7",
+      "provider": "wx104a1a20c3f81ec2"
+    }
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FAFAF9",
+    "navigationBarTitleText": "",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FAFAF9",
+    "handleWebviewPreload": "auto"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#333",
+    "selectedColor": "#8A713D",
+    "backgroundColor": "#FAFAF9",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/activity/index",
+        "text": "会员活动",
+        "iconPath": "images/ba_order_log.png",
+        "selectedIconPath": "images/ba_order_log.png"
+      },
+      {
+        "pagePath": "pages/home/index",
+        "text": "社区互动",
+        "iconPath": "images/ba_order_log.png",
+        "selectedIconPath": "images/ba_order_log.png"
+      },
+      {
+        "pagePath": "pages/brand/index",
+        "text": "品牌",
+        "iconPath": "images/ba_order_log.png",
+        "selectedIconPath": "images/ba_order_log.png"
+      },
+      {
+        "pagePath": "pages/home/maps",
+        "text": "附近门店",
+        "iconPath": "images/ba_order_log.png",
+        "selectedIconPath": "images/ba_order_log.png"
+      },
+      {
+        "pagePath": "pages/personal/index",
+        "text": "我的",
+        "iconPath": "images/ba_order_log.png",
+        "selectedIconPath": "images/ba_order_log.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于小程序获取附近门店"
+    }
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseAddress"
+  ],
+  "embeddedAppIdList": [
+    "wxebadf544ddae62cb"
+  ],
+  "requiredBackgroundModes": [
+    "share"
+  ]
+}

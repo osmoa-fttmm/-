@@ -1,0 +1,110 @@
+.clockin-main-box{
+    display: flex;
+    flex-direction: column;
+    width: 700rpx;
+    /* height: 100rpx; */
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #fff;
+    margin-top: 20rpx;
+    margin-bottom: 24rpx;  
+    color: black;
+    border-radius: 26rpx;
+}
+.clockin-box{
+    display: flex;
+    flex-direction: row;
+}
+.left-box{
+    width: 500rpx;
+    margin-left: 36rpx;
+    margin-top: 36rpx;
+    /* background-color: aquamarine; */
+}
+.right{
+    width: 200rpx;
+    /* margin-top: 36rpx; */
+    /* background-color: aqua; */
+}
+.title{
+    font-size: 32rpx;
+    font-weight: 600;
+}
+.subtitle{
+    margin-top: 24rpx;
+    font-size: 26rpx;
+    font-weight: 300;
+}
+.time{
+    margin-top: 24rpx;
+    font-size: 24rpx;
+    font-weight: 300;
+    color: darkgray;
+}
+.zhanwei{
+width: 100%;
+   height: 54rpx;
+}
+.right-icon{
+    width: 54rpx;
+    height: 54rpx;
+    margin-top: 100rpx;
+    margin-left: 24rpx;
+    /* background-color: aqua; */
+}
+.clear{
+    
+    clear: both;
+}
+.record-box{
+    width: 700rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 24rpx;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20rpx;
+}
+.exam-record-title{
+    font-size: 24rpx;
+    font-weight: 600;
+    margin-left: 36rpx;
+    display: flex;
+    flex-direction: row;
+}
+.exam-record-icon{
+    margin-left: 400rpx;
+}
+.exam-record-item{
+    margin-top: 36rpx;
+    color: darkgray;
+    display: flex;
+    flex-direction: row;
+    margin-left: 36rpx;
+    /* underline */
+    text-decoration: underline;
+}
+
+.ondone{
+    /* 进行中 */
+    color: #0081ff;
+    font-weight: 600;
+}
+
+.unpass{
+    /* 未通过 */
+    color: red;
+    font-weight: 600;
+}
+
+.pass{
+    /* 通过 */
+    color: green;
+    font-weight: 600;
+}
+
+.undo{
+    /* 未完成 */
+    color: darkgray;
+    font-weight: 600;
+}

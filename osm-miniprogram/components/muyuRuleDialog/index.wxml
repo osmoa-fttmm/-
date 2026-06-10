@@ -1,0 +1,12 @@
+<import src="../../wxParse/wxParse.wxml"/>
+<view hidden="{{!showLayer}}" class="layer-box">
+  <view class="layer-cont">
+    <view class="layer-title">{{title}}</view>
+    <view class="layer-main">
+      <view class="ofhty">
+        <template is="wxParse" data="{{wxParseData:content.nodes}}"></template>
+      </view>
+    </view>
+    <view class="layer-close" bindtap="closeLayer">×</view>
+  </view>
+</view>

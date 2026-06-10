@@ -1,0 +1,125 @@
+@import '../../bargain/record/index.wxss';
+
+.li{
+  background-color: rgba(255,255,255,0.3);
+}
+.prod-img {
+  position: relative;
+  width: 277rpx;
+  height: 211rpx;
+  border-radius: 10rpx;
+}
+.pro-cutTime{
+  position: absolute;
+  top: 21rpx;
+  left: 50%;
+  width: 254rpx;
+  height: 36rpx;
+  border-radius: 18rpx;
+  background-image: linear-gradient(0deg,#b68ded,#801edc);
+  margin-left: -127rpx;
+}
+.pro-cutTime .cut-times{
+  color: #fff;
+  text-align: center;
+}
+.pro-cutTime .time-item{
+  background-color: transparent;
+  padding: 0 2rpx;
+  margin: 0;
+}
+.prod-info{
+  position: relative;
+  width: 392rpx;
+  height: 211rpx;
+}
+.prod-bot{
+  position: absolute;
+  bottom: 0;
+}
+.bargain-btn{
+  width: 300rpx;
+  background-image: linear-gradient(0deg,rgba(0,0,0,0.48),rgba(255,255,255,0.48));
+  box-shadow: 2rpx 2rpx 7rpx rgba(1,30,48,0.3);
+  margin: 30rpx 20rpx 0;
+  padding: 2rpx;
+}
+.bargain-btn .button, .bargain-btn .button text{
+  pointer-events: none;
+}
+.bargain-btn.stop-btn .button{
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/button_bg3.jpg') no-repeat;
+  background-size: 100% 100%;
+}
+.bargain-btn.long-btn {
+  height: 82rpx;
+  display: block;
+  margin: 30rpx auto 0;
+  line-height: 74rpx;
+}
+.bargain-btn.gray{
+  filter: grayscale(1);
+}
+.order-bottom{
+  margin-top: 30rpx;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.order-bottom-item{
+  columns: #131c3f;
+  font-size: 22rpx;
+  width: 50%;
+  margin-bottom: 20rpx;
+}
+.order-bottom-item:nth-child(2n){
+  padding-left: 15rpx;
+  box-sizing: border-box;
+}
+.group-num{
+  width: 130rpx;
+  height: 47rpx;
+  background-color: #c6dcff;
+  border-radius: 24rpx;
+  text-align: center;
+  line-height: 47rpx;
+  margin-right: 12rpx;
+}
+.group-price{
+  margin-right: 10rpx;
+}
+.group-headimgs{
+  flex-wrap: wrap-reverse;
+  justify-content: flex-end;
+}
+.head-img{
+  width: 63rpx;
+  height: 63rpx;
+  border-radius: 50%;
+  margin-left: 8rpx;
+  overflow: hidden;
+}
+.head-img image{
+  width: 100%;
+  height: 100%;
+}
+.group-finish{
+  background-image: linear-gradient(0deg, #75aaff, #c6dcff);
+  color: #fff;
+  font-size: 24rpx;
+  padding: 20rpx;
+  box-sizing: border-box;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+}
+.group-finish .finish-li{
+  margin-bottom: 15rpx;
+}
+.group-finish .finish-li:last-child{
+  margin-bottom: 0;
+}
+.group-finish .finish-li text{
+  color: #be48a5;
+  display: inline-block;
+  margin: 0 8rpx;
+  font-weight: bolder;
+}

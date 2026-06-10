@@ -1,0 +1,43 @@
+<!-- 背景 -->
+<view class="bg">
+    <!-- 概率 -->
+    <view class="top-box">
+        <!-- 当前总积分 -->
+        <view class="my-point">{{total}}</view>
+        <!-- 说明 -->
+        <view class="my-point-title">我的证书</view>
+    </view>
+    <!-- 清单 -->
+    <view class="list-box">
+        <view class="list-title-box">
+            <!-- xx -->
+            <view class="title-icon">
+                <image class="title-icon-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/assets/%E8%B7%AF%E5%BE%84%2077.png" mode="aspectFit" />
+            </view>
+            <!-- xx -->
+            <view class="list-title">证书夹</view>
+            <view class="title-icon">
+                <image class="title-icon-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/assets/%E8%B7%AF%E5%BE%84%2077.png" mode="aspectFit" />
+            </view>
+        </view>
+        <block wx:for="{{caList}}" wx:key="index">
+            <!-- xx -->
+            <view class="list-item-box shadow bg-blue" data-time="{{item.create_at}}" data-title="{{item.course_info.title}}" data-name="{{item.name}}" bindtap="goCaDetail">
+                <view class="certificate-ip"></view>
+                <view class="certificate-icon"></view>
+                <view class="certificate-text">
+                    <view class="certificate-text-item">证书：{{item.course_info.title}}课程</view>
+                </view>
+            </view>
+        </block>
+        <block wx:if="{{isEmpty}}">
+            <van-empty description="暂无积分记录" />
+        </block>
+        <block wx:if="{{!isEmpty}}">
+            <van-divider bindtap="getMore" contentPosition="center">{{loadText}}</van-divider>
+        </block>
+        <view class="clear"></view>
+    </view>
+    <!-- 安全高度 -->
+    <view class="safe-height"></view>
+</view>

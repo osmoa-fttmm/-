@@ -1,0 +1,248 @@
+<!-- xx -->
+<view class="bg">
+    <view class="nav-box">
+        <!-- xx -->
+        <view class="back-box" bindtap="goBack">
+            <van-icon name="arrow-left" size="40rpx" color="#fff" />
+            返回
+        </view>
+    </view>
+    <!-- xx -->
+    <view class="top-box">
+        <view class="color-box"></view>
+        <view class="preview-box">
+            <!-- xx -->
+            <view class="placeholder-32-box"></view>
+            <!-- xx -->
+            <view class="top-title-box">
+                <!-- xx -->
+                <view class="top-title">{{oaInfo.typeText}}</view>
+                <view class="oa-status {{oaInfo.oa_status == '4'?'oa-success':oaInfo.oa_status == '5'?'oa-fail':'oa-keep'}}">
+                    {{oaInfo.oa_status == '4'?'已通过':oaInfo.oa_status == '5'?'未通过':oaInfo.oa_status == '7'?'已退回':'审核中'}}
+                </view>
+            </view>
+            <view class="top-user-box">
+                <view class="top-user">{{oaInfo.name}}</view>
+                <view class="top-sort">{{oaInfo.sort_name}}-{{oaInfo.userrole_name}}</view>
+            </view>
+            <view class="top-user-box">提交于{{oaInfo.short_time}}</view>
+            <view class="placeholder-24-box"></view>
+        </view>
+    </view>
+    <view class="placeholder-24-box"></view>
+    <view class="preview-other-box">
+        <view class="placeholder-32-box"></view>
+        <view class="preview-item-box">
+            <view class="preview-title">审批详情</view>
+        </view>
+        <block wx:if="{{oaInfo.type == '1' || oaInfo.type == '2' || oaInfo.type == '5'}}">
+            <view class="preview-sub-item-box">
+                <view class="preview-label">人员信息</view>
+                <view class="preview-value">{{oaInfo.relationInfo.name}}/{{oaInfo.relationInfo.phone}}</view>
+            </view>   
+            <view class="preview-sub-item-box">
+                <view class="preview-label">{{oaInfo.type == '1' ? '所属门店' : '所属部门'}}</view>
+                <view class="preview-value">{{oaInfo.relationInfo.storeInfo.name}}</view>
+            </view>
+            <view class="preview-sub-item-box">
+                <view class="preview-label">人员类型</view>
+                <view class="preview-value">{{oaInfo.relationInfo.role_info.role_name}}</view>
+            </view>
+        </block>
+        <block wx:if="{{oaInfo.type == '4'}}">
+            <view class="preview-sub-item-box">
+                <view class="preview-label">部门名称</view>
+                <view class="preview-value">{{oaInfo.relationInfo.sort_name}}</view>
+            </view>   
+            <view class="preview-sub-item-box">
+                <view class="preview-label">组织层架</view>
+                <view class="preview-value">{{oaInfo.relationInfo.sortTypeText}}</view>
+            </view>
+            <view class="preview-sub-item-box">
+                <view class="preview-label">上级部门</view>
+                <view class="preview-value">{{oaInfo.relationInfo.parent.sort_name}}</view>
+            </view>
+        </block>
+        <block wx:if="{{oaInfo.type == '3'}}">
+            <view class="preview-sub-item-box">
+                <view class="preview-label">门店名称</view>
+                <view class="preview-value">{{oaInfo.relationInfo.name}}</view>
+            </view>   
+            <view class="preview-sub-item-box">
+                <view class="preview-label">门店地址</view>
+                <view class="preview-value">
+                    {{oaInfo.relationInfo.province}}/{{oaInfo.relationInfo.city}}/{{oaInfo.relationInfo.area}}/{{oaInfo.relationInfo.address}}
+                </view>
+            </view>
+            <view class="preview-sub-item-box">
+                <view class="preview-label">上级部门</view>
+                <view class="preview-value">{{oaInfo.relationInfo.sortStoreGroupText}}</view>
+            </view>
+        </block>
+        <view class="preview-sub-item-notice-box">
+            <view class="preview-notice-label">温馨提示</view>
+            <view class="preview-notice-value">
+                {{
+                    oaInfo.type == '1'  || oaInfo.type == '2' || oaInfo.type == '5' ? '申请人员需要注册“欧诗漫珍粉造福社”小程序，并且注册手机号需要与申请手机号一致'
+                    : oaInfo.type == '4' ? '所申请的组织架构必须等到流程审批通过后才能生效，申请【城市】通过后，将自动为该城市新增一个默认门店组。申请【总店】通过后，将自动为该总店新增一个默认分店组'
+                    : '所申请的门店必须等到流程审批通过后才能生效，生效后门店人员额外可在【我的】中有一个【门店通】功能，用于门店运营'
+               }}
+                
+            </view>
+            <view class="placeholder-24-box"></view>
+        </view>
+        <view class="placeholder-24-box"></view>
+    </view>
+    <!--  -->
+    <block wx:if="{{oaInfo.oa_status != '4' && oaInfo.oa_status != '5' && oaInfo.oa_status != '7' && $.userInfo.phone == oaInfo.handle_phone}}">  
+        <view class="placeholder-24-box"></view>
+        <view class="preview-other-box">
+            <view class="placeholder-32-box"></view>
+            <view class="preview-item-box">
+                <view class="preview-title">审批操作</view>
+            </view>
+            <view class="preview-sub-item-box">
+                <view class="preview-label">审批意见</view>
+                <view class="preview-value-field">
+                    <van-field
+                        maxlength="{{50}}" 
+                        show-word-limit
+                        model:value="{{ approvalReason }}"
+                        type="textarea"
+                        placeholder="请输入审批意见"
+                        autosize
+                        clearable
+                        bind:change="onChangeApprovalReason"
+                        border="{{ false }}"
+                    />
+                </view>
+            </view>
+            <view class="preview-sub-item-notice-box">
+                <view class="preview-notice-label">温馨提示</view>
+                <view class="preview-notice-value">选择审批不通过需要填写审批意见，不超过50个字</view>
+                <view class="placeholder-24-box"></view>
+            </view>
+            <!-- xx -->
+            <view class="preview-submit-item-box">
+                <!-- xx -->
+                <view class="approve-no" data-result="2" bindtap="approvalFlow">审批不通过</view>
+                <view class="approve-yes" data-result="1" bindtap="approvalFlow">审批通过</view>
+            </view>
+            <view class="placeholder-24-box"></view>
+        </view>
+    </block>
+    <view class="placeholder-24-box"></view>
+    <view class="preview-other-box">
+        <view class="placeholder-32-box"></view>
+        <view class="preview-item-box">
+            <view class="preview-title">审批记录（当前处于节点{{oaInfo.node}}，流程{{oaInfo.node >= oaInfo.node_num ? '已完成' : '未完成'}}）</view>
+        </view>
+        <block wx:for="{{oaInfo.oaLogInfo.list}}" wx:key="index">
+            <view class="preview-sub-item-box">
+                <view class="preview-label">
+                    节点{{item.node}}：{{item.remark}}
+                    <view class="preview-icon">
+                        <block wx:if="{{item.result == '1'}}">
+                            <van-icon color="#6DD400" name="checked" size="28rpx" />
+                        </block>
+                        <block wx:if="{{item.result == '2'}}">
+                            <van-icon color="#E02020" name="clear" size="28rpx" />
+                        </block>
+                        <block wx:if="{{item.result == '3'}}">
+                            <van-icon color="#6D7278" name="question" size="28rpx" />
+                        </block>
+                        <block wx:if="{{item.result == '4'}}">
+                            <van-icon color="#E02020" name="share" size="28rpx" />
+                        </block>
+                        <block wx:if="{{item.result == '5'}}">
+                            <van-icon color="#6DD400" name="smile" size="28rpx" />
+                        </block>
+                    </view>
+                </view>
+                <view class="preview-value">
+                    <!-- xx -->
+                    <view class="preview-value-main">{{item.name != null ? item.name : item.phone}}</view>
+                    <block wx:if="{{item.node < oaInfo.node}}">
+                        <view class="preview-value-time">{{item.short_time}}（{{item.short_time_type}}）</view>
+                    </block>
+                    <block wx:if="{{item.node == oaInfo.node && item.phone != 'system'}}">
+                        <view class="preview-value-time under-do">待处理</view>
+                    </block>
+                    <block wx:if="{{item.node == oaInfo.node && item.phone == 'system'}}">
+                        <view class="preview-value-time">{{item.short_time}}（{{item.short_time_type}}）</view>
+                    </block>
+                </view>
+            </view>
+        </block>
+        <view class="placeholder-24-box"></view>
+    </view>
+    <view class="placeholder-24-box"></view>
+    <view class="preview-other-box">
+        <view class="placeholder-32-box"></view>
+        <view class="preview-item-box">
+            <view class="preview-title">全文评论</view>
+        </view>
+        <block wx:if="{{isEmpty}}">
+            <view class="comment-none-box">
+                <image class="comment-none-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/6b38c692-c948-4ac2-bfc3-f779d3e71ece.png" mode="aspectFit"></image>
+            </view>
+            <view class="commet-none-text">暂无评论</view>
+        </block>
+        <block wx:else>
+            <block wx:for="{{commentList}}" wx:key="index">
+                <view class="preview-sub-item-box">
+                    <view class="preview-label">{{item.name}} 在 {{item.short_time}} 评论</view>
+                    <view class="preview-value">{{item.content}}</view>
+                </view>  
+            </block>
+        </block>
+        <view class="placeholder-24-box"></view>
+    </view>
+    <!-- xx -->
+    <view class="placeholder-24-box"></view>
+    <view class="code-box">
+        <!-- xx -->
+        <view class="code-text">流程编号：{{oaInfo.oa_code}}</view>
+        <view class="code-copy" data-text="{{oaInfo.oa_code}}" catchtap="copyText">
+           拷贝
+        </view>
+    </view>
+    <view class="placeholder-180-box"></view>
+    <!-- xx -->
+    <view class="operation">
+        <view class="operation-top"></view>
+        <view class="operation-item-box">
+            <view class="operation-item" catchtap="showComment">
+                <view class="operation-item-icon">
+                    <van-icon color="black" name="orders-o" size="30rpx" />
+                </view>
+                <view class="operation-item-name">评论</view>
+            </view>
+            <view class="operation-item" catchtap="unReady">
+                <view class="operation-item-icon">
+                    <van-icon color="#6D7278" name="edit" size="30rpx" />
+                </view>
+                <view class="operation-item-name unReady">修改</view>
+            </view>
+            <view class="operation-item" catchtap="unReady">
+                <view class="operation-item-icon">
+                    <van-icon color="#6D7278" name="revoke" size="30rpx" />
+                </view>
+                <view class="operation-item-name unReady">撤销</view>
+            </view>
+        </view>
+        <view class="operation-bottom"></view>
+    </view>
+</view>
+<van-popup show="{{ showAddComment }}" closeable position="bottom" bind:close="onCloseAddComment" custom-style="height: 60%;">
+    <view class="margin-top" hover-class="none" hover-stop-propagation="false">
+        <van-cell-group inset title="发表评论">
+            <view class="margin-top">
+                <van-field maxlength="{{50}}" show-word-limit label="流程评论" model:value="{{ commentContent }}" required clearable autosize placeholder="请输入流程评论" bind:change="onChangeComment" />
+            </view>
+            <view class="margin-top commnet-button" catch:tap="addComment">
+                发布评论
+            </view>
+        </van-cell-group>
+    </view>
+</van-popup>

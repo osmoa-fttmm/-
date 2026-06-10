@@ -1,0 +1,11 @@
+<view wx:if="{{$.homePopup.show}}" class="home-dialog">
+  <view class="home-dialog-cont">
+    <view class="home-dialog-close" bindtap="closeHomePopup" aria-role="button" aria-label="关闭弹窗">
+      <text class="close-icon"></text>
+    </view>
+    <image wx:if="{{$.homePopup.img}}" src="{{$.homePopup.img}}" mode="aspectFill" lazy-load bindtap="clickHomePopup"></image>
+    <view class="home-dialog-btn" bindtap="clickHomePopup">
+      <image wx:if="{{$.homePopup.btnImg}}" src="{{$.homePopup.btnImg}}" mode="aspectFill" lazy-load></image>
+    </view>
+  </view>
+</view>

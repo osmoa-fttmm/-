@@ -1,0 +1,10 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "van-count-down": "@vant/weapp/count-down/index",
+    "x-countDown": "../../../../components/countDown/index",
+    "x-header": "../../../../components/header/header",
+    "van-toast": "@vant/weapp/toast/index",
+    "van-dialog": "@vant/weapp/dialog/index"
+  }
+}

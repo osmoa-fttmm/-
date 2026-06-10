@@ -1,0 +1,61 @@
+<block wx:if="{{showPage}}">
+<view wx:if="{{isSkeleton}}" class="page-loading">
+  <van-loading size="24px" vertical>加载中...</van-loading>
+</view>
+<view wx:else class="container ab" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" bind:goScrollTop="goScrollTop"/>
+  <block wx:if="{{showDiv}}">
+    <view class="top">
+      <view class="top-info flex-box flex-center">
+        <view class="head-img"><image src="{{$.userInfo.headimgurl}}" mode="aspectFill"></image></view>
+        <view class="name flex-1">{{$.userInfo.nickName}}</view>
+        <view class="nums">{{$.userInfo.integral}}</view>
+        <view class="small">积分</view>
+      </view>
+    </view>
+    <view class="list-tit flex-box flex-center">
+      <view class="flex-1">全部礼品</view>
+      <navigator hover-class="none" url="exchange">兑换记录</navigator>
+    </view>
+    <view class="list-box flex-1">
+      <view wx:if="{{list.length == 0 && isLoaded}}" class="no-list">暂无礼品~</view>
+      <scroll-view type="list" wx:else scroll-y scroll-top='{{scrollTopNum}}' scroll-with-animation="{{true}}" lower-threshold="200" bindscrolltolower="getMore" class="list">
+        <view class="list-item" wx:for="{{list}}" wx:key="index">
+          <!-- <van-count-down 
+            use-slot 
+            time="{{ item.timeCut }}" 
+            bind:change="onChange" 
+            wx:if="{{item.timeCut != 0}}" 
+            style="position: relative; left: 0rpx; top: 40rpx"
+          >
+            <text wx:if="{{timeData.days != 0}}" class="time-item">{{ timeData.days }}天</text>
+              <text wx:if="{{!(timeData.days == 0 && timeData.hours == 0)}}" class="time-item">{{ timeData.hours }}时</text>
+              <text wx:if="{{!(timeData.days == 0 && timeData.hours == 0 && timeData.minutes == 0)}}" class="time-item">{{ timeData.minutes }}分</text>
+              <text class="time-item">{{ timeData.seconds }}秒</text>
+          </van-count-down> -->
+          <navigator class="item-cont" hover-class="none" url="giftDetail?id={{item.id}}">
+            <view class="pro-img"><image src="{{item.proImg}}" mode="aspectFit"></image></view>
+            <view class="pro-title">{{item.proTtile}}</view>
+            <view class="flex-box flex-center">
+              <view class="pro-integral"><text>{{item.proIntegral}}</text>积分</view>
+              <view class="pro-integral"><text>{{item.giftNumber}}</text>剩余</view>
+            </view>
+          </navigator>
+        </view>
+        <x-more show="{{showMore}}" noMore="{{noMore}}" />
+      </scroll-view>
+    </view>
+  </block>
+  <!--悬浮分享按钮-->
+  <x-floatmenu btnText="分享" floatType="4">
+    <view slot="item1" class="share-icon float-share-icon">
+      <button class="share-icon" open-type="share"><van-icon name="share" /></button>
+    </view>
+    <view slot="item2" class="share-icon creat-poster-icon" catchtap="creatPoster"><text>生成\n海报</text></view>
+    <view slot="mask" wx:if="{{!$.isVip || $.isBan}}" class="btn-mask" catchtap="checkActJoin"></view>
+  </x-floatmenu>
+  <!--生成页面分享海报-->
+  <x-creatSharePoster id="creatSharePoster" shareImage="{{posterShareImage}}" posterTitle="{{posterShareTitle}}"></x-creatSharePoster>
+  <van-toast id="van-toast" />
+</view>
+</block>

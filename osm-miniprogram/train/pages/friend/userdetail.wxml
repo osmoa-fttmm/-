@@ -1,0 +1,174 @@
+<!-- xx -->
+<view class="contanir">
+<view class="bg">
+    <image class="bg-image" src="{{headsImage}}" mode="aspectFill"></image>
+</view>
+<view class="user-info">
+    <view class="user-info-name">{{name}}</view>
+    <view class="user-info-heads">
+        <image class="user-info-heads-image" src="{{headsImage}}" mode="aspectFill"></image>
+    </view>
+</view>
+<!-- today -->
+<view class="share-day-box" wx:if="{{isHaveToday}}">
+    <view class="share-day-text">今天</view>
+    <view class="share-day-list">
+        <block wx:for="{{todayList}}" wx:key="index">
+            <view wx:if="{{!item.isHavePic}}" class="share-day-mode-text">
+                <view data-text="{{item.text}}" catchtap="showTextPopup" class="">{{item.text}}</view>
+            </view>
+            <view wx:if="{{item.isHavePic}}" class="share-day-mode-pic">
+                <view class="share-day-pic-box">
+                    <block wx:if="{{item.picNum == 1}}">
+                        <block wx:for="{{item.picList}}" wx:key="index" wx:for-item="subitem">
+                            <!-- xx -->
+                            <image data-url="{{subitem}}" catchtap="showPicPopup" class="pic-mode-one" src="{{subitem}}" mode="aspectFill"></image>
+                        </block>
+                    </block>
+                    <block wx:if="{{item.picNum == 2}}">
+                        <block wx:for="{{item.picList}}" wx:key="index" wx:for-item="subitem">
+                            <!-- xx -->
+                            <view class="pic-mode-two-box">
+                                <image data-url="{{subitem}}" catchtap="showPicPopup" class="pic-mode-two" src="{{subitem}}" mode="aspectFill"></image>
+                            </view>
+                        </block>
+                    </block>
+                    <block wx:if="{{item.picNum == 4}}">
+                        <block wx:for="{{item.picList}}" wx:key="index" wx:for-item="subitem">
+                            <!-- xx -->
+                            <view class="pic-mode-four-box">
+                                <image data-url="{{subitem}}" catchtap="showPicPopup" class="pic-mode-four" src="{{subitem}}" mode="aspectFill"></image>
+                            </view>
+                        </block>
+                    </block>
+                    <block wx:if="{{item.picNum == 9}}">
+                        <block wx:for="{{item.picList}}" wx:key="index" wx:for-item="subitem">
+                            <!-- xx -->
+                            <view class="pic-mode-nine-box">
+                                <image data-url="{{subitem}}" catchtap="showPicPopup" class="pic-mode-nine" src="{{subitem}}" mode="aspectFill"></image>
+                            </view>
+                        </block>
+                    </block>
+                </view>
+                <view data-text="{{item.text}}" catchtap="showTextPopup" class="share-day-pic-box-text">{{item.text}}</view>
+            </view>
+            <view class="safe-subheight"></view>
+        </block>
+    </view>
+</view>
+<view class="share-day-box" wx:if="{{isHaveYesterday}}">
+    <view class="share-day-text">昨天</view>
+    <view class="share-day-list">
+        <block wx:for="{{yesterdayList}}" wx:key="index">
+            <view wx:if="{{!item.isHavePic}}" class="share-day-mode-text">
+                <view data-text="{{item.text}}" catchtap="showTextPopup">{{item.text}}</view>
+            </view>
+            <view wx:if="{{item.isHavePic}}" class="share-day-mode-pic">
+                <view class="share-day-pic-box">
+                    <block wx:if="{{item.picNum == 1}}">
+                        <block wx:for="{{item.picList}}" wx:key="index" wx:for-item="subitem">
+                            <!-- xx -->
+                            <image data-url="{{subitem}}" catchtap="showPicPopup" class="pic-mode-one" src="{{subitem}}" mode="aspectFill"></image>
+                        </block>
+                    </block>
+                    <block wx:if="{{item.picNum == 2}}">
+                        <block wx:for="{{item.picList}}" wx:key="index" wx:for-item="subitem">
+                            <!-- xx -->
+                            <view class="pic-mode-two-box">
+                                <image data-url="{{subitem}}" catchtap="showPicPopup" class="pic-mode-two" src="{{subitem}}" mode="aspectFill"></image>
+                            </view>
+                        </block>
+                    </block>
+                    <block wx:if="{{item.picNum == 4}}">
+                        <block wx:for="{{item.picList}}" wx:key="index" wx:for-item="subitem">
+                            <!-- xx -->
+                            <view class="pic-mode-four-box">
+                                <image data-url="{{subitem}}" catchtap="showPicPopup" class="pic-mode-four" src="{{subitem}}" mode="aspectFill"></image>
+                            </view>
+                        </block>
+                    </block>
+                    <block wx:if="{{item.picNum == 9}}">
+                        <block wx:for="{{item.picList}}" wx:key="index" wx:for-item="subitem">
+                            <!-- xx -->
+                            <view class="pic-mode-nine-box">
+                                <image data-url="{{subitem}}" catchtap="showPicPopup" class="pic-mode-nine" src="{{subitem}}" mode="aspectFill"></image>
+                            </view>
+                        </block>
+                    </block>
+                </view>
+                <view data-text="{{item.text}}" catchtap="showTextPopup" class="share-day-pic-box-text">{{item.text}}</view>
+            </view>
+            <view class="safe-subheight"></view>
+        </block>
+    </view>
+</view>
+<view class="share-day-box" wx:if="{{isHaveMore}}">
+    <view class="share-day-text">
+        更早
+    </view>
+    <view class="share-day-list">
+        <block wx:for="{{moreList}}" wx:key="index">
+            <view wx:if="{{!item.isHavePic}}" class="share-day-mode-text">
+                <view data-text="{{item.text}}" catchtap="showTextPopup">{{item.text}}</view>
+            </view>
+            <view wx:if="{{item.isHavePic}}" class="share-day-mode-pic">
+                <view class="share-day-pic-box">
+                    <block wx:if="{{item.picNum == 1}}">
+                        <block wx:for="{{item.picList}}" wx:key="index" wx:for-item="subitem">
+                            <!-- xx -->
+                            <image data-url="{{subitem}}" catchtap="showPicPopup" class="pic-mode-one" src="{{subitem}}" mode="aspectFill"></image>
+                        </block>
+                    </block>
+                    <block wx:if="{{item.picNum == 2}}">
+                        <block wx:for="{{item.picList}}" wx:key="index" wx:for-item="subitem">
+                            <!-- xx -->
+                            <view class="pic-mode-two-box">
+                                <image data-url="{{subitem}}" catchtap="showPicPopup" class="pic-mode-two" src="{{subitem}}" mode="aspectFill"></image>
+                            </view>
+                        </block>
+                    </block>
+                    <block wx:if="{{item.picNum == 4}}">
+                        <block wx:for="{{item.picList}}" wx:key="index" wx:for-item="subitem">
+                            <!-- xx -->
+                            <view class="pic-mode-four-box">
+                                <image data-url="{{subitem}}" catchtap="showPicPopup" class="pic-mode-four" src="{{subitem}}" mode="aspectFill"></image>
+                            </view>
+                        </block>
+                    </block>
+                    <block wx:if="{{item.picNum == 9}}">
+                        <block wx:for="{{item.picList}}" wx:key="index" wx:for-item="subitem">
+                            <!-- xx -->
+                            <view class="pic-mode-nine-box">
+                                <image data-url="{{subitem}}" catchtap="showPicPopup" class="pic-mode-nine" src="{{subitem}}" mode="aspectFill"></image>
+                            </view>
+                        </block>
+                    </block>
+                </view>
+                <view data-text="{{item.text}}" catchtap="showTextPopup" class="share-day-pic-box-text">{{item.text}}</view>
+            </view>
+            <view class="safe-subheight"></view>
+        </block>
+    </view>
+</view>
+<block wx:if="{{!isHaveMore && !isHaveYesterday && !isHaveToday}}">
+    <van-empty description="没有动态~" />
+</block>
+<block wx:if="{{isHaveMore || isHaveYesterday || isHaveToday}}">
+    <van-divider bindtap="getMore" contentPosition="center">{{loadText}}</van-divider>
+</block>
+
+<van-popup show="{{ showPic }}" bind:close="onClosePic" closeable>
+    <!-- xx -->
+    <view class="image-show">
+        <image class="image-show" src="{{currentShowPic}}" mode="aspectFit" lazy-load="false" binderror="" bindload=""></image>
+    </view>
+</van-popup>
+<van-popup show="{{ showText }}" bind:close="onCloseText" closeable>
+    <!-- xx -->
+    <view class="show-text-box">
+        <view class="show-text">{{currentShowText}}</view>
+    </view>
+</van-popup>
+<!-- 安全高度 -->
+<view class="safe-height"></view>
+</view>

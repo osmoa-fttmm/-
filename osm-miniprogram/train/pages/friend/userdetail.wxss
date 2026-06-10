@@ -1,0 +1,195 @@
+.contanir{
+    background-color: white;
+}
+.bg-color {
+    width: 750rpx;
+    height: 520rpx;
+    z-index: 1;
+}
+
+.bg-image {
+    width: 750rpx;
+    height: 520rpx;
+    filter: blur(40rpx);
+}
+
+.user-info {
+    width: 700rpx;
+    height: 128rpx;
+    margin: 0 auto;
+    position: relative;
+    top: -100rpx;
+    display: flex;
+    flex-direction: row;
+}
+
+.user-info-name {
+    width: 572rpx;
+    height: 128rpx;
+    text-align: right;
+    padding-right: 24rpx;
+    font-size: 36rpx;
+    font-weight: 600;
+    color: white;
+    line-height: 130rpx;
+}
+
+.user-info-heads {
+    width: 128rpx;
+    height: 128rpx;
+}
+
+.user-info-heads-image {
+    width: 128rpx;
+    height: 128rpx;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+}
+
+.share-day-box {
+    width: 700rpx;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: row;
+}
+
+.share-day-text {
+    color: black;
+    font-size: 36rpx;
+    font-weight: 600;
+    width: 120rpx;
+    /* border: 2rpx solid black; */
+}
+
+.share-day-subtext {
+    color: black;
+    font-size: 24rpx;
+    font-weight: 600;
+    /* width: 120rpx; */
+    /* border: 2rpx solid black; */
+}
+
+.share-day-list {
+    width: 580rpx;
+    display: flex;
+    flex-direction: column;
+    padding-left: 24rpx;
+    padding-right: 24rpx;
+    /* border: 2rpx solid black; */
+}
+
+.share-day {
+    min-height: 160rpx;
+
+}
+
+.share-day-mode-pic {
+    min-width: 160rpx;
+    min-height: 160rpx;
+    display: flex;
+    flex-direction: row;
+
+}
+
+.share-day-pic-box {
+    max-width: 160rpx;
+    max-height: 160rpx;
+    min-width: 160rpx;
+    min-height: 160rpx;
+    display: flex;
+    flex-direction: row;
+
+    /* 一行填满才自动换行 */
+    flex-wrap: wrap;
+
+}
+
+.pic-mode-one {
+    width: 160rpx;
+    height: 160rpx;
+}
+
+.share-day-pic-box-text {
+    width: 420rpx;
+    padding-left: 24rpx;
+    padding-top: 12rpx;
+    font-weight: 600;
+    max-height: 120rpx;
+    overflow: hidden;
+    /* 末尾加... */
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 3;
+    /* 限制在4行内 */
+    -webkit-box-orient: vertical;
+    /* 设置为垂直布局 */
+    display: -webkit-box;
+    /* 使用flexbox布局 */
+}
+
+.share-day-mode-text {
+    max-height: 120rpx;
+    overflow: hidden;
+    /* 末尾加... */
+    text-overflow: ellipsis;
+    font-weight: 600;
+    -webkit-line-clamp: 3;
+    /* 限制在4行内 */
+    -webkit-box-orient: vertical;
+    /* 设置为垂直布局 */
+    display: -webkit-box;
+    /* 使用flexbox布局 */
+}
+
+.pic-mode-two-box {
+    width: 80rpx;
+    height: 160rpx;
+}
+
+.pic-mode-two {
+    width: 80rpx;
+    height: 160rpx;
+
+}
+
+.pic-mode-four-box {
+    width: 80rpx;
+    height: 80rpx;
+}
+
+.pic-mode-four {
+    width: 80rpx;
+    height: 80rpx;
+}
+.pic-mode-nine-box{
+    width: 53rpx;
+    height: 53rpx;
+
+}
+.pic-mode-nine{
+    width: 53rpx;
+    height: 53rpx;
+
+}
+.image-show{
+    width: 700rpx;
+    height: 800rpx;  
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.show-text-box{
+    width: 700rpx;
+    margin: 0 auto;
+    min-height: 200rpx;
+    padding: 24rpx;
+    border-radius: 24rpx;
+}
+.show-text{
+    margin-top: 60rpx;
+    margin-bottom: 40rpx;
+}
+.safe-subheight {
+    height: 20rpx;
+}
+
+.safe-height {
+    height: 54rpx;
+}

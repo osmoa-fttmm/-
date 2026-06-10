@@ -1,0 +1,27 @@
+/**
+* Element UI theme — Tailwind-inspired palette
+**/
+
+/* theme color */
+$--color-primary: #4f46e5;
+$--color-success: #10b981;
+$--color-warning: #f59e0b;
+$--color-danger: #ef4444;
+
+$--button-font-weight: 400;
+
+$--border-color-light: #e2e8f0;
+$--border-color-lighter: #f1f5f9;
+
+$--table-border: 1px solid #e2e8f0;
+
+/* icon font path, required */
+$--font-path: '~element-ui/lib/theme-chalk/fonts';
+
+@import "~element-ui/packages/theme-chalk/src/index";
+
+// the :export directive is the magic sauce for webpack
+// https://www.bluematador.com/blog/how-to-share-variables-between-js-and-sass
+:export {
+  theme: $--color-primary;
+}

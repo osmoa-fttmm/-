@@ -1,0 +1,15 @@
+{
+  "navigationStyle": "custom",
+  "disableScroll": true,
+  "usingComponents": {
+    "x-banner": "/components/banner/banner",
+    "x-waterfall": "/components/waterFall/waterfall",
+    "x-floatmenu": "/components/floatmenu/index",
+    "x-more": "/components/more/index",
+    "van-icon": "@vant/weapp/icon/index",
+    "van-loading": "@vant/weapp/loading/index",
+    "van-toast": "@vant/weapp/toast/index",
+    "van-dialog": "@vant/weapp/dialog/index",
+    "x-home-popup": "/components/homePopup/index"
+  }
+}

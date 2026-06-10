@@ -1,0 +1,55 @@
+.container{
+  overflow: hidden;
+}
+.advert-img{
+  z-index: -1;
+}
+.pass-icon{
+  position: absolute;
+  right: 30rpx;
+  width: 84rpx;
+  height: 40rpx;
+  border-radius: 100rpx;
+  font-size: 20rpx;
+  text-align: center;
+}
+.pass-icon text, .button text{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%,-50%);
+  transform: translate(-50%,-50%);
+  width: 100%;
+  white-space: nowrap;
+  line-height: initial;
+}
+.pass-icon.position{
+  right: initial;
+}
+.button.posi-x{
+  right: initial;
+}
+.button.posi-y{
+  right: 30rpx;
+}
+.button{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 436rpx;
+  height: 96rpx;
+  font-size: 34rpx;
+  text-align: center;
+  margin-left: -218rpx;
+  margin-top: -48rpx;
+}
+.button.position{
+  margin-left: initial;
+  margin-top: initial;
+}
+.button.posi-x{
+  margin-left: initial;
+}
+.button.posi-y{
+  margin-top: initial;
+}

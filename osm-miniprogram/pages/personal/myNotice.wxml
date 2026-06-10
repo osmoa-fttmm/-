@@ -1,0 +1,35 @@
+<view class="page-wrap">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" hasBorder="{{true}}" />
+  <view wx:if="{{lists.length > 0}}" class="read-all {{$.unReadNum <= 0 ? 'grey' : ''}}" style="top:{{$.topLift-2}}px"><text bindtap="clickAll">全部标记为已读</text></view>
+  <view hidden="{{hideTip}}" class="tips" style="top:{{$.topLift}}px">消息通知标为已读操作成功</view>
+  <scroll-view
+    class="page-scroll"
+    scroll-y
+    enhanced
+    show-scrollbar="{{false}}"
+    lower-threshold="120"
+    bindscrolltolower="getMore"
+  >
+    <view class="page-scroll-content">
+      <view class="list {{lists.length == 0 ? 'no' : ''}}">
+        <view wx:if="{{isLoaded && lists.length == 0}}" class="no-list">暂无通知……</view>
+        <block wx:if="{{lists.length > 0}}">
+          <navigator wx:for="{{lists}}" wx:key="index" class="li flex-box flex-center" hover-class="none" url="noticeDetail?id={{item.id}}">
+            <view class="left icons {{item.status == 0 ? 'on' : ''}}"></view>
+            <view class="right flex-1">
+              <view class="flex-box flex-center">
+                <view wx:if="{{item.infoSource}}" class="title flex-1 {{item.infoSource ? 'alink' : ''}}" data-cid="{{item.infoSource}}" data-noticeid="{{item.id}}" catchtap="goLink">{{item.title}}</view>
+                <view wx:else class="title flex-1">{{item.title}}</view>
+                <view class="time">{{item.time}}</view>
+              </view>
+              <view class="texts">{{item.content}}</view>
+            </view>
+          </navigator>
+        </block>
+      </view>
+      <!--加载完毕-->
+      <x-more show="{{showMore}}" noMore="{{noMore}}" custom-class="more-bgcolor" />
+      <view class="scroll-safe-bottom" style="height:{{$.bottomLift}}px"></view>
+    </view>
+  </scroll-view>
+</view>

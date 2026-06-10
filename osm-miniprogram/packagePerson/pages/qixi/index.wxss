@@ -1,0 +1,81 @@
+.container {
+    width: 100vw;
+    min-height: 100vh;
+    color: #1A191E;
+    
+}
+.van-nav-bar {
+    background-color: transparent !important;
+}
+.logo{
+    width: 163rpx;
+    height: 91rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 200rpx;
+}
+.text1{
+    width: 655rpx;
+    height: 677rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 100rpx;
+}
+.text2{
+    width: 436rpx;
+    height: 269rpx;
+    margin-left: calc(50% - 300rpx);
+}
+.text3{
+    width: 641rpx;
+    height: 603rpx;  
+    margin-top: 400rpx;
+}
+.text4{
+    width: 613rpx;
+    height: 503rpx;  
+    margin-top: 400rpx;
+}
+.text5{
+    width: 627rpx;
+    height: 589rpx;  
+    margin-top: 400rpx;
+}
+.operation-box{
+    width: 560rpx;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 100rpx;
+}
+.button1{
+    width: 245rpx;
+    height: 108rpx; 
+}
+.img-full{
+    width: 100%;
+    height: 100%;
+}
+.share-box{
+    height: 60rpx;
+    padding: 12rpx;
+    padding-left: 24rpx;
+    padding-right: 24rpx;
+    display: flex;
+    flex-direction: row;
+    width: max-content;
+    background-color: white;
+    color: #FF91B3;
+    position: fixed;
+    top: 200rpx;
+    z-index: 10;
+    border-radius: 10rpx;
+    right: 12rpx;
+}
+.share-text{
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: 12rpx;
+    position: relative;
+    top: -24rpx;
+}

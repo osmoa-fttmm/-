@@ -1,0 +1,65 @@
+<view class="bhfmother-main">
+               <view class="left-box" catch:tap="goBack">
+        <van-icon name="arrow-left" size="20px" />
+    </view>
+    <block wx:if="{{!lotteryDone}}">
+        <view class="{{lotterying ? 'animation-top-fade-out' : ''}}">
+            <view class="lottery-bg">
+                <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/tf/lottery-circle.png" mode="aspectFit"></image>
+            </view>
+            <view class="osm-logo">
+                <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/tf/osm-logo.png" mode="aspectFit"></image>
+            </view>
+            <view class="pearl-left-top">
+                <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/tf/pearl-left-top.png" mode="aspectFit"></image>
+            </view>
+            <view class="pearl-left-bottom">
+                <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/tf/pearl-left-bottom.png" mode="aspectFit"></image>
+            </view>
+            <view class="pearl-right">
+                <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/tf/pearl-right.png" mode="aspectFit"></image>
+            </view>
+        </view>
+        <block wx:if="{{canLottery}}">
+            <view class="lottery-button {{lotterying ? 'animation-disappear' : ''}}" catch:tap="startLottery">
+                <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/tf/lottery-button.png" mode="aspectFit"></image>
+            </view>
+        </block>
+    </block>
+            <view class="left-box" catch:tap="goBack">
+        <van-icon name="arrow-left" size="20px" />
+    </view>
+    <view class="bottom-bg {{lotterying ? 'animation-bottom-fade-out' : ''}}">
+        <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/tf/bottom-bg.png" mode="aspectFit"></image>
+    </view>
+    <block wx:if="{{showLotteryResult}}">
+        <view class="result-content">
+            <view class="result-title">
+                恭喜您获得
+                <text style="font-weight: 600;">【现金券】</text>
+            </view>
+            <view class="result-prize">
+                <text style="font-size: 36rpx;">￥</text>
+                {{lotteryResult.money_num}}
+            </view>
+            <view class="result-instruction">{{lotteryResult.remark}}</view>
+            <view class="result-button" catch:tap="goExchange">去使用</view>
+        </view>
+    </block>
+
+</view>
+<van-overlay show="{{ lotteryDone }}" bind:click="onClickHidePrize">
+    <view class="result-content">
+        <view class="result-title">
+            恭喜您获得
+            <text style="font-weight: 600;">【现金券】</text>
+        </view>
+        <view class="result-prize">
+            <text style="font-size: 36rpx;">￥</text>
+            {{lotteryResult.money_num}}
+        </view>
+        <view class="result-instruction">{{lotteryResult.remark}}</view>
+        <view class="result-button" catch:tap="goExchange">去使用</view>
+            <view class="result-button2" catch:tap="goBack">返回</view>
+    </view>
+</van-overlay>

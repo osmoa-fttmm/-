@@ -1,0 +1,580 @@
+
+/* 个人详情页面 */
+.container {
+    width: 100%;
+    height: 100%;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/357542da-b4be-440e-8b10-b2709452a608.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+}
+
+.mongolian-layer {
+    width: 100%;
+    height: 100%;
+    background-color: rgba(204, 250, 249, 0.9);
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+}
+
+.home {
+    width: 80rpx;
+    height: 98rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/c884d7eb-e6d3-4d77-954a-8be67f605a81.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    /* 固定右侧 */
+    position: fixed;
+    left: 60rpx;
+
+    top: 130rpx;
+    z-index: 101;
+}
+
+.trends {
+    width: 80rpx;
+    height: 82rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/33f7f3e4-8459-463d-a3c1-2d24a869f7ed.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    /* 固定右侧 */
+    position: fixed;
+    left: 60rpx;
+    top: 280rpx;
+    z-index: 101;
+}
+
+.notice {
+    width: 80rpx;
+    height: 81rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/c36e5717-07e3-4739-87c7-103318d53cea.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    /* 固定右侧 */
+    position: fixed;
+    left: 60rpx;
+    top: 430rpx;
+    z-index: 101;
+}
+
+/*  */
+.mussel-icon {
+    width: 250rpx;
+    height: 154rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/d5681188-5918-4a1b-9c73-34a8f82ad749.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    /* 固定右侧 */
+    position: fixed;
+    left: 30rpx;
+    top: 580rpx;
+    z-index: 101;
+    display: flex;
+    flex-direction: column;
+}
+
+.mussel-icon-title {
+    width: 120rpx;
+    height: 30rpx;
+    text-align: center;
+    /* background-color: #4bccc7; */
+    position: relative;
+    top: 26rpx;
+    left: 105rpx;
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+.process-bg {
+    background-color: white;
+    height: 34rpx;
+    width: 132rpx;
+    border-radius: 30rpx;
+    position: relative;
+    top: 48rpx;
+    left: 80rpx;
+}
+
+.process-bg-after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin-top: 4rpx;
+    margin-left: 4rpx;
+    /* width: 52rpx; */
+    height: 26rpx;
+    background-color: #00a49e;
+    border-radius: 30rpx;
+    text-align: center;
+    line-height: 34rpx;
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #fff;
+}
+
+.process-remark {
+    width: 160rpx;
+    height: 30rpx;
+    text-align: center;
+    /* background-color: #4bccc7; */
+    position: relative;
+    top: 60rpx;
+    left: 55rpx;
+    font-size: 20rpx;
+    font-weight: 600;
+}
+
+.sun {
+    width: 126rpx;
+    height: 100rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/1ec952ec-ecf9-482b-9d5f-2193e589081a.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    /* 固定右侧 */
+    position: fixed;
+    right: 220rpx;
+    top: 260rpx;
+    z-index: 101;
+}
+
+.sun-after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40rpx;
+    height: 40rpx;
+    background-color: red;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40rpx;
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #fff;
+}
+
+.feed {
+    width: 115rpx;
+    height: 100rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/275182e5-7517-4c83-a817-3b56b6abca55.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    /* 固定右侧 */
+    position: fixed;
+    right: 82rpx;
+    top: 1000rpx;
+    z-index: 101;
+}
+
+.feed-after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40rpx;
+    height: 40rpx;
+    background-color: red;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40rpx;
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #fff;
+}
+
+.friend {
+    width: 200rpx;
+    height: 80rpx;
+    border-radius: 40rpx 0 0 40rpx;
+    background-color: #FBAB7E;
+    background-image: linear-gradient(62deg, #FBAB7E 0%, #F7CE68 100%);
+    border: 2rpx solid #fff;
+    position: fixed;
+    right: 0rpx;
+    top: 1180rpx;
+    z-index: 101;
+    font-size: 28rpx;
+    font-weight: 600;
+    text-align: center;
+    line-height: 80rpx;
+    color: #fff;
+    display: flex;
+    flex-direction: row;
+}
+
+.food-icon {
+    width: 86rpx;
+    height: 70rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/ca1a32dd-9a50-4dc3-a6cc-09674217db14.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    position: relative;
+    left: -20rpx;
+}
+
+.glass {
+    width: 750rpx;
+    height: 698rpx;
+    position: fixed;
+    bottom: 0;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/dca72f5c-7780-47c8-81c2-7e10435d8628.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+}
+
+.dragonfly {
+    width: 600rpx;
+    height: 634rpx;
+    margin-left: auto;
+    margin-right: auto;
+    position: fixed;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/df53d203-ce5b-4e2d-b325-ff99d32c83fb.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+}
+
+.mussel {
+    width: 750rpx;
+    height: 517rpx;
+    /* background: url() no-repeat;
+    background-size: cover;
+    background-position: center center; */
+}
+
+.mussel-image {
+    width: 750rpx;
+    height: 517rpx;
+}
+
+.task {
+    width: 660rpx;
+    height: 100rpx;
+    position: fixed;
+    bottom: 0;
+    border-radius: 60rpx 60rpx 0 0;
+    margin-left: auto;
+    margin-right: auto;
+    border: 6rpx solid #fff;
+    background-color: #b3eff7;
+    font-size: 36rpx;
+    font-weight: 600;
+    text-align: center;
+    line-height: 70rpx;
+    display: flex;
+    flex-direction: row;
+}
+
+.more-icon {
+    width: 40rpx;
+    height: 44rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/84f87d0e-756b-458d-bc03-cd76c602b192.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    position: relative;
+    top: 20rpx;
+    left: 20rpx;
+}
+
+.task-text {
+    width: 580rpx;
+    text-align: center;
+}
+
+.more-icon-right {
+    width: 40rpx;
+    height: 44rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/84f87d0e-756b-458d-bc03-cd76c602b192.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    position: relative;
+    top: 20rpx;
+    right: 20rpx;
+}
+
+/* 申请养蚌弹窗 */
+.applying-farming-box {
+    border-width: 6rpx;
+    border-color: rgb(255, 255, 255);
+    border-style: solid;
+    border-radius: 70rpx;
+    background-image: -moz-linear-gradient(90deg, rgb(160, 225, 229) 18%, rgb(197, 247, 246) 63%, rgb(223, 255, 252) 100%);
+    background-image: -webkit-linear-gradient(90deg, rgb(160, 225, 229) 18%, rgb(197, 247, 246) 63%, rgb(223, 255, 252) 100%);
+    background-image: -ms-linear-gradient(90deg, rgb(160, 225, 229) 18%, rgb(197, 247, 246) 63%, rgb(223, 255, 252) 100%);
+    box-shadow: 0px 8rpx 20.79rpx 0.21rpx rgba(139, 163, 144, 0.36);
+    position: absolute;
+    left: 30rpx;
+    top: 355rpx;
+    width: 676rpx;
+    /* height: 815rpx; */
+    z-index: 102;
+    display: flex;
+    flex-direction: column;
+}
+.applying-farming-friend-box {
+    border-width: 6rpx;
+    border-color: rgb(255, 255, 255);
+    border-style: solid;
+    border-radius: 70rpx;
+    background-image: -moz-linear-gradient(90deg, rgb(160, 225, 229) 18%, rgb(197, 247, 246) 63%, rgb(223, 255, 252) 100%);
+    background-image: -webkit-linear-gradient(90deg, rgb(160, 225, 229) 18%, rgb(197, 247, 246) 63%, rgb(223, 255, 252) 100%);
+    background-image: -ms-linear-gradient(90deg, rgb(160, 225, 229) 18%, rgb(197, 247, 246) 63%, rgb(223, 255, 252) 100%);
+    box-shadow: 0px 8rpx 20.79rpx 0.21rpx rgba(139, 163, 144, 0.36);
+    position: absolute;
+    left: 30rpx;
+    top: 100rpx;
+    width: 676rpx;
+    /* height: 815rpx; */
+    z-index: 102;
+    display: flex;
+    flex-direction: column;
+}
+
+.applying-farming-box-headimage {
+    width: 256rpx;
+    height: 256rpx;
+    border-width: 6rpx;
+    border-color: rgb(255, 255, 255);
+    border-style: solid;
+    border-radius: 50%;
+    background-image: -moz-linear-gradient(90deg, rgb(62, 125, 120) 0%, rgb(123, 192, 196) 31%, rgb(158, 235, 234) 66%, rgb(190, 246, 240) 100%);
+    background-image: -webkit-linear-gradient(90deg, rgb(62, 125, 120) 0%, rgb(123, 192, 196) 31%, rgb(158, 235, 234) 66%, rgb(190, 246, 240) 100%);
+    background-image: -ms-linear-gradient(90deg, rgb(62, 125, 120) 0%, rgb(123, 192, 196) 31%, rgb(158, 235, 234) 66%, rgb(190, 246, 240) 100%);
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    top: -128rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/9641d173-e8c5-4ab3-a767-191623b73d78.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+}
+
+.applying-farming-clam-title {
+    width: 100%;
+    text-align: center;
+    font-size: 36rpx;
+    font-weight: 600;
+    color: black;
+}
+
+.applying-farming-clam-box {
+    width: 500rpx;
+    height: 382rpx;
+    margin-left: auto;
+    margin-right: auto;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0a50c883-929a-4bf2-9bdc-5801b9fe804b.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+}
+
+.farming-button {
+    border-radius: 20rpx;
+    border-width: 6rpx;
+    border-color: rgb(255, 255, 255);
+    border-style: solid;
+    background-color: rgb(202, 234, 210);
+    box-shadow: 0px 5rpx 13rpx 0rpx rgba(122, 191, 195, 0.48);
+    width: 454rpx;
+    height: 86rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 24rpx;
+    text-align: center;
+    line-height: 78rpx;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: black;
+}
+
+.noticeDetail {
+    width: 90%;
+    height: 700rpx;
+    /* min-height: 300rpx; */
+    overflow: hidden;
+    position: relative;
+    margin-top: 50rpx;
+    /* background-color: #263672; */
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #fff;
+    border-radius: 30rpx;
+}
+.noticeDetail-friend {
+    width: 90%;
+    height: 1000rpx;
+    /* min-height: 300rpx; */
+    overflow: hidden;
+    position: relative;
+    margin-top: 50rpx;
+    /* background-color: #263672; */
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #fff;
+    border-radius: 30rpx;
+}
+
+.noticeDetail-item-box {
+    width: 536rpx;
+    /* height: 100rpx; */
+    margin-left: auto;
+    margin-right: auto;
+    /* background-color: #263672; */
+    margin-top: 20rpx;
+    display: flex;
+    flex-direction: row;
+}
+
+.noticeDetail-item-box-image {
+    width: 536rpx;
+    height: 150rpx;
+}
+
+.data-box {
+    width: 24%;
+    height: 40rpx;
+    margin-top: 30rpx;
+
+}
+
+.data-box-button {
+    width: 80%;
+    height: 100%;
+    background-color: #00a49e;
+    border-radius: 30rpx;
+    color: white;
+    font-size: 24rpx;
+
+    font-weight: 600;
+    text-align: center;
+    /* line-height: 40rpx; */
+    line-height: 40rpx;
+}
+
+.list-box {
+    width: 76%;
+    /* height: 90rpx; */
+    margin-top: 5rpx;
+
+    background-color: #4bccc7;
+    border-radius: 10rpx;
+    display: flex;
+    flex-direction: column;
+}
+
+.list-box-time {
+    width: 100%;
+    height: 20%;
+    color: black;
+    font-size: 24rpx;
+    font-weight: 300;
+    text-align: left;
+    padding-left: 10rpx;
+    padding-top: 10rpx;
+}
+
+.list-box-value {
+    width: 100%;
+    /* height: 80%; */
+    color: black;
+    font-size: 24rpx;
+    font-weight: 300;
+    text-align: left;
+    padding-left: 10rpx;
+    padding-top: 20rpx;
+    line-height: 40rpx;
+    margin-bottom: 10rpx;
+}
+
+.footer {
+    width: 100%;
+    height: 50rpx;
+}
+
+.close-notice {
+    background-color: #4bccc7;
+    width: 200rpx;
+    height: 80rpx;
+    margin-top: 36rpx;
+    margin-bottom: 24rpx;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 30rpx;
+    border-width: 6px;
+    border-color: #00a49e;
+    font-size: 30rpx;
+    font-weight: 600;
+    text-align: center;
+    line-height: 80rpx;
+    letter-spacing: 6rpx;
+    color: black;
+    /* background-color: #fbe79e; */
+}
+
+.friend-info-box {
+    border-width: 6rpx;
+    border-color: rgb(255, 255, 255);
+    border-style: solid;
+    border-radius: 20rpx;
+    background-image: -moz-linear-gradient(90deg, rgb(160, 225, 229) 18%, rgb(197, 247, 246) 63%, rgb(223, 255, 252) 100%);
+    background-image: -webkit-linear-gradient(90deg, rgb(160, 225, 229) 18%, rgb(197, 247, 246) 63%, rgb(223, 255, 252) 100%);
+    background-image: -ms-linear-gradient(90deg, rgb(160, 225, 229) 18%, rgb(197, 247, 246) 63%, rgb(223, 255, 252) 100%);
+    box-shadow: 0px 8rpx 20.79rpx 0.21rpx rgba(139, 163, 144, 0.36);
+    width: 676rpx;
+    height: 134rpx;
+    z-index: 129;
+    display: flex;
+    flex-direction: row;
+}
+.friend-item-box-image{
+    width: 100rpx;
+    height: 100rpx;
+    border-radius: 20rpx;
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: 20rpx;
+}
+.friend-item-box-name{
+    width: 160rpx;
+    height: 100rpx;
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: 20rpx;
+    font-size: 28rpx;
+    font-weight: 600;
+    line-height: 100rpx;
+    color: black;
+    /* 超过1行隐藏 */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+}
+.friend-item-box-sun-image{
+    width: 100rpx;
+    height: 80rpx;
+    border-radius: 20rpx;
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: 10rpx;
+
+}
+.gray-image{
+    -webkit-filter: grayscale(.95);
+    filter: grayscale(100%); 
+    filter: gray; 
+    filter:progid:DXImageTransform.Microsoft.BasicImage(grayscale=1);
+}
+.friend-item-box-feed-image{
+    width: 100rpx;
+    height: 87rpx;
+    border-radius: 20rpx;
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: 10rpx;
+}
+.claer {
+    clear: both;
+}

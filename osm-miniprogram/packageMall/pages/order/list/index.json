@@ -1,0 +1,12 @@
+{
+  "navigationBarTitleText": "直播订单",
+  "navigationBarBackgroundColor": "#FAFAF9",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#FAFAF9",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 200,
+  "usingComponents": {
+    "order-card": "../../../components/order-card/index",
+    "empty-state": "../../../components/empty-state/index"
+  }
+}

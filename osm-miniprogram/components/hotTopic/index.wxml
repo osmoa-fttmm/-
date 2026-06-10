@@ -1,0 +1,24 @@
+<view class="hot-main custom-box" wx:if="{{isLoaded && hotList.length > 0}}">
+  <view class="hot-cont-title flex-box flex-center">热门内容</view>
+  <scroll-view scroll-x class="hot-ul" type="list">
+    <view 
+      class="hot-li" 
+      wx:for="{{hotList}}" 
+      wx:key="index" 
+      data-link="{{item.link}}" 
+      data-status="{{item.topStatus}}" 
+      data-title="{{item.title}}" 
+      data-subtitle="{{item.subtitle}}" 
+      data-sort="{{index}}" 
+      data-templateid="{{item.templateId}}" 
+      bindtap="goLink"
+    >
+      <view class="hot-li-img"><image wx:if="{{item.picture}}" class="image {{item._loaded ? 'img-loaded' : ''}}" src="{{item.picture}}" mode="aspectFill" lazy-load bindload="onImgLoad" data-idx="{{index}}"></image></view>
+      <view class="hot-li-title">{{item.title}}</view>
+      <view class="hot-li-intro">{{item.subtitle}}</view>
+      <x-countDown wx:if="{{item.topStatus == 1}}" class="cut-time-box" endTimes="{{item.startTime}}" font-style="cut-times" item-style="time-item" activityId="{{index}}" bindtimeFinish="actStart">
+        <text slot="after">后开始</text>
+      </x-countDown>
+    </view>
+  </scroll-view>
+</view>

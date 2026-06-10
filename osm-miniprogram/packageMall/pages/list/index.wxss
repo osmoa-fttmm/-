@@ -1,0 +1,148 @@
+/* ===== Mall list page =====
+   Design token: bg #FAFAF9, rose gold accent #C4A08A→#9B8577, card 32rpx radius. */
+
+page {
+  background: #FAFAF9;
+}
+
+.page {
+  min-height: 100vh;
+  padding-bottom: 160rpx;
+  box-sizing: border-box;
+}
+
+/* ---- Topbar (search + category + view switch) ---- */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 20rpx 32rpx;
+  background: #FAFAF9;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.search-entry {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 72rpx;
+  background: #F5F5F7;
+  border-radius: 36rpx;
+  padding: 0 28rpx;
+  gap: 14rpx;
+}
+.search-entry-hover {
+  opacity: 0.85;
+}
+.search-icon {
+  width: 30rpx;
+  height: 30rpx;
+  flex-shrink: 0;
+}
+.search-placeholder {
+  font-size: 26rpx;
+  color: #AEAEB2;
+  letter-spacing: 1rpx;
+  line-height: 1;
+}
+.topbar-btn {
+  height: 72rpx;
+  padding: 0 20rpx;
+  border-radius: 36rpx;
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 24rpx;
+  color: #1D1D1F;
+  letter-spacing: 1rpx;
+}
+.topbar-btn-hover {
+  background: #F5F5F7;
+}
+
+.ico-category {
+  width: 30rpx;
+  height: 30rpx;
+}
+.ico-view {
+  width: 30rpx;
+  height: 30rpx;
+}
+.ico-view-waterfall {
+  background:
+    linear-gradient(#C4A08A, #9B8577) 0 0/13rpx 18rpx no-repeat,
+    linear-gradient(#C4A08A, #9B8577) 17rpx 0/13rpx 12rpx no-repeat,
+    linear-gradient(#C4A08A, #9B8577) 0 22rpx/13rpx 8rpx no-repeat,
+    linear-gradient(#C4A08A, #9B8577) 17rpx 16rpx/13rpx 14rpx no-repeat;
+}
+.ico-view-list {
+  background:
+    linear-gradient(#C4A08A, #9B8577) 0 3rpx/30rpx 4rpx no-repeat,
+    linear-gradient(#C4A08A, #9B8577) 0 13rpx/30rpx 4rpx no-repeat,
+    linear-gradient(#C4A08A, #9B8577) 0 23rpx/30rpx 4rpx no-repeat;
+}
+
+/* ---- Body ---- */
+.body {
+  padding: 16rpx 24rpx 40rpx;
+}
+
+/* Waterfall: two columns */
+.wf {
+  display: flex;
+  gap: 16rpx;
+}
+.wf-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  min-width: 0;
+}
+.wf-item {
+  width: 100%;
+}
+
+/* List: single column */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+/* ---- Footer states ---- */
+.loading,
+.footer-loading,
+.footer-end {
+  padding: 40rpx 0;
+  text-align: center;
+  font-size: 24rpx;
+  color: #AEAEB2;
+  letter-spacing: 2rpx;
+}
+
+/* ---- Cart FAB (bottom-right floating entry) ---- */
+.cart-fab {
+  position: fixed;
+  right: 32rpx;
+  bottom: calc(120rpx + env(safe-area-inset-bottom));
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #C4A08A, #9B8577);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12rpx 32rpx rgba(155, 107, 74, 0.24);
+  z-index: 20;
+}
+.cart-fab-hover {
+  transform: scale(0.94);
+  opacity: 0.9;
+}
+.cart-fab-icon {
+  width: 48rpx;
+  height: 48rpx;
+}

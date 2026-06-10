@@ -1,0 +1,783 @@
+@import './variables.scss';
+@import './mixin.scss';
+@import './transition.scss';
+@import './element-ui.scss';
+@import './sidebar.scss';
+@import './btn.scss';
+@import './g.scss';
+@import './animation-vars.scss';
+@import './animation-keyframes.scss';
+@import './animation-mixins.scss';
+@import './animation-global.scss';
+
+body {
+  height: 100%;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif;
+  background: $slate-50;
+  margin: 0;
+}
+
+label {
+  font-weight: 700;
+}
+
+html {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+#app {
+  height: 100%;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+.no-padding {
+  padding: 0px !important;
+}
+
+.padding-content {
+  padding: 4px 0;
+}
+
+a:focus-visible {
+  outline: 2px solid $indigo-300;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+a:active {
+  outline: none;
+}
+
+ul {
+  list-style: none;
+}
+
+a,
+a:focus,
+a:hover {
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+
+div:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.w100 {
+  width: 100%;
+}
+
+.h100 {
+  height: 100%;
+}
+
+.fr {
+  float: right;
+}
+
+.fl {
+  float: left;
+}
+
+.pr-5 {
+  padding-right: 5px;
+}
+
+.pl-5 {
+  padding-left: 5px;
+}
+
+.block {
+  display: block;
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.inlineBlock {
+  display: block;
+}
+
+.clearfix {
+  &:after {
+    visibility: hidden;
+    display: block;
+    font-size: 0;
+    content: " ";
+    clear: both;
+    height: 0;
+  }
+}
+
+img,
+image {
+  display: block;
+}
+
+aside {
+  background: #eef1f6;
+  padding: 8px 24px;
+  margin-bottom: 20px;
+  border-radius: 2px;
+  display: block;
+  line-height: 32px;
+  font-size: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  color: #2c3e50;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  a {
+    color: #337ab7;
+    cursor: pointer;
+
+    &:hover {
+      color: rgb(32, 160, 255);
+    }
+  }
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+input[type=‘number’] {
+  -moz-appearance: textfield;
+}
+
+//main-container全局样式
+.app-container {
+  padding: 20px;
+}
+
+.components-container {
+  margin: 30px 50px;
+  position: relative;
+}
+
+.pagination-container {
+  margin-top: 30px;
+}
+
+.text-center {
+  text-align: center
+}
+
+.sub-navbar {
+  height: 50px;
+  line-height: 50px;
+  position: relative;
+  width: 100%;
+  text-align: right;
+  padding-right: 20px;
+  transition: 600ms ease position;
+  background: linear-gradient(90deg, rgba(32, 182, 249, 1) 0%, rgba(32, 182, 249, 1) 0%, rgba(33, 120, 241, 1) 100%, rgba(33, 120, 241, 1) 100%);
+
+  .subtitle {
+    font-size: 20px;
+    color: #fff;
+  }
+
+  &.draft {
+    background: #d0d0d0;
+  }
+
+  &.deleted {
+    background: #d0d0d0;
+  }
+}
+
+.link-type,
+.link-type:focus {
+  color: #337ab7;
+  cursor: pointer;
+
+  &:hover {
+    color: rgb(32, 160, 255);
+  }
+}
+
+.filter-container {
+  padding-bottom: 10px;
+
+  .filter-item {
+    display: inline-block;
+    vertical-align: middle;
+    margin-bottom: 10px;
+  }
+}
+
+//refine vue-multiselect plugin
+.multiselect {
+  line-height: 16px;
+}
+
+.multiselect--active {
+  z-index: 1000 !important;
+}
+
+.el-dialog__header {
+  background-color: #fff !important;
+  border-bottom: 1px solid $slate-100;
+  padding: 15px 20px !important;
+  .el-dialog__title {
+    font-size: 15px;
+    font-weight: 600;
+    color: $slate-800;
+  }
+}
+
+.el-dialog__headerbtn {
+  top: 15px !important;
+  right: 15px !important;
+  font-size: 24px !important;
+}
+
+.el-date-editor.el-input,
+.el-date-editor.el-input__inner {
+  width: auto !important;
+}
+
+.el-cascader-node {
+  .el-radio {
+    position: absolute;
+    width: calc(100% - 30px);
+    height: 100%;
+    opacity: 0;
+  }
+}
+
+.el-table th.gutter {
+  display: table-cell !important;
+}
+
+.flex_jsb {
+  display: flex;
+  justify-content: space-between;
+}
+
+.flex_jsa {
+  display: flex;
+  justify-content: space-around;
+}
+
+.flex_jsc {
+  display: flex;
+  justify-content: center;
+}
+
+.flex_alc {
+  display: flex;
+  align-items: center;
+}
+
+.w100 {
+  width: 100%;
+}
+
+.title {
+  font-size: 20px;
+  color: $slate-800;
+  padding: 10px 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  position: relative;
+  padding-left: 24px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 20px;
+    background: $indigo-500;
+    border-radius: 2px;
+  }
+}
+
+.reviewDialog {
+  border-radius: 4px;
+
+  .el-dialog__title {
+    font-size: 16px;
+  }
+}
+
+// Scoped form-item margin reset (only for search/filter forms)
+.xt_search .el-form-item,
+.filter-container .el-form-item {
+  margin-bottom: 0;
+}
+
+.el-steps {
+  .el-step__title {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .el-step__title.is-success {
+    color: $indigo-600;
+  }
+
+  .el-step__head.is-process {
+    color: $slate-500;
+    border-color: $slate-500;
+  }
+
+  .el-step__head.is-process {
+    .el-step__icon.is-text {
+      color: #fff;
+      border-color: $indigo-600;
+      background: $indigo-600;
+    }
+  }
+
+  .el-step__title.is-process {
+    color: $slate-500;
+  }
+
+  .el-step__head.is-success {
+    color: $indigo-600;
+    border-color: $indigo-600;
+  }
+}
+
+/* // 调整Tooltip 文字提示样式 */
+.el-tooltip__popper {
+  max-width: 360px;
+}
+
+.el-tooltip__popper,
+.el-tooltip__popper.is-dark {
+  background: #fff !important;
+  color: $slate-500 !important;
+  box-shadow: 1px 1px 10px 0px rgba(0, 0, 0, 0.2);
+}
+
+/* // 修改表头中tooltip箭头样式 */
+.el-tooltip__popper[x-placement^='bottom'] .popper__arrow {
+  border-bottom-color: #fff !important;
+}
+
+.el-tooltip__popper[x-placement^='bottom'] .popper__arrow:after {
+  border-bottom-color: #fff !important;
+}
+
+/* // 修改列表中tooltip箭头样式 */
+.el-tooltip__popper[x-placement^='top'] .popper__arrow {
+  border-top-color: #fff !important;
+}
+
+.el-tooltip__popper[x-placement^='top'] .popper__arrow:after {
+  border-top-color: #fff !important;
+}
+
+.dialog {
+  height: 700px;
+  border-radius: 8px;
+
+  .loading {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  .disableInput {
+    width: 100%;
+    line-height: 32px;
+    border: 1px solid #dcdfe6;
+    border-radius: 3px;
+    padding: 0 16px;
+    font-size: 12px;
+    color: #606266;
+    word-wrap: break-word;
+  }
+
+  .gray {
+    background-color: #F5F7FA;
+  }
+
+  .empty {
+    height: 32px;
+  }
+
+  .importBox {
+    position: relative;
+    margin-left: 15px;
+
+    >div {
+      padding-left: 28px;
+    }
+
+    .imgBox {
+      height: 48px;
+      padding-left: 0;
+      color: #3c7cff;
+      display: flex;
+      align-items: center;
+      margin-bottom: 26px;
+
+      img {
+        width: 48px;
+        height: 48px;
+        margin-right: 15px;
+      }
+    }
+
+    p {
+      margin: 10px 0 15px 0;
+    }
+  }
+
+  .el-dialog__header {
+    padding: 0;
+    height: 56px;
+    line-height: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e293b;
+    padding-left: 20px;
+    border-radius: 8px 8px 0 0;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .el-dialog__body {
+    height: calc(100% - 56px);
+    padding: 20px 40px 56px;
+    overflow: auto;
+    box-sizing: border-box;
+
+    &::-webkit-scrollbar {
+      width: 5px;
+      height: 1px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      border-radius: 4px;
+      background: #cbd5e1;
+    }
+
+    &::-webkit-scrollbar-track {
+      border-radius: 4px;
+      background: transparent;
+    }
+  }
+
+  >div {
+    width: 100%;
+  }
+
+  .demo-drawer__footer {
+    padding: 10px 31px 10px 0;
+    width: 100%;
+    height: 56px;
+    box-sizing: border-box;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    margin: 0;
+    text-align: right;
+    background-color: #fff;
+    border-top: 1px solid #f1f5f9;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.04);
+    z-index: 1000;
+  }
+}
+
+.draw_dialog {
+  .el-drawer__header {
+    margin-bottom: 0;
+    border-bottom: 1px solid #f1f5f9;
+    padding: 16px 24px;
+  }
+
+  .el-drawer__body {
+    height: 100%;
+  }
+
+  .el-form-item {
+    margin-bottom: 10px;
+  }
+
+  .submitForm {
+    height: calc(100% - 52px);
+    overflow: auto;
+    width: 100%;
+    padding: 10px 24px 60px;
+    box-sizing: border-box;
+
+    .disableInput {
+      width: 100%;
+      line-height: 32px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 0 16px;
+      font-size: 12px;
+      color: #475569;
+      word-wrap: break-word;
+    }
+
+    .empty {
+      height: 32px;
+    }
+
+    &::-webkit-scrollbar {
+      width: 4px;
+      height: 1px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      border-radius: 4px;
+      background: #cbd5e1;
+    }
+
+    &::-webkit-scrollbar-track {
+      border-radius: 4px;
+      background: transparent;
+    }
+  }
+
+  .demo_drawer__footer {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    padding-right: 24px;
+    width: 100%;
+    height: 52px;
+    line-height: 52px;
+    text-align: right;
+    z-index: 9999;
+    background-color: #fff;
+    border-top: 1px solid #f1f5f9;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.04);
+  }
+}
+
+// ============================================
+// Phase 3: Color Enhancement — Semantic Utilities
+// ============================================
+
+// --- Enhanced Element UI Tag Colors ---
+// Give el-tag states more saturated, purposeful colors instead of Element UI defaults
+.el-tag {
+  border-radius: $radius-md;
+  font-weight: 500;
+  font-size: 12px;
+
+  &--success {
+    background-color: $color-success-light;
+    border-color: $color-success-border;
+    color: #059669;
+  }
+
+  &--warning {
+    background-color: $color-warning-light;
+    border-color: $color-warning-border;
+    color: #d97706;
+  }
+
+  &--danger {
+    background-color: $color-danger-light;
+    border-color: $color-danger-border;
+    color: #dc2626;
+  }
+
+  &--info {
+    background-color: $slate-100;
+    border-color: $slate-200;
+    color: $slate-600;
+  }
+
+  // Primary tag — use indigo instead of default blue
+  &--primary {
+    background-color: $color-info-light;
+    border-color: $color-info-border;
+    color: $indigo-600;
+  }
+}
+
+// --- Semantic Status Dot + Label Pattern ---
+// Usage: <span class="status-tag status-tag--success">已通过</span>
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  &--success {
+    background: $color-success-light;
+    color: #059669;
+    &::before { background: $color-success; }
+  }
+
+  &--warning {
+    background: $color-warning-light;
+    color: #d97706;
+    &::before { background: $color-warning; }
+  }
+
+  &--danger {
+    background: $color-danger-light;
+    color: #dc2626;
+    &::before { background: $color-danger; }
+  }
+
+  &--info {
+    background: $slate-100;
+    color: $slate-600;
+    &::before { background: $slate-400; }
+  }
+
+  &--primary {
+    background: $color-info-light;
+    color: $indigo-600;
+    &::before { background: $indigo-500; }
+  }
+
+  // Processing / pending — animated dot
+  &--processing {
+    background: $color-info-light;
+    color: $indigo-600;
+    &::before {
+      background: $indigo-500;
+      animation: statusPulse 2s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+// --- Semantic Color Text Utilities ---
+.text-success { color: $color-success; }
+.text-warning { color: $color-warning; }
+.text-danger  { color: $color-danger; }
+.text-primary { color: $indigo-600; }
+.text-muted   { color: $slate-400; }
+
+// --- Semantic Background Utilities ---
+.bg-success-light { background-color: $color-success-light; }
+.bg-warning-light { background-color: $color-warning-light; }
+.bg-danger-light  { background-color: $color-danger-light; }
+.bg-primary-light { background-color: $color-info-light; }
+
+// --- Card accent top border patterns ---
+// Usage: <el-card class="card-accent card-accent--primary">
+.card-accent {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 1;
+  }
+
+  &--primary::before { background: $gradient-indigo; }
+  &--success::before { background: $color-success; }
+  &--warning::before { background: $color-warning; }
+  &--danger::before  { background: $color-danger; }
+}
+
+// --- Enhanced El-Table row status coloring ---
+// For table rows that need status-aware background tinting
+.el-table {
+  .row--success {
+    background-color: $color-success-light;
+  }
+  .row--warning {
+    background-color: $color-warning-light;
+  }
+  .row--danger {
+    background-color: $color-danger-light;
+  }
+}
+
+// --- El-Steps color enhancement (use indigo consistently) ---
+.el-steps {
+  .el-step__head.is-success {
+    .el-step__icon {
+      color: #fff;
+      background: $color-success;
+      border-color: $color-success;
+    }
+    .el-step__line {
+      background-color: $color-success;
+    }
+  }
+}
+
+// --- Enhanced pagination active state ---
+.el-pagination.is-background {
+  .el-pager li:not(.disabled).active {
+    background-color: $indigo-600;
+    color: #fff;
+  }
+
+  .el-pager li:not(.disabled):hover {
+    color: $indigo-600;
+  }
+}
+
+// --- Enhanced breadcrumb with subtle indigo on active/last item ---
+.el-breadcrumb__item:last-child {
+  .el-breadcrumb__inner {
+    color: $slate-800;
+    font-weight: 500;
+  }
+}
+
+// --- El-Dialog header enhancement ---
+// Add a subtle indigo left accent to dialog titles
+.el-dialog__header {
+  .el-dialog__title {
+    position: relative;
+    padding-left: 12px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 16px;
+      background: $indigo-500;
+      border-radius: 2px;
+    }
+  }
+}

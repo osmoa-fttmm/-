@@ -1,0 +1,208 @@
+<view class="container">
+    <!-- 搜索 -->
+    <view class="search-box">
+        <view class="info">
+            <view class="info-person" bindtap="goUserPage">
+                <view class="person-image">
+                    <image class="person-image-head" src="{{headimgurl}}" mode="aspectFill"></image>
+                </view>
+                <view class="person-text">
+                    <text class="person-name" selectable="false" space="false" decode="false">
+                        {{name}}
+                    </text>
+                    <text class="person-subname {{belongDeptStrNum > 5 ? 'small-text' : ''}}" selectable="false" space="false" decode="false">
+                        {{belongDept}}
+                    </text>
+                </view>
+            </view>
+            <view class="zhenbaiyin1"></view>
+        </view>
+        <view class="search" bindtap="goSearchPage">
+            <view class="search-icon"></view>
+            <view class="search-text">搜索课程</view>
+        </view>
+    </view>
+            <view class="functional-region shadow bg-blue">
+        <!-- 标题 -->
+        <!-- <view class="functional-region-title">
+             <view class="option-item-icon-bg"></view>
+            
+            <view class="functional-region-title-text">
+                功能栏
+            </view>
+        </view> -->
+        <!-- 操作盒子 -->
+        <view class="functional-item-list">
+            <!-- 操作按钮 -->
+            <view class="functional-item" bindtap="goRanking">
+                <image class="functional-item-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/%E6%8E%92%E8%A1%8C%E6%A6%9C.png"></image>
+                排行榜
+            </view>
+            <view class="functional-item" bindtap="goFriend">
+                <image class="functional-item-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/%E6%9C%8B%E5%8F%8B%E5%9C%88.png"></image>
+                朋友圈
+            </view>
+            <view class="functional-item" bindtap="goContacts">
+                <image class="functional-item-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/%E9%80%9A%E8%AE%AF%E5%BD%95.png"></image>
+                通讯录
+            </view>
+            <view class="functional-item" bindtap="goFuclist">
+                <image class="functional-item-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/icon/more.png"></image>
+                更多
+            </view>
+        </view>
+    </view>
+    <!-- 公告 -->
+    <view class="notice">
+        <view class="notice-icon">
+            <image class="notice-icon-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/33113733-be2f-4938-a931-34848baebcae.png" mode="aspectFill"></image>
+        </view>
+        <view catchtap="goLink" class="notice-text {{currentNoticeIsLink ? 'notice-text-link' : ''}}">
+            {{currentNoticeContent}}
+        </view>
+    </view>
+
+    <!-- 课程 -->
+    <view class="banner-box">
+        <swiper class="card-swiper square-dot" indicator-dots="true" circular="true" autoplay="true" interval="5000" duration="500" bindchange="cardSwiper" indicator-color="#8799a3" indicator-active-color="#0081ff">
+            <swiper-item wx:for="{{swiperList}}" wx:key="index" class="{{cardCur==index?'cur':''}}">
+                <view class="swiper-item" bindtap="goBannerPath" data-path="{{item.path}}">
+                    <image src="{{item.url}}" mode="aspectFill" wx:if="{{item.type=='image'}}"></image>
+                    <video src="{{item.url}}" autoplay loop muted show-play-btn="{{false}}" controls="{{false}}" objectFit="cover" wx:if="{{item.type=='video'}}"></video>
+                </view>
+            </swiper-item>
+        </swiper>
+        <!-- <view class="left-banner-box" catchtap="goPath">
+            <view class="left-banner-image"></view>
+            <view class="left-banner-text">
+                <view class="left-banner-text-time">2023/10/10-2024/10/10</view>
+                <view class="left-banner-text-title">美白产品路线精通</view>
+                <view class="left-banner-text-number">已报名xx人</view>
+            </view>
+            <view class="left-banner-options">
+                <view class="left-banner-options-text">参加</view>
+                <view class="left-banner-options-icon"></view>
+            </view>
+        </view>
+        <view class="right-banner-box">
+            <view class="right-banner-title"></view>
+            <view class="right-banner-content">
+                <view class="right-banner-item"></view>
+                <view class="right-banner-item"></view>
+                <view class="right-banner-item"></view>
+            </view>
+        </view> -->
+    </view>
+    <!-- 分类 -->
+    <view class="subtitle-box">
+        <view class="subtitle-box-icon"></view>
+        <view class="subtitle-box-text">分类</view>
+        <view class="subtitle-box-more" bindtap="goClassificationPage">
+            <view class="subtitle-box-more-text">全部</view>
+            <view class="subtitle-box-more-icon"></view>
+        </view>
+    </view>
+    <view class="classify-box">
+        <block wx:for="{{classificationList}}" wx:key="index">
+            <view class="classify-box-item" catchtap="goClassify" data-title="{{item.title}}" data-id="{{item.id}}">
+                <view class="classify-box-item-image-box">
+                    <image class="classify-box-item-image" src="{{item.coverImage}}" mode="aspectFill"></image>
+                </view>
+                <view class="classify-box-item-name">{{item.title}}</view>
+                <view class="classify-box-item-count">{{item.courseCount}}门课程</view>
+            </view>
+        </block>
+    </view>
+    <!-- 最受欢迎 -->
+    <view class="subtitle-box" wx:if="{{isHavePopularCourse}}">
+        <view class="subtitle-box-icon"></view>
+        <view class="subtitle-box-text">最受欢迎</view>
+        <view class="subtitle-box-more">
+            <view class="subtitle-box-more-text">全部</view>
+            <view class="subtitle-box-more-icon"></view>
+        </view>
+    </view>
+    <block wx:for="{{courseList}}" wx:key="index">
+        <view class="course-box" catchtap="goCourse" data-id="{{item.id}}">
+            <!-- 封面图 -->
+            <view class="course-image"></view>
+            <!-- 积分 -->
+            <view class="course-inte">
+                <view class="course-inte-icon"></view>
+                <view class="course-inte-number">x{{item.pointNumber}}</view>
+            </view>
+            <!-- 内容 -->
+            <view class="course-content">
+                <view class="course-content-one">{{item.title}}</view>
+                <view class="course-content-two">主讲老师：{{item.lecturerName}}</view>
+                <view class="course-content-three">
+                    {{item.statusMode == '1' ? '未开始学习' : item.statusMode == '2' ? '学习中' : item.statusMode == '3' ? '已学习未完成考试' : '已完成考试'}}
+                </view>
+                <view class="course-content-four">预计需要时间：{{item.reqNeedLearnTime}}</view>
+            </view>
+            <!-- 状态 -->
+            <view class="course-status">
+                <!-- 未学习 -->
+                <block wx:if="{{item.statusMode == '1'}}">
+                    <view class="course-status-one"></view>
+                </block>
+                <!-- 学习中 -->
+                <block wx:if="{{item.statusMode == '2'}}">
+                    <view class="course-status-two-one"></view>
+                    <view class="course-status-two-two"></view>
+                </block>
+                <!-- 已学习未完成考试 -->
+                <block wx:if="{{item.statusMode == '3'}}">
+                    <view class="course-status-three-one"></view>
+                    <view class="course-status-three-two"></view>
+                </block>
+                <!-- 已完成考试 -->
+                <block wx:if="{{item.statusMode == '4'}}">
+                    <view class="course-status-four-one"></view>
+                    <view class="course-status-four-two"></view>
+                </block>
+            </view>
+        </view>
+    </block>
+    <!-- 讲师 -->
+    <view class="subtitle-box">
+        <view class="subtitle-box-icon"></view>
+        <view class="subtitle-box-text">讲师</view>
+        <view class="subtitle-box-more">
+            <view class="subtitle-box-more-text">全部</view>
+            <view class="subtitle-box-more-icon"></view>
+        </view>
+    </view>
+    <view class="lecturer-box" catchtap="goLecture">
+        <view class="lecturer-box-one">
+            <view class="lecturer-image-box">
+                <image class="lecturer-image-box-image" src="{{currentLecturerCoverImage}}" mode="aspectFit"></image>
+            </view>
+            <view class="lecturer-info-box">
+                <view class="lecturer-info-name">{{currentLecturerName}}</view>
+                <view class="zhanwei"></view>
+                <block wx:for="{{currentExperienceArr}}" wx:for-item="item" wx:key="index">
+                    <view class="lecturer-info-subinfo">
+                        <view class="text-inline">·</view>
+                        {{item}}
+                    </view>
+                </block>
+            </view>
+            <!-- 切换图标 -->
+            <view wx:if="{{isShowChangeLecture}}" class="lecturer-icon-box" catchtap="changeNextLecture">
+                <image class="lecturer-icon-box-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/807f72a4-a1e4-4017-8b47-5ba1129fa571.png" mode="aspectFill"></image>
+            </view>
+            <view class="lecturer-ip"></view>
+        </view>
+        <view class="lecturer-box-two"></view>
+        <view class="lecturer-box-three"></view>
+    </view>
+    <view class="footer"></view>
+</view>
+<view wx:if="{{isOpen}}" class="exam-box animation-scale-up" style="animation-delay:0.6s; " catchtap="goExam"></view>
+<view wx:if="{{isOpen}}" class="activity-box animation-scale-up" style="animation-delay:0.5s;" catchtap="goClockIn"></view>
+<view wx:if="{{isOpen}}" class="signin-box animation-scale-up" style="animation-delay:0.4s;" catchtap="goSignin"></view>
+<view wx:if="{{isOpen}}" class="friend-box animation-scale-up" style="animation-delay:0.3s;" catchtap="goFriend"></view>
+<view wx:if="{{isOpen}}" class="contacts-box animation-scale-up" style="animation-delay:0.2s;" catchtap="goContacts"></view>
+<view wx:if="{{isOpen}}" class="back-box animation-scale-up " style="animation-delay:0.1s;" catchtap="goHome"></view>
+<view class="{{isOpen ? 'open-icon' : 'close-icon'}}" bindtap="closeOrOpen"></view>

@@ -1,0 +1,74 @@
+<view class="container">
+    <!-- 筛选器 -->
+    <view class="filter" bindtap="onShowTimePicker">
+        {{timeText}}
+        <view class="middle-icon">
+            <image class="middle-icon-image" src="{{pickerIcon}}" mode="aspectFill"></image>
+        </view>
+        <view class="time-text">
+            {{startTime + ' - ' + endTime}}
+        </view>
+    </view>
+
+    <!-- 自定义时间 -->
+    <view class="custom-time" >
+        <van-switch checked="{{ checked }}" bind:change="onChangeSwitch" />
+        <view class="custom-time-text">
+            是否自定义搜索时间   
+        </view>
+    </view>
+    <!-- 自定义时间搜索 -->
+    <view class="custom-time-box" wx:if="{{checked}}">
+        <van-cell-group>
+            <van-cell title="开始时间" value="{{startTime}}" data-timetype="start" bindtap="chooseTime"/>
+            <van-cell title="结束时间" value="{{endTime}}" data-timetype="end" bindtap="chooseTime"/>
+            <van-cell>
+                <van-button plain type="info" bind:click="getData">搜索</van-button>
+            </van-cell>
+        </van-cell-group>
+    </view>
+    <!-- 门店区块 -->
+    <block wx:for="{{sellDataList}}" wx:key="storeid">
+        <view class="store-box" data-storeid="{{item.storeid}}" bindtap="storeDetail">
+            <view class="store-name">
+                <view class="name">{{item.storename}}</view>
+                <view class="middle-icon">
+                    <image class="middle-icon-image" src="{{moreIcon}}" mode="aspectFill"></image>
+                </view>
+            </view>
+            <view class="primary-data">
+                <view class="money-icon">￥</view>
+                <view class="momey">{{item.totalSuccess}}</view>
+                <block wx:if="{{item.chainTotalSuccess != 0}}">
+                    <view class="compare-text">{{timeText == '今日' ? '环比昨日' : '环比上个周期'}}</view>
+                    <view class="chain-ratio-icon">
+                        <image class="chain-ratio-icon-image" src="{{item.chainTotalSuccess > item.totalSuccess ? downIcon : upIcon}}" mode="aspectFill"></image>
+                    </view>
+                    <view class="percent {{item.chainTotalSuccess > item.totalSuccess ? 'text-green' : ''}}">{{item.chainRate}}</view>
+                </block>
+                <block wx:else>
+                    <view class="percent">上个周期无数据</view>
+                </block>
+            </view>
+            <view class="secondary-data">
+                <view class="title">实收</view>
+                <view class="value">￥{{item.ActualTotalSuccess}}</view>
+                <view class="title">单数</view>
+                <view class="value">{{item.countSuccess}}</view>
+            </view>
+        </view>
+    </block>
+    <view class="clear"></view>
+</view>
+<van-popup show="{{ showCustomTimePicker }}" position="bottom" custom-style="height: 50%;">
+    <van-datetime-picker
+        bind:cancel = "onCloseCustomTimePicker"
+        bind:confirm = "onConfirmCustomTimePicker"
+        type="datetime"
+        value="{{ currentDate }}"
+        bind:input="onInput"
+    />
+</van-popup>
+
+<van-action-sheet show="{{ showTimePicker }}" actions="{{ timeActions }}" bind:close="onCloseTimePicker" bind:select="onSelectTimePicker" />
+<view class="safe-altitude"></view>

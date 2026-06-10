@@ -1,0 +1,17 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "兑换专区",
+  "usingComponents": {
+    "x-header": "/components/header/header",
+    "x-banner": "/components/banner/banner",
+    "van-popup": "@vant/weapp/popup/index",
+    "painter": "/components/painter/painter",
+    "x-address": "/components/address/index",
+    "van-cell": "@vant/weapp/cell/index",
+    "van-cell-group": "@vant/weapp/cell-group/index",
+    "van-overlay": "@vant/weapp/overlay/index",
+    "van-toast": "@vant/weapp/toast/index",
+    "van-dialog": "@vant/weapp/dialog/index",
+    "van-tag": "@vant/weapp/tag/index"
+  }
+}

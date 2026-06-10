@@ -1,0 +1,88 @@
+<view class="bhfmother-main">
+    <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfmother/2.png" mode="aspectFit">
+        <view class="bhfmother-top-box">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfmother/a39c34c1d2fd4c39ea2478f3f043c015.png" mode="aspectFill"></image>
+        </view>
+        <view class="bhfmother-top-right-box" hover-class="none" hover-stop-propagation="false">
+            <view class="bhfmother-top-right-image">
+                <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfmother/1f94ccf1aaf8e562b662ef796728f191.png" mode="aspectFill"></image>
+            </view>
+        </view>
+        <view wx:if="{{chooseText != '待选择'}}" class="choose-done-text">{{chooseText}}</view>
+        <view class="bhfmother-bottom-box">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfmother/b420c655b5a22c9a15215e0cb08d67f5_720.png" mode="aspectFit"></image>
+        </view>
+        <view class="bhfmother-bottom-people">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfmother/0f0c0eb5f6c33a52e75dc8d3bda81cfc_720.png" mode="aspectFit"></image>
+        </view>
+        <view class="bhfmother-bottom-eng">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfmother/3.png" mode="aspectFit"></image>
+        </view>
+        <view class="bhfmother-bottom-beng">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfmother/5.png" mode="aspectFit"></image>
+        </view>
+        <view class="bhfmother-bottom-pe">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfmother/1.png" mode="aspectFit"></image>
+        </view>
+        <view class="bhfmother-bottom-pd">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfmother/4.png" mode="aspectFit"></image>
+        </view>
+        <view class="bhfmother-bottom-choose" catch:tap="showChoosePopup">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfmother/21341.png" mode="aspectFit"></image>
+        </view>
+        <view wx:if="{{!isChoose}}" class="bhfmother-bottom-choosehd" catch:tap="showChoosePopup">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfmother/41312.png" mode="aspectFit"></image>
+        </view>
+        <!-- <view class="bhfmother-top-right-image" style="background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfmother/1f94ccf1aaf8e562b662ef796728f191.png) no-repeat;background-size: cover;"></view> -->
+        <!-- <view class="choose-text">{{chooseText}}</view>
+    <view class="operate-button" catch:tap="showChoosePopup">选择硬核宣言</view> -->
+        <view class="base-box" wx:if="{{showPrize}}">
+            <view class="final-box">
+                <view class="final-title">恭喜你，获得</view>
+                <view class="final-subtitle">5.10 至 5.11可在柜台核销</view>
+                <view class="prize-box">
+                    <view class="prize-title">珍颜多效面膜臻选装*1</view>
+                    <view class="prize-image">
+                        <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfmother/ceaf621f0def0014dbecadc1a661c9cd.png" mode="aspectFit"></image>
+                    </view>
+                </view>
+                <view class="operation-box1">
+                    <view class="operation-item1" catch:tap="closeFinal">关闭</view>
+                    <view class="operation-item2" catch:tap="toVerification">去核销</view>
+                </view>
+            </view>
+        </view>
+    </image>
+</view>
+<block wx:if="{{isChoose && !isPrizeSend}}">
+    <view class="bhfmother-top-choosehd">
+        <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfmother/65b60dc161f364cc044b687953b79e4c.png" mode="aspectFit"></image>
+    </view>
+    <view class="share-notice">
+        <view class="top-triangle"></view>
+        <view class="">点击</view>
+        <view class="share-icon-box" style="background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfmother/bb4cf519ef24850a954c1e38f11f8864.png) no-repeat;background-size: cover;"></view>
+        <view class="">分享朋友圈送好礼</view>
+    </view>
+</block>
+<van-overlay show="{{ showChoose }}">
+    <view class="choose-popup">
+        <block wx:for="{{chooseList}}" wx:key="index">
+            <block wx:if="{{item.type == 'left'}}">
+                <view data-name="{{item.name}}" data-id="{{item.id}}" catch:tap="chooseItem" class="choose-left-text" style="font-size: {{item.fontsize}}rpx;">
+                    <view class="choose-radio {{item.id == chooseId ? 'choose-radio-checked' : ''}}"></view>
+                    <view>{{item.name}}</view>
+                </view>
+            </block>
+            <block wx:if="{{item.type == 'right'}}">
+                <view data-name="{{item.name}}" data-id="{{item.id}}" catch:tap="chooseItem" catch:tap="chooseItem" class="choose-left-right" style="font-size: {{item.fontsize}}rpx;">
+                    <view>{{item.name}}</view>
+                    <view class="choose-radio  {{item.id == chooseId ? 'choose-radio-checked' : ''}}"></view>
+                </view>
+            </block>
+        </block>
+        <view class="overlay-close-icon">
+            <van-icon name="clear" color="white" size="40px" />
+        </view>
+    </view>
+</van-overlay>

@@ -1,0 +1,110 @@
+<view class="page">
+  <view class="scroll-wrap">
+    <scroll-view scroll-y class="scroller">
+      <!-- Split notice -->
+      <view wx:if="{{orderCount > 1}}" class="split-banner">
+        本次支付将生成 {{orderCount}} 张订单，分别独立结算
+      </view>
+
+      <!-- Address picker (shown if ANY merchant needs express) -->
+      <view class="addr-card" bindtap="onPickAddress" hover-class="addr-card-hover">
+        <block wx:if="{{address}}">
+          <view class="addr-header">
+            <text class="addr-receiver">{{address.receiver}}</text>
+            <text class="addr-mobile">{{address.mobile}}</text>
+          </view>
+          <view class="addr-body">{{address.province}} {{address.city}} {{address.area}} {{address.address}}</view>
+          <view class="addr-cta">更换收货地址 ›</view>
+        </block>
+        <block wx:else>
+          <view class="addr-empty">
+            <view class="addr-empty-title">选择收货地址</view>
+            <view class="addr-empty-sub">快递订单需填写地址</view>
+            <view class="addr-cta">去选择 ›</view>
+          </view>
+        </block>
+      </view>
+
+      <!-- Per-merchant draft cards -->
+      <block wx:for="{{drafts}}" wx:for-item="d" wx:key="merchant_code">
+        <merchant-group
+          merchant-name="{{d.merchant_name}}"
+          merchant-code="{{d.merchant_code}}"
+          item-count="{{d.items.length}}"
+          subtotal="{{d._rawSubtotal}}"
+          mode="readonly"
+        >
+          <!-- Items -->
+          <view class="cf-line" wx:for="{{d.items}}" wx:for-item="it" wx:key="id">
+            <image class="cf-img" src="{{it.image}}" mode="aspectFill"></image>
+            <view class="cf-line-body">
+              <view class="cf-title">{{it.title}}</view>
+              <view class="cf-line-meta">
+                <view class="cf-price">
+                  <text class="cf-price-sign">¥</text>
+                  <text class="cf-price-num">{{it.priceStr}}</text>
+                </view>
+                <text class="cf-qty">× {{it.quantity}}</text>
+              </view>
+            </view>
+          </view>
+
+          <!-- Delivery options -->
+          <view wx:if="{{d.deliveryOptions.length >= 2}}" class="cf-delivery">
+            <text class="cf-delivery-label">发货方式</text>
+            <view class="cf-delivery-tabs">
+              <view
+                wx:for="{{d.deliveryOptions}}"
+                wx:for-item="opt"
+                wx:key="*this"
+                class="cf-delivery-tab {{d.deliveryType === opt ? 'cf-delivery-tab-on' : ''}}"
+                data-mc="{{d.merchant_code}}"
+                data-dt="{{opt}}"
+                bindtap="onChangeDelivery"
+              >{{opt === 1 ? '自提' : '快递'}}</view>
+            </view>
+          </view>
+          <view wx:else class="cf-delivery">
+            <text class="cf-delivery-label">发货方式</text>
+            <text class="cf-delivery-readonly">{{d.deliveryText}}</text>
+          </view>
+
+          <!-- Pickup store selector -->
+          <view wx:if="{{d.needsStore}}" class="cf-store" data-mc="{{d.merchant_code}}" catchtap="onPickStore">
+            <text class="cf-store-label">自提门店</text>
+            <text class="cf-store-value">{{storeByMerchant[d.merchant_code] != null ? '默认门店' : '请选择'}}</text>
+            <text class="cf-store-chev">›</text>
+          </view>
+        </merchant-group>
+      </block>
+
+      <!-- Remark -->
+      <view class="remark-card">
+        <text class="remark-label">备注</text>
+        <textarea
+          class="remark-input"
+          value="{{remark}}"
+          placeholder="选填，有什么想对商家说的？"
+          placeholder-class="remark-ph"
+          maxlength="200"
+          bindinput="onRemarkInput"
+          auto-height
+        />
+      </view>
+
+      <view class="bottom-spacer"></view>
+    </scroll-view>
+  </view>
+
+  <!-- Bottom bar -->
+  <view class="bottombar">
+    <view class="bb-total">
+      <text class="bb-total-label">合计</text>
+      <text class="bb-total-sign">¥</text>
+      <text class="bb-total-num">{{totalAmountStr}}</text>
+    </view>
+    <view class="bb-submit {{submitting ? 'bb-submit-disabled' : ''}}" bindtap="onSubmit">
+      {{submitting ? '提交中…' : '提交订单'}}
+    </view>
+  </view>
+</view>

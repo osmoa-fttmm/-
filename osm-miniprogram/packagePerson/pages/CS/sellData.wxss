@@ -1,0 +1,14 @@
+.title-store{
+    text-align: center;
+    font-size: 36rpx;
+    font-weight: 600;
+    margin-top: 24rpx;
+}
+.charts {
+    width: 750rpx;
+    height: 500rpx;
+  }  
+  .footer{
+    height: 60rpx;
+    width: 100%;
+  }

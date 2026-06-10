@@ -1,0 +1,29 @@
+<view class="bhfmother-main" style="background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfpc/75b3422983fded.jpg) no-repeat;background-size: cover;">
+    <view class="left-box" catch:tap="goBack">
+        <van-icon name="arrow-left" size="20px" />
+    </view>
+    <view class="top-logo-box">
+        <view class="top-logo">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfpc/75b3422983.png" mode="aspectFit"></image>
+        </view>
+    </view>
+    <view wx:if="{{showButton}}" class="operation-box" catch:tap="goPage">
+        {{buttonText}}
+    </view>
+</view>
+<van-overlay show="{{ showLotteryResult }}" bind:click="onClickHidePrize">
+  <view class="wrapper">
+    <view class="gift-text">
+        已获得
+    </view>
+    <view class="gift-text1">
+        {{lotteryResult.title}}
+    </view>
+    <view class="gift-image-box">
+        <image class="full-image" src="{{lotteryResult.cover_image}}" mode="aspectFit"></image>
+    </view>
+    <view class="ver-button" catch:tap="goExchange">
+        去核销
+    </view>
+  </view>
+</van-overlay>

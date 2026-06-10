@@ -1,0 +1,57 @@
+<van-cell-group inset title="兑换信息">
+  <van-cell title="兑换时间" value="{{infoDetail.create_at}}" />
+  <van-cell title="配送方式" value="{{infoDetail.is_fill_in_address == '1' ? '快递配送' : '到店核销'}}" />
+  <!-- 快递配送 -->
+  <block wx:if="{{infoDetail.is_fill_in_address == '1'}}">
+    <van-cell title="兑换处理状态" value="{{infoDetail.exchange_status == '2' ? '已发货' : '未发货'}}" />
+    <block wx:if="{{infoDetail.exchange_status == '2'}}">
+        <!-- 已发货 -->
+        <van-cell title="快递公司" value="{{infoDetail.express_company}}" />
+        <van-cell title="快递单号" value="{{infoDetail.express_order}}" bindtap="doAction" data-text="{{infoDetail.express_order}}" data-phone="{{infoDetail.receivingMessageInfo.consignee_phone}}" label="点此查看物流或复制单号" is-link/>
+        <van-cell title="收件人" value="{{infoDetail.receivingMessageInfo.consignee_name}}"/>
+        <van-cell title="收件电话" value="{{infoDetail.receivingMessageInfo.consignee_phone}}"/>
+        <van-cell title="详细地址" value="{{infoDetail.receivingMessageInfo.consignee_address}}" label="{{infoDetail.receivingMessageInfo.consignee_province}}/{{infoDetail.receivingMessageInfo.consignee_city}}/{{infoDetail.receivingMessageInfo.consignee_area}}"/>
+        <van-cell title="发货时间" value="{{infoDetail.receive_time}}" />
+    </block>
+    <block wx:else>
+        <!-- 未发货 -->
+        <van-cell title="录入快递信息" value="点此录入" label="扫描快递单号或者手动录入" is-link/>
+    </block>
+  </block>
+  <!-- 到店核销 -->
+  <block wx:if="{{infoDetail.is_fill_in_address != '1'}}">
+      <van-cell title="兑换处理状态" value="{{infoDetail.exchange_status == '2' ? '已核销' : '未核销'}}" />
+      <van-cell title="确认门店" value="{{infoDetail.storeInfo.name}}" label="{{infoDetail.storeInfo.address}}"/>
+      <block wx:if="{{infoDetail.write_off_openid != null}}">
+            <van-cell title="核销人姓名" value="{{infoDetail.writeOffBAInfo.name}}" label="{{infoDetail.writeOffBAInfo.telephone}}"/>
+            <van-cell title="核销时间" value="{{infoDetail.receive_time}}"/>
+            <van-cell title="核销门店" value="{{infoDetail.writeOffStoreInfo.name}}" label="{{infoDetail.writeOffStoreInfo.address}}"/>
+      </block>
+  </block>
+</van-cell-group>
+<van-cell-group inset title="礼品信息">
+  <van-cell title="封面">
+    <view class="gift-box">
+        <image class="gift-image" src="{{infoDetail.giftInfo.cover_image}}" mode="aspectFill" lazy-load="false" binderror="" bindload="">
+            
+        </image>
+    </view>
+  </van-cell>
+  <van-cell title="礼品名称" value="{{infoDetail.giftInfo.title}}" />
+  <van-cell title="类别" value="{{infoDetail.giftInfo.gift_category == '1' ? '实物' : '非实物'}}" />
+  <van-cell title="所需珍珠币" value="{{infoDetail.giftInfo.integral}}珍珠币" />
+  <van-cell title="每人最多可兑换次数" value="{{infoDetail.giftInfo.order_number}}次" />
+  <van-cell title="配送方式" value="{{infoDetail.giftInfo.is_fill_in_address == '1' ? '快递配送' : '到店核销'}}" />
+
+</van-cell-group>
+<!-- 动作面板 -->
+<van-action-sheet
+    show="{{ showActionSheet }}"
+    actions="{{ actions }}"
+    bind:close="onCloseActionSheet"
+    bind:select="onSelectActionSheet"
+    close-on-click-action="{{ true }}"
+/>
+<view class="footer" hover-class="none" hover-stop-propagation="false">
+    
+</view>

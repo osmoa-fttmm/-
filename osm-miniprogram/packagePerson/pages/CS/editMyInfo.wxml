@@ -1,0 +1,90 @@
+<view class="container ab" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" />
+  <view class="forms" hidden="{{!showDiv}}">
+    <view class="user-info">
+      <!-- 头像 -->
+      <view class="user-head-box">
+        <view class="user-head">
+          <image class="user-headurl user-head radius shadow-warp bg-white" src="{{$.userInfo.headimgurl}}" mode="aspectFill"></image>
+        </view>
+        <!-- <view class="user-takecarme">
+          <image class="takecarme-icon" src="" mode="aspectFit" lazy-load="false" binderror="" bindload=""></image>
+        </view> -->
+      </view>
+      <!-- 表单 -->
+      <view class="input-cell">
+        <view class="cell-title">会员名称</view>
+        <view class="cell-content">
+            {{name}}
+          <!-- <input readonly type="text" value="{{$.userInfo.nickName}}" bindinput="nameInput" style="position:relative;top:-10rpx;" maxlength="16" placeholder="请输入昵称（最多16个字）"></input> -->
+        </view>
+        <!-- <view class="cell-operation">
+          {{currentNickNameLength}}/16
+        </view> -->
+      </view>
+      <!-- 表单 -->
+      <view class="input-cell">
+        <view class="cell-title">会员卡号</view>
+        <view class="cell-content">
+            {{memberNo}}
+        </view>
+      </view>
+      <!--  -->
+      <view class="input-cell">
+        <view class="cell-title">累计消费</view>
+        <view class="cell-content">
+            {{actualtotalprice}}
+        </view>
+      </view>
+      <view class="input-cell">
+        <view class="cell-title">消费积分</view>
+        <view class="cell-content">
+            {{currentScore}}
+        </view>
+      </view>
+      <!-- 表单 -->
+      <view class="input-cell">
+        <view class="cell-title">手机号</view>
+        <view class="cell-content">
+            {{phone}}
+        </view>
+      </view>
+      <view class="input-cell">
+        <view class="cell-title">性别</view>
+        <view class="cell-content">
+           {{sexs[sexIndex]}}
+        </view>
+      </view>
+      <view class="input-cell">
+        <view class="cell-title">生日</view>
+        <view class="cell-content">
+            {{birthday ? birthday : '未设置'}}
+        </view>
+      </view>
+      <!-- 表单 -->
+      <!-- <view class="input-cell">
+        <view class="cell-title">性别</view>
+        <picker class="cell-content" bindchange="sexChange" value="{{sexIndex}}" range="{{sexs}}" wx:if="{{showPiker}}">
+          <view class="picker">{{sexs[sexIndex]}}</view>
+        </picker>
+      </view> -->
+      <!-- 表单 -->
+      <!-- <view class="input-cell">
+        <view class="cell-title">生日</view>
+        <picker class="cell-content" mode="date" value="{{birthday}}" bindchange="birthdayChange" wx:if="{{showPiker}}">
+          <view class="picker">{{birthday ? birthday : '请选择'}}</view>
+        </picker>
+      </view> -->
+      <!-- 表单 -->
+      <view class="input-cell">
+        <view class="cell-title">绑定门店</view>
+        <view class="cell-content">{{storeName}}</view>
+      </view>
+      <!-- 个性签名 -->
+      <view class="cell-footer"></view>
+      <!-- 清除高度 -->
+      <view class="clear"></view>
+    </view>
+    <!-- <cover-view class="sub-btn" bindtap="clickSubmit">提交</cover-view> -->
+  </view>
+</view>

@@ -1,0 +1,111 @@
+<view class="bhfqa-acmian-main" style="background: url({{bgUrl}}) no-repeat;background-size: cover;">
+    <view class="info-box">
+        <view class="info-title-box">
+            <view class="">{{timeStart}}</view>
+            <view class="left-icon" style="background: url({{leftIconUrl}}) no-repeat;background-size: cover;"></view>
+            <view class="">{{acTitle}}</view>
+            <view class="left-icon" style="background: url({{leftIconUrl}}) no-repeat;background-size: cover;"></view>
+            <view class="">{{timeEnd}}</view>
+        </view>
+        <view class="chahua-box" style="background: url({{chahuaUrl}}) no-repeat;background-size: cover;"></view>
+        <view class="slogan-box" style="background: url({{sloganUrl}}) no-repeat;background-size: cover;"></view>
+        <view class="logo-box" style="background: url({{logoUrl}}) no-repeat;background-size: cover;"></view>
+        <view class="pd-one-box" style="background: url({{pdOneUrl}}) no-repeat;background-size: cover;"></view>
+        <view class="pd-two-box" style="background: url({{pdTwoUrl}}) no-repeat;background-size: cover;"></view>
+        <view class="location-icon" style="background: url({{locationIconUrl}}) no-repeat;background-size: cover;"></view>
+    </view>
+    <view class="maincontent-box">
+        <view class="qa-info">
+            <view class="qa-slogan-box" style="background: url({{qaSloganIconUrl}}) no-repeat;background-size: cover;"></view>
+            <view class="qa-info-box" style="background: url({{qaInfoUrl}}) no-repeat;background-size: cover;"></view>
+        </view>
+        <block wx:if="{{mode == '1' || (mode == '2' && qaNums == '1')}}">
+            <view class="num-icon-box" style="background: url({{numIconUrl}}) no-repeat;background-size: cover;"></view>
+            <view class="line-box">
+                <view class="line-one-box" style="background: url({{lineOneIconUrl}}) no-repeat;background-size: cover;"></view>
+                <view class="line-text">{{lineText1}}</view>
+                <view class="line-two-box" style="background: url({{lineTwoIconUrl}}) no-repeat;background-size: cover;"></view>
+                <view class="line-text">{{lineText2}}</view>
+                <block wx:if="{{isDoneLottery}}">
+                    <view class="pd-name">珍源澈润保湿精华液</view>
+                    <view class="pd-1-img" style="background: url({{pd1Url}}) no-repeat;background-size: cover;"></view>
+                </block>
+                <!-- <view class="pd-moni-one-box" style="background: url({{pdMoniOneUrl}}) no-repeat;background-size: cover;"></view> -->
+            </view>
+        </block>
+        <block wx:if="{{mode == '2' && (qaNums == '2' || qaNums == '3')}}">
+            <view class="num-icon-box" style="background: url({{qaNums == '2' ? numTwoIconUrl : numThreeIconUrl}}) no-repeat;background-size: cover;"></view>
+            <view class="line-box">
+                <view class="line-one-box" style="background: url({{lineOneIconUrl}}) no-repeat;background-size: cover;"></view>
+                <view class="line-text">{{lineText1}}</view>
+                <view class="line-two-box" style="background: url({{lineTwoIconUrl}}) no-repeat;background-size: cover;"></view>
+                <view class="line-text">{{lineText2}}</view>
+                <view class="{{qaNums == '2' ? 'pd-moni-two-box' : 'pd-moni-three-box'}}" style="background: url({{pdMoniOneUrl}}) no-repeat;background-size: cover;"></view>
+                <block wx:if="{{isDoneLottery}}">
+                    <view class="pd-name">{{qaNums == '2' ? '珍源焕颜赋活眼霜' : '光采青春面膜'}}</view>
+                    <block wx:if="{{qaNums  == '2' }}">
+                        <view class="pd-2-img" style="background: url({{pd2Url}}) no-repeat;background-size: cover;"></view>
+                    </block>
+                    <block wx:if="{{qaNums  == '3' }}">
+                        <view class="pd-3-img" style="background: url({{pd3Url}}) no-repeat;background-size: cover;"></view>
+                    </block>
+                </block>
+            </view>
+        </block>
+        <block wx:if="{{mode == '3'}}">
+            <block wx:if="{{isQADone}}">
+                <view class="success-icon-box" style="background: url({{successIconUrl}}) no-repeat;background-size: cover;"></view>
+                <view class="success-text1">全部答对了</view>
+                <view class="success-text">获得1张抽奖券</view>
+                <view catch:tap="beforeShartLottery" class="choujian-icon-box" style="background: url({{choujianUrl}}) no-repeat;background-size: cover;"></view>
+            </block>
+            <block wx:else>
+                <view class="fail-icon-box" style="background: url({{failIconUrl}}) no-repeat;background-size: cover;"></view>
+                <view class="fail-text">就差一点了</view>
+                <view catch:tap="tryAgain" class="try-icon-box" style="background: url({{tryIconUrl}}) no-repeat;background-size: cover;"></view>
+            </block>
+        </block>
+        <block wx:if="{{mode == '1' || mode == '2'}}">
+            <block wx:if="{{!isDoneLottery}}">
+                <view class="operation-box" catch:tap="star">开始答题</view>
+            </block>
+            <block wx:else>
+                <view class="operation-box" catch:tap="changeshowpd">切换</view>
+            </block>
+        </block>
+    </view>
+    <view class="base-box" wx:if="{{showFinal}}">
+        <view class="final-box">
+            <view class="final-title">恭喜你，获得</view>
+            <view class="final-subtitle">4.30 至 5.5可在柜台核销</view>
+            <view class="prize-box">
+                <view class="prize-title">{{lotteryGift.name}}</view>
+                <view class="prize-image">
+                    <image class="full-image" src="{{lotteryGift.cover_image}}" mode="aspectFit"></image>
+                </view>
+            </view>
+            <view class="operation-box1">
+                <view class="operation-item1" catch:tap="closeFinal">关闭</view>
+                <view class="operation-item2" catch:tap="toVerification">去核销</view>
+            </view>
+        </view>
+    </view>
+</view>
+<van-popup show="{{ showChoose }}" bind:close="closeChoose" round closeable custom-style="width: 90%;min-height:500rpx;padding-bottom:24rpx;padding-top:88rpx;padding-left:108rpx;padding-right:88rpx;">
+    <van-radio-group value="{{ chooseRadio }}" bind:change="onChangeChooseRadio">
+        <van-cell-group>
+           <view class="radio-container">
+                <block wx:for="{{chooseItem}}" wx:key="index">
+                    <view class="radio-item">
+                        <!-- 新增图片展示 -->
+                        <image src="{{item.url}}" class="option-image" mode="aspectFill" />
+                        <van-radio custom-class="radio-content" name="{{item.id}}">
+                            {{item.name}}
+                        </van-radio>
+                    </view>
+                </block>
+            </view>
+        </van-cell-group>
+    </van-radio-group>
+    <view class="operation-button" catch:tap="onConfirmChoose">确定</view>
+</van-popup>

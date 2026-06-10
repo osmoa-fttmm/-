@@ -1,0 +1,110 @@
+<view class="bhfto-infoput-main">
+    <block wx:if="{{checkResult}}">
+        <view class="areabox">
+            <view class="areabox-title">签到礼二维码生成</view>
+            <view class="areabox-subtitle">
+                当前用户：
+                <text style="font-weight: 600;">{{adminiInfo.name}}/{{adminiInfo.phone}}</text>
+            </view>
+            <view class="areabox-main">
+                <view class="POrCSelect-subtitle2">签到礼活动</view>
+                <view class="select-show">
+                    <block wx:if="{{!isSetAc}}">
+                        <view class="select-show-text" catch:tap="showAcInput">
+                            <text style="color:#E02020;">*</text>
+                            请选择活动
+                        </view>
+                    </block>
+                    <block wx:else>
+                        <view class="select-show-text" catch:tap="showAcInput">{{acText}}</view>
+                    </block>
+                    <view class="flex-1" catch:tap="showAcInput"></view>
+                </view>
+                <view class="operation-button" catch:tap="createSend">生成二维码</view>
+            </view>
+        </view>
+        <view class="areabox">
+            <view class="areabox-title">活动配置</view>
+            <block wx:if="{{isSetAc}}">
+                <view class="areabox-main">
+                    <view class="gift-select-box">
+                        <view class="store-info">
+                            <view class="store-title">活动名称：</view>
+                            <view class="store-value">{{chooseAc.name}}</view>
+                        </view>
+                        <view class="store-info">
+                            <view class="store-title">关联礼品：</view>
+                            <view class="store-value">{{chooseAc.gift_info.title}}</view>
+                        </view>
+                        <view class="store-info">
+                            <view class="store-title">关联门店：</view>
+                            <view class="store-value">{{chooseAc.store_info.name}}</view>
+                        </view>
+                        <view class="store-info">
+                            <view class="store-title">进行状态：</view>
+                            <view class="store-value">
+                                {{chooseAc.ac_status == 'unStart' ? '未开始' : chooseAc.ac_status == 'start' ? '进行中' : '已结束'}}
+                            </view>
+                        </view>
+                        <view class="store-info">
+                            <view class="store-title">上线状态：</view>
+                            <view class="store-value">
+                                {{chooseAc.status == 'online' ? '上线' : '下线' }}
+                            </view>
+                        </view>
+                        <view class="store-info">
+                            <view class="store-title">开始时间：</view>
+                            <view class="store-value">{{chooseAc.start_at}}</view>
+                        </view>
+                        <view class="store-info">
+                            <view class="store-title">结束时间：</view>
+                            <view class="store-value">{{chooseAc.end_at}}</view>
+                        </view>
+                    </view>
+                </view>
+            </block>
+            <block wx:else>
+                <view class="areabox-main">请先选择活动,再查看活动配置</view>
+            </block>
+        </view>
+    </block>
+    <block wx:else>
+        <view class="areabox">
+            <view class="areabox-main">
+                <view class="POrCSelect-subtitle2">无权限</view>
+            </view>
+        </view>
+    </block>
+    <!-- 底部 -->
+    <view class="footer-box"></view>
+</view>
+<!-- <view wx:if="{{checkResult}}" class="float-box" catch:tap="goRecord">
+    <view class="">领取</view>
+    <view class="">记录</view>
+</view> -->
+<van-popup show="{{ showAcInput }}" position="bottom" custom-style="height: 50%;" bind:close="onCloseAcInput" round closeable close-icon="close">
+    <view class="POrCSelect-main">
+        <view class="areabox-title">查询条件</view>
+        <view class="POrCSelect-subtitle">
+            <text style="color: #e02020;">*</text>
+            活动（单选）
+        </view>
+        <view class="select-pc-show">
+            <view class="select-show-text {{isPickAc ? 'is-set' : ''}}" catch:tap="showAcSelect">
+                {{isPickAc ? acText : '请选择活动'}}
+            </view>
+            <view class="flex-1" catch:tap="showAcSelect"></view>
+            <view catch:tap="clearAc" class="select-show-clear" style="background: url({{clearUrl}}) no-repeat;background-size: cover;"></view>
+        </view>
+        <view catch:tap="confirmAc" class="operation-button">确认</view>
+    </view>
+</van-popup>
+<van-popup show="{{ showQrCode }}" bind:close="closeQrCode" round closeable custom-style="width: 90%;min-height:600rpx;padding-bottom:24rpx;">
+    <view class="qrcode-image-box" hover-class="none" hover-stop-propagation="false">
+        <image class="qrcode-image" src="{{ currentQrcode }}" mode="aspectFit"></image>
+    </view>
+    <view class="operation-button" catch:tap="saveQrCode">保存二维码</view>
+</van-popup>
+<van-popup show="{{ showAcSelect }}" position="top" custom-style="height: 40%;" round>
+    <van-picker show-toolbar title="请选择活动" columns="{{ columnsAcT }}" bind:cancel="onCloseAcSelect" bind:confirm="onChangeAc" />
+</van-popup>

@@ -1,0 +1,16 @@
+{
+  "disableScroll": true,
+  "navigationBarTitleText": "专柜会员中心",
+  "backgroundColor": "#FAFAF9",
+  "backgroundColorTop": "#FAFAF9",
+  "backgroundColorBottom": "#FAFAF9",
+  "backgroundTextStyle": "light",
+  "enablePullDownRefresh":false,
+  "usingComponents": {
+    "x-header": "/components/header/header",
+    "van-popup": "@vant/weapp/popup/index",
+    "x-more": "/components/more/index",
+    "x-rule": "/components/ruleDialog/index",
+    "member-card": "/components/member-card/member-card"
+  }
+}

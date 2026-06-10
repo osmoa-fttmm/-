@@ -1,0 +1,62 @@
+/*
+此文件为开发者工具生成，生成时间: 2026/4/10下午5:55:39
+
+在 /Users/zhangzhiwei/Desktop/code/miniprogram/osm-miniprogram/pages/activity/index.wxss 中引入样式
+```
+@import "./index.skeleton.wxss";
+```
+
+更多详细信息可以参考文档：https://developers.weixin.qq.com/miniprogram/dev/devtools/skeleton.html
+*/
+.sk-transparent {
+    color: transparent !important;
+  }
+.sk-text-11-5385-964 {
+    background-image: linear-gradient(transparent 11.5385%, #EEEEEE 0%, #EEEEEE 88.4615%, transparent 0%) !important;
+    background-size: 100% 67.6000rpx;
+    position: relative !important;
+  }
+.sk-text {
+    background-origin: content-box !important;
+    background-clip: content-box !important;
+    background-color: transparent !important;
+    color: transparent !important;
+    background-repeat: repeat-y !important;
+  }
+.sk-text-14-2857-92 {
+    background-image: linear-gradient(transparent 14.2857%, #EEEEEE 0%, #EEEEEE 85.7143%, transparent 0%) !important;
+    background-size: 100% 36.4000rpx;
+    position: relative !important;
+  }
+.sk-button {
+    color: #EFEFEF !important;
+    background: #EFEFEF !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+.sk-image {
+    background: #EFEFEF !important;
+  }
+.sk-block {
+    background: #EFEFEF !important;
+    border-radius: 8rpx;
+  }
+/* 覆盖 benefits-card 的渐变背景，骨架屏只显示纯色 */
+.sk-container .benefits-card {
+    background: #FAFAF9 !important;
+  }
+.sk-avatar-placeholder {
+    width: 72rpx;
+    height: 72rpx;
+    border-radius: 50%;
+    background: #EFEFEF !important;
+  }
+.sk-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: transparent;
+  }

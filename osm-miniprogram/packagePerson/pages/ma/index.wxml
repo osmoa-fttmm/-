@@ -1,0 +1,84 @@
+<!-- 通讯录 -->
+<block wx:if="{{!isJ}}">
+    <van-cell-group inset title="通讯录">
+        <view class=" radius shadow-warp bg-white">
+            <van-cell title="组织成员与下级部门" icon="cluster-o" bindtap="goUserList" is-link></van-cell>
+            <!-- <van-cell title="组织层级指南" icon="question-o" bindtap="sortInstruct" is-link></van-cell> -->
+        </view>
+    </van-cell-group>
+</block>
+<block wx:else>
+    <van-cell-group inset title="通讯录">
+        <view class=" radius shadow-warp bg-white">
+            <van-cell title="门店成员" icon="cluster-o" data-id="{{currentRole.storeSortInfo.id}}" bindtap="storeUserList" is-link></van-cell>
+        </view>
+    </van-cell-group>
+</block>
+
+
+<!-- 应用 -->
+<van-cell-group inset title="流程">
+    <view class=" radius shadow-warp bg-white">
+        <van-cell title="发起流程" icon="add-o" bindtap="goUserJoin" is-link></van-cell>
+        <van-cell title="流程待办" value="{{unDoNum}}条待处理" bindtap="goFlow" icon="bulb-o" is-link></van-cell>
+    </view>
+</van-cell-group>
+<!-- 数据统计 -->
+<!-- <van-cell-group inset title="数据统计">
+    <view class=" radius shadow-warp bg-white">
+        <van-cell title="数据统计" icon="bar-chart-o" bindtap="ready" is-link></van-cell>
+    </view>
+</van-cell-group> -->
+<!-- 专属服务 -->
+<van-cell-group inset title="专属服务">
+    <view class=" radius shadow-warp bg-white">
+        <van-cell title="联系客服" icon="chat-o" bindtap="ready" is-link></van-cell>
+    </view>
+</van-cell-group>
+<!-- 个人资料 -->
+<van-cell-group inset title="个人资料">
+    <view class=" radius shadow-warp bg-white">
+        <van-cell title="操作人" bindtap="goUserInfo" value="{{roleInfo.name}}" icon="user-o" is-link></van-cell>
+        <van-cell title="当前角色" bindtap="goUserInfo" value="{{currentRole.roleSortInfo.role_name}}" icon="manager-o"></van-cell>
+        <van-cell title="组织层级" bindtap="goUserInfo" value="{{currentRole.roleSortInfo.data_authority}}" icon="friends-o"></van-cell>
+        <!-- 门店级别 -->
+        <block wx:if="{{isJ}}">
+            <van-cell title="所属门店" bindtap="goUserInfo" value="{{currentRole.storeSortInfo.name}}" icon="shop-o"></van-cell>
+        </block>
+        <block wx:else>
+            <van-cell title="所属部门" bindtap="goUserInfo" value="{{belongDept}}" icon="setting-o"></van-cell>
+        </block>
+    </view>
+</van-cell-group>
+<!-- 切换角色按钮 -->
+<block wx:if="{{roleNum > 1}}">
+    <view class="margin-top change-box">
+        <van-button type="info" bindtap="changeRole" round icon="exchange" block>切换角色</van-button>
+    </view>
+</block>
+<!-- 切换角色 -->
+<van-popup show="{{ showChangeRole }}" bind:close="onCloseChangeRole" round position="bottom">
+    <van-cell-group inset title="当前角色">
+        <view class=" radius shadow-warp bg-white">
+            <van-cell title="当前角色" bindtap="goUserInfo" value="{{currentRole.roleSortInfo.role_name}}" icon="manager-o"></van-cell>
+            <van-cell title="组织层级" bindtap="goUserInfo" value="{{currentRole.roleSortInfo.data_authority}}" icon="friends-o"></van-cell>
+            <van-cell wx:if="{{isJ}}" title="所属门店" bindtap="goUserInfo" value="{{belongDept}}" icon="shop-o"></van-cell>
+            <van-cell wx:if="{{!isJ}}" title="所属部门" bindtap="goUserInfo" value="{{belongDept}}" icon="setting-o"></van-cell>
+        </view>
+    </van-cell-group>
+    <van-radio-group value="{{ roleRadio }}" bind:change="onChangeRole">
+        <van-cell-group title="可选角色">
+            <block wx:for="{{roleInfo.list}}" wx:key="index">
+                <van-cell title="{{item.roleSortInfo.role_name+'('+item.roleSortInfo.data_authority+')'}}" clickable data-name="{{item.roleSortInfo.id}}" bind:click="onClick">
+                    <van-radio slot="right-icon" name="{{item.id}}" />
+                </van-cell>
+            </block>
+            <van-cell>
+                <van-button bindtap="confirmChangeRole" type="primary" block>确认切换</van-button>
+            </van-cell>
+            <van-cell>
+                <van-button bindtap="onCloseChangeRole" type="default" block>关闭</van-button>
+            </van-cell>
+        </van-cell-group>
+    </van-radio-group>
+</van-popup>

@@ -1,0 +1,48 @@
+<view class="preview-page">
+
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="page-title">会员卡 & 等级预览</view>
+    <view class="page-subtitle">Member Card & Level Preview</view>
+  </view>
+
+  <!-- ============================
+       第一部分：4张会员卡预览（每个等级一张）
+       ============================ -->
+  <view class="section">
+    <view class="section-title-row">
+      <view class="section-title">会员卡效果</view>
+      <view class="section-title-en">MEMBER CARD</view>
+    </view>
+
+    <view class="card-preview-wrap" wx:for="{{mockCards}}" wx:key="memberCode">
+      <member-card
+        memberInfo="{{item}}"
+        bind:levelLoaded="onMemberLevelLoaded"
+      />
+    </view>
+  </view>
+
+  <!-- ============================
+       第二部分：4个会员等级铭牌 Tag
+       ============================ -->
+  <view class="section">
+    <view class="section-title-row">
+      <view class="section-title">会员等级</view>
+      <view class="section-title-en">MEMBERSHIP TIERS</view>
+    </view>
+
+    <view class="level-grid">
+      <view class="level-row" wx:for="{{levels}}" wx:key="key">
+        <view class="level-tag level-tag--{{item.key}}">
+          <view class="level-tag-shine level-tag-shine--{{item.key}}"></view>
+          <text class="level-tag-text level-tag-text--{{item.key}}">{{item.name}}</text>
+        </view>
+        <text class="level-en">{{item.nameEn}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view class="safe-footer"></view>
+</view>

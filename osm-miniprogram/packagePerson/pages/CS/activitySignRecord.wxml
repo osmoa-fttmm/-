@@ -1,0 +1,32 @@
+<block wx:if="{{showPage}}">
+    <view wx:if="{{isSkeleton}}" class="page-loading">
+      <van-loading size="24px" vertical>加载中...</van-loading>
+    </view>
+        <van-cell-group title="签到统计（德州剖蚌取珠活动）">
+            <van-cell title="累计签到总人数" value="{{total}}" border="{{ false }}"/>
+        </van-cell-group>
+        <block wx:if="{{ total > 0 }}">
+            <van-cell-group title="签到明细">
+                <view class="cu-timeline margin-top">
+                    <block wx:for="{{timeLine}}">
+                        <view class="cu-time">{{ item.day }}</view>
+                        <view class="cu-item cur cuIcon-noticefill">
+                            <view class="content bg-cyan   shadow-blur">
+                                <text>{{ item.time }}</text>
+                                <van-card  desc="{{ item.userinfo.phone }}" title="{{ item.userinfo.nick_name }}" thumb="{{ item.userinfo.headimgurl }}" >
+                                    <view slot="num">
+                                        已签到
+                                    </view>
+                                </van-card>
+                            </view>
+                        </view>
+                    </block>
+                </view>
+            </van-cell-group>
+         </block>
+         <block wx:else>
+            <view class="empty-box">
+                <van-empty class="custom-image" image="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0d6ad662-0c6d-4a18-8a2a-2bb775327c93.png" description="无签到记录" />
+            </view>
+         </block>
+</block>

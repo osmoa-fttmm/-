@@ -1,0 +1,115 @@
+<scroll-view 
+	scroll-y 
+	class="DrawerPage {{modalName =='viewModal' && turn == 'left' ? 'show1': modalName =='viewModal' && turn == 'right' ? 'show2' : '' }}">	
+	<van-cell-group inset title="当前组织">
+		<view class=" radius shadow-warp bg-white margin-top">
+			<van-cell title="组织级别" value="【{{currentRole.roleSortInfo.data_authority}}】级别" icon="shield-o"></van-cell>
+			<van-cell title="组织名称" value="{{currentRole.storeSortInfo.sort_name}}" icon="home-o"></van-cell>
+			<van-cell wx:if="{{isRoleAgent && currentRole.roleSortInfo.data_authority == '省份'}}" title="管理代理商" value="{{agentString}}" icon="home-o"></van-cell>
+		</view>
+	</van-cell-group>	
+	<view class='padding margin text-center'>
+		<view wx:if="{{parentId != ''}}" class='cu-btn bg-green lg block shadow radius margin-xl' bindtap="showLeftModal" data-target="viewModal">
+			上一层级
+		</view>
+		<!-- <view class='cu-btn bg-green lg block shadow radius margin-xl' bindtap="showRightModal" data-target="viewModal">
+			下一层级
+		</view> -->
+	</view>
+
+	<van-cell-group inset title="当前组织内成员">
+		<block wx:for="{{userList}}" wx:key="index">
+			<van-cell data-dept="{{currentRole.storeSortInfo.sort_name}}" data-user="{{item}}" bind:click="showUserInfo" label="{{item.roleSortInfo.role_name}}" title="{{item.name}}" is-link icon="manager-o"></van-cell>
+		</block>
+	</van-cell-group>	
+	<van-cell-group inset title="下一级组织">
+		<block wx:if="{{!isI}}" wx:for="{{sortlist}}" wxk:ey="index">
+			<van-cell wx:if="{{item.isManager}}" bindtap="showNext" data-ism="{{item.isManager}}" data-id="{{item.id}}" title="{{item.sort_name}}" is-link="{{item.isManager}}" icon="cluster-o"></van-cell>
+		</block>
+		<block wx:if="{{isI}}" wx:for="{{storeList}}" wx:key="index">
+			<van-cell bindtap="goStoreUserList" data-id="{{item.id}}" title="{{item.name}}" is-link icon="cluster-o"></van-cell>
+		</block>
+	</van-cell-group>	
+
+	<view class="footer" hover-class="none" hover-stop-propagation="false">
+		
+	</view>
+</scroll-view>        
+
+<view class="{{turn == 'left' ? 'DrawerClose' : 'DrawerRightClose'}} {{modalName=='viewModal'?'show':''}}" bindtap="hideModal">
+	<text class="{{turn == 'left' ? 'cuIcon-pullright' : 'cuIcon-pullleft'}}"></text>
+</view>
+	
+<scroll-view scroll-y class="DrawerWindow {{modalName =='viewModal' && turn == 'left'?'show':''}}">
+	<van-cell-group inset title="当前查看的组织">
+		<view class=" radius shadow-warp bg-white margin-top">
+			<van-cell title="组织级别" value="【{{deptLeftInfo.typeText}}】级别" icon="shield-o"></van-cell>
+			<van-cell title="组织名称" value="{{deptLeftInfo.sort_name}}" icon="home-o"></van-cell>
+		</view>
+	</van-cell-group>	
+	<van-cell-group inset title="当前组织内成员">
+		<block wx:for="{{userLeftlist}}" wx:key="index">
+			<van-cell data-dept="{{deptLeftInfo.sort_name}}" data-user="{{item}}" bind:click="showUserInfo" label="{{item.roleSortInfo.role_name}}" title="{{item.name}}" is-link icon="manager-o"></van-cell>
+		</block>
+	</van-cell-group>	
+
+</scroll-view>
+
+<scroll-view scroll-y class="DrawerRightWindow {{ modalName =='viewModal' && turn == 'right' ?'show':''}}">
+	<van-cell-group inset title="当前查看的组织">
+		<view class=" radius shadow-warp bg-white margin-top">
+			<van-cell title="组织级别" value="【{{deptRightInfo.typeText}}】级别" icon="manager-o"></van-cell>
+			<van-cell title="组织名称" value="{{deptRightInfo.sort_name}}" icon="manager-o"></van-cell>
+		</view>
+	</van-cell-group>	
+	<view class='cu-btn bg-green lg block shadow radius margin-xl' bindtap="rightGoBack">
+		返回上级
+	</view>
+	<van-cell-group inset title="当前组织内成员">
+		<block wx:if="{{!userRightlistNull}}">
+			<block wx:for="{{userRightlist}}" wx:key="index">
+				<van-cell data-dept="{{currentRole.storeSortInfo.sort_name}}" data-user="{{item}}" bind:click="showUserInfo" label="{{item.roleSortInfo.role_name}}" title="{{item.name}}" is-link icon="manager-o"></van-cell>
+			</block>
+		</block>
+		<block wx:if="{{userRightlistNull}}">
+			<view class="empty-box">
+                <van-empty class="custom-image" image="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0d6ad662-0c6d-4a18-8a2a-2bb775327c93.png" description="无人员" />
+            </view>
+		</block>
+	</van-cell-group>
+	<van-cell-group inset title="更下一级组织">
+		<block wx:if="{{!sortRightlistNull}}">
+			<block wx:if="{{deptRightInfo.type != '12'}}" wx:for="{{sortRightlist}}" wx:key="index">
+				<van-cell is-link="{{item.sort_right_type == '1' ? true : false}}" data-type="{{item.sort_right_type}}" bindtap="showRightNext"  data-id="{{item.id}}" title="{{item.sort_name}}" icon="cluster-o"></van-cell>
+			</block>
+			<!-- <block wx:if="{{deptRightInfo.type == '12'}}" wx:for="{{sortRightlist}}" wx:key="index">
+				
+				<van-cell is-link="{{item.sort_right_type == '1' ? true : false}}" data-type="{{item.sort_right_type}}" bindtap="showRightNext"  data-id="{{item.id}}" title="{{item.sort_name}}" icon="cluster-o"></van-cell>
+			</block> -->
+			<block wx:if="{{deptRightInfo.type == '12'}}" wx:for="{{storeList}}" wx:key="index">
+				<van-cell bindtap="goStoreUserList" data-id="{{item.id}}" title="{{item.name}}" is-link icon="cluster-o"></van-cell>
+			</block>
+		</block>
+		<block wx:if="{{sortRightlistNull}}">
+			<view class="empty-box">
+                <van-empty class="custom-image" image="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0d6ad662-0c6d-4a18-8a2a-2bb775327c93.png" description="无更下一级组织" />
+            </view>
+		</block>
+	</van-cell-group>
+</scroll-view>
+
+<!-- 用户信息弹窗 -->
+<van-popup show="{{ showUserInfo }}" bind:close="onCloseShowUserInfo"  position="bottom" closeable>
+    <van-cell-group inset title="个人资料">
+        <view class=" radius shadow-warp bg-white margin-top">
+			<van-cell title="姓名" value="{{currentPickUser.name}}" icon="comment-o"></van-cell>
+            <van-cell title="手机号" value="{{currentPickUser.phone}}" icon="phone-o" bind:click="callPhone" data-phone="{{currentPickUser.phone}}">
+				<van-icon slot="right-icon" name="phone-o" class="custom-icon" />
+			</van-cell>
+            <van-cell title="组织层级" value="{{currentPickUser.roleSortInfo.data_authority}}" icon="shield-o"></van-cell>
+            <van-cell title="所属部门" value="{{currentPickUser.dept}}" icon="home-o"></van-cell>
+            <van-cell title="角色编码" value="{{currentPickUser.role_id}}" icon="user-circle-o"></van-cell>
+            <van-cell title="角色" value="{{currentPickUser.roleSortInfo.role_name}}" icon="contact"></van-cell>
+        </view>
+    </van-cell-group>
+</van-popup>

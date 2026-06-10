@@ -1,0 +1,81 @@
+<!-- 朋友圈模式：提示前往小程序 -->
+<van-popup show="{{showWxChatHint}}" position="center" round custom-style="width:80%;padding:60rpx 40rpx;text-align:center;background:#fff;" overlay-style="background:rgba(0,0,0,0.6);" catch:touchmove="noop">
+  <view class="wxchat-hint">
+    <image class="wxchat-logo" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/2026_update/brand_logo_osm.png" mode="heightFix"></image>
+    <view class="wxchat-title">前往小程序参与活动</view>
+    <view class="wxchat-desc">朋友圈暂不支持此操作，请点击下方按钮前往小程序</view>
+    <button class="wxchat-btn" bindtap="onGoMiniProgram">前往小程序</button>
+  </view>
+</van-popup>
+
+<!-- 注册弹窗（非朋友圈模式） -->
+<van-popup show="{{showRegPopup}}" position="bottom" round closeable close-icon="close" custom-style="max-height:85vh;background:#FAFAF9;" bind:close="onCloseReg" catch:touchmove="noop">
+  <view class="reg-popup-wrap">
+    <!-- Logo + 标题 -->
+    <view class="reg-header">
+      <image class="reg-logo" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/2026_update/brand_logo_osm.png" mode="heightFix"></image>
+      <view class="reg-title">会员注册</view>
+      <view class="reg-subtitle">注册成为会员，开启敲蚌之旅</view>
+    </view>
+
+    <!-- 表单卡片 -->
+    <view class="reg-card">
+      <!-- 手机号 -->
+      <view class="field-group">
+        <view class="field-label">手机号</view>
+        <view class="field-row">
+          <image class="field-icon" src="{{iconPhone}}" mode="aspectFit"></image>
+          <view class="field-value flex-1">{{phone || '请授权手机号'}}</view>
+          <button class="field-auth-btn" open-type="getPhoneNumber" bindgetphonenumber="getPhoneNumber">一键授权</button>
+        </view>
+      </view>
+      <!-- 姓名 -->
+      <view class="field-group">
+        <view class="field-label">姓名</view>
+        <view class="field-row {{isPOSMember && realName ? 'field-disabled' : ''}}">
+          <image class="field-icon" src="{{iconUser}}" mode="aspectFit"></image>
+          <input class="field-input" type="text" bindinput="bindNameInput"
+                 value="{{realName}}"
+                 disabled="{{isPOSMember && realName ? true : false}}"
+                 placeholder="请输入姓名" placeholder-class="field-placeholder"/>
+          <text wx:if="{{isPOSMember && realName}}" class="field-pos-tag">自动填入</text>
+        </view>
+      </view>
+      <!-- 生日 -->
+      <view class="field-group">
+        <view class="field-label">生日</view>
+        <view class="field-row {{isPOSMember && birthday ? 'field-disabled' : ''}}" bindtap="onShowBirthdayPicker">
+          <image class="field-icon" src="{{iconCalendar}}" mode="aspectFit"></image>
+          <view class="field-value {{birthday ? 'field-value-filled' : ''}}">{{birthday || '请选择生日'}}</view>
+          <text wx:if="{{isPOSMember && birthday}}" class="field-pos-tag">自动填入</text>
+          <text wx:else class="field-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 协议勾选 -->
+    <view class="agree-row">
+      <view class="agree-checkbox {{isAgreen ? 'agree-checkbox-checked' : ''}}" bindtap="clickAgreen">
+        <image wx:if="{{isAgreen}}" class="agree-check-icon" src="{{iconCheck}}" mode="aspectFit"></image>
+      </view>
+      <view class="agree-text">
+        <text>我已阅读并同意</text>
+        <text class="agree-link" bindtap="showLayer">《用户隐私及使用条款》</text>
+      </view>
+    </view>
+
+    <!-- 注册按钮 -->
+    <button class="reg-btn {{isAgreen ? 'reg-btn-active' : ''}}" bindtap="onSave">提交信息</button>
+
+    <!-- 底部安全区 -->
+    <view style="height:env(safe-area-inset-bottom);"></view>
+  </view>
+
+  <!-- 生日选择弹窗 -->
+  <van-popup show="{{showBirthdayPicker}}" position="bottom" round bind:close="onCloseBirthdayPicker" custom-style="background:#fff;z-index:9999;">
+    <van-datetime-picker type="date" value="{{birthdayTimestamp}}" min-date="{{minDate}}" max-date="{{maxDate}}" bind:confirm="onConfirmBirthday" bind:cancel="onCloseBirthdayPicker" title="选择生日" confirm-button-text="确定" cancel-button-text="取消" />
+  </van-popup>
+
+  <!-- 隐私条款弹窗 -->
+  <x-rule isShow="{{isLayer}}" ruleTitle="用户隐私及使用条款" ruleTexts="{{ruleTexts}}"></x-rule>
+</van-popup>

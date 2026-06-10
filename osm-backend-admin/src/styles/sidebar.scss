@@ -1,0 +1,312 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+#app {
+  background-color: $slate-50;
+  .main-container {
+    margin-left: $sideBarWidth;
+    width: calc(100vw - #{$sideBarWidth});
+    height: 100vh;
+    overflow-y: auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: margin-left .28s, width .28s;
+    // custom scrollbar
+    &::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    &::-webkit-scrollbar-thumb {
+      border-radius: 4px;
+      background: $slate-300;
+    }
+    &::-webkit-scrollbar-track {
+      border-radius: 4px;
+      background: transparent;
+    }
+  }
+
+  .sidebar-container {
+    transition: width 0.28s;
+    width: $sideBarWidth !important;
+    background-color: $menuBg;
+    height: 100%;
+    position: fixed;
+    font-size: 0px;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1001;
+    overflow: hidden;
+    border-right: 1px solid $slate-200;
+    // flexbox layout: logo/search → menu(flex:1) → user footer
+    display: flex;
+    flex-direction: column;
+
+    // reset element-ui css
+    .horizontal-collapse-transition {
+      transition: 0s width ease-in-out, 0s padding-left ease-in-out, 0s padding-right ease-in-out;
+    }
+
+    .scrollbar-wrapper {
+      overflow-x: hidden !important;
+    }
+
+    .el-scrollbar__bar.is-vertical {
+      right: 0px;
+    }
+
+    .el-scrollbar {
+      flex: 1;
+      min-height: 0; // critical for flex + overflow scroll
+    }
+
+    .is-horizontal {
+      display: none;
+    }
+
+    a {
+      display: inline-block;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .svg-icon {
+      margin-right: 16px;
+    }
+
+    .el-menu {
+      border: none;
+      height: 100%;
+      width: 100% !important;
+      padding: 8px 0;
+    }
+
+    // menu items — clean, rounded
+    .el-menu-item,
+    .el-submenu__title {
+      font-size: 14px;
+      font-weight: 500;
+      height: 44px;
+      line-height: 44px;
+      margin: 2px 8px;
+      border-radius: $radius-lg;
+      cursor: pointer;
+      svg { opacity: 1; }
+    }
+
+    // menu hover
+    .submenu-title-noDropdown,
+    .el-submenu__title {
+      &:hover {
+        background-color: $menuHover !important;
+      }
+    }
+
+    .el-menu-item {
+      &:hover {
+        background-color: $menuHover !important;
+      }
+    }
+
+    // active state — soft indigo background with animated left indicator
+    .is-active {
+      position: relative;
+    }
+
+    .el-menu-item.is-active {
+      background-color: $indigo-50 !important;
+      color: $indigo-600 !important;
+      font-weight: 600;
+
+      // Active indicator is rendered via animation-global.scss ::before pseudo-element
+    }
+
+    .is-active > .el-submenu__title {
+      color: $subMenuActiveText !important;
+    }
+
+    // sub menu items (2nd level)
+    & .nest-menu .el-submenu > .el-submenu__title,
+    & .el-submenu .el-menu-item {
+      font-size: 14px;
+      font-weight: 400;
+      padding-left: 44px !important;
+      height: 40px;
+      line-height: 40px;
+      margin: 2px 8px;
+      border-radius: $radius-lg;
+      min-width: $sideBarWidth !important;
+      background-color: $subMenuBg !important;
+
+      &:hover {
+        background-color: $subMenuHover !important;
+      }
+
+      &.is-active {
+        background-color: $indigo-50 !important;
+        color: $indigo-600 !important;
+        font-weight: 600;
+      }
+    }
+
+    // 3rd level menu items — increased indent + dot indicator
+    & .nest-menu .nest-menu .el-submenu > .el-submenu__title,
+    & .nest-menu .nest-menu .el-menu-item {
+      padding-left: 58px !important;
+      font-size: 13px;
+      color: $slate-500;
+
+      &::before {
+        content: '';
+        display: inline-block;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background-color: $slate-300;
+        margin-right: 8px;
+        vertical-align: middle;
+      }
+
+      &.is-active {
+        color: $indigo-600 !important;
+
+        &::before {
+          background-color: $indigo-500;
+        }
+      }
+    }
+  }
+
+  .hideSidebar {
+    .sidebar-container {
+      width: 54px !important;
+    }
+
+    .main-container {
+      margin-left: 54px;
+      width: calc(100vw - 54px);
+    }
+
+    .submenu-title-noDropdown {
+      padding: 0 !important;
+      position: relative;
+
+      .el-tooltip {
+        padding: 0 !important;
+
+        .svg-icon {
+          margin-left: 20px;
+        }
+      }
+    }
+
+    .el-menu-item,
+    .el-submenu__title {
+      margin: 2px 4px;
+      svg { opacity: 1; }
+    }
+
+    .el-submenu {
+      overflow: hidden;
+      & > .el-submenu__title {
+        padding: 0 !important;
+
+        .svg-icon {
+          margin-left: 20px;
+        }
+
+        .el-submenu__icon-arrow {
+          display: none;
+        }
+      }
+    }
+
+    .el-menu--collapse {
+      .el-submenu {
+        & > .el-submenu__title {
+          & > span {
+            height: 0;
+            width: 0;
+            overflow: hidden;
+            visibility: hidden;
+            display: inline-block;
+          }
+        }
+      }
+    }
+  }
+
+  .el-menu--collapse .el-menu .el-submenu {
+    min-width: $sideBarWidth !important;
+  }
+
+  // mobile responsive
+  .mobile {
+    .main-container {
+      margin-left: 0px;
+      width: 100vw;
+    }
+
+    .sidebar-container {
+      transition: transform .28s;
+      width: $sideBarWidth !important;
+    }
+
+    &.hideSidebar {
+      .sidebar-container {
+        pointer-events: none;
+        transition-duration: 0.3s;
+        transform: translate3d(-$sideBarWidth, 0, 0);
+      }
+    }
+  }
+
+  .withoutAnimation {
+
+    .main-container,
+    .sidebar-container {
+      transition: none;
+    }
+  }
+}
+
+// when menu collapsed
+.el-menu--vertical {
+  & > .el-menu {
+    .svg-icon {
+      margin-right: 16px;
+    }
+  }
+
+  .nest-menu .el-submenu > .el-submenu__title,
+  .el-menu-item {
+    &:hover {
+      background-color: $menuHover !important;
+    }
+  }
+
+  // the scroll bar appears when the subMenu is too long
+  > .el-menu--popup {
+    max-height: 100vh;
+    overflow-y: auto;
+    border-radius: $radius-lg;
+    border: 1px solid $slate-200;
+    box-shadow: $shadow-md;
+
+    &::-webkit-scrollbar-track-piece {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: $slate-300;
+      border-radius: 4px;
+    }
+  }
+}

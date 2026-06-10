@@ -1,0 +1,20 @@
+function levelColor(name) {
+  if (!name) return '#64748b'
+  if (name.indexOf('黑珍珠') >= 0) return '#8b5cf6'
+  if (name.indexOf('金珍珠') >= 0) return '#f59e0b'
+  if (name.indexOf('珍珠') >= 0) return '#3b82f6'
+  return '#64748b'
+}
+
+function levelBg(name) {
+  if (!name) return 'rgba(100,116,139,0.1)'
+  if (name.indexOf('黑珍珠') >= 0) return 'rgba(139,92,246,0.1)'
+  if (name.indexOf('金珍珠') >= 0) return 'rgba(245,158,11,0.1)'
+  if (name.indexOf('珍珠') >= 0) return 'rgba(59,130,246,0.1)'
+  return 'rgba(100,116,139,0.1)'
+}
+
+module.exports = {
+  levelColor: levelColor,
+  levelBg: levelBg
+}

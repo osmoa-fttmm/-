@@ -1,0 +1,3 @@
+<view class="container ab">
+  <x-header isArrow="{{true}}"  headTitle="{{pageTitle}}"/>
+</view>

@@ -1,0 +1,16 @@
+.count-down{
+  font-size: 18rpx;
+}
+.cut-time-item{
+  height: 36rpx;
+  line-height: 36rpx;
+  background-color: #2c275d;
+  border-radius: 8rpx;
+  color: #fff;
+  display: inline-block;
+  padding: 0 8rpx;
+  margin: 0 6rpx;
+}
+.cut-time-item:first-child{
+  margin-left: 0;
+}

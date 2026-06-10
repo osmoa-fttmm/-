@@ -1,0 +1,42 @@
+<view class="table">
+  <view class="th th-custom">
+    <block wx:for="{{thList}}" wx:key="index">
+      <view class="td {{item.mode}}" style="min-width:{{item.minWidth ? item.minWidth+'rpx' : (item.key == 'handle' ? '60rpx' : 'initial')}};max-width:{{item.maxWidth ? item.maxWidth+'rpx' : 'initial'}};text-align:{{item.align ? item.align : 'left'}}">
+        <view wx:if="{{item.key != 'handle' || (userIdentity == '1' || userIdentity == '3')}}" class="{{item.key == 'handle' ? 'th-handle' : ''}}">{{item.title ? item.title : ''}}</view>
+      </view>
+    </block>
+  </view>
+  <scroll-view type="list" class="tbody {{isDetailTable ? 'maxHeight' : ''}}" scroll-y scroll-with-animation="{{true}}" lower-threshold="50" bindscrolltolower="getMore">
+    <view wx:if="{{tbodyList.length <= 0 || tbodyList[0].length <= 0}}" class="no-data loading">数据获取中~</view>
+    <block wx:for="{{tbodyList}}" wx:key="index" wx:for-index="pindex" wx:for-item="clist">
+      <block wx:for="{{clist}}" wx:key="index" wx:for-index="cindex" wx:for-item="citem">
+        <view wx:if="{{!citem.isHide}}" class="tr tr-custom">
+          <view class="td {{pitem.mode}}" wx:for="{{thList}}" wx:key="index" wx:for-item="pitem" style="min-width:{{pitem.minWidth ? pitem.minWidth+'rpx' : (pitem.key == 'handle' ? '60rpx' : 'initial')}};max-width:{{pitem.maxWidth ? pitem.maxWidth+'rpx' : 'initial'}};text-align:{{pitem.align ? pitem.align : 'left'}}">
+            <view wx:if="{{(pitem.key == 'handle' && (userIdentity == '1' || userIdentity == '3')) || (pitem.key != 'handle' && !pitem.hidden)}}" class="span {{pitem.key == 'handle' ? 'handle' : ''}}" data-name="{{citem.nickName}}" data-openid="{{citem.openid}}" data-type="{{pitem.key}}" data-pindex="{{pindex}}" data-index="{{cindex}}" catchtap="clickHandle">
+              {{citem[pitem.key] || ([pitem.key] == 'handle' ? '' : ((pitem.key == 'director' || pitem.key == 'mobile') ? '无' : '0'))}}
+              <view wx:if="{{citem[pitem.key] == '展开' || citem[pitem.key] == '关闭'}}" class="icon">
+                <van-icon wx:if="{{citem[pitem.key] == '关闭'}}" name="arrow-up" />
+                <van-icon wx:else name="arrow-down" />
+              </view>
+            </view>
+          </view>
+          <view wx:if="{{clickPage == pindex && clickIndex == cindex}}" class="table c-table">
+            <view class="th">
+              <view class="td td1">会员</view>
+              <view class="td td2">手机号</view>
+              <view class="td td3">是否为线下会员</view>
+            </view>
+            <scroll-view type="list" scroll-y class="tbody c-tbody">
+              <view class="tr" wx:for="{{childList}}" wx:key="index">
+                <view class="td td1">{{item.nickName}}</view>
+                <view class="td td2">{{item.phone}}</view>
+                <view class="td td3">{{item.isOfflineStore == 2 ? '否' : '是'}}</view>
+              </view>
+            </scroll-view>
+          </view>
+        </view>
+      </block>
+    </block>
+  </scroll-view>
+  <view wx:if="{{loaded && (tbodyList.length <= 0 || tbodyList[0].length <= 0)}}" class="no-data no-custom">暂无数据~</view>
+</view>

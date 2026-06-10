@@ -1,0 +1,78 @@
+<!--
+此文件为开发者工具生成，已优化：去除真实用户数据，使用占位块
+-->
+<template name="skeleton">
+  <view class="sk-container">
+    <view class="container ab container2">
+      <view is="components/header/header">
+        <view class="header--my-header header-bg">
+          <view class="header--header-box" style="margin-top:48px;margin-bottom:0px;min-height:32px;display:flex;align-items:center;justify-content:center;">
+            <image class="header--logo-compact sk-image" mode="heightFix" style="width: 63.9402px;"></image>
+          </view>
+        </view>
+        <view class="header--proup-up header-bg" style="height:90px;"></view>
+      </view>
+      <view class="main-box flex-1">
+        <scroll-view enhanced="true" class="ab" scroll-y="true" style="height:722px" type="list">
+          <view class="main-cont" style="background:#FAFAF9;">
+
+            <!-- 用户信息行 -->
+            <view class="user-header-row entrance-item entrance-visible" style="--delay:0s">
+              <view class="user-avatar-wrap">
+                <view class="sk-avatar-placeholder sk-image" style="width:80rpx;height:80rpx;"></view>
+              </view>
+              <view class="user-info-text flex-1">
+                <view class="user-name-row">
+                  <view class="sk-block sk-image" style="width:140rpx;height:30rpx;border-radius:8rpx;"></view>
+                </view>
+                <view class="user-subtitle-row" style="margin-top:10rpx;">
+                  <view class="sk-block sk-image" style="width:260rpx;height:24rpx;border-radius:6rpx;"></view>
+                </view>
+              </view>
+              <view class="settings-wrap">
+                <view class="settings-btn">
+                  <view class="sk-block sk-image" style="width:40rpx;height:40rpx;border-radius:50%;"></view>
+                </view>
+              </view>
+            </view>
+
+            <!-- 会员卡占位 -->
+            <view class="entrance-item entrance-visible" style="--delay:0.08s;margin-bottom:20px;padding:0 32rpx;">
+              <view class="sk-card-placeholder sk-image"></view>
+            </view>
+
+            <!-- 门店行占位 -->
+            <view class="store-info-row entrance-item entrance-visible sk-image" style="--delay:0.12s">
+              <view class="sk-block sk-image" style="width:32rpx;height:32rpx;border-radius:8rpx;"></view>
+              <view class="sk-block sk-image" style="width:200rpx;height:26rpx;border-radius:6rpx;margin-left:16rpx;"></view>
+              <view class="chevron-right"></view>
+            </view>
+
+            <!-- 会员中心卡片 -->
+            <view class="func-card entrance-item entrance-visible sk-image" style="--delay:0.2s">
+              <view class="sk-block sk-image" style="width:120rpx;height:28rpx;border-radius:8rpx;margin-bottom:24rpx;"></view>
+              <view class="func-grid">
+                <view class="func-grid-item" wx:for="{{[1,2,3]}}" wx:key="*this">
+                  <view class="sk-block sk-image" style="width:72rpx;height:72rpx;border-radius:50%;"></view>
+                  <view class="sk-block sk-image" style="width:72rpx;height:20rpx;border-radius:6rpx;margin-top:14rpx;"></view>
+                </view>
+              </view>
+            </view>
+
+            <!-- 我的服务卡片 -->
+            <view class="func-card entrance-item entrance-visible sk-image" style="--delay:0.28s">
+              <view class="sk-block sk-image" style="width:120rpx;height:28rpx;border-radius:8rpx;margin-bottom:24rpx;"></view>
+              <view class="func-grid">
+                <view class="func-grid-item" wx:for="{{[1,2,3,4]}}" wx:key="*this">
+                  <view class="sk-block sk-image" style="width:72rpx;height:72rpx;border-radius:50%;"></view>
+                  <view class="sk-block sk-image" style="width:72rpx;height:20rpx;border-radius:6rpx;margin-top:14rpx;"></view>
+                </view>
+              </view>
+            </view>
+
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+  </view>
+</template>

@@ -1,0 +1,27 @@
+.wecom-box {
+  height: 160rpx;
+  width: 600rpx;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 36rpx;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.wecom-title {
+  margin-top: 35rpx;
+  margin-left: 24rpx;
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.wecom-remark {
+  display: block;
+  margin-left: 24rpx;
+  font-size: 24rpx;
+  font-weight: 400;
+  margin-top: 20rpx;
+  text-align: center;
+}

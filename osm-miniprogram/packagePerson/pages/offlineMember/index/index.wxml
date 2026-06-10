@@ -1,0 +1,164 @@
+<wxs module="fmt">
+  module.exports = {
+    round: function(v) { return Math.round(v || 0) }
+  };
+</wxs>
+
+<view class="page-wrap">
+  <!-- ISSUE-130 R10: keep x-header inside the 100vh flex wrapper, matching pages/personal/myContribute. -->
+  <!-- <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" /> -->
+
+  <scroll-view
+    class="page-scroll"
+    scroll-y
+    enhanced
+    bounces="{{false}}"
+    show-scrollbar="{{false}}"
+    refresher-enabled="{{false}}"
+    lower-threshold="120"
+    bindscrolltolower="getMore"
+  >
+    <view class="page-scroll-content">
+      <!-- 会员卡 -->
+      <view class="member-card-wrap">
+        <block wx:if="{{showPage}}">
+          <member-card memberInfo="{{memberInfo}}" bind:levelLoaded="onMemberLevelLoaded" />
+        </block>
+        <view wx:else class="skel-card">
+          <view class="skel-line skel-w40 skel-shimmer"></view>
+          <view class="skel-line skel-w60 skel-shimmer"></view>
+        </view>
+      </view>
+
+      <!-- 消费统计 -->
+      <view class="upgrade-card">
+        <view class="upgrade-text" wx:if="{{showPage}}">累计消费 <text class="upgrade-hl">¥{{memberInfo.totalSaleAmount}}</text></view>
+        <view wx:else class="skel-line skel-w50 skel-shimmer" style="margin:0 auto;height:28rpx;"></view>
+      </view>
+
+      <!-- Tab 切换 -->
+      <view class="tab-bar" bindtap="clickTab">
+        <view class="tab-item {{tabIdx == '1' ? 'active' : ''}}" data-id="1">积分</view>
+        <view class="tab-item {{tabIdx == '2' ? 'active' : ''}}" data-id="2">订单</view>
+      </view>
+
+      <!-- 内容区 -->
+      <view class="main">
+        <view class="list-wrap {{tabIdx == 2 ? 'no-radius' : ''}}">
+          <view class="scroll-box">
+            <!-- 日期筛选（仅积分tab，跟随内容滚动） -->
+            <view wx:if="{{tabIdx == 1 && isLoaded}}" class="date-filter" bindtap="clickDateType">
+              <image src="/images/member_date_icon.png" mode="widthFix"></image>
+              <view class="date-btn {{dateIdx == 1 ? 'active' : ''}}" data-id="1">全部</view>
+              <view class="date-btn {{dateIdx == 2 ? 'active' : ''}}" data-id="2">
+                <picker mode="date" value="{{date}}" start="{{startDate}}" end="{{endDate}}" fields="month" bindchange="bindDateChange" bindcancel="bindDateCancel">
+                  <view class="picker" data-id="2">{{date ? date : '自定义'}}</view>
+                </picker>
+              </view>
+            </view>
+
+            <view wx:if="{{lists[0].length <= 0 && isLoaded}}" class="empty-state">暂无数据~</view>
+
+            <!-- 骨架屏 -->
+            <block wx:if="{{!isLoaded}}">
+              <view class="skel-item" wx:for="{{[1,2,3,4,5]}}" wx:key="*this">
+                <view class="skel-row">
+                  <view class="skel-line skel-w60 skel-shimmer"></view>
+                  <view class="skel-line skel-w20 skel-shimmer"></view>
+                </view>
+                <view class="skel-row">
+                  <view class="skel-line skel-w40 skel-shimmer" style="height:24rpx;"></view>
+                </view>
+              </view>
+            </block>
+            <block wx:for="{{lists}}" wx:key="index" wx:for-item="clist" wx:for-index="pindex">
+              <!-- 订单列表 -->
+              <block wx:if="{{tabIdx == 2}}">
+                <view wx:for="{{clist}}" wx:key="index" class="order-card">
+                  <view class="order-header">
+                    <view class="store-name">{{item.counterName}}</view>
+                    <view class="order-no">{{item.oid}}</view>
+                  </view>
+                  <view class="order-item" wx:for="{{item.orderDetailList}}" wx:key="index" wx:for-item="citem">
+                    <view class="item-row">
+                      <text class="item-name">{{citem.productName}}</text>
+                      <text class="item-price">¥{{citem.price}}</text>
+                    </view>
+                    <view class="item-sub">正常销售 <text class="item-qty">×{{citem.quantity}}</text></view>
+                  </view>
+                  <view class="order-footer">
+                    <view class="order-date">{{item.docDate}}</view>
+                    <view class="order-summary">
+                      <view class="summary-row">总金额 <text class="summary-val">¥{{item.totalAmount}}</text></view>
+                      <view class="summary-row">奖励积分 <text class="summary-val highlight">{{item.totalAmount > 0 ? '+' : ''}}{{fmt.round(item.totalAmount)}}</text></view>
+                    </view>
+                  </view>
+                </view>
+              </block>
+              <!-- 积分列表 -->
+              <block wx:else>
+                <view wx:for="{{clist}}" wx:key="index" class="integral-card" data-id="{{item.id}}" data-pindex="{{pindex}}" data-index="{{index}}">
+                  <view wx:if="{{tabIdx == 1}}" class="integral-row">
+                    <view class="integral-info">
+                      <view class="integral-name">{{item.businessName}}</view>
+                      <view class="integral-meta">
+                        <text class="integral-time">{{item.orderDate}}</text>
+                        <text class="integral-badge">{{item.businessTypeLabel}}</text>
+                      </view>
+                    </view>
+                    <view class="integral-amount {{item.adjustType == 'ADD' ? 'add' : 'sub'}}">{{item.adjustType == 'ADD' ? '+' : ''}}{{item.point}}</view>
+                  </view>
+                  <block wx:else>
+                    <view class="nohand">
+                      <view class="flex-1 nohand">
+                        <view class="prod-name nohand">{{item.productName}}</view>
+                        <view class="prod-integral nohand">{{item.totalAmount}}积分</view>
+                        <view class="log-time nohand">{{item.createTime}}</view>
+                      </view>
+                      <view wx:if="{{tabIdx == 3}}" class="coupon-status nohand">{{item.couponStatus}}</view>
+                    </view>
+                  </block>
+                </view>
+              </block>
+            </block>
+            <view class="load-more"><x-more show="{{showMore}}" noMore="{{noMore}}" /></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="scroll-safe-bottom"></view>
+    </view>
+  </scroll-view>
+
+  <view class="qrcode-canvas-host">
+    <canvas type="2d" id="writeOffQrcode" class="qrcode-canvas" style="background:#fff;width:300px;height:300px;"></canvas>
+  </view>
+</view>
+
+<!--会员权益-->
+<x-rule isShow="{{isLayer}}" ruleTitle="会员权益" ruleTexts="{{ruleTexts}}"></x-rule>
+
+<!--核销码弹窗-->
+<van-popup show="{{ showWriteOffInfo }}" round bind:close="closeWriteOffLayer" custom-style="background:transparent;" overlay-style="background:rgba(0,0,0,0.5);backdrop-filter:blur(8px);">
+  <view class="writeoff-popup">
+    <view class="writeoff-title">核销码</view>
+    <view class="writeoff-qr">
+      <image src="{{qrCode}}" mode="widthFix"></image>
+    </view>
+    <view class="writeoff-code">{{writeOffInfo.couponCode}}</view>
+    <view class="writeoff-details">
+      <view class="detail-row">
+        <text class="detail-label">商品名称</text>
+        <text class="detail-value">{{writeOffInfo.productName}}</text>
+      </view>
+      <view class="detail-row">
+        <text class="detail-label">专柜名称</text>
+        <text class="detail-value">{{writeOffInfo.shopName}}</text>
+      </view>
+      <view class="detail-row">
+        <text class="detail-label">专柜地址</text>
+        <text class="detail-value">{{writeOffInfo.shopProvince == writeOffInfo.shopCity ? writeOffInfo.shopCity+' '+writeOffInfo.shopAddress : writeOffInfo.shopProvince+' '+writeOffInfo.shopCity+' '+writeOffInfo.shopAddress}}</text>
+      </view>
+    </view>
+  </view>
+</van-popup>

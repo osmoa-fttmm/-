@@ -1,0 +1,59 @@
+<view class="container ab {{ showQrcode ? 'push-back' : '' }}">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}"/>
+
+  <!-- skeleton screen shimmer 骨架屏流光 -->
+  <view wx:if="{{!isLoaded && list.length == 0}}" class="skeleton-wrapper">
+    <view class="skeleton-li shimmer" wx:for="{{5}}" wx:key="*this">
+      <view class="skeleton-left shimmer"></view>
+      <view class="skeleton-right">
+        <view class="skeleton-title shimmer"></view>
+        <view class="skeleton-time shimmer"></view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:elif="{{list[0].length == 0 && isLoaded}}" class="no-data">暂无兑换记录~</view>
+  <view wx:else class="list" bindtap="clickLi">
+    <!-- button state morphing 刷新按钮加载态与反馈 -->
+    <view class="operation-button {{refreshState === 'loading' ? 'is-loading' : (refreshState === 'success' ? 'btn-success' : '')}}" catch:tap="refresh">
+      <!-- 内部加载小圈 -->
+      <view wx:if="{{refreshState === 'loading'}}" class="loading-ring"></view>
+      <block wx:elif="{{refreshState === 'success'}}">刷新成功</block>
+      <block wx:else>点此刷新</block>
+    </view>
+    <block wx:for="{{list}}" wx:key="index" wx:for-item="clist" wx:for-index="pidx">
+      <!-- staggerd entrance 分步入场 -->
+      <view class="li flex-box flex-top {{ animated ? 'row-item' : '' }}" data-id="{{item.id}}" data-idx="{{index}}" data-address="{{item.isFillInAddress}}" wx:for="{{clist}}" wx:key="index" style="{{ animated ? 'animation-delay:' + (index + 1) * 0.1 + 's' : '' }}">
+        <!-- <view class="icons nohand {{item.status == '2' ? 'finish' : ''}}"></view> -->
+
+        <view class="left nohand"><image class="nohand {{item._loaded ? 'img-loaded' : ''}}" src="{{item.img}}" mode="aspectFit" lazy-load bindload="onProdImgLoad" data-pidx="{{pidx}}" data-idx="{{index}}"></image></view>
+        <view class="right nohand flex-1">
+          <view class="title nohand">{{item.title}}</view>
+          <view class="small nohand flex-box flex-center">
+            <view class="time nohand">{{item.time}}</view>
+            <view class="integral nohand">{{item.integral}}<text>珍珠币</text></view>
+          </view>
+        </view>
+        <view class="status-box {{item.status == '2' ? 'status-box-active outcome-pulse' : ''}} nohand ">
+          {{item.status == '2' ? '已完成' : '已兑换'}}
+        </view>
+      </view>
+    </block>
+  </view>
+  <x-more show="{{showMore}}" noMore="{{noMore}}" />
+</view>
+
+<!--填写地址（必须在 push-back 容器外，避免 transform 影响 fixed 定位）-->
+<x-address id="addressForm" activityType="{{0}}" awardedId="{{awardedId}}"></x-address>
+<!-- 门店二维码 Blur & Scale Transition（必须在 push-back 容器外）-->
+<van-popup show="{{ showQrcode }}" bind:close="onCloseStorePopup" closeable round custom-style="background: transparent;" overlay-style="background-color: rgba(0,0,0,0.6); backdrop-filter: blur(8px);">
+  <view class="popup-wrapper {{ showQrcode ? 'popup-in' : '' }}">
+    <view class="storeQr-bg">
+      <view class="storeQr-card">
+          <view wx:if="{{qrLoading}}" class="qr-loading-shimmer shimmer"></view>
+          <image wx:else class="Qr-image {{ !qrLoading ? 'img-in' : '' }}" show-menu-by-longpress="{{true}}" src="{{qrcode}}" mode="aspectFit" bindload="onQrLoad" />
+      </view>
+    </view>
+  </view>
+</van-popup>
+

@@ -1,0 +1,62 @@
+.container {
+  min-height: 100vh;
+  background-color: #F8FAFF;
+}
+
+/* 瀑布流区域 */
+.waterfall-box {
+  position: relative;
+  width: 100%;
+  min-height: 500rpx;
+}
+
+.waterfall-box.bgcolor {
+  background-color: #F8FAFF;
+}
+
+.water-box {
+  padding: 10rpx 30rpx 0;
+  box-sizing: border-box;
+}
+
+.water-box navigator {
+  background-color: #fff;
+  border-radius: 10rpx;
+}
+
+/* 加载中 */
+.loading-box {
+  position: relative;
+  width: max-content;
+  margin-left: auto;
+  margin-right: auto;
+  top: 200rpx;
+  display: flex;
+  flex-direction: row;
+  gap: 60rpx;
+}
+
+.loading-box-text {
+  margin-top: auto;
+  margin-bottom: auto;
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* 空状态 */
+.empty-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 300rpx;
+}
+
+.empty-text {
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* 底部加载更多背景 */
+.x-more-bg {
+  background-color: #F8FAFF;
+}

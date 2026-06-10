@@ -1,0 +1,33 @@
+.container{
+  background: #fafafa;
+  overflow: hidden;
+}
+.list{
+  width: 100%;
+  margin-top: 30rpx;
+}
+.li{
+  background: #fff;
+  padding: 36rpx 30rpx;
+  box-sizing: border-box;
+  color: #333;
+  font-size: 32rpx;
+  font-weight: 500;
+  margin-bottom: 4rpx;
+}
+.icon{
+  color: #8A713D;
+  font-size: 40rpx;
+}
+.flex-1, .icon{
+  pointer-events: none;
+}
+.sub-btn{
+  margin: 100rpx auto 30rpx;
+}
+.no-content{
+  color: #666;
+  font-size: 28rpx;
+  text-align: center;
+  margin-top: 50%;
+}

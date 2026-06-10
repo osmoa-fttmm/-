@@ -1,0 +1,86 @@
+<view class="page-wrap {{isSearch ? 'search-mode' : ''}}" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" header-bg="header-bg"/>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <image class="back-icon" src="/images/back_icon.png" catchtap="goback"></image>
+    <view class="search-field">
+      <image class="search-icon" src="/images/search_icon.png" catchtap="clickSearch"></image>
+      <input class="search-input" type="text" value="{{searchTxt}}" placeholder='搜索"{{initSearchTxt}}"' placeholder-class="search-placeholder" confirm-type="search" bindinput="getSearchText" bindconfirm="clickSearch"></input>
+    </view>
+    <view class="search-bar-spacer"></view>
+  </view>
+
+  <!-- 发现页（未搜索时） -->
+  <block wx:if="{{!isSearch}}">
+    <!-- 热门标签 -->
+    <view class="section-card">
+      <view class="section-title">热门标签</view>
+      <view class="tags-wrap" bindtap="clickSearch">
+        <view wx:if="{{item.name != 'BA专属'}}" wx:for="{{tagList}}" wx:key="index" data-id="{{item.id}}" data-name="{{item.name}}" class="tag-item"># {{item.name}}</view>
+      </view>
+    </view>
+
+    <!-- 热门话题 -->
+    <view class="hot-topic-wrap"><x-hotTopic custom-box="hot-padd"></x-hotTopic></view>
+  </block>
+
+  <!-- 搜索结果 -->
+  <block wx:else>
+    <view wx:if="{{showTab}}" class="result-tabs" bindtap="clickTab">
+      <view wx:for="{{tabList}}" wx:key="index" class="tab-item {{tabIdx == index ? 'tab-active' : ''}}" data-index="{{index}}" data-id="{{item.id}}">{{item.name}}</view>
+    </view>
+    <view class="flex-1 result-body">
+      <scroll-view type="list" scroll-y class="ab" lower-threshold="500" bindscrolltolower="getMore">
+        <!-- 空状态 -->
+        <view wx:if="{{isLoaded && resultList[0].length <= 0}}" class="empty-state">
+          <view class="empty-text">暂无满足条件的内容</view>
+        </view>
+
+        <block wx:for="{{resultList}}" wx:key="index" wx:for-item="clist" wx:for-index="pidx">
+          <!-- 用户列表 -->
+          <block wx:if="{{tabIdx == 3}}">
+            <view class="user-list">
+              <view class="user-card" wx:for="{{clist}}" wx:key="index">
+                <view class="user-avatar"><image src="{{item.headimgurl}}" mode="aspectFill"></image></view>
+                <view class="user-info">
+                  <view class="user-name">{{item.nickName}}</view>
+                  <view wx:if="{{item.signature}}" class="user-sign">{{item.signature}}</view>
+                </view>
+                <view class="follow-btn {{item.followStatus == 1 ? 'followed' : ''}}" data-pidx="{{item.pindex}}" data-idx="{{index}}" data-status="{{item.followStatus}}" data-userid="{{item.openid}}" bindtap="clickFollow">{{item.followStatus == 1 ? '已关注' : '关注'}}</view>
+              </view>
+            </view>
+          </block>
+          <!-- 话题列表 -->
+          <block wx:elif="{{tabIdx == 4}}">
+            <view class="topic-list">
+              <view class="topic-card" wx:for="{{clist}}" wx:key="index" wx:for-index="tidx">
+                <view class="topic-title">{{item.title}}</view>
+                <view class="topic-intro">{{item.subtitle}}</view>
+                <view class="topic-images">
+                  <navigator wx:for="{{item.recordList}}" wx:key="index" wx:for-index="ridx" hover-class="none" url="/pages/home/detail?id={{item.id}}">
+                    <image class="{{item._loaded ? 'img-loaded' : ''}}" src="{{item.picture}}" mode="aspectFill" lazy-load bindload="onTopicImgLoad" data-pidx="{{pidx}}" data-tidx="{{tidx}}" data-ridx="{{ridx}}"></image>
+                  </navigator>
+                </view>
+              </view>
+            </view>
+          </block>
+          <!-- 瀑布流（全部/最新/官方） -->
+          <view wx:else class="waterfall-box">
+            <x-waterfall id="waterfalls" my-class="water-box" trackSearchType="{{trackSearchType}}" keyWord="{{initSearchTxt}}" filterType="{{tabIdx}}" datas="{{resultList[0]}}" typeChange="{{typeChange}}" url="pages/home/detail" partUpdate="{{partUpdate}}"/>
+          </view>
+        </block>
+        <x-more show="{{showMore}}" noMore="{{noMore}}"/>
+      </scroll-view>
+    </view>
+  </block>
+
+  <!-- 取消关注弹窗 -->
+  <van-popup show="{{ followPicker }}" round position="bottom" bind:close="hideFollowPicker">
+    <view class="popup-title">确定取消关注吗？</view>
+    <view class="popup-action" catchtap="cancelFollow">确定</view>
+    <view class="popup-cancel" catchtap="hideFollowPicker">取消</view>
+  </van-popup>
+  <van-dialog id="van-dialog" />
+  <van-toast id="van-toast" />
+</view>

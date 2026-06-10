@@ -1,0 +1,125 @@
+<!-- container -->
+<view class="container">
+    <!-- 照片 -->
+    <view class="photo">
+        <image class="photo-image" src="{{coverImage}}" mode="aspectFill"></image>
+    </view>
+    <!-- info -->
+    <view class="info-box shadow bg-blue">
+        <!-- top-half -->
+        <view class="top-half">
+            <!-- top-left -->
+            <view class="top-left">
+                <!-- ip -->
+                <view class="ip"></view>
+                <!-- title -->
+                <view class="title">
+                    <view class="title-icon"></view>
+                    <view class="title-text">个人经历</view>
+                </view>
+                <view class="placeholder"></view>
+                <block wx:for="{{experienceInfoList}}" wx:key="index">
+                    <view class="work-info">
+                        <view class="work-info-icon">·</view>
+                        <view class="work-info-text">{{item}}</view>
+                        <view class="clear"></view>
+                    </view>
+                </block>
+            </view>
+            <view class="turn">
+                <van-divider dashed />
+            </view>
+            <!-- top-right -->
+            <view class="top-right">
+                <!-- ip -->
+                <view class="ip-2"></view>
+                <!-- title -->
+                <view class="title">
+                    <view class="title-icon"></view>
+                    <view class="title-text">培训风格</view>
+                </view>
+                <view class="placeholder"></view>
+                <view class="work-info">
+                    <view class="work-info-icon">·</view>
+                    <view class="work-info-text">{{styleInfo}}</view>
+                    <view class="clear"></view>
+                </view>
+            </view>
+            <!-- clear -->
+            <view class="clear"></view>
+        </view>
+        <!-- bottom-half -->
+        <view class="bottom-half">
+            <!-- top-left -->
+            <view class="bottom-left">
+                <view class="title">
+                    <view class="title-icon"></view>
+                    <view class="title-text">主讲课程</view>
+                </view>
+                <view class="placeholder"></view>
+                <view class="work-info-2">
+                    <view class="work-info-text">{{courseInfo}}</view>
+                </view>
+            </view>
+            <!-- top-right -->
+            <view class="bottom-right">
+                <!-- ip -->
+                <view class="ip-3"></view>
+            </view>
+            <!-- clear -->
+            <view class="clear"></view>
+        </view>
+        <!-- clear -->
+        <view class="clear"></view>
+    </view>
+    <!-- 分隔 -->
+    <view class="subtitle-box ">
+        <view class="subtitle-box-icon"></view>
+        <view class="subtitle-box-text">开设课程</view>
+    </view>
+    <block wx:if="{{courseList.length > 0}}">
+        <block wx:for="{{courseList}}" wx:key="index">
+            <view class="course-box" catchtap="goCourse" data-id="{{item.id}}">
+                <!-- 封面图 -->
+                <view class="course-image"></view>
+                <!-- 积分 -->
+                <view class="course-inte">
+                    <view class="course-inte-icon"></view>
+                    <view class="course-inte-number">x{{item.pointNumber}}</view>
+                </view>
+                <!-- 内容 -->
+                <view class="course-content">
+                    <view class="course-content-one" hover-class="none" hover-stop-propagation="false">
+                        {{item.title}}
+                    </view>
+                    <view class="course-content-two" hover-class="none" hover-stop-propagation="false">
+                        主讲老师：{{item.lecturerName}}
+                    </view>
+                    <view class="course-content-three" hover-class="none" hover-stop-propagation="false">
+                        {{item.courseStudyStatus == false ? '未开始学习' : '已学习'}}
+                    </view>
+                    <view class="course-content-four" hover-class="none" hover-stop-propagation="false">
+                        预计需要时间：{{item.reqNeedLearnTime}}
+                    </view>
+                </view>
+                <!-- 状态 -->
+                <view class="course-status">
+                    <block wx:if="{{item.statusMode == '1'}}">
+                        <view class="course-status-one" hover-class="none" hover-stop-propagation="false"></view>
+                    </block>
+                    <block wx:if="{{item.statusMode == '2'}}">
+                        <view class="course-status-two-one" hover-class="none" hover-stop-propagation="false"></view>
+                        <view class="course-status-two-two" hover-class="none" hover-stop-propagation="false"></view>
+                    </block>
+                    <block wx:if="{{item.statusMode == '3'}}">
+                        <view class="course-status-three-one" hover-class="none" hover-stop-propagation="false"></view>
+                        <view class="course-status-three-two" hover-class="none" hover-stop-propagation="false"></view>
+                    </block>
+                </view>
+            </view>
+        </block>
+    </block>
+    <block wx:else>暂无</block>
+    <!-- footer -->
+    <view class="footer"></view>
+</view>

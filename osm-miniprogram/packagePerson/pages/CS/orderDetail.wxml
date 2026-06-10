@@ -1,0 +1,56 @@
+<block wx:if="{{showPage}}">
+    <view wx:if="{{isSkeleton}}" class="page-loading">
+      <van-loading size="24px" vertical>加载中...</van-loading>
+    </view>
+<view class="container">
+
+        <!-- 门店信息区 -->
+    <view class="custom-card">
+        <van-cell-group title="门店信息">
+            <van-cell title="门店名称" value="{{storeInfo.name}}" />
+        </van-cell-group>
+        <view class="clean"></view>
+    </view>
+    <!-- 订单信息区 -->
+    <view class="custom-card">
+        <van-cell-group title="订单状态（{{orderInfo.orderstatus == 1 ? '正常订单' : orderInfo.orderstatus == 2 ? '已删除订单' : '草稿'}}）">
+            <van-cell title="订单编号" value="{{orderInfo.orderno}}" />
+            <van-cell title="应收金额" value="￥{{orderInfo.totalprice/100}}" />
+            <van-cell title="优惠金额" value="￥{{discountPrice}}" />
+            <van-cell title="实收金额" value="￥{{orderInfo.actualtotalprice/100}}" />
+            <van-cell title="创建时间" value="{{orderInfo.createtimeFormat}}" />
+             <van-cell title="创建员工" value="{{orderInfo.baname}}" />
+            <van-cell title="最新更新时间" value="{{orderInfo.updatetimeFormat}}" />
+             <van-cell title="更新员工" value="{{orderInfo.baname}}" />
+        </van-cell-group>
+        <view class="clean"></view>
+    </view>
+    <!-- 顾客信息区 -->
+    <view class="custom-card">
+        <van-cell-group title="顾客信息{{orderInfo.customername == '' ? '（散客,无信息）' : ''}}">
+            <van-cell title="姓名" value="{{orderInfo.customername ? orderInfo.customername : '未录入'}}" />
+            <van-cell title="手机号" value="{{orderInfo.customerphone ? orderInfo.customerphone : '未录入'}}" />
+        </van-cell-group>
+        <view class="clean"></view>
+    </view>
+    <!-- 销售信息区 -->
+    <view class="sell-card">
+        <van-cell-group title="销售单清单概览">
+            <van-cell title="正品" value="{{orderInfo.normalnum}}件" />
+            <van-cell title="赠品" value="{{orderInfo.sentnum}}件" />
+        </van-cell-group>
+        <view class="clean"></view>
+    </view>
+    <!-- 商品信息区 -->
+    <view class="product-card">
+        <van-cell-group title="销售单清单（{{orderInfo.productList.length}}）件">
+            <block wx:for="{{orderInfo.productList}}">
+                <van-card custom-class="product" num="{{item.num}}" price="{{item.productprice/100}}" tag="{{item.type == 2 ? '赠品' : ''}}" desc="品牌：{{item.brandname}}、\n系列：{{item.seriesname}}、\n69编码：{{item.code69}}、\n商品编码：{{item.itemcode}}、\n规格：{{item.itemspecification}}" title="{{item.itemname}}" thumb="{{ iconUrl }}"></van-card>
+            </block>
+        </van-cell-group>
+        <view class="clean"></view>
+    </view>
+    <!-- 底高 -->
+    <view class="bottom-height"></view>
+</view>
+</block>

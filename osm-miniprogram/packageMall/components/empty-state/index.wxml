@@ -1,0 +1,10 @@
+<view class="es">
+  <view class="es-illus">
+    <view class="es-circle es-circle-1"></view>
+    <view class="es-circle es-circle-2"></view>
+    <view class="es-circle es-circle-3"></view>
+  </view>
+  <view class="es-title">{{title}}</view>
+  <view wx:if="{{subtitle}}" class="es-subtitle">{{subtitle}}</view>
+  <view wx:if="{{actionLabel}}" class="es-action" bindtap="onAction" hover-class="es-action-hover">{{actionLabel}}</view>
+</view>

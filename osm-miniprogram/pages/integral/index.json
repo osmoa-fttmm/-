@@ -1,0 +1,8 @@
+{
+  "disableScroll": true,
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "珍珠币明细",
+  "usingComponents": {
+    "x-header": "/components/header/header"
+  }
+}

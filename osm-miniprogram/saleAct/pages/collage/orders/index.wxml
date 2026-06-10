@@ -1,0 +1,64 @@
+<view class="container container2 ab ofht" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" header-bg="header-bg" title-style="header-color"/>
+  <view class="main flex-1" wx:if="{{showDiv}}">
+    <view class="tab-btns" bindtap="tabChange">
+      <view class="tab-li {{tabIdx == 0 ? 'on' : ''}}" data-status="0">拼团中</view>
+      <view class="tab-li {{tabIdx == 2 ? 'on' : ''}}" data-status="2">拼团成功</view>
+    </view>
+    <scroll-view type="list" scroll-y class="ab list" scroll-with-animation="{{true}}" lower-threshold="100" bindscrolltolower="getMore">
+      <view wx:if="{{isLoaded && list[0].length <= 0}}" class="no-data">暂无数据~</view>
+      <block wx:for="{{list}}" wx:key="index" wx:for-item="clist">
+        <view class="li" wx:for="{{clist}}" wx:key="index" data-id="{{item.id}}" data-awardedid="{{item.awardedId}}" data-collageopenid="{{item.collageOpenId}}" data-status="{{item.isGet}}" data-recordid="{{item.id}}" data-prodid="{{item.haggleId}}" data-pindex="{{item.currpage}}" data-index="{{index}}" data-goodsexptime="{{item.goodsExpTime}}" data-isexp="{{item.isExpiration}}" data-address="{{item.isFillInAddress}}" data-lessnum="{{item.groupRuleList[item.groupRuleList.length-1].number-item.collageRecordList.length}}" data-isend="{{item.isAdvanceEnd}}" bindtap="clickItem">
+          <view class="flex-box flex-center">
+            <view class="prod-img">
+              <image src="{{item.img}}" mode="aspectFit"></image>
+              <view wx:if="{{item.endTime}}" class="pro-cutTime">
+                <x-countDown endTimes="{{item.endTime}}" font-style="cut-times" item-style="time-item" bindtimeFinish="actFinish">
+                  <text slot="after">后结束</text>
+                </x-countDown>
+              </view>
+            </view>
+            <view class="prod-info flex-1">
+              <view class="title">{{item.title}}</view>
+              <view class="intros">{{item.intros}}</view>
+              <view class="prod-bot">
+                <view class="old-price">专柜特价：{{item.oldPrice}}</view>
+                <view class="cut-price flex-box flex-center"><text>￥</text>{{item.cutPrice}} <text class="prod-disPrice-tag">当前拼团价</text></view>
+              </view>
+            </view>
+          </view>
+          <view wx:if="{{tabIdx == 2}}" class="bargain-btn long-btn {{item.isVerification == 1 ? 'finish-btn' : 'succuess-btn'}}" data-clickfrom="btn"><view class="button"><text>{{item.isFillInAddress ? (item.mailAddress ? '已填写地址' : '待填写地址') : (item.isGet == 0 ? '待选择专柜' : (item.isVerification == 0 ? '待核销' : '已核销'))}}</text></view></view>
+          <block wx:else>
+            <view wx:if="{{(item.goodsType == 1 && item.collageOpenId == $.openid) || (item.goodsType != 1 && item.isAdvanceEnd == '2')}}" class="bargain-btn stop-btn" data-clickfrom="btn"><view class="button"><text>结束拼团</text></view></view>
+            <view class="bargain-btn continue-btn {{((item.goodsType == 1 && item.collageOpenId != $.openid) || (item.goodsType != 1 && item.isAdvanceEnd == '1')) ? 'long-btn' : ''}} {{(item.goodsType != 1 && item.isAdvanceEnd == '1') ? 'gray' : ''}}"><view class="button"><text>{{(item.goodsType != 1 && item.isAdvanceEnd == '1') ? '您已提前结束拼团,等待结算' : '继续拼'}}</text></view></view>
+          </block>
+          <view wx:if="{{tabIdx == '0'}}" class="order-bottom flex-box">
+            <view class="order-bottom-item flex-box flex-center" wx:for="{{item.groupRuleList}}" wx:key="index" wx:for-item="citem">
+              <view class="group-num">{{citem.number}}人拼团</view>
+              <view class="group-price">拼团价￥{{citem.collagePrice}}</view>
+              <van-icon wx:if="{{item.collageRecordList.length >= citem.number}}" name="passed" color="#34c759" size="13" />
+              <van-icon wx:else name="close" color="#9950e4" size="13" />
+            </view>
+          </view>
+          <!--提前结束的团员-->
+          <view wx:if="{{tabIdx == '0'}}" class="group-finish">
+            <view class="finish-li" wx:for="{{item.endCollageList}}" wx:key="index" wx:for-item="fitem"><text>{{fitem.fans.nickName}}</text>在<text>{{fitem.advanceEndTime}}</text>提前结束拼团</view>
+            <view class="finish-li">当前团内再邀请<text>{{item.groupRuleList[item.groupRuleList.length-1].number-item.collageRecordList.length}}</text>人，{{item.isAdvanceEnd == '1' ? '未结束拼团的团员' : ''}}即可以拼团最低价购买本产品</view>
+          </view>
+          <!--所有团员头像-->
+          <view class="group-headimgs flex-box flex-center">
+            <view class="head-img" wx:for="{{item.collageRecordList}}" wx:key="index" wx:for-item="ccitem"><image src="{{ccitem.fans.headimgurl}}" mode="aspectFill"></image></view>
+          </view>
+        </view>
+      </block>
+      <!--加载完毕-->
+      <view class="load-more"><x-more show="{{showMore}}" noMore="{{noMore}}" /></view>
+    </scroll-view>
+  </view>
+  <!--确认门店并保存图片-->
+  <x-creatOrderPoster bindchangeList="changeListStatus" recordId="{{recordId}}" actType="2"></x-creatOrderPoster>
+  <van-dialog id="van-dialog" />
+  <!--填写地址-->
+  <x-address id="addressForm" activityType="{{4}}" awardedId="{{awardedId}}" bindchangeAddressStatus="changeAddressStatus"></x-address>
+  <van-toast id="van-toast" />
+</view>

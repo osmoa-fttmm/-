@@ -1,0 +1,2 @@
+
+<wecom-cell styleType="3" bind:startmessage='startmessage' bind:completemessage="completemessage" plugid='701087884b9097c0852633bc198f9ccc' />

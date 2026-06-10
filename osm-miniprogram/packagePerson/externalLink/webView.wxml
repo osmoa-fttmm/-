@@ -1,0 +1,7 @@
+<!--packagePerson/externalLink/webView.wxml-->
+<web-view
+src="{{ url }}"
+bindload="bindload"
+binderror="binderror"
+/>
+

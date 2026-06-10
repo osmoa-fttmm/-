@@ -1,0 +1,76 @@
+<!-- #18: 固定定位背景图层，替代内联 background 样式 -->
+<image class="page-bg-img" src="{{bgImg}}" mode="aspectFill" />
+<scroll-view 
+    class="page-container" 
+    scroll-y="{{true}}"
+    enhanced="{{true}}"
+    bounces="{{false}}"
+    show-scrollbar="{{false}}"
+    bindscroll="onPageScroll"
+>
+    <!-- 吸顶导航栏 -->
+    <view class="sticky-header {{isScrolled ? 'scrolled' : ''}}">
+        <view class="status-bar-placeholder"></view>
+        <view class="custom-top-bar">
+            <view class="left-icon" bindtap="goBack">
+                <van-icon name="arrow-left" color="{{isScrolled ? '#333' : '#fff'}}" />
+            </view>
+            <view class="subtitle-image">
+                <image src="{{subTitleImg}}" mode="aspectFit" style="width: 100%;height: 100%;"/>
+            </view>
+        </view>
+    </view>
+    <!-- 占位元素 -->
+    <view style="height: 176rpx;"></view>
+    <view class="title-box">
+        <image src="{{titleImg}}" mode="aspectFit" style="width: 100%;height: 100%;"/>
+    </view>
+    <view class="shell-box {{isShellShaking ? 'shell-shaking' : ''}}">
+        <image src="{{shellImg}}" mode="aspectFit" style="width: 100%;height: 100%;"/>
+    </view>
+    <view class="button-bg" bindtap="onJoinClick">
+        <image src="{{buttonBgImg}}" mode="aspectFit" style="width: 100%;height: 100%;"/>
+        <view class="button-text">{{shakeStatus === 'waiting' ? '摇动手机' : isGetPrize ? '查看礼品' : '立即参与'}}</view>
+    </view>
+    <view class="note-text note-text-1">除夕夜晚8点-大年初五晚8点</view>
+    <view class="note-text note-text-2">每人可参与抽奖1次</view>
+    <view class="logo-box">
+        <image src="{{logoImg}}" mode="aspectFit" style="width: 100%;height: 100%;"/>
+    </view>
+    <!-- 撑开页面高度，确保可以滚动 -->
+    <view style="height: 88rpx;"></view>
+</scroll-view>
+
+<!-- 等待摇一摇遮罩 -->
+<view class="shake-overlay" wx:if="{{shakeStatus === 'waiting'}}" bindtap="onShakeOverlayTap">
+    <view class="shake-close-btn" catch:tap="cancelShake">×</view>
+    <view class="shake-hint-box">
+        <view class="shake-icon">📱</view>
+        <view class="shake-text">摇动手机参与抽奖</view>
+        <view class="shake-sub-text">请握紧手机，上下摇动</view>
+        <view class="shake-mock-hint" wx:if="{{mockShakeEnabled}}">(调试模式：点击此处模拟摇一摇)</view>
+    </view>
+</view>
+
+<!-- 结果弹窗 -->
+<view class="result-overlay" wx:if="{{showResultDialog}}">
+    <view class="result-dialog" style="background: url({{dialogBgImg}}) no-repeat center center / cover;">
+        <view class="subtitle-image">
+            <image src="{{subTitleImg}}" mode="aspectFit" style="width: 100%;height: 100%;"/>
+        </view>
+        <view style="height: 72rpx;"></view>
+        <view class="dialog-text">恭喜您获得</view>
+        <view class="dialog-text">【{{prizeInfo.title}}】</view>
+        <view style="height: 72rpx;"></view>
+        <view class="button-bg-2">
+            <image src="{{buttonBgImg}}" mode="aspectFit" style="width: 100%;height: 100%;"/>
+            <view class="button-text-2" catch:tap="closeResultDialog">开心收下</view>
+        </view>
+    </view>
+</view>
+
+<!-- loading -->
+<view class="loading-overlay" wx:if="{{loading}}">
+    <van-loading color="#4F0103"/>
+    <view class="loading-text">加载中...</view>
+</view>

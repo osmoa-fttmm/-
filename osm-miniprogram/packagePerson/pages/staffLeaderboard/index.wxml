@@ -1,0 +1,28 @@
+<view class="container">
+  <!-- 加载骨架 -->
+  <view wx:if="{{!loadNoteDone}}" class="loading-box">
+    <van-loading color="#1989fa" />
+    <view class="loading-box-text">加载中</view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:elif="{{isEmpty}}" class="empty-box">
+    <view class="empty-text">暂无数据~</view>
+  </view>
+
+  <!-- 瀑布流内容 -->
+  <block wx:else>
+    <view class="waterfall-box {{dataList.length > 0 ? 'bgcolor' : ''}}">
+      <x-waterfall
+        id="waterfalls"
+        my-class="water-box"
+        datas="{{dataList}}"
+        typeChange="{{typeChange}}"
+        url="pages/home/detail"
+        partUpdate="{{partUpdate}}"
+      />
+    </view>
+    <!-- 加载更多 -->
+    <x-more show="{{showMore}}" noMore="{{noMore}}" custom-class="x-more-bg" />
+  </block>
+</view>

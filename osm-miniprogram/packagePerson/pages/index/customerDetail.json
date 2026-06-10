@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "van-loading": "@vant/weapp/loading/index",
+    "van-icon": "@vant/weapp/icon/index",
+    "van-popup": "@vant/weapp/popup/index"
+  },
+  "navigationBarTitleText": "消费者详情",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

@@ -1,0 +1,237 @@
+/* ========== 骨架屏 ========== */
+.skeleton-wrap{position:relative;padding-top:0;overflow:hidden}
+.skeleton-shimmer{background:linear-gradient(90deg,#eee 25%,#f5f5f5 50%,#eee 75%);background-size:200% 100%;animation:shimmer 1.4s infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.skeleton-hub-banner{width:750rpx;height:384rpx;border-radius:0}
+.skeleton-hub-card{width:714rpx;margin:-75rpx auto 0;border-radius:24rpx;padding:53rpx 42rpx 40rpx;box-sizing:border-box;background:#fff;box-shadow:0 2rpx 12rpx rgba(0,0,0,0.04)}
+.skeleton-line{border-radius:6rpx}
+.skeleton-hub-card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:30rpx}
+.skeleton-btn{width:191rpx;height:64rpx;border-radius:32rpx}
+.skeleton-hub-tab{width:714rpx;margin:18rpx auto 0;display:flex;gap:24rpx}
+.skeleton-hub-grid{width:710rpx;margin:16rpx auto 0;display:flex;gap:12rpx}
+.skeleton-hub-col{flex:1;display:flex;flex-direction:column;gap:12rpx}
+.skeleton-hub-item{width:100%;border-radius:10rpx}
+
+/* ========== 入场动画 ========== */
+/* .entrance-item / .entrance-visible 已迁移至全局 animation.wxss */
+
+/* ========== Push-back ========== */
+.container-push-back{transition:transform .35s cubic-bezier(.4,0,.2,1),filter .35s ease}
+.push-back-active{transform:scale(.96);filter:blur(2px);pointer-events:none}
+
+/* ========== Banner push-back-in ========== */
+.anim-push-back-in{animation:pushBackIn .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes pushBackIn{0%{opacity:0;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+
+/* ========== Button morphing ========== */
+.btn-morph{transition:all .25s ease;display:flex;align-items:center;justify-content:center}
+.btn-morph.btn-loading{opacity:.8;pointer-events:none}
+
+/* ========== Outcome feedback ========== */
+.outcome-overlay{position:fixed;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.35);z-index:9999;opacity:0;transition:opacity .3s ease}
+.outcome-overlay.outcome-in{opacity:1}
+.outcome-icon-wrap{animation:outcomePop .4s cubic-bezier(.175,.885,.32,1.275) both}
+@keyframes outcomePop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.outcome-text{color:#fff;font-size:28rpx;margin-top:16rpx}
+
+/* ========== page-hidden ========== */
+.page-hidden{opacity:0;pointer-events:none}
+
+/* ========== 返回按钮 ========== */
+.back-btn{
+  position: fixed;
+  left: 16rpx;
+  z-index: 100;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ========== Apple 页面背景 ========== */
+page{
+  background-color: #FAFAF9;
+}
+.container2{
+}
+
+.main{
+  position: relative;
+  width: 100%;
+}
+.banner{
+  width: 750rpx;
+  height: 384rpx;
+}
+.banner image{
+  width: 100%;
+  height: 100%;
+}
+.info-crad{
+  position: relative;
+  width: 670rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  border: 1rpx solid #F0F0F0;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+  margin: -75rpx auto 0;
+  padding: 36rpx 32rpx 32rpx;
+  box-sizing: border-box;
+}
+.topic-title{
+  display: flex;
+  align-items: center;
+  color: #1D1D1F;
+  font-size: 28rpx;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.topic-title image{
+  width: 30rpx;
+  height: 30rpx;
+  margin-right: 11rpx;
+  flex-shrink: 0;
+}
+.topic-intro{
+  color: #86868B;
+  font-size: 24rpx;
+  line-height: 1.8;
+  margin-top: 12rpx;
+  max-height: 125rpx;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.topic-handle{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24rpx;
+}
+.topic-handle .flex-1{
+  color: #AEAEB2;
+  font-size: 24rpx;
+  letter-spacing: 1rpx;
+}
+.topic-button{
+  min-width: 140rpx;
+  height: 56rpx;
+  background: linear-gradient(135deg, #C4A08A, #9B8577);
+  border-radius: 100rpx;
+  color: #FFFFFF;
+  font-size: 24rpx;
+  text-align: center;
+  line-height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24rpx;
+}
+/* ISSUE-104 v1.6：发笔记按钮 pending 态 —— 改为与背景同色占位（保留布局空间，视觉不突兀） */
+.topic-button-disabled{
+  background: transparent !important;
+  color: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
+.topic-tab{
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  width: 670rpx;
+  margin: 16rpx auto 24rpx;
+  padding: 0;
+}
+.topic-tab-item{
+  font-size: 26rpx;
+  color: #86868B;
+  font-weight: 500;
+  padding: 8rpx 24rpx;
+  border-radius: 100rpx;
+  transition: all 0.25s ease;
+  letter-spacing: 2rpx;
+}
+.topic-tab-item.active{
+  color: #1D1D1F;
+  font-weight: 600;
+  background: #FFFFFF;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.06);
+}
+.list{
+  width: 100%;
+  padding: 0 2rpx;
+  box-sizing: border-box;
+}
+.waterfall-box{
+  width: 670rpx;
+  margin: 0 auto;
+  min-height: 500rpx;
+}
+.water-box{
+  padding: 12rpx 0 0;
+  box-sizing: border-box;
+}
+.water-box navigator{
+  background-color: #fff;
+  border-radius: 16rpx;
+}
+.publish-button{
+  position: fixed;
+  bottom: 110rpx;
+  width: 360rpx;
+  height: 96rpx;
+  border-radius: 100rpx;
+  background: #FF9500;
+  box-sizing: border-box;
+  line-height: 96rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.08);
+}
+/* ISSUE-104：底部浮动发笔记按钮置灰态 */
+.publish-button-disabled{
+  background: #cccccc !important;
+  box-shadow: none !important;
+}
+.publish-button-disabled .button{
+  color: #999999 !important;
+}
+.button{
+  width: 100%;
+  height: 100%;
+  border-radius: 100rpx;
+  background: transparent;
+  box-sizing: border-box;
+  color: #FFFFFF;
+  font-size: 36rpx;
+  text-align: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.publish-button image{
+  width: 38rpx;
+  height: 45rpx;
+  margin-right: 21rpx;
+}
+.main .nomore-padd{
+  padding-bottom: 30rpx;
+}
+
+.rule-btn{
+  position: absolute;
+  top: 220rpx;
+  right: 0rpx;
+  width: 128rpx;
+  height: 52rpx;
+  background-color: #fff;
+  border-radius: 50rpx 0 0 50rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.08);
+  color: #1D1D1F;
+  font-size: 24rpx;
+  line-height: 52rpx;
+  text-align: right;
+  padding-right: 10rpx;
+}

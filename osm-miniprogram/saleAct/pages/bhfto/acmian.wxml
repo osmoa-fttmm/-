@@ -1,0 +1,131 @@
+<view class="bhfto-acmian-main" style="background: url({{bgUrl}}) no-repeat;background-size: cover;">
+    <view class="pic-box">
+        <view class="logo-box" style="background: url({{logoUrl}}) no-repeat;background-size: cover;"></view>
+        <view class="title-box" style="background: url({{titleUrl}}) no-repeat;background-size: cover;"></view>
+        <view class="people-box" style="background: url({{peopleUrl}}) no-repeat;background-size: cover;"></view>
+        <view wx:if="{{isHaveNums}}" catch:tap="toinfoput" class="operation-button2">查询活动库存</view>
+    </view>
+    <view class="info-box" wx:if="{{!isHaveNums}}">
+        <view class="info-text1">在欧诗漫指定活动柜台购物后</view>
+        <view class="info-text2">*实付每满300元</view>
+        <view class="info-text1">
+            可获得
+            <text style="color: #E02020;font-weight: 600;">宠粉抽奖</text>
+            机会
+            <text style="font-weight: 600;">1</text>
+            次
+        </view>
+        <view class="info-text3">（同城市内活动专柜都可进行核销）</view>
+        <view class="info-text4">每次抽奖概率获得周边1款</view>
+        <view class="info-text4">
+            城市周边库存请先
+            <text style="color: #0091ff;font-weight: 600;">点击下方查询</text>
+        </view>
+        <view class="down-box" style="background: url({{downUrl}}) no-repeat;background-size: cover;"></view>
+        <view catch:tap="toinfoput" class="operation-button">查询活动库存</view>
+    </view>
+    <view class="info-box" wx:if="{{isHaveNums}}">
+        <block wx:for="{{giftNumsList}}" wx:key="index">
+            <view class="areabox">
+                <view class="areabox-title">适配城市库存({{item.inventory.cityInfo.name}})</view>
+                <view class="areabox-subtitle">
+                    当前可用抽奖次数：
+                    <text style="color: #E02020;font-weight: 600;">{{item.nums.cannums}}</text>
+                    次
+                </view>
+                <view class="areabox-main">
+                    <view class="gift-select-box">
+                        <view class="gift-select-title">3寸小卡周边</view>
+                        <view class="gift-row">
+                            <view class="gift-box">
+                                <view class="gift-image" style="background: url({{card1Url}}) no-repeat;background-size: cover;"></view>
+                                <view class="gift-num  {{ item.inventory.queryInventoryList.gift1 >0 ? 'giftup' : ''}}">
+                                    {{item.inventory.queryInventoryList.gift1 >0 ? "有库存" : '无库存'}}
+                                </view>
+                            </view>
+                            <view class="gift-box">
+                                <view class="gift-image sp-image" style="background: url({{card2Url}}) no-repeat;background-size: cover;"></view>
+                                <view class="gift-num {{ item.inventory.queryInventoryList.gift2 >0 ? 'giftup' : ''}}">
+                                    {{item.inventory.queryInventoryList.gift2 >0 ? "有库存" : '无库存'}}
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="gift-select-box">
+                        <view class="gift-select-title">手持扇子</view>
+                        <view class="gift-row">
+                            <view class="gift-box">
+                                <view class="gift-image" style="background: url({{shanziUrl}}) no-repeat;background-size: cover;"></view>
+                                <view class="gift-num  {{ item.inventory.queryInventoryList.gift3 >0 ? 'giftup' : ''}}">
+                                    {{item.inventory.queryInventoryList.gift3 >0 ? "有库存" : '无库存'}}
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="gift-select-box">
+                        <view class="gift-select-title">冰箱贴</view>
+                        <view class="gift-row">
+                            <view class="gift-box">
+                                <view class="gift-image" style="background: url({{bxt1Url}}) no-repeat;background-size: cover;"></view>
+                                <view class="gift-num  {{ item.inventory.queryInventoryList.gift4 >0 ? 'giftup' : ''}}">
+                                    {{item.inventory.queryInventoryList.gift4 >0 ? "有库存" : '无库存'}}
+                                </view>
+                            </view>
+                            <view class="gift-box">
+                                <view class="gift-image" style="background: url({{bxt2Url}}) no-repeat;background-size: cover;"></view>
+                                <view class="gift-num  {{ item.inventory.queryInventoryList.gift5 >0 ? 'giftup' : ''}}">
+                                    {{item.inventory.queryInventoryList.gift5 >0 ? "有库存" : '无库存'}}
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                    <view data-storeid="{{item.nums.store_id}}" data-phone="{{item.nums.phone}}" data-relaitonid="{{item.nums.relaiton_id}}" data-nums="{{item.nums.cannums}}" catch:tap="startLottery" class="operation-button1">
+                        点此抽奖1次
+                    </view>
+                </view>
+            </view>
+        </block>
+        <!-- <view class="areabox">
+            <view class="areabox-title">适配专柜清单</view>
+            <view class="areabox-main">确认查询条件后点击上方查询</view>
+        </view> -->
+    </view>
+    <view class="footer-box"></view>
+    <view class="base-box" wx:if="{{showAn}}">
+        <view wx:if="{{showgift}}" class="gift-box1 {{giftBoxClass1}} {{giftBoxClass2}}" id="gift-box">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/db/gift.png" mode="aspectFit"></image>
+        </view>
+        <view class="card-box fade-in" wx:if="{{showcard}}">
+            <view class="card-main">
+                <view class="card1-box {{card1.class}}" catch:tap="clickCard" data-id="card1" wx:if="{{card1.show}}">
+                    <image class="full-image" style="transition: all 1s;left:{{card1.left}}%;position: relative;top: {{card1.top}}rpx;transform: rotate({{card1.rotate}}deg);" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/db/card1.png" mode="aspectFit"></image>
+                </view>
+                <view class="card2-box {{card2.class}}" catch:tap="clickCard" data-id="card2" wx:if="{{card2.show}}">
+                    <image class="full-image" style="transition: all 1s;left:{{card2.left}}%;position: relative;top: {{card2.top}}rpx;transform: rotate({{card2.rotate}}deg);" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/db/card2.png" mode="aspectFit"></image>
+                </view>
+                <view class="card3-box {{card3.class}}" catch:tap="clickCard" data-id="card3" wx:if="{{card3.show}}">
+                    <image class="full-image" style="transition: all 1s;left:{{card3.left}}%;position: relative;top: {{card3.top}}rpx;transform: rotate({{card3.rotate}}deg);" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/db/card3.png" mode="aspectFit"></image>
+                </view>
+                <view class="card4-box {{card4.class}}" catch:tap="clickCard" data-id="card4" wx:if="{{card4.show}}">
+                    <image class="full-image" style="transition: all 1s;left:{{card4.left}}%;position: relative;top: {{card4.top}}rpx;transform: rotate({{card4.rotate}}deg);" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/db/card4.png" mode="aspectFit"></image>
+                </view>
+            </view>
+        </view>
+        <view class="final-box" wx:if="{{showFinal}}">
+            <view class="final-title">恭喜你，获得</view>
+            <view class="final-subtitle">
+                3.1 至 3.31可在柜台核销
+            </view>
+            <view class="prize-box">
+                <view class="prize-title">{{lotteryGift.name}}</view>
+                <view class="prize-image">
+                    <image class="full-image" src="{{lotteryGift.cover_image}}" mode="aspectFit"></image>
+                </view>
+            </view>
+            <view class="operation-box">
+                <view class="operation-item1" catch:tap="closeFinal">关闭</view>
+                <view class="operation-item2" catch:tap="toVerification">去核销</view>
+            </view>
+        </view>
+    </view>
+</view>

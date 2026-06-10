@@ -1,0 +1,9 @@
+/* packagePerson/pages/basics/home/home.wxss */
+.user-hi{
+    position: absolute;
+    border: 2rpx solid #fff;
+    top: 80rpx;
+    left: 20rpx;
+    color: black;
+    z-index: 3;
+}

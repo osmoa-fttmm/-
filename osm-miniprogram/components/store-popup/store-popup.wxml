@@ -1,0 +1,80 @@
+<wxs src="../../utils/store.wxs" module="storeUtil" />
+<!-- 门店详情弹窗组件 -->
+<van-popup show="{{visible}}" position="bottom" round closeable close-icon-class="sd-close-icon-lg"
+  bind:close="onClose"
+  custom-style="height:75%;background:#FFFFFF;padding-bottom:0;border-radius:32rpx 32rpx 0 0;"
+  z-index="200"
+  overlay-style="background:rgba(0,0,0,0.4);backdrop-filter:blur(6px);">
+  <view class="sd-popup-wrap">
+    <view wx:if="{{baLoading && !storeDetailInfo}}" class="sd-loading-box">
+      <view class="sd-loading-spinner"></view>
+      <view class="sd-loading-text">加载中</view>
+    </view>
+    <view wx:elif="{{loadError}}" class="sd-loading-box">
+      <van-icon name="info-o" size="48px" color="#C4A08A" custom-style="margin-bottom:16rpx;" />
+      <view class="sd-error-text">{{loadError}}</view>
+    </view>
+    <view wx:else class="sd-content-wrap">
+      <image class="sd-banner"
+        src="{{storeDetailInfo.headimage || 'https://osm-content-miniapp.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/220559d8-d319-4e95-827e-d38b844d1f48.png'}}"
+        mode="aspectFill" lazy-load />
+      <scroll-view scroll-y enhanced class="sd-popup-scroll">
+        <view wx:if="{{storeDetailInfo.statusTip}}" class="sd-status-tip">
+          <van-icon name="info-o" size="14px" color="#C4A08A" custom-style="flex-shrink:0;margin-right:8rpx;" />
+          <text>{{storeDetailInfo.statusTip}}</text>
+        </view>
+        <view class="sd-info-section">
+          <view class="sd-title-row">
+            <view class="sd-title-left">
+              <view class="sd-tag">{{storeDetailInfo.is_offline == 2 ? '非实际专柜' : '专柜'}}</view>
+              <view class="sd-name">{{storeDetailInfo.name}}</view>
+              <view class="sd-area">{{storeUtil.fmtFullArea(storeDetailInfo.province, storeDetailInfo.city, storeDetailInfo.area, '-')}}</view>
+            </view>
+          </view>
+          <view class="sd-more-address-row" wx:if="{{storeDetailInfo.address}}">
+            <van-icon name="location-o" size="14px" color="#AEAEB2" custom-style="flex-shrink:0;margin-right:12rpx;margin-top:4rpx;" />
+            <text class="sd-more-address" bindlongpress="onCopyAddress">{{storeDetailInfo.address}}</text>
+            <view wx:if="{{storeDetailInfo.canNavigate !== false}}" class="sd-going-btn {{routeLoading ? 'sd-btn-loading' : ''}}"
+              hover-class="sd-going-btn-hover" hover-stay-time="100"
+              catchtap="onRoutePlan"><van-icon wx:if="{{!routeLoading}}" name="guide-o" size="11px" color="#FFFFFF" />{{routeLoading ? '' : ' 导航'}}</view>
+          </view>
+        </view>
+        <view class="sd-divider"></view>
+        <view class="sd-ba-section">
+          <view class="sd-section-title">门店导购</view>
+          <view wx:if="{{baLoading}}" class="sd-loading-box sd-loading-box--inline">
+            <view class="sd-loading-spinner sd-loading-spinner--sm"></view>
+          </view>
+          <view wx:elif="{{baList.length === 0}}" class="sd-ba-empty">暂无导购信息</view>
+          <block wx:else>
+            <view class="sd-ba-card" wx:for="{{baList}}" wx:key="index">
+              <view class="sd-ba-main">
+                <view class="sd-ba-left">
+                  <view class="sd-ba-row1">
+                    <image class="sd-ba-avatar"
+                      src="{{item.fansInfo.headimgurl || 'https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/avatars/%E4%B8%AD%E6%80%A7_1.png'}}"
+                      mode="aspectFill" lazy-load
+                      binderror="onAvatarError" data-index="{{index}}" data-from="ba" />
+                    <view class="sd-ba-info">
+                      <view class="sd-ba-name-block">
+                        <view class="sd-ba-name">{{item.name || '美容顾问'}}</view>
+                        <view class="sd-ba-actions">
+                          <view class="sd-ba-call" catchtap="onPhoneCall" data-phone="{{item.telephone}}"><van-icon name="phone-o" size="11px" color="#C4A08A" /> 拨打</view>
+                        </view>
+                      </view>
+                    </view>
+                  </view>
+                </view>
+                <view class="sd-ba-qr-side" wx:if="{{item.qrCode}}" catchtap="onPreviewQrCode" data-url="{{item.qrCode}}">
+                  <image class="sd-ba-qrcode" src="{{item.qrCode}}"
+                    mode="aspectFit" show-menu-by-longpress="{{true}}" lazy-load />
+                </view>
+              </view>
+            </view>
+          </block>
+        </view>
+        <view class="sd-safe-bottom"></view>
+      </scroll-view>
+    </view>
+  </view>
+</van-popup>

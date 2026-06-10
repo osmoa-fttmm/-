@@ -1,0 +1,196 @@
+<wxs module="parallax" src="./parallax.wxs"></wxs>
+<!-- ========== 骨架屏 ========== -->
+<view wx:if="{{isSkeleton}}" class="page-loading">
+  <van-loading size="24px" vertical>加载中...</van-loading>
+</view>
+
+<!-- ========== 主内容 ========== -->
+<view wx:else class="container ab page-content-transition">
+  <view class="main-box flex-1">
+    <scroll-view type="list" enhanced scroll-y="true" scroll-top="{{scrollTopNum}}" scroll-with-animation="{{true}}" style="height:{{$.screenHeight}}px;" bindscroll="{{parallax.onScroll}}" lower-threshold="400" bindscrolltolower="onScrollToLower">
+      <view class="main-cont" data-screenh="{{$.screenHeight}}">
+
+        <!-- ===== 品牌顶部区域（吸顶 header） ===== -->
+        <view class="brand-top-area" style="padding-top:{{statusBarHeight}}px">
+          <image class="brand-top-logo" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/2026_update/brand_logo_osm.png" mode="heightFix" lazy-load></image>
+          <view class="brand-top-subtitle">始于1967 · 珍珠科技</view>
+        </view>
+
+        <!-- ===== Tab 切换器 ===== -->
+        <view class="tab-switcher entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.08s">
+          <view class="tab-item {{activeTab === 'story' ? 'tab-active' : ''}}" bindtap="switchTab" data-tab="story">品牌故事</view>
+          <view class="tab-item {{activeTab === 'news' ? 'tab-active' : ''}}" bindtap="switchTab" data-tab="news">品牌资讯</view>
+          <view class="tab-item {{activeTab === 'products' ? 'tab-active' : ''}}" bindtap="switchTab" data-tab="products">产品系列</view>
+        </view>
+
+        <!-- ===== 品牌故事 Tab（用 hidden 避免 DOM 重建） ===== -->
+        <view hidden="{{activeTab !== 'story'}}">
+
+          <!-- Hero 区域（视差滚动：各层不同速率移动 + 渐隐） -->
+          <view id="story-hero" class="story-hero">
+            <view class="story-hero-title ph-title">传奇始于1967年</view>
+            <view class="story-hero-sub ph-sub">半个世纪以来</view>
+            <view class="story-hero-divider ph-divider"></view>
+          </view>
+
+          <!-- 段落1 -->
+          <view id="story-para1" class="story-paragraph story-stagger {{storyAnims.para1 ? 'story-visible' : ''}}">
+            <view class="story-line story-stagger-child" style="--i:0">欧诗漫一直在探索神秘"珍珠"的奥秘</view>
+            <view class="story-line story-stagger-child" style="--i:1">科研与技术代代更迭，传承与积淀无绝</view>
+            <view class="story-line story-stagger-child" style="--i:2">欧诗漫以"前沿高新技术"，探索"珍珠美肤之谜"</view>
+            <view class="story-line story-line-bold story-stagger-child" style="--i:3">为大众提供温和、安全、高效能的珍珠美肤方案</view>
+            <view class="story-line story-line-bold story-stagger-child" style="--i:4">为每一个消费者塑造"光透亮白"的珍珠美肌</view>
+          </view>
+
+          <!-- 引用分隔1（视差包裹） -->
+          <view class="ph-quote1 ph-wrap" data-offset="{{parallaxOffsets.quote1}}">
+            <view id="story-quote1" class="story-quote story-anim story-quote-anim {{storyAnims.quote1 ? 'story-visible' : ''}}">
+              <view class="story-quote-text">专业有坚持，温润有力量</view>
+            </view>
+          </view>
+
+          <!-- 段落2 -->
+          <view id="story-para2" class="story-paragraph story-stagger {{storyAnims.para2 ? 'story-visible' : ''}}">
+            <view class="story-line story-stagger-child" style="--i:0">在世界珍珠养殖技术发源地—德清</view>
+            <view class="story-line story-stagger-child" style="--i:1">有一颗神奇的珍珠</view>
+            <view class="story-line story-stagger-child" style="--i:2">正绽放出令世界惊艳的美白光彩</view>
+          </view>
+
+          <!-- 图片1 -->
+          <view id="story-img1" class="story-image-wrap story-anim story-img-anim {{storyAnims.img1 ? 'story-visible' : ''}}">
+            <image class="story-image" src="{{brandStoryImg1}}" mode="widthFix" lazy-load></image>
+          </view>
+
+          <!-- 品牌标题区块（视差包裹） -->
+          <view class="ph-brand ph-wrap" data-offset="{{parallaxOffsets.brand}}">
+            <view id="story-brand" class="story-brand-block story-stagger {{storyAnims.brand ? 'story-visible' : ''}}">
+              <view class="story-brand-title story-stagger-child" style="--i:0">欧诗漫，Since 1967年</view>
+              <view class="story-hero-divider story-brand-divider story-divider-grow" style="--i:1"></view>
+              <view class="story-paragraph story-paragraph-last">
+                <view class="story-line story-stagger-child" style="--i:2">以"珍珠"为品牌起始点</view>
+                <view class="story-line story-stagger-child" style="--i:3">致力于让每一颗熠熠生辉的珍珠</view>
+                <view class="story-line story-stagger-child" style="--i:4">在方寸肌肤间，绽放出美丽的光彩</view>
+              </view>
+            </view>
+          </view>
+
+          <!-- 图片2 -->
+          <view id="story-img2" class="story-image-wrap story-anim story-img-anim {{storyAnims.img2 ? 'story-visible' : ''}}">
+            <image class="story-image" src="{{brandStoryImg2}}" mode="widthFix" lazy-load></image>
+          </view>
+
+          <!-- 引用分隔2（视差包裹） -->
+          <view class="ph-quote2 ph-wrap" data-offset="{{parallaxOffsets.quote2}}">
+            <view id="story-quote2" class="story-quote story-anim story-quote-anim {{storyAnims.quote2 ? 'story-visible' : ''}}">
+              <view class="story-quote-text">专业有坚持 温润有力量</view>
+            </view>
+          </view>
+
+          <!-- 最终段落 -->
+          <view id="story-final" class="story-paragraph story-stagger {{storyAnims.final ? 'story-visible' : ''}}">
+            <view class="story-line story-line-bold story-stagger-child" style="--i:0">欧诗漫在东方，专注成为"珍珠美肤世家"</view>
+          </view>
+
+          <!-- Logo 区域 -->
+          <view id="story-logo" class="story-logo-area story-anim story-logo-anim {{storyAnims.logo ? 'story-visible' : ''}}">
+            <image class="story-logo" src="{{brandStoryLogo}}" mode="widthFix" lazy-load></image>
+          </view>
+
+        </view>
+
+        <!-- ===== 品牌咨询 Tab ===== -->
+        <view hidden="{{activeTab !== 'news'}}">
+
+          <!-- 骨架屏 -->
+          <view wx:if="{{!newsLoaded}}" class="skeleton-wrapper">
+            <view wx:for="{{[1,2,3,4]}}" wx:key="*this" class="news-card-skeleton">
+              <view class="ns-img skeleton-shimmer"></view>
+              <view class="ns-body">
+                <view class="ns-title-bar skeleton-shimmer" style="width:86%"></view>
+                <view class="ns-title-bar skeleton-shimmer" style="width:55%"></view>
+                <view class="ns-info-bar skeleton-shimmer" style="width:30%;margin-top:20rpx"></view>
+              </view>
+            </view>
+          </view>
+
+          <!-- 资讯列表 -->
+          <block wx:if="{{newsLoaded}}">
+            <view wx:for="{{newsLists}}" wx:key="id" class="news-card entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:{{item.delay}}" bindtap="goNewsDetail" data-id="{{item.id}}">
+              <view class="news-card-left">
+                <image class="news-card-img" src="{{item.img}}" mode="aspectFill" lazy-load></image>
+              </view>
+              <view class="news-card-right">
+                <view class="news-card-title">{{item.title}}</view>
+                <view class="news-card-meta">
+                  <image class="news-view-icon" src="../../images/view_icon.png"></image>
+                  <text>{{item.viewNum}}</text>
+                </view>
+              </view>
+            </view>
+
+            <!-- 空状态 -->
+            <view wx:if="{{newsLists.length === 0}}" class="empty-state">暂无品牌资讯</view>
+
+            <!-- 加载更多 -->
+            <x-more show="{{newsShowMore}}" noMore="{{newsNoMore}}" />
+          </block>
+
+        </view>
+
+        <!-- ===== 产品系列 Tab ===== -->
+        <block wx:if="{{activeTab === 'products'}}">
+
+          <!-- 加载中 -->
+          <view wx:if="{{!productsLoaded}}" class="products-loading">
+            <van-loading size="24px" vertical>加载产品中...</van-loading>
+          </view>
+
+          <!-- 产品系列列表 -->
+          <block wx:if="{{productsLoaded}}">
+            <view wx:for="{{productSeries}}" wx:key="id"
+                  wx:if="{{item.products.length > 0}}"
+                  class="series-card entrance-item {{pageReady ? 'entrance-visible' : ''}}"
+                  style="--delay:{{index * 0.06}}s">
+
+              <!-- 系列头部 -->
+              <view class="series-header" bindtap="toggleSeries" data-id="{{item.id}}">
+                <view class="series-header-left">
+                  <view class="series-name-row">
+                    <view class="series-name">{{item.name}}</view>
+                    <view wx:if="{{item.count}}" class="series-count">{{item.count}}款</view>
+                  </view>
+                  <view wx:if="{{item.desc}}" class="series-desc">{{item.desc}}</view>
+                </view>
+                <image class="series-arrow {{expandedSeries[item.id] ? 'series-arrow-up' : ''}}" src="{{iconChevronDown}}" mode="aspectFit"></image>
+              </view>
+
+              <!-- 产品网格 -->
+              <view class="series-products {{expandedSeries[item.id] ? 'series-products-open' : ''}}">
+                <view class="product-grid">
+                  <view wx:for="{{item.products}}" wx:for-item="prod" wx:key="id"
+                        class="product-item" bindtap="goProDetail" data-id="{{prod.id}}">
+                    <view class="product-img-wrap">
+                      <image class="product-img" src="{{prod.img}}" mode="aspectFill" lazy-load></image>
+                    </view>
+                    <view class="product-name">{{prod.name}}</view>
+                  </view>
+                </view>
+              </view>
+
+            </view>
+
+            <!-- 无系列数据 -->
+            <view wx:if="{{productSeries.length === 0}}" class="empty-state">
+              <view>暂无产品系列</view>
+            </view>
+          </block>
+
+        </block>
+
+        <!-- 底部安全间距 -->
+        <view class="footer"></view>
+
+      </view>
+    </scroll-view>
+  </view>
+</view>

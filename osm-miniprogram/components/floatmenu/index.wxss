@@ -1,0 +1,128 @@
+.float-icon{
+  position: fixed;
+  top: 75%;
+  right: 0;
+  width: 160rpx;
+  height: auto;
+  z-index: 100;
+}
+.topSe{
+  top: 55%;
+}
+.float-icon .menu-icon{
+  position: relative;
+  width: 160rpx;
+  height: 130rpx;
+  background: url('https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0510b00f-2da1-48fc-9b84-0815afd59535.png') no-repeat;
+  background-size: 140rpx 118rpx;
+  background-position: center;
+  color: #231916;
+  font-size: 30rpx;
+  font-weight: bolder;
+  text-align: center;
+  line-height: 130rpx;
+  text-shadow: 2rpx 2rpx 0 white, 2rpx -2rpx 0 white, -2rpx -2rpx 0 white, -2rpx 2rpx 0 white;
+  z-index: 5;
+
+}
+.float-menu{
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 160rpx;
+  height: 110rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/publish_icon_new.png') no-repeat;
+  background-size: 150rpx 90rpx;
+  background-position: center;
+  color: #231916;
+  font-size: 26rpx;
+  font-weight: bolder;
+  text-align: center;
+  line-height: 110rpx;
+  text-shadow: 2rpx 2rpx 0 white, 2rpx -2rpx 0 white, -2rpx -2rpx 0 white, -2rpx 2rpx 0 white;
+  opacity: 0;
+  overflow: hidden;
+  -webkit-transition: all 0.2s ease-out;
+  transition: all 0.2s ease-out;
+  z-index: 1;
+}
+.float-menu.sign-icon.on{
+  left: -70%;
+  opacity: 1;
+}
+.float-menu.sign-icon.right.on{
+  left: 72%;
+}
+.float-menu.publish-icon.on{
+  top: -72%;
+  opacity: 1;
+}
+.float-menu.publish-icon.down.on{
+  top: 95%;
+}
+.share2-icon,.creat-post-icon{
+  left: 10rpx;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4rpx 10rpx rgba(0,0,0,0.50);
+  color: #9294da;
+  font-size: 24rpx;
+  line-height: initial;
+}
+.share2-icon.on{
+  opacity: 1;
+  top: -118%;
+}
+.creat-post-icon.on{
+  opacity: 1;
+  left: -90%;
+}
+.share2-icon.down.on{
+  top: 118%;
+}
+.creat-post-icon.right.on{
+  left: 103%;
+}
+.float-icon.share-icon{
+  text-align: right;
+  padding-left: 10rpx;
+  padding-right: 10rpx;
+}
+.float-icon.share-icon{
+  width: 100rpx;
+}
+.float-icon.share-icon .menu-icon{
+  width: 100rpx;
+  height: 100rpx;
+  background: none;
+  background-color: #fff;
+  border-radius: 50%;
+  box-shadow: 0 4rpx 10rpx rgba(0,0,0,0.50);
+  text-shadow: none;
+  text-align: center;
+}
+.float-icon .share-icons{
+  position: relative;
+  width: 100rpx;
+  height: 100rpx;
+  line-height: 100rpx;
+  background-color: #fff;
+  color: #8884f5;
+  border-radius: 50%;
+  border: 0 none;
+  text-shadow: none;
+  text-align: center;
+  padding: 0;
+  box-sizing: border-box;
+}
+.float-icon.dialog-icon{
+  top: 62%;
+  padding-left: 28rpx;
+  padding-right: 28rpx;
+}
+.float-icon.dialog-icon .menu-icon {
+  background-color: transparent;
+  box-shadow: none;
+}

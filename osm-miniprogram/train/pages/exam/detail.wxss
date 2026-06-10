@@ -1,0 +1,69 @@
+.container {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/22d97523-9f11-4fcf-9bcc-657f841e3c22.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+}
+.exam-info{
+  width: 700rpx;
+  margin: 48rpx auto;
+display: flex;
+flex-direction: column;
+}
+.title{
+  text-align: center;
+  font-size: 36rpx;
+  font-weight: 600;
+}
+.subtitle{
+  margin-top: 24rpx;
+  text-align: start;
+  font-size: 28rpx;
+  font-weight: 300;
+  color: darkgray;
+  text-indent: 2em;
+}
+
+.info-box{
+  width: 600rpx;
+  margin: 188rpx auto;
+  display: flex;
+  flex-direction: column;
+}
+.item-text-box{
+  width: 600rpx;
+  height: 100rpx;
+  display: flex;
+  flex-direction: row;
+}
+.item-left-text{
+  width: 200rpx;
+  text-align: end;
+  font-size: 28rpx;
+  font-weight: 300;
+}
+.item-right-text{
+  width: 350rpx;
+  margin-left: 50rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.botton-box{
+  width: 300rpx;
+  height: 80rpx;
+  border-radius: 26rpx;
+  background-color: #012FA8;
+  margin: -128rpx auto;
+  text-align: center;
+  line-height: 80rpx;
+  font-size: 30rpx;
+  color: white;
+  letter-spacing: 4rpx;
+}

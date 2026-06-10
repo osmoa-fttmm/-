@@ -1,0 +1,198 @@
+<wxs src="../../utils/store.wxs" module="storeUtil" />
+<view class="page-container ab" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" />
+
+  <view class="page-body" hidden="{{!showDiv}}">
+
+    <!-- 头像区域 -->
+    <view class="avatar-section" bindtap="updateHead">
+      <view class="avatar-wrapper">
+        <image class="avatar-img" src="{{$.userInfo.headimgurl}}" mode="aspectFill"></image>
+      </view>
+      <view class="avatar-hint">更换头像</view>
+    </view>
+
+    <!-- 基本信息卡片 -->
+    <view class="card">
+      <!-- 昵称 -->
+      <view class="form-row">
+        <text class="form-label">昵称</text>
+        <view class="form-value">
+          <input class="form-input" type="text" value="{{editingNickName}}" bindinput="nameInput" maxlength="16" placeholder="请输入昵称" placeholder-class="form-placeholder" />
+        </view>
+        <van-icon name="edit" size="14px" color="#C7C7CC" />
+      </view>
+      <!-- 会员姓名（仅POS会员显示） -->
+      <block wx:if="{{isPOSMember}}">
+        <view class="form-divider"></view>
+        <view class="form-row">
+          <text class="form-label">会员姓名</text>
+          <view class="form-value">
+            <block wx:if="{{!posNameEditable}}">
+              <text class="form-text">{{posName}}</text>
+            </block>
+            <block wx:else>
+              <input class="form-input" type="text" value="{{posName}}" bindinput="posNameInput" maxlength="16" placeholder="请输入姓名" placeholder-class="form-placeholder" />
+            </block>
+          </view>
+          <van-icon wx:if="{{posNameEditable}}" name="edit" size="14px" color="#C7C7CC" />
+          <van-icon wx:else name="lock" size="14px" color="#C7C7CC" />
+        </view>
+      </block>
+      <view class="form-divider"></view>
+      <!-- 手机号 -->
+      <block wx:if="{{phoneLocked}}">
+        <!-- 已绑定 → 只读，仅客服可改 -->
+        <view class="form-row" bindtap="onTapLockedPhone">
+          <text class="form-label">手机号</text>
+          <view class="form-value">
+            <text class="form-text">{{phone}}</text>
+          </view>
+          <van-icon name="lock" size="14px" color="#C7C7CC" />
+        </view>
+      </block>
+      <block wx:else>
+        <!-- 未绑定 → 原授权入口 -->
+        <button class="form-row form-row--btn" open-type="getPhoneNumber" bindgetphonenumber="getPhoneNumber">
+          <text class="form-label">手机号</text>
+          <view class="form-value">
+            <text class="form-text form-placeholder">授权手机号</text>
+          </view>
+          <van-icon name="edit" size="14px" color="#C7C7CC" />
+        </button>
+      </block>
+      <view class="form-divider"></view>
+      <!-- 性别 -->
+      <view class="form-row" bindtap="onShowSexPicker">
+        <text class="form-label">性别</text>
+        <view class="form-value">
+          <text class="form-text {{sexIndex < 0 ? 'form-placeholder' : ''}}">{{sexIndex >= 0 ? sexs[sexIndex] : '请选择'}}</text>
+        </view>
+        <van-icon wx:if="{{!posSexLocked}}" name="edit" size="14px" color="#C7C7CC" />
+        <van-icon wx:else name="lock" size="14px" color="#C7C7CC" />
+      </view>
+      <view class="form-divider"></view>
+      <!-- 生日 -->
+      <view class="form-row form-row--last" bindtap="onShowBirthdayPicker">
+        <text class="form-label">生日</text>
+        <view class="form-value">
+          <text class="form-text {{birthday ? '' : 'form-placeholder'}}">{{birthday ? birthday : '请选择'}}</text>
+        </view>
+        <van-icon wx:if="{{!birthdayLocked && !posBirthdayLocked}}" name="edit" size="14px" color="#C7C7CC" />
+        <van-icon wx:else name="lock" size="14px" color="#C7C7CC" />
+      </view>
+    </view>
+
+    <!-- 绑定信息卡片 -->
+    <view class="card">
+      <!-- 线上门店 -->
+      <view class="form-row form-row--stacked {{isPOSMember ? '' : 'form-row--last'}}" bindtap="{{$.isGuide ? '' : 'updateStore'}}">
+        <text class="form-label">线上门店</text>
+        <view class="form-row-bottom">
+          <text class="form-text-full {{(mystore || csStoreName) ? '' : 'form-placeholder'}}">{{mystore ? mystore : csStoreName ? csStoreName : '未绑定'}}</text>
+          <van-icon wx:if="{{!$.isGuide}}" name="edit" size="14px" color="#C7C7CC" />
+          <van-icon wx:else name="lock" size="14px" color="#C7C7CC" />
+        </view>
+      </view>
+      <!-- 线下门店（仅POS会员显示） -->
+      <block wx:if="{{isPOSMember}}">
+        <view class="form-divider"></view>
+        <view class="form-row form-row--stacked form-row--last">
+          <text class="form-label">线下门店</text>
+          <view class="form-row-bottom">
+            <text class="form-text-full {{posStoreName ? '' : 'form-placeholder'}}">{{posStoreName || '未匹配'}}</text>
+            <van-icon name="lock" size="14px" color="#C7C7CC" />
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <!-- 品牌会员卡片 -->
+    <view class="card">
+      <!-- 专柜会员 -->
+      <view class="form-row">
+        <text class="form-label">专柜会员</text>
+        <view class="form-value">
+          <text class="form-text">{{posChecking ? '检查中...' : isPOSMember ? '已入会' : '未开通'}}</text>
+        </view>
+        <van-icon name="lock" size="14px" color="#C7C7CC" />
+      </view>
+      <block wx:if="{{isPOSMember && posMemberCode}}">
+        <view class="form-divider"></view>
+        <view class="form-row form-row--stacked">
+          <text class="form-label">会员编号</text>
+          <view class="form-row-bottom">
+            <text class="form-text-full">{{posMemberCode}}</text>
+            <van-icon name="lock" size="14px" color="#C7C7CC" />
+          </view>
+        </view>
+      </block>
+      <block wx:if="{{isPOSMember && memberLevelCode}}">
+        <view class="form-divider"></view>
+        <view class="form-row form-row--last">
+          <text class="form-label">会员等级</text>
+          <view class="form-value">
+            <view class="level-nameplate level-nameplate--{{memberLevelCode}}">
+              <view class="level-nameplate-shine"></view>
+              <text class="level-nameplate-text">{{memberLevelName || '蚌壳'}}</text>
+            </view>
+          </view>
+          <van-icon name="lock" size="14px" color="#C7C7CC" />
+        </view>
+      </block>
+      <view wx:if="{{!posChecking && !isPOSMember}}" class="form-row form-row--last">
+        <text class="form-label" style="color:#86868B;font-size:24rpx;">参与品牌活动时将自动为您开通</text>
+      </view>
+    </view>
+
+    <!-- 账户失效入口 -->
+    <view class="deactivate-section">
+      <view class="deactivate-entry" bindtap="goDeactivate">
+        <text class="deactivate-text">账户失效</text>
+        <van-icon name="arrow" size="14" color="#999" />
+      </view>
+    </view>
+
+    <view class="bottom-spacer"></view>
+
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-bar" hidden="{{!showDiv}}">
+    <view class="submit-btn" hover-class="submit-btn-hover" hover-stay-time="100" bindtap="clickSubmit">提交</view>
+  </view>
+
+</view>
+
+<!-- 性别选择弹窗 -->
+<van-popup show="{{showSexPicker}}" position="bottom" round bind:close="onCloseSexPicker" custom-style="background:#fff;">
+  <van-picker columns="{{sexs}}" default-index="{{sexIndex}}" bind:confirm="onConfirmSex" bind:cancel="onCloseSexPicker" show-toolbar title="选择性别" confirm-button-text="确定" cancel-button-text="取消" />
+</van-popup>
+
+<!-- 生日选择弹窗 -->
+<van-popup show="{{showBirthdayPicker}}" position="bottom" round bind:close="onCloseBirthdayPicker" custom-style="background:#fff;">
+  <van-datetime-picker type="date" value="{{birthdayTimestamp}}" min-date="{{minDate}}" max-date="{{maxDate}}" bind:confirm="onConfirmBirthday" bind:cancel="onCloseBirthdayPicker" title="选择生日" confirm-button-text="确定" cancel-button-text="取消" />
+</van-popup>
+
+<!-- 门店选择弹窗 -->
+<van-popup show="{{ showChooseStore }}" position="bottom" custom-style="height: 60%;" bind:close="onClickHide">
+  <view class="store-picker">
+    <view class="store-picker-header">
+      <text class="store-picker-title">选择门店</text>
+      <van-icon name="cross" size="20px" color="#86868B" bind:click="onClickHide" />
+    </view>
+    <view class="store-picker-search">
+      <van-icon name="search" size="16px" color="#86868B" />
+      <input class="store-search-input" placeholder="搜索门店名称或地址" value="{{storeSearchValue}}" bindinput="onStoreSearchInput" />
+    </view>
+    <scroll-view class="store-picker-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+      <view wx:for="{{filteredStoreList}}" wx:key="id" class="store-picker-item" data-idx="{{index}}" bindtap="onPickStore">
+        <text class="store-item-name">{{item.name}}</text>
+        <text class="store-item-city">{{storeUtil.fmtArea(item.province, item.city, item.area, ' ')}}</text>
+      </view>
+      <view wx:if="{{filteredStoreList.length === 0 && !storeListLoading}}" class="store-picker-empty">
+        暂无匹配门店
+      </view>
+    </scroll-view>
+  </view>
+</van-popup>

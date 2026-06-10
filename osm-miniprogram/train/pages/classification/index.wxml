@@ -1,0 +1,48 @@
+<view class="container">
+    <view class="content">
+        <!-- 循环课程分类 -->
+        <block wx:for="{{classificationList}}">
+            <view class="item-box" bindtap="goClassificationCourseListPage" data-id="{{item.id}}" data-title="{{item.title}}">
+                <!-- 标题 -->
+                <view class="title">
+                    <view class="title-icon">
+                        <view class="title-info">{{item.title}}</view>
+                    </view>
+                    <view class="title-number">{{item.courseCount}}门</view>
+                </view>
+                <!-- 内容 -->
+                <view class="item-circle">
+                    <van-circle value="{{ item.value == null ? 1 : item.value  }}" size="110" stroke-width="10" color="{{ gradientColor }}">
+                        <!-- solt  text -->
+                        <view class="item-circle-box-text">
+                            {{item.precent == null ? '0' : item.precent}}%
+                        </view>
+                        <view class="item-circle-box">
+                            <image class="item-circle-box-image" src="{{item.coverImage}}" mode="aspectFill" lazy-load="false" binderror="" bindload=""></image>
+                        </view>
+                    </van-circle>
+                </view>
+                <!-- 文案 -->
+                <view class="item-detail">
+                    <view class="item-detail-one">
+                        <view class="item-detail-one-one">完课</view>
+                        <view class="item-detail-one-two">{{item.studyEndCount}}</view>
+                        <view class="item-detail-one-three">剩余</view>
+                        <view class="item-detail-one-four">{{item.residue}}</view>
+                    </view>
+                    <view class="item-detail-process">
+                        <van-progress percentage="{{item.value == null ? 1 : item.value}}" stroke-width="6" color="#9bccfd" show-pivot="{{false}}" />
+                    </view>
+                    <view class="item-detail-two">
+                        <view class="item-detail-two-one">待开始</view>
+                        <view class="item-detail-two-two">{{item.studyNoneCount}}</view>
+                        <view class="item-detail-two-three">学习中</view>
+                        <view class="item-detail-two-four">{{item.studyIngCount}}</view>
+                        <view class="item-detail-two-three">考试通过</view>
+                        <view class="item-detail-two-four">{{item.examUserPassCount}}</view>
+                    </view>
+                </view>
+            </view>
+        </block>
+    </view>
+</view>

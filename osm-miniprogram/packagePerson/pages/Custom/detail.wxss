@@ -1,0 +1,19 @@
+.gift-box{
+    width: 160rpx;
+    height: 160rpx;
+    margin-left: auto;
+    /* margin-right: ; */
+    /* background-color: aqua; */
+}
+.gift-image{
+    width: 160rpx;
+    height: 160rpx;
+    border-radius: 10rpx;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center; 
+}
+.footer{
+    height: 64rpx;
+    width: 100%;
+}

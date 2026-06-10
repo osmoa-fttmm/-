@@ -1,0 +1,146 @@
+<block wx:if="{{loading}}"></block>
+<block wx:else>
+    <block wx:if="{{isSuccessIn}}">
+        <block wx:if="{{isSuccessLoadAc}}">
+            <block wx:if="{{isInTime}}">
+                <view class="activity-main">
+                    <view class="top-bg-main">
+                        <view class="top-slogan"></view>
+                        <view class="top-star"></view>
+                    </view>
+                    <view class="code-box">
+                        <!-- 未注册 -->
+                        <block wx:if="{{mode == '1'}}">
+                            <view class="code-detail-one">
+                                <view class="code-detail-one-head">
+                                    <view class="code-detail-one-headimage">
+                                        <image class="full-image" src="{{$.userInfo.headimgurl ? $.userInfo.headimgurl : defaultAvatar}}" mode="aspectFit"></image>
+                                    </view>
+                                    <view class="flex-1"></view>
+                                    <view class="code-detail-one-number">******</view>
+                                </view>
+                                <view class="code-detail-one-info">首次绑定手机号完成注册即可获取派样机取货码</view>
+                            </view>
+                        </block>
+                        <!-- 已注册且没有相关记录 -->
+                        <block wx:if="{{mode == '2'}}">
+                            <view class="code-detail-one">
+                                <view class="code-detail-one-head">
+                                    <view class="code-detail-one-headimage">
+                                        <image class="full-image" src="{{$.userInfo.headimgurl ? $.userInfo.headimgurl : defaultAvatar}}" mode="aspectFit"></image>
+                                    </view>
+                                    <view class="code-detail-two-number">您已注册</view>
+                                </view>
+                                <view class="code-detail-three-info">抱歉，您不符合本活动参与要求</view>
+                            </view>
+                        </block>
+                        <!-- 已注册且有相关记录待使用 -->
+                        <block wx:if="{{mode == '3'}}">
+                            <view class="code-detail-one">
+                                <view class="code-detail-one-head">
+                                    <view class="code-detail-one-headimage">
+                                        <image class="full-image" src="{{$.userInfo.headimgurl ? $.userInfo.headimgurl : defaultAvatar}}" mode="aspectFit"></image>
+                                    </view>
+                                    <view class="flex-1"></view>
+                                    <view class="code-detail-three-number">
+                                        {{orderInfo.sessioncode}}
+                                    </view>
+                                </view>
+                                <view class="code-detail-three-info">
+                                    取货码有效期30分钟
+                                    <block wx:if="{{expirationStatus == '1'}}">
+                                        <van-count-down time="{{ expirateNums }}" >
+                                        </van-count-down>
+                                        <!-- <text style="padding-left:12rpx;">{{expirateNums}}</text> -->
+                                    </block>
+                                    <block wx:if="{{expirationStatus == '2'}}">
+                                        <text style="padding-left:12rpx;font-weight: 600;color:red;">
+                                            已过期
+                                        </text>
+                                    </block>
+                                </view>
+                            </view>
+                        </block>
+                        <!-- 已注册且有相关记录待使用 -->
+                        <block wx:if="{{mode == '4'}}">
+                            <view class="code-detail-one">
+                                <view class="code-detail-one-head">
+                                    <view class="code-detail-one-headimage">
+                                        <image class="full-image" src="{{$.userInfo.headimgurl ? $.userInfo.headimgurl : defaultAvatar}}" mode="aspectFit"></image>
+                                    </view>
+                                    <view class="code-detail-four-number">取货码已使用</view>
+                                </view>
+                                <view class="code-detail-three-info">若礼品掉落失败，请联系附近品牌工作人员在线核销</view>
+                            </view>
+                        </block>
+                    </view>
+                    <!-- 未注册 -->
+                    <button wx:if="{{mode == '1'}}" class="register-box" open-type="getPhoneNumber" bindgetphonenumber="getPhoneNumber">
+                        <view class="register-logo">
+                            <view class="register-logo-image"></view>
+                            <view class="flex-1"></view>
+                            <view class="register-name">珍粉造福社</view>
+                        </view>
+                        <view class="flex-1"></view>
+                        <view class="register-info">点击绑定注册</view>
+                    </button>
+                    <!-- <view class="register-box"></view> -->
+                    <view class="zhanwei" wx:if="{{mode == '4'}}"></view>
+                    <view class="rule-box" wx:if="{{mode == '4'}}">
+                        <view class="order-text">
+                            订单：
+                            <text style="font-weight: 600;">{{orderInfo.trade_no}}</text>
+                        </view>
+                        <view class="order-text">
+                            时间：
+                            <text style="font-weight: 600;">{{orderInfo.update_at}}</text>
+                        </view>
+                        <view class="order-text">
+                            方式：
+                            <text style="font-weight: 600;">自助取货</text>
+                        </view>
+                        <view class="order-text">
+                            取货码：
+                            <text style="font-weight: 600;">{{orderInfo.sessioncode}}</text>
+                        </view>
+                    </view>
+                    <view class="zhanwei" wx:if="{{mode == '4'}}"></view>
+                    <view wx:if="{{mode != '4'}}" class="rule-title">活动规则</view>
+                    <view class="rule-box">
+                        <block wx:if="{{mode == '3' || mode == '4'}}">
+                            <view class="rule-extra">恭喜你已成功成为珍粉造福社会员</view>
+                            <view class="rule-extra">请关注更多品牌咨询</view>
+                            <view wx:if="{{mode == '3'}}" class="rule-extra-zhanwei"></view>
+                        </block>
+                        <block wx:if="{{mode != '4'}}">
+                            <view>1、本活动仅限【珍粉造福社】新会员</view>
+                            <view>2、通过本页面完成注册方可视为有效注册</view>
+                            <view>3、每人仅限获取一个取货码</view>
+                            <view>4、在派样机屏幕上方点击输入该取货码领取星遇礼品。若礼品掉落失败，请联系附近品牌工作人员在线核销</view>
+                            <view>5、取货码有效期30分钟</view>
+                            <view>6、活动截止时间：{{acDetail.end_at}}</view>
+                        </block>
+                    </view>
+                </view>
+            </block>
+            <block wx:else>
+                <view class="error-box">
+                    <van-empty description="当前不在活动时间内" />
+                </view>
+            </block>
+        </block>
+        <block wx:else>
+            <view class="error-box">
+                <van-empty image="error" description="活动加载失败" />
+            </view>
+        </block>
+    </block>
+    <block wx:else>
+        <view class="error-box">
+            <van-empty image="error" description="请重新进入活动" />
+        </view>
+    </block>
+</block>
+<view class="navi-box" catch:tap="backPage">
+    <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/db/back.png" mode="aspectFit"></image>
+</view>

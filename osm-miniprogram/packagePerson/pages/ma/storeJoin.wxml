@@ -1,0 +1,121 @@
+<van-steps steps="{{ steps }}" active="{{ active }}" />
+<block wx:if="{{ active == 0 }}">
+    <van-radio-group value="{{ storeTypeRadio }}">
+        <van-cell-group title="申请组织架构类型（单选）" inset>
+            <block wx:for="{{canApplyOrganization}}" wx:key="index">
+                <van-cell title="{{item.title}}" clickable data-name="{{item.name}}" bind:click="pickApplyType">
+                    <van-radio slot="right-icon" name="{{item.name}}" />
+                </van-cell>   
+            </block>
+        </van-cell-group>
+    </van-radio-group>
+</block>
+<block wx:if="{{ active == 1 }}">
+    <van-cell-group title="选择组织架构" inset>
+        <van-field readonly label="总部" model:value="{{ sortHeadquartersText }}" required clearable placeholder="请选择总部" data-type="1" bind:click-input="pickSort" />
+        <van-field readonly label="品牌" model:value="{{ sortBrandText }}" required clearable placeholder="请选择品牌" data-type="2" bind:click-input="pickSort" />
+        <van-field readonly label="渠道" model:value="{{ sortChannelText }}" required clearable placeholder="请选择渠道" data-type="3" bind:click-input="pickSort" />
+        <van-field readonly label="战区/销售部" model:value="{{ sortSellGroupText }}" required clearable placeholder="请选择战区/销售部" data-type="10" bind:click-input="pickSort" />
+        <van-field readonly label="大区" model:value="{{ sortRegionText }}" required clearable placeholder="请选择大区" data-type="4" bind:click-input="pickSort" />
+        <van-field readonly label="省份" model:value="{{ sortProvinceText }}" required clearable placeholder="请选择省份" data-type="5" bind:click-input="pickSort" />
+        <van-field readonly wx:if="{{storeTypeRadio == 1 || storeTypeRadio == 2 || storeTypeRadio == 3 || storeTypeRadio == 4  || storeTypeRadio == 5}}" required label="城市组" model:value="{{ sortCityGroupText }}" required clearable placeholder="请选择城市组" data-type="6" bind:click-input="pickSort" />
+        <van-field readonly wx:if="{{storeTypeRadio == 1 || storeTypeRadio == 2 || storeTypeRadio == 3  || storeTypeRadio == 4}}" label="城市" required model:value="{{ sortCityText }}" required clearable placeholder="请选择城市" data-type="7" bind:click-input="pickSort" />
+        <van-field readonly wx:if="{{storeTypeRadio == 1 || storeTypeRadio == 2 || storeTypeRadio == 3}}" label="门店组" model:value="{{ sortStoreGroupText }}" required clearable placeholder="请选择门店组" data-type="8" bind:click-input="pickSort" />
+        <van-field readonly wx:if="{{storeTypeRadio == 1 || storeTypeRadio == 2}}" label="总店" model:value="{{ sortHeadOfficeText }}" data-type="11" required clearable placeholder="请选择总店" bind:click-input="pickSort" />
+        <van-field readonly wx:if="{{storeTypeRadio == 1}}" label="分店组" model:value="{{ sortBranchGroupText }}" clearable placeholder="请选择分店组" required data-type="12" bind:click-input="pickSort" border="{{ false }}" />
+    </van-cell-group>
+    <van-popup show="{{ showPopup }}" custom-style="height: 60%;" bind:close="onClosePopup" position="bottom" closeable>
+        <van-radio-group value="{{ sortRadio }}">
+            <van-cell-group title="请选择">
+                <block wx:for="{{columns}}" wx:key="index">
+                    <van-cell title="{{item.sort_name}}" clickable data-id="{{item.id}}" data-text="{{item.sort_name}}" bind:click="onClickSort">
+                        <van-radio slot="right-icon" name="{{item.id}}" />
+                    </van-cell>
+                </block>
+                <view class="margin-top check-sort">
+                    <van-button type="info" bind:click="saveSort" block>确认</van-button>
+                </view>
+            </van-cell-group>
+        </van-radio-group>
+    </van-popup>
+</block>
+<block wx:if="{{ active == 2 }}">
+    <block wx:if="{{storeTypeRadio == 1 }}">
+        <van-cell-group title="申请信息填写" inset>
+            <van-field label="门店名称" model:value="{{ storeName }}" required clearable placeholder="请输入门店名称" bind:change="onChangeStoreName" />
+            <van-field label="所在省份" model:value="{{ storeProvince }}" required clearable placeholder="请选择所在省份" bind:change="onChangeStoreProvince" />
+            <van-field label="所在城市" model:value="{{ storeCity }}" required clearable placeholder="请选择所在城市" bind:change="onChangeStoreCity" />
+            <van-field label="所在区县" model:value="{{ storeArea }}" required clearable placeholder="请选择所在区域" bind:change="onChangeStoreArea" />
+            <van-field label="详细地址" model:value="{{ storeAddress }}" required clearable placeholder="请输入详细地址" bind:change="onChangeStoreAddress" type="textarea" autosize />
+            <van-field label="联系人" model:value="{{ storeContact }}" clearable placeholder="请输入联系人姓名" bind:change="onChangeStoreContact" />
+            <van-field label="联系电话" model:value="{{ storeContactPhone }}" clearable placeholder="请输入联系人电话" bind:change="onChangeStoreContactPhone" border="{{ false }}" />
+        </van-cell-group>
+    </block>
+    <block wx:if="{{storeTypeRadio != 1 }}">
+        <van-cell-group title="申请信息填写" inset>
+            <van-field label="名称" model:value="{{ sortName }}" required clearable placeholder="请输入名称" bind:change="onChangeSortName" />
+        </van-cell-group>
+    </block>
+</block>
+<block wx:if="{{ active == 3 }}">
+    <van-cell-group title="确认申请信息" inset>
+        <block wx:if="{{storeTypeRadio == 1}}">
+            <van-cell title="门店名称" value="{{ storeName }}" />
+            <van-cell title="所在省份" value="{{ storeProvince }}" />
+            <van-cell title="所在城市" value="{{ storeCity }}" />
+            <van-cell title="所在区县" value="{{ storeArea }}" />
+            <van-cell title="详细地址" value="{{ storeAddress }}" />
+            <van-cell title="联系人" value="{{ storeContact!='' ? storeContact : '暂无'}}" />
+            <van-cell title="联系电话" value="{{ storeContactPhone!='' ? storeContact : '暂无' }}" />
+        </block>
+        <block wx:if="{{storeTypeRadio != 1}}">
+            <van-cell title="组织架构名称" value="{{ sortName }}" />
+        </block>
+    </van-cell-group>
+    <van-cell-group title="确认组织架构信息" inset>
+        <van-cell title="总部" value="{{ sortHeadquartersText }}" />
+        <van-cell title="品牌" value="{{ sortBrandText }}" />
+        <van-cell title="渠道" value="{{ sortChannelText }}" />
+        <van-cell title="战区/销售部" value="{{ sortSellGroupText }}" />
+        <van-cell title="大区" value="{{ sortRegionText }}" />
+        <van-cell title="省份" value="{{ sortProvinceText }}" />
+        <block wx:if="{{storeTypeRadio != 6}}">
+            <van-cell title="城市组" value="{{ sortCityGroupText }}" />
+            <block wx:if="{{storeTypeRadio != 5}}">
+                <van-cell title="城市" value="{{ sortCityText }}" />
+                <block wx:if="{{storeTypeRadio != 4}}">
+                    <van-cell title="门店组" value="{{ sortStoreGroupText }}" />
+                    <block wx:if="{{storeTypeRadio != 3}}">
+                        <van-cell title="总店" value="{{ sortHeadOfficeText }}" />
+                        <block wx:if="{{storeTypeRadio != 2}}">
+                            <van-cell title="分店组" value="{{ sortBranchGroupText }}" />
+                        </block>
+                    </block>
+                </block>
+            </block>
+        </block>
+    </van-cell-group>
+</block>
+<block wx:if="{{active == 2}}"></block>
+<view class="margin-top submit-button">
+    <block wx:if="{{active == 3}}">
+        <view class="margin-top">
+            <van-button type="info" bind:click="submit" block>确认无误，提交</van-button>
+        </view>
+    </block>
+    <block wx:if="{{active != 3}}">
+        <van-button type="primary" block bind:click="next">下一步</van-button>
+    </block>
+    <block wx:if="{{active != 0}}">
+        <view class="margin-top">
+            <van-button type="primary" plain block bind:click="previous">上一步</van-button>
+        </view>
+    </block>
+    <block wx:if="{{active == 0}}">
+        <view class="margin-top">
+            <van-button type="default" block bind:click="cancelApply">取消申请</van-button>
+        </view>
+    </block>
+    <!-- xx -->
+    <view class="safe-height"></view>
+</view>

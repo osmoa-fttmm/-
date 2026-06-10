@@ -1,0 +1,81 @@
+<template name="ruleItem">
+    <view class="rule-box">
+        <view class="rule-icon-box">
+            <view class="rule-icon">
+                <image class="image-full" src="{{icon}}" mode="aspectFit"></image>
+            </view>
+        </view>
+        <view class="rule-content">
+            <view class="rule-content-title">{{title}}</view>
+            <view class="rule-content-text">
+                <view wx:for="{{content}}" wx:key="index">
+                    <text class="text-item">{{item}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>
+
+<view class="rule-container">
+    <block wx:if="{{loading}}">
+        <view class="loading-box">
+            <van-loading type="spinner" color="#1989fa">加载中...</van-loading>
+        </view>
+    </block>
+    <block wx:else>
+        <block wx:if="{{!dataGetSuccess}}">
+            <view class="empty-box">
+                <van-empty image="error" description="获取失败" />
+            </view>
+        </block>
+        <block wx:else>
+            <!-- 活动时间 -->
+            <template is="ruleItem" data="{{icon: iconList.time, title: ruleContent.time.title, content: ruleContent.time.content}}" />
+            
+            <!-- 参与方式 -->
+            <template is="ruleItem" data="{{icon: iconList.join, title: ruleContent.join.title, content: ruleContent.join.content}}" />
+
+            <!-- 奖励说明 -->
+            <view class="rule-box">
+                <view class="rule-icon-box">
+                    <view class="rule-icon">
+                        <image class="image-full" src="{{iconList.prize}}" mode="aspectFit"></image>
+                    </view>
+                </view>
+                <view class="rule-content">
+                    <view class="rule-content-title">{{ruleContent.prize.title}}</view>
+                    <view class="rule-content-text">
+                        <view wx:for="{{ruleContent.prize.content}}" wx:key="index">
+                            <text class="text-item">
+                                <text class="text-bold">{{index === 0 ? '每日奖励：' : '终极大奖：'}}</text>{{item}}
+                            </text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+
+            <!-- 兑换说明 -->
+            <view class="prize-exchange-box">
+                <view class="prize-exchange-title-box">
+                    <view class="prize-exchange-title-icon">
+                        <image class="image-full" src="{{iconList.prize2}}" mode="aspectFit"></image>
+                    </view>
+                    <view class="prize-exchange-title">{{ruleContent.prize2.title}}</view>
+                </view>
+                <view class="prize-exchange-content1">
+                    {{ruleContent.prize2.content1_1}}
+                    <text class="text-highlight">{{ruleContent.prize2.content1_2}}</text>
+                </view>
+                <view class="prize-exchange-divider"></view>
+                <view class="prize-exchange-content2">{{ruleContent.prize2.content2_1}}</view>
+                <view class="prize-exchange-content2">{{ruleContent.prize2.content2_2}}</view>
+            </view>
+
+            <!-- 参与资格 -->
+            <template is="ruleItem" data="{{icon: iconList.limit, title: ruleContent.limit.title, content: ruleContent.limit.content}}" />
+
+            <!-- 注意事项 -->
+            <template is="ruleItem" data="{{icon: iconList.notice, title: ruleContent.notice.title, content: ruleContent.notice.content}}" />
+        </block>
+    </block>
+</view>

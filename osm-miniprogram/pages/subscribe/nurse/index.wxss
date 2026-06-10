@@ -1,0 +1,22 @@
+@import '../newProduct/index.wxss';
+
+.status-icon{
+  background: url(https://zfs.osmyxy.com/osmum-xcx/xcximg/icon_nurse.png) no-repeat;
+  background-size: 295rpx auto;
+}
+.status-icon.nurse-icon{
+  background-position: left bottom;
+}
+.status-icon.is-writeOff{
+  background-position: left top;
+}
+.status-icon.no-writeOff{
+  background-position: right top;
+}
+.nurse-time{
+  color: #999;
+  font-size: 26rpx;
+}
+.info-item{
+  padding: 0 30rpx 20rpx;
+}

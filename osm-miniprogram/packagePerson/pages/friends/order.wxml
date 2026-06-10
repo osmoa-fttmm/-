@@ -1,0 +1,59 @@
+<block wx:if="{{showPage}}">
+<view wx:if="{{isSkeleton}}" class="page-loading">
+  <van-loading size="24px" vertical>加载中...</van-loading>
+</view>
+<view wx:else class="container">
+    <view class="container-title">
+        优惠券购买记录￥{{ orderPrice }}
+    </view>
+    <!-- product card -->
+    <view wx:for="{{ orderIndex }}" wx:for-item="i" wx:key="orderno" class="product-card">
+        <view class="" data-orderId="{{ i.id }}" bindtap="toOrderDetail">
+            <!-- product info -->
+            <view class="product-info">
+                <!-- product image -->
+                <view class="product-image">
+                    <image class="product-base-image" src="{{ successPayImg }}" mode="aspectFit"></image>
+                </view>
+                <!-- product name -->
+                <view class="product-name">
+                    <!-- product base name -->
+                    <view class="product-base-name">
+                        <view class="card-text">
+                            <!-- {{ i.name }} -->
+                            {{ i.orderstatus == 1 ? '已支付' : i.orderstatus == 2 ? '已退款' : i.orderstatus == 3 ? '已发货' : '已核销' }}
+                        </view>
+                        <view class="card-tag">
+                            <!-- {{ i.tag }} -->
+                            {{ i.createtimeFormat }}
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <!-- inside product info -->
+            <view class="gift-info">
+                <!-- gift tag -->
+                <view class="gift-info-title">
+                    优惠券清单:
+                </view>
+                <view wx:for="{{ i.productidsParse[0] }}" wx:for-item="item" wx:key="id" class="gift-tag">
+                    {{ item.name }}
+                </view>
+            </view>
+            <!-- inside product gift info -->
+            <view class="gift-info">
+                <!-- gift tag -->
+                <view class="gift-info-title">
+                    订单总价:
+                </view>
+                <view class="gift-tag">
+                    ￥{{i.price /100 }}
+                </view>
+            </view>
+            <!-- add shopcar -->
+            <view class="clear"></view>
+        </view>
+    </view>
+    <view class="footer"></view>
+</view>
+</block>

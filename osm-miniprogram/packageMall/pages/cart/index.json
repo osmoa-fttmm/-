@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "购物车",
+  "navigationBarBackgroundColor": "#FAFAF9",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#FAFAF9",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "merchant-group": "../../components/merchant-group/index",
+    "empty-state": "../../components/empty-state/index"
+  }
+}

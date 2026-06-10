@@ -1,0 +1,40 @@
+<block wx:if="{{showPage}}">
+    <view wx:if="{{isSkeleton}}" class="page-loading">
+      <van-loading size="24px" vertical>加载中...</van-loading>
+    </view>
+    <!-- 录入商品信息 -->
+    <view class="container">
+        <van-popup z-index="{{101}}" show="{{ showTypePicker }}" closeable close-icon-position="top-right" position="bottom" custom-style="width: 100%;height: 40%;" bind:close="onClosePopup2">
+            <van-picker columns="{{ columns2 }}" bind:change="onChangeType" default-index="{{ 0 }}" />
+        </van-popup>
+        <!-- 商品信息区 -->
+        <view class="product-card">
+            <van-cell-group title="新增客户回访信息（未完成）">
+                <van-field value="{{ message }}" label="回访记录" type="textarea" placeholder="请输入回访记录" autosize border="{{ false }}" />
+            </van-cell-group>
+            <van-cell-group title="上传回访相关图片">
+                <view class="form-item upload-item">
+                    <view class="item-top">
+                    </view>
+                    <view wx:if="{{isNoBtn}}" class="imgs-box">
+                        <image wx:for="{{imgsList}}" wx:key="index" src="{{item.url}}"></image>
+                    </view>
+                    <van-uploader wx:else file-list="{{ imgsList }}" multiple max-count="9" upload-icon="plus" data-type="img" status="uploading" image-fit="aspectFit" accept="image" bind:after-read="uploadFiles" bind:delete="deleteFiles" />
+                </view>
+            </van-cell-group>
+            <view class="clean"></view>
+        </view>
+    </view>
+    <view class="button-card" hover-class="none" hover-stop-propagation="false">
+        <view class="button-card-item" hover-class="none" hover-stop-propagation="false">
+            <van-button bind:click="saveProductInfo" type="primary" size="large" block>
+                保存回访信息
+            </van-button>
+        </view>
+        <view class="button-card-item" hover-class="none" hover-stop-propagation="false">
+            <van-button bind:click="cancelManualInput" type="default" size="large" block>
+                取消并返回
+            </van-button>
+        </view>
+    </view>
+</block>

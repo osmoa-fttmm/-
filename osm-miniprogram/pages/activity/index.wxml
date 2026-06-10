@@ -1,0 +1,280 @@
+<import src="index.skeleton.wxml"/>
+<block wx:if="{{showPage}}">
+  <template is="skeleton" wx:if="{{isSkeleton}}" />
+  <view wx:else class="container">
+    <!-- <x-header header-bg="header-bg-transparent" custom-logo="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/2026_update/brand_logo_osm.png" /> -->
+    <view class="main-box">
+      <scroll-view
+        type="list"
+        enhanced
+        class="main-scroll"
+        scroll-y="true"
+        bindscrolltolower="getMore"
+        style="height:{{$.screenHeight}}px;"
+      >
+
+        <!-- ============================
+             1. Hero 大图区域（沉浸式）
+             ============================ -->
+        <view class="hero-section" style="--delay:0s">
+          <!-- 左上角品牌 Logo -->
+          <view class="hero-logo-wrap">
+            <image
+              class="hero-logo"
+              src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/2026_update/brand_logo_osm.png"
+              mode="heightFix"
+            ></image>
+          </view>
+          <!-- 品牌视觉背景图 -->
+          <image
+            class="hero-bg-img"
+            src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/2026_update/newp.png"
+            mode="aspectFill"
+            lazy-load
+          ></image>
+          <!-- 多层渐变遮罩 -->
+          <view class="hero-gradient-bottom"></view>
+          <view class="hero-gradient-diagonal"></view>
+
+          <!-- 浮动粒子 -->
+          <view class="hero-particle hero-particle-1"></view>
+          <view class="hero-particle hero-particle-2"></view>
+          <view class="hero-particle hero-particle-3"></view>
+          <view class="hero-particle hero-particle-4"></view>
+          <view class="hero-particle hero-particle-5"></view>
+
+          <!-- 闪光扫过 -->
+          <view class="hero-shimmer-bar"></view>
+
+          <!-- 品牌内容 -->
+          <view class="hero-content">
+            <view class="hero-accent-line"></view>
+            <view class="hero-brand-title">欧诗漫美如珍珠</view>
+            <view class="hero-brand-subtitle">匠心凝练 臻宠焕颜</view>
+          </view>
+
+          <!-- 底部渐变过渡 -->
+          <view class="hero-bottom-fade"></view>
+        </view>
+
+        <!-- 内容区域 -->
+        <view class="content-area">
+
+          <!-- ============================
+               2. 每日问候
+               ============================ -->
+          <view class="greeting-row entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.08s">
+            <text class="greeting-emoji emoji-wobble">{{greetingEmoji}}</text>
+            <text class="greeting-text">{{greetingText}}</text>
+          </view>
+
+          <!-- ============================
+               3. 用户信息卡片（四种状态：骨架屏 / 未登录 / 非会员 / 会员）
+               ============================ -->
+          <!-- 骨架屏：getMemberInfo 未返回前占位，避免"非会员→会员"闪跳（ISSUE-078 第二轮） -->
+          <view
+            wx:if="{{!memberInfoReady}}"
+            class="user-card user-card-skeleton entrance-item {{pageReady ? 'entrance-visible' : ''}}"
+            style="--delay:0.12s"
+          >
+            <view class="user-card-skeleton-avatar"></view>
+            <view class="user-card-skeleton-info">
+              <view class="user-card-skeleton-line user-card-skeleton-line--name"></view>
+              <view class="user-card-skeleton-line user-card-skeleton-line--desc"></view>
+            </view>
+          </view>
+
+          <block wx:else>
+            <!-- Guest 未登录 -->
+            <view
+              wx:if="{{!$.isVip || $.isBan}}"
+              class="user-card user-card-guest entrance-item {{pageReady ? 'entrance-visible' : ''}} {{userCardAnimated ? 'user-card--no-anim' : ''}}"
+              style="--delay:0.12s"
+              bindtap="goUserInfo"
+            >
+              <view class="user-card-avatar-placeholder">
+                <image src="{{iconUserGuest}}" mode="aspectFit" class="user-card-avatar-icon"></image>
+              </view>
+              <view class="user-card-info">
+                <view class="user-card-name">登录 / 注册</view>
+                <view class="user-card-desc">登录后享受专属服务</view>
+              </view>
+              <view class="chevron-right"></view>
+            </view>
+
+            <!-- User 非会员 -->
+            <view
+              wx:elif="{{$.isVip && !offlineMemberInfo}}"
+              class="user-card user-card-user entrance-item {{pageReady ? 'entrance-visible' : ''}} {{userCardAnimated ? 'user-card--no-anim' : ''}}"
+              style="--delay:0.12s"
+            >
+              <view class="user-card-avatar-wrap">
+                <image class="user-card-avatar" src="{{$.userInfo.headimgurl || defaultHeadImg}}" mode="aspectFill"></image>
+              </view>
+              <view class="user-card-info">
+                <view class="user-card-name">{{$.userInfo.nickName || '未设置昵称'}}</view>
+                <view class="user-card-desc">注册会员享更多权益</view>
+              </view>
+              <view class="register-member-btn" catchtap="goRegisterPOS">
+                <image src="{{iconCrownWhite}}" mode="aspectFit" class="register-member-icon"></image>
+                <text class="register-member-text">注册会员</text>
+              </view>
+            </view>
+
+            <!-- Member 会员 -->
+            <view
+              wx:elif="{{$.isVip && offlineMemberInfo}}"
+              class="user-card user-card-member entrance-item {{pageReady ? 'entrance-visible' : ''}} {{userCardAnimated ? 'user-card--no-anim' : ''}}"
+              style="--delay:0.12s"
+              bindtap="goMemberCard"
+            >
+              <view class="user-card-avatar-wrap user-card-avatar-ring">
+                <image class="user-card-avatar" src="{{$.userInfo.headimgurl || defaultHeadImg}}" mode="aspectFill"></image>
+              </view>
+              <view class="user-card-info">
+                <view class="user-card-name-row">
+                  <text class="user-card-name">{{$.userInfo.nickName || '未设置昵称'}}</text>
+                  <view class="level-nameplate level-nameplate--{{nameplateKey || 'shell'}}">
+                    <view class="level-nameplate-shine"></view>
+                    <text class="level-nameplate-text">{{offlineMemberInfo.levelName || '蚌壳'}}</text>
+                  </view>
+                </view>
+                <view class="user-card-desc">积分 {{displayPoint}} · 珍珠币 {{displayCoin}}</view>
+              </view>
+              <view class="chevron-right"></view>
+            </view>
+          </block>
+
+
+          <!-- ============================
+               4. 会员权益轮播（已登录可见）
+               ============================ -->
+          <view
+            wx:if="{{$.isVip && !$.isBan}}"
+            class="benefits-card entrance-item {{pageReady ? 'entrance-visible' : ''}}"
+            style="--delay:0.18s"
+          >
+            <view class="benefits-header">
+              <text class="benefits-title">会员权益</text>
+              <view class="benefits-more" hover-class="benefits-more-hover" hover-stay-time="150" bindtap="goMemberBenefits">
+                <text class="benefits-more-text">了解更多</text>
+                <view class="chevron-right chevron-small"></view>
+              </view>
+            </view>
+            <!-- 轮播容器 -->
+            <view
+              class="benefits-swiper benefits-carousel {{pokerCards.length > 1 ? '' : 'benefits-carousel--single'}} {{benefitCarouselReady ? 'benefits-carousel--ready' : ''}}"
+              bindtouchstart="onBenefitTouchStart"
+              bindtouchmove="onBenefitTouchMove"
+              bindtouchend="onBenefitTouchEnd"
+              bindtouchcancel="onBenefitTouchCancel"
+            >
+              <view class="benefits-carousel-placeholder {{benefitCarouselReady ? '' : 'benefits-carousel-placeholder--visible'}}">
+                <view class="benefits-carousel-placeholder-card"></view>
+              </view>
+              <view
+                class="benefits-carousel-track"
+                style="transform: translate3d({{benefitDragOffsetRpx}}rpx, 0, 0); transition: {{benefitCarouselTransition}};"
+              >
+                <view
+                  wx:for="{{benefitCarouselCards}}"
+                  wx:key="carouselKey"
+                  class="benefits-swiper-item benefits-carousel-item"
+                  style="transform: translate3d({{item.baseOffsetRpx}}rpx, 0, 0); z-index: {{item.zIndex}};"
+                >
+                  <view
+                    class="benefit-slide benefit-slide--{{item.theme}} {{benefitCurrent == item.realIndex ? 'benefit-slide--active' : ''}}"
+                    style="transition: {{benefitSlideTransition}};"
+                  >
+                    <!-- 背景图 -->
+                    <image class="benefit-slide-bg" src="{{item.bgImg || 'https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/2026_update/luxury_brand_visual.png'}}" mode="aspectFill" lazy-load="{{false}}"></image>
+                    <!-- 遮罩层 -->
+                    <view class="benefit-slide-mask"></view>
+                    <!-- 内容 -->
+                    <view class="benefit-slide-body">
+                      <view class="benefit-slide-num">{{item.num}}</view>
+                      <view class="benefit-slide-name">{{item.tag}}</view>
+                      <view class="benefit-slide-desc">{{item.desc}}</view>
+                    </view>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <!-- ============================
+               4.5 会员首页 Banner 竖排
+               ============================ -->
+          <view wx:if="{{memberHomeBanners.length > 0}}" class="member-home-banners entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.21s">
+            <block wx:for="{{memberHomeBanners}}" wx:key="index">
+              <view
+                class="member-home-banner-item"
+                hover-class="member-home-banner-hover"
+                hover-stay-time="150"
+                bindtap="onMemberBannerTap"
+                data-item="{{item}}"
+              >
+                <image class="member-home-banner-img" src="{{item.img}}" mode="widthFix" lazy-load></image>
+              </view>
+            </block>
+          </view>
+
+          <!-- ============================
+               5. 大 Banner 推广区
+               ============================ -->
+          <!-- 任务中心横幅 -->
+          <navigator
+            wx:if="{{showTaskCenterBanner}}"
+            class="promo-banner entrance-item {{pageReady ? 'entrance-visible' : ''}}"
+            style="--delay:0.24s"
+            url="/pages/taskCenter/index/index"
+            hover-class="promo-banner-hover"
+            hover-stay-time="150"
+          >
+            <image wx:if="{{taskCenterBannerImg}}" class="promo-banner-img" mode="aspectFill" src="{{taskCenterBannerImg}}" lazy-load></image>
+          </navigator>
+
+          <!-- 推广中心横幅 -->
+          <navigator
+            wx:if="{{showPromotionBanner}}"
+            class="promo-banner entrance-item {{pageReady ? 'entrance-visible' : ''}}"
+            style="--delay:0.28s"
+            url="/saleAct/pages/promotion/index/index"
+            hover-class="promo-banner-hover"
+            hover-stay-time="150"
+          >
+            <image wx:if="{{promotionBannerImg}}" class="promo-banner-img" mode="aspectFill" src="{{promotionBannerImg}}" lazy-load></image>
+          </navigator>
+
+          <!-- 精选活动列表（已隐藏） -->
+
+          <!-- 底部安全区 -->
+          <view class="safe-footer"></view>
+        </view>
+
+      </scroll-view>
+    </view>
+
+    <!-- 成功弹窗组件 -->
+    <x-success-dialog
+      show="{{isSuccess}}"
+      title="已完成问卷"
+      subTitle="系统审核完成后将发放珍珠币奖励"
+      bindclose="closeQuescLayer"
+    />
+
+    <van-toast id="van-toast" />
+    <van-dialog id="van-dialog" />
+
+    <!-- 企业微信弹窗组件 -->
+    <x-wecom-popup
+      show="{{wecomShow}}"
+      bindclose="wecomPopupClose"
+      bindstartmessage="startmessage"
+      bindcompletemessage="completemessage"
+    />
+
+    <!-- 千人千面弹窗（跨页面共享组件） -->
+    <x-home-popup />
+  </view>
+</block>

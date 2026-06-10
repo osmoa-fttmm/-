@@ -1,0 +1,3 @@
+<button bindtap="open">打开百度</button>
+
+<button bindtap="open" open-type="launchApp">打开APP</button>

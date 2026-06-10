@@ -1,0 +1,156 @@
+<template>
+  <div class="goods_main">
+    <div class="title">课程分类详情</div>
+    <div class="container" v-loading="boxLoading" :style="{ 'overflow-y': boxLoading ? 'hidden' : 'auto' }">
+      <div class="head">
+        <el-button plain size="medium " @click="closeForm" icon="el-icon-back" type="primary">返回课程分类列表</el-button>
+      </div>
+      <el-form ref="submitForm" :model="form" label-width="190px" :rules="formRules" :validate-on-rule-change="false" label-position="top">
+        <el-row>
+          <el-col :span="13">
+            <el-form-item label="分类名称" prop="title">
+              <el-input disabled size="small" v-model="form.title" class="form_input" placeholder="请输入课程分类名称">
+              </el-input>
+            </el-form-item>
+          </el-col>
+          <el-col :span="13">
+            <el-form-item label="请上传封面图">
+              <el-image lazy :preview-src-list="form.coverImageList" style="max-width: 100px;max-height:100px;" :src="form.coverImage" fit="fill"></el-image>
+            </el-form-item>
+          </el-col>
+          <el-col :span="13">
+            <el-form-item label="备注" prop="remark">
+              <el-input disabled type="textarea" :rows="2" size="small" v-model="form.remark" class="form_input" placeholder="请输入备注">
+              </el-input>
+            </el-form-item>
+          </el-col>
+        </el-row>
+      </el-form>
+    </div>
+  </div>
+</template>
+
+<script>
+import subapi from "@/api/subapi";
+export default {
+  props: {
+    actParams: {
+      type: Object,
+      default: {},
+    },
+  },
+  data() {
+    return {
+      form: {
+        id: "",
+        title: "",
+        remark: "",
+        coverImage: "",
+        coverImageList: [],
+      },
+      loading: false,
+      boxLoading: false,
+      action: "",
+    };
+  },
+  computed: {
+    //表单校验规则
+    formRules() {
+      return {};
+    },
+  },
+  created() {
+    this.init();
+  },
+  watch: {},
+  methods: {
+    init() {
+      if (this.actParams.id !== "s") {
+        this.form.id = this.actParams.id;
+        this.getCourseClassificationDetail();
+      }
+      this.action = this.$baseUrl + "core/sys/upload";
+    },
+    // 获取课程分类详情
+    getCourseClassificationDetail() {
+      this.boxLoading = true;
+      subapi._w.trainManage
+        .getCourseClassificationDetail({ id: this.form.id })
+        .then((res) => {
+          if (res.err === 0) {
+            let rs = res.data;
+            this.form.title = rs.title;
+            this.form.coverImage = rs.coverImage;
+            this.form.remark = rs.remark;
+            this.form.coverImageList = [rs.coverImage];
+            this.boxLoading = false;
+          }
+        });
+    },
+    closeForm() {
+      this.form.title = "";
+      this.$emit("closeForm", true);
+    },
+  },
+  components: {
+  },
+};
+</script>
+  
+<style scoped lang="scss">
+.goods_main {
+  padding: 0 28px;
+
+  .title {
+    padding: 10px 0;
+  }
+
+  .tab_header {
+    padding-bottom: 15px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #dcdfe6;
+  }
+
+  .el-form-item {
+    margin-bottom: 10px;
+  }
+
+  .container {
+    padding: 20px 30px 0;
+    background-color: #fff;
+    height: calc(100vh - 130px);
+    position: relative;
+
+    .form_input {
+      width: 80%;
+    }
+
+    .head {
+      text-align: left;
+      padding-right: 30px;
+      margin-top: 20px;
+      width: 100%;
+      height: 80px;
+      line-height: 64px;
+      border-top: 1px solid #dcdfe6;
+    }
+
+    .footer {
+      text-align: left;
+      padding-right: 30px;
+      margin-top: 20px;
+      width: 100%;
+      height: 80px;
+      line-height: 64px;
+      border-top: 1px solid #dcdfe6;
+    }
+
+    ::v-deep .imgDialog {
+      .el-dialog__header {
+        background-color: #fff !important;
+      }
+    }
+  }
+}
+</style>
+  

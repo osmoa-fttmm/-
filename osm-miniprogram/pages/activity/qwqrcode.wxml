@@ -1,0 +1,33 @@
+<view class='page-container'>
+  <view class="dy-title">
+    <text>
+      请选择一家门店开始预约
+    </text>
+  </view>
+  <view class="page-body">
+    <view class="page-section">
+      <view class="weui-cells weui-cells_after-title">
+        <radio-group bindchange="radioChange">
+          <label class="weui-cell weui-check__label" wx:for="{{items}}" wx:key="{{item.value}}">
+            <view class="weui-cell__hd">
+              <text>\n</text>
+              <radio value="{{item.value}}"/>{{item.name}}
+            </view>
+            <text>\n</text>
+
+          </label>
+        </radio-group>
+      </view>
+    </view>
+    <text>\n</text>
+    <button class="primary-button"  bindtap="setFanStore">点此预约</button>
+    <text class="remark">
+      活动规则
+      本次活动仅适用于以上门店。
+      1、所有用户均可免费享受1次“欧诗漫净肤晶透皮肤管理”。
+      2、到店可额外免费获得3片珍珠泛醇保湿面膜。
+      3、到店还可享1折抢购399元福利礼包。
+      护理时长为40分钟，活动时间内，门店每日预约数量有限！
+    </text>
+  </view>
+</view>

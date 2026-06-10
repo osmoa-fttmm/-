@@ -1,0 +1,57 @@
+<!-- 背景 -->
+<view class="bg">
+    <!-- 概率 -->
+    <view class="top-box">
+        <!-- 当前总积分 -->
+        <view class="my-point">{{totalPoint}}</view>
+        <!-- 说明 -->
+        <view class="my-point-title">我的积分</view>
+    </view>
+    <!-- 清单 -->
+    <view class="list-box">
+        <view class="list-title-box">
+            <!-- xx -->
+            <view class="title-icon">
+                <image class="title-icon-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/assets/%E8%B7%AF%E5%BE%84%2077.png" mode="aspectFit" />
+            </view>
+            <!-- xx -->
+            <view class="list-title">积分明细</view>
+            <view class="title-icon">
+                <image class="title-icon-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/assets/%E8%B7%AF%E5%BE%84%2077.png" mode="aspectFit" />
+            </view>
+        </view>
+        <block wx:for="{{pointList}}" wx:key="index">
+            <view class="list-item-box">
+                <!-- xx -->
+                <view class="list-item-main">
+                    <!-- xx -->
+                    <view class="list-item-main-title">
+                        {{item.source_name}}
+                    </view>
+                    <view wx:if=" {{item.source == '2'}}" class="list-item-main-subtitle">
+                        来源：{{item.course.title}}课程学习
+                    </view>
+                    <view class="list-item-main-subtitle">
+                        {{item.create_at}}
+                    </view>
+                    <view class="clear"></view>
+                </view>
+                <!-- xx -->
+                <view class="list-item-number">{{item.points}}</view>
+                
+                <!-- xx -->
+            </view>
+                    <van-divider ></van-divider>
+
+        </block>
+        <block wx:if="{{isEmpty}}">
+            <van-empty description="暂无积分记录" />
+        </block>
+        <block wx:if="{{!isEmpty}}">
+            <van-divider bindtap="getMore" contentPosition="center">{{loadText}}</van-divider>
+        </block>
+        <view class="clear"></view>
+    </view>
+    <!-- 安全高度 -->
+    <view class="safe-height"></view>
+</view>

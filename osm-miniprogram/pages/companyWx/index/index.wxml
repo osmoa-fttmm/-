@@ -1,0 +1,9 @@
+<!--pages/companyWx/index/index.wxml-->
+<view class="container ab container2">
+  <x-header isArrow="{{true}}" header-bg="header-bg" headTitle="企业微信二维码"/>
+  <view class="qrcode-box">
+    <view class="title">{{$.Wechatpages.title}}</view>
+    <view class="sub-title">{{$.Wechatpages.subTitle}}</view>
+    <view class="wx-code"><image src="{{$.Wechatpages.qrCode}}" mode="widthFix" show-menu-by-longpress="{{true}}"></image></view>
+  </view>
+</view>

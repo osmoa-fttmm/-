@@ -1,0 +1,56 @@
+<!-- xx -->
+<view class="body">
+    <!-- xx -->
+    <view class="info-box">
+        <!-- xx -->
+        <view class="result">您本次的考试结果为：
+            <!-- xx -->
+            <view class="result-text {{examInfo.userScore >= examInfo.qualifyScore ? 'result-text-pass' : ''}}">{{examInfo.userScore >= examInfo.qualifyScore ? '通过' : '不通过'}}</view>
+            。分数为：
+            <!-- xx -->
+            <view class="result-number">{{examInfo.userScore}}</view>
+            </view>
+        <!-- xx -->
+        <view class="result">考试内容：
+            <!-- xx -->
+            <view class="result-import">{{examInfo.title}}</view>
+            </view>
+    </view>
+    <block wx:for="{{examInfo.questions}}" wx:key="index">
+           <!-- xx -->
+    <view class="question-box">
+        <!-- xx -->
+        <view class="question-info-box">
+            <!-- xx -->
+            <view class="question-info-type">
+                {{
+                    item.type == '1' ? '单选题' : 
+                    item.type == '2' ? '多选题' : 
+                    item.type == '3' ? '判断题' : 
+                    '简答题'
+                }}
+            </view>
+            <view class="question-info-score">{{item.score}}分</view>
+            <view class="question-info-result">
+                <!-- xx -->
+                <view class="{{item.isAnserRight ? 'question-info-result-success' : 'question-info-result-error'}}">
+                 {{item.isAnserRight ? '恭喜您答对了' : '您答错了'}}
+                </view> 
+                ，正确答案为：
+                <!-- xx -->
+                <view class="question-info-result-success">{{item.rightString}}</view>
+            </view>
+        </view>
+        <!-- xx -->
+        <view class="question-title">{{item.title}}</view>
+        <!-- xx -->
+        <view class="">
+            <block wx:for="{{item.answers}}" wx:key="index" wx:for-index="subindex" wx:for-item="subitem">
+                <view class="choose-item-sec {{subitem.isRight == '1' ? 'choose-item-active' : ''}} {{subitem.isCheck == '1' &&  subitem.isRight == '0' ? 'choose-item-error' : ''}}">{{subitem.title}}</view>
+            </block>
+        </view>
+    </view> 
+    </block>
+    <!-- xx -->
+    <view class="footer"></view>
+</view>

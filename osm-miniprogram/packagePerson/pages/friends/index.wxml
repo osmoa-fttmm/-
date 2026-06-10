@@ -1,0 +1,54 @@
+<view class="container" style="background: url('{{imageUrl}}') no-repeat;background-size: cover;background-position: center center;  position: absolute;top: 0;left: 0;width: 100%;height: 100%;overflow: hidden;">
+    <view class="zhanwei"></view>
+    <view class="button-box">
+        <view class="button-image"  bindtap="livebooking" ></view>
+        <text class="go-back" bindtap="goback">
+            返回首页
+        </text>
+    </view>
+</view>
+<van-popup show="{{ showStorePopup }}" bind:close="onCloseStorePopup" closeable round close-on-click-overlay="{{ false }}">
+   <view class="popup-placeholder">
+         请先绑定一家门店
+   </view>
+   <view class="field-box">
+        <van-cell-group
+             title="请选择预约的门店" 
+             inset
+        >
+            <van-field
+                value="{{ fieldValue }}"
+                is-link
+                readonly
+                label="门店"
+                placeholder="请选择想要领取的门店"
+                bind:tap="onClick"
+            />
+        </van-cell-group>
+        <view class="popup-remark">
+            注：仅限以上门店领取
+        </view>
+        <view class="submit-button">
+            <van-button 
+                type="info" 
+                block 
+                round 
+                custom-class="van-button"
+                bind:click="onSubmitStore"
+            >确认选择</van-button>
+        </view>
+        <view class="clear">
+            
+        </view>
+    </view>
+</van-popup>
+<van-popup show="{{ show }}" round position="bottom">
+    <van-cascader
+        wx:if="{{ show }}"
+        value="{{ cascaderValue }}"
+        title="请选择所在省市区"
+        options="{{ options }}"
+        bind:close="onClose"
+        bind:finish="onFinish"
+    />
+</van-popup>

@@ -1,0 +1,74 @@
+.my-header{
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: #fff;
+  z-index: 99;
+}
+.border{
+  border-bottom: 2rpx solid rgba(0,0,0,0.1);
+}
+.header-box{
+  position: relative;
+  width: 750rpx;
+  text-align: left;
+}
+.left-icon{
+  position: relative;
+  z-index: 100;
+  width: 140rpx;
+  text-align: left;
+  color: #000;
+  display: inline-block;
+  vertical-align: top;
+  font-size: 44rpx;
+  font-weight: initial;
+}
+.arrow-left{
+  margin-right: 30rpx;
+  margin-left: 10rpx;
+}
+.home-icon, .arrow-left{
+  display: inline-block;
+  vertical-align: middle;
+}
+.logo{
+  width: 750rpx;
+  height: 176rpx;
+  display: block;
+  margin: auto;
+}
+.logo-compact{
+  height: 40rpx;
+  display: block;
+  margin: 0 auto;
+}
+.title{
+  display: inline-block;
+  vertical-align: top;
+  color: #333;
+  font-size: 28rpx;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+.proup-up{
+  width: 750rpx;
+  background-color: #fff;
+}
+.search-img{
+  position: absolute;
+  width: 64rpx;
+  left: 40rpx;
+}
+.search-img .image{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 29rpx;
+  height: 29rpx;
+  margin-left: -14.5rpx;
+  margin-top: -14.5rpx;
+}

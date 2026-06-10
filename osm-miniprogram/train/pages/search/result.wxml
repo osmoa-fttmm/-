@@ -1,0 +1,46 @@
+    <block wx:for="{{courseList}}" wx:key="index">
+     <view class="course-box" catchtap="goCourse" data-id="{{item.id}}">
+          <!-- 封面图 -->
+          <view class="course-image"></view>
+          <!-- 积分 -->
+          <view class="course-inte">
+              <view class="course-inte-icon"></view>
+              <view class="course-inte-number">
+                  x{{item.pointNumber}}
+              </view>
+          </view>
+          <!-- 内容 -->
+          <view class="course-content">
+              <view class="course-content-one" hover-class="none" hover-stop-propagation="false">
+                  {{item.title}}
+              </view>
+                          <view class="course-content-two" hover-class="none" hover-stop-propagation="false">
+                  主讲老师：{{item.lecturerName}}
+              </view>
+                          <view class="course-content-three" hover-class="none" hover-stop-propagation="false">
+                  {{item.courseStudyStatus == false ? '未开始学习' : '已学习'}}
+              </view>
+                          <view class="course-content-four" hover-class="none" hover-stop-propagation="false">
+                  预计需要时间：{{item.reqNeedLearnTime}}
+              </view>
+          </view>
+          <!-- 状态 -->
+          <view class="course-status">
+              <block wx:if="{{item.statusMode == '1'}}">
+                  <view class="course-status-one" hover-class="none" hover-stop-propagation="false"></view>
+                  
+              </block>
+              <block wx:if="{{item.statusMode == '2'}}">
+                  <view class="course-status-two-one" hover-class="none" hover-stop-propagation="false"></view>
+                  <view class="course-status-two-two" hover-class="none" hover-stop-propagation="false"></view>
+                  
+              </block>            
+              <block wx:if="{{item.statusMode == '3'}}">
+                  <view class="course-status-three-one" hover-class="none" hover-stop-propagation="false"></view>
+                  <view class="course-status-three-two" hover-class="none" hover-stop-propagation="false"></view>
+                  
+              </block>   
+          </view>
+      </view>
+    </block>
+    <van-divider contentPosition="center">没有更多了~</van-divider>

@@ -1,0 +1,732 @@
+/* pages/home/maps.wxss
+   设计令牌 (同 personal/index):
+     页面背景: #FAFAF9
+     文本主色: #1D1D1F
+     文本次色: #86868B
+     文本三级: #AEAEB2 / #C7C7CC
+     品牌金色: #D4AF37
+     玫瑰金:   #C4A08A
+*/
+@import "./maps.skeleton.wxss";
+
+/* tabbar 避让高度（104rpx 内框 + 上下 padding + 安全区） */
+page {
+  --tabbar-occupy: calc(140rpx + env(safe-area-inset-bottom));
+  background-color: #FFFFFF;
+}
+
+/* ===== 授权页 ===== */
+.authorization {
+  background: #1D1D1F;
+  width: 100%;
+  height: 100%;
+}
+.storeFound {
+  width: 520rpx;
+  margin: 354rpx 166rpx 92rpx 64rpx;
+  font-size: 28px;
+  color: #FFFFFF;
+  letter-spacing: 0.2px;
+  line-height: 38px;
+  font-weight: 600;
+}
+.authorization-text {
+  margin: 0rpx 122rpx 202rpx 64rpx;
+  width: 574rpx;
+  font-size: 18px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.2px;
+  line-height: 28px;
+  font-weight: 500;
+}
+.authorization-button {
+  margin: 0rpx 330rpx 32rpx 64rpx;
+  height: 112rpx;
+  width: 358rpx;
+  background: #FDFEFF;
+  border-radius: 56rpx;
+  font-size: 15px;
+  line-height: 112rpx;
+  color: #1D1D1F;
+  letter-spacing: 0.2px;
+  text-align: center;
+  font-weight: 700;
+}
+/* 用 <button open-type="openSetting"> 时去掉原生边框/内边距，保持与 view 版按钮视觉一致 */
+.auth-btn-reset {
+  padding: 0;
+  border: none;
+}
+.auth-btn-reset::after {
+  border: none;
+}
+/* ===== 地图 ===== */
+.maps {
+  height: 100%;
+  width: 100%;
+}
+
+/* ===== 缩放按钮 ===== */
+.zoom-controls {
+  position: absolute;
+  right: 24rpx;
+  top: 300rpx;
+  z-index: 99;
+  background: rgba(255,255,255,0.95);
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+  overflow: hidden;
+}
+.zoom-btn {
+  width: 88rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+.zoom-btn-hover {
+  background: rgba(0,0,0,0.04);
+}
+.zoom-divider {
+  height: 1rpx;
+  margin: 0 16rpx;
+  background: rgba(0,0,0,0.06);
+}
+
+/* ===== 回到当前位置 ===== */
+.locate-btn {
+  position: absolute;
+  right: 24rpx;
+  top: 300rpx;
+  z-index: 99;
+  width: 88rpx;
+  height: 88rpx;
+  background: rgba(255,255,255,0.95);
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+.locate-btn-hover {
+  background: rgba(0,0,0,0.04);
+}
+
+/* 隐藏 canvas */
+.marker-canvas {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  width: 36px;
+  height: 48px;
+}
+
+/* ===== 自定义导航栏透明背景 ===== */
+.header-bg-trans {
+  background-color: transparent !important;
+}
+.header-bg-trans + .proup-up {
+  background-color: transparent !important;
+}
+
+/* ===== 城市 + 搜索工具条 ===== */
+.toolbar {
+  position: relative;
+  z-index: 98;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  padding: 0 32rpx 16rpx;
+}
+.toolbar-city {
+  flex: 1;
+  min-width: 0;
+  margin-right: 16rpx;
+}
+.toolbar-city-content {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 64rpx;
+  background: rgba(255,255,255,0.9);
+  border-radius: 32rpx;
+  padding: 0 24rpx;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1rpx 6rpx rgba(0,0,0,0.04);
+}
+/* 工具栏内 van-icon 可点击区域扩大 */
+.toolbar-city-content van-icon,
+.toolbar-search van-icon,
+.mode-toggle van-icon{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44rpx;
+  min-height: 44rpx;
+}
+.toolbar-city-name {
+  font-size: 26rpx;
+  color: #1D1D1F;
+  font-weight: 600;
+  margin: 0 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.toolbar-search {
+  flex-shrink: 0;
+  width: 176rpx;
+  height: 64rpx;
+  background: rgba(255,255,255,0.92);
+  border-radius: 32rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 24rpx;
+  margin-right: 16rpx;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1rpx 6rpx rgba(0,0,0,0.04);
+}
+.toolbar-search-text {
+  font-size: 24rpx;
+  color: #7C7C82;
+  margin-left: 10rpx;
+  white-space: nowrap;
+}
+
+/* 模式切换按钮（顶部工具条内） */
+.mode-toggle {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  height: 64rpx;
+  background: rgba(255,255,255,0.92);
+  border-radius: 32rpx;
+  padding: 0 20rpx;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1rpx 6rpx rgba(0,0,0,0.04);
+}
+.mode-toggle-hover {
+  opacity: 0.6;
+}
+.mode-toggle-text {
+  font-size: 24rpx;
+  color: #C4A08A;
+  font-weight: 600;
+  margin-left: 6rpx;
+  white-space: nowrap;
+}
+
+/* ===== 地图模式信息条 ===== */
+.map-info-bar {
+  position: absolute;
+  bottom: calc(160rpx + env(safe-area-inset-bottom));
+  left: 24rpx;
+  right: 24rpx;
+  z-index: 100;
+  background: rgba(255,255,255,0.96);
+  border-radius: 24rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0,0,0,0.06);
+  backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  padding: 24rpx 32rpx;
+}
+/* 地图信息条内 van-icon 可点击区域扩大 */
+.map-info-bar > van-icon,
+.map-info-list-btn van-icon{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44rpx;
+  min-height: 44rpx;
+}
+.map-info-city {
+  font-size: 30rpx;
+  color: #1D1D1F;
+  font-weight: 700;
+  margin-left: 12rpx;
+}
+.map-info-count {
+  font-size: 22rpx;
+  color: #6E6E73;
+  margin-left: 12rpx;
+}
+.map-info-list-btn {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  font-size: 24rpx;
+  color: #C4A08A;
+  font-weight: 600;
+  padding: 8rpx 0 8rpx 16rpx;
+}
+.map-info-list-btn:active {
+  opacity: 0.6;
+}
+.panel-city {
+  font-size: 30rpx;
+  color: #1D1D1F;
+  font-weight: 700;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.panel-count {
+  font-size: 22rpx;
+  color: #6E6E73;
+  margin-left: 12rpx;
+  white-space: nowrap;
+}
+
+/* ===== 门店卡片 ===== */
+.storeCard {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  margin-bottom: 16rpx;
+  background: rgba(0,0,0,0.02);
+  border-radius: 24rpx;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.storeCard:last-child {
+  margin-bottom: 8rpx;
+}
+/* 门店卡片箭头图标可点击区域扩大 */
+.storeCard > van-icon{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44rpx;
+  min-height: 44rpx;
+  flex-shrink: 0;
+}
+.store-img {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 16rpx;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+.store-img-placeholder {
+  background: #F5F5F7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.storeInfo {
+  flex: 1;
+  min-width: 0;
+}
+.store-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+.storeNames {
+  font-size: 30rpx;
+  color: #1D1D1F;
+  line-height: 40rpx;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.storeTimes {
+  font-size: 24rpx;
+  color: #6E6E73;
+  margin-top: 8rpx;
+  line-height: 34rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===== 消费标签 ===== */
+.store-tag {
+  flex-shrink: 0;
+  font-size: 20rpx;
+  line-height: 32rpx;
+  padding: 0 12rpx;
+  border-radius: 16rpx;
+  font-weight: 500;
+}
+.store-tag.consumed {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+.store-tag.my-store {
+  background: #fff7ed;
+  color: #ea580c;
+}
+
+/* ===== 列表模式全屏面板 ===== */
+.listPanel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 98;
+  background: #FAFAF9;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.list-fixed-top {
+  flex-shrink: 0;
+  background: #FFFFFF;
+}
+.list-header-spacer {
+  flex-shrink: 0;
+  width: 100%;
+  min-height: 88rpx;
+  background: #FFFFFF;
+}
+.list-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  padding: 24rpx 32rpx 16rpx;
+  background: #FFFFFF;
+}
+.list-scroll {
+  flex: 1;
+  height: 0;
+  padding: 16rpx 24rpx 16rpx;
+}
+.list-scroll .storeCard {
+  background: #FFFFFF;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+.list-scroll-safe-bottom {
+  width: 100%;
+  height: var(--tabbar-occupy);
+  flex-shrink: 0;
+}
+
+/* ===== 列表/地图切换 fade 过渡 ===== */
+.view-fade-enter {
+  animation: viewFadeIn 0.3s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@keyframes viewFadeIn {
+  from { opacity: 0; transform: translateY(8rpx); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   空城市状态
+   ============================================================ */
+.empty-city-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: calc(100rpx + env(safe-area-inset-bottom));
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.empty-city-card {
+  pointer-events: auto;
+  background: rgba(255,255,255,0.96);
+  border-radius: 32rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0,0,0,0.06);
+  backdrop-filter: blur(20px);
+  padding: 64rpx 56rpx 48rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 460rpx;
+}
+.empty-city-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 56rpx var(--tabbar-occupy);
+}
+.empty-city-title {
+  font-size: 32rpx;
+  color: #1D1D1F;
+  font-weight: 600;
+  margin-top: 28rpx;
+  letter-spacing: 0.4px;
+}
+.empty-city-desc {
+  font-size: 24rpx;
+  color: #6E6E73;
+  margin-top: 12rpx;
+  line-height: 36rpx;
+  text-align: center;
+}
+.empty-city-btn {
+  margin-top: 40rpx;
+  width: 280rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  background: #1D1D1F;
+  color: #FFFFFF;
+  font-size: 28rpx;
+  font-weight: 600;
+  border-radius: 40rpx;
+  letter-spacing: 1px;
+}
+.empty-city-btn:active {
+  opacity: 0.85;
+}
+
+/* ===== 列表模式工具条 ===== */
+.list-toolbar {
+  display: flex;
+  align-items: center;
+  padding: 0 32rpx 16rpx;
+  background: #FFFFFF;
+}
+
+
+/* ============================================================
+   城市选择弹窗
+   ============================================================ */
+.city-picker {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.city-picker-title {
+  font-size: 32rpx;
+  color: #1D1D1F;
+  font-weight: 600;
+  text-align: center;
+  padding: 36rpx 0 24rpx;
+}
+.city-picker-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+.city-picker-left {
+  width: 240rpx;
+  flex-shrink: 0;
+  background: #F5F5F7;
+}
+.city-picker-province {
+  padding: 24rpx 28rpx;
+  font-size: 26rpx;
+  color: #6E6E73;
+  text-align: center;
+  border-left: 6rpx solid transparent;
+  transition: background 0.2s ease, color 0.2s ease, border-left-color 0.2s ease;
+}
+.city-picker-province--active {
+  background: #FFFFFF;
+  color: #1D1D1F;
+  font-weight: 600;
+  border-left-color: #C4A08A;
+}
+.city-picker-right {
+  flex: 1;
+  background: #FFFFFF;
+}
+.city-picker-city {
+  padding: 24rpx 36rpx;
+  font-size: 28rpx;
+  color: #1D1D1F;
+  border-bottom: 1rpx solid rgba(0,0,0,0.04);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.city-picker-city:active {
+  background: rgba(0,0,0,0.02);
+}
+.city-picker-city--active {
+  color: #C4A08A;
+  font-weight: 600;
+}
+
+/* "全国"项底部分隔线 */
+.city-picker-province--national {
+  border-bottom: 1rpx solid rgba(0,0,0,0.06);
+  margin-bottom: 4rpx;
+}
+
+/* "全省"项底部分隔线 */
+.city-picker-city--allprovince {
+  border-bottom: 2rpx solid rgba(0,0,0,0.06);
+  margin-bottom: 4rpx;
+}
+
+/* 城市选择弹窗底部 tabbar 避让占位（防止列表最后一项被自定义 tabbar 遮挡导致点击失效） */
+.city-picker-safe-bottom {
+  width: 100%;
+  height: var(--tabbar-occupy);
+  flex-shrink: 0;
+}
+
+/* 选中"全国"时右栏提示信息 */
+.city-picker-national-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 40rpx;
+}
+.city-picker-national-total {
+  font-size: 32rpx;
+  color: #1D1D1F;
+  font-weight: 600;
+  margin-top: 24rpx;
+}
+.city-picker-national-tip {
+  font-size: 24rpx;
+  color: #7C7C82;
+  margin-top: 12rpx;
+}
+
+/* van-popup 关闭图标可点击区域扩大 */
+.popup-close-icon-lg{
+  min-width: 44rpx !important;
+  min-height: 44rpx !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 8rpx !important;
+}
+
+/* ===== 标题下划线（参考 personal 会员中心） ===== */
+.title-underline{
+  position: relative;
+  overflow: visible !important;
+  padding-bottom: 4rpx;
+}
+/* 4个中文字 ≈ 28rpx × 4 = 112rpx */
+.title-underline::after{
+  content: '';
+  position: absolute;
+  bottom: 0rpx;
+  left: 50%;
+  width: 112rpx;
+  height: 12rpx;
+  margin-left: -56rpx;
+  opacity: 0.45;
+  background: linear-gradient(90deg, transparent, #D4AF37 12%, #E8C97A 35%, #C9A96E 50%, #B8926A 65%, #D4AF37 88%, transparent);
+  clip-path: polygon(8% 0%, 92% 0%, 100% 50%, 92% 100%, 8% 100%, 0% 50%);
+  border-radius: 1rpx;
+}
+.title-underline::before{
+  content: '';
+  position: absolute;
+  bottom: 1rpx;
+  left: 50%;
+  width: 68rpx;
+  height: 6rpx;
+  margin-left: -34rpx;
+  background: linear-gradient(90deg, transparent, rgba(255,235,190,0.7) 30%, rgba(255,248,230,0.85) 50%, rgba(255,235,190,0.7) 70%, transparent);
+  clip-path: polygon(15% 0%, 85% 0%, 100% 50%, 85% 100%, 15% 100%, 0% 50%);
+  z-index: 1;
+}
+
+/* ===== 搜索弹窗 ===== */
+.search-popup-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.search-popup-header {
+  padding: 24rpx 24rpx 16rpx;
+}
+.search-input-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #F5F5F5;
+  border-radius: 16rpx;
+  padding: 14rpx 20rpx;
+  gap: 12rpx;
+}
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1D1D1F;
+}
+.search-clear {
+  padding: 4rpx;
+}
+.search-popup-body {
+  flex: 1;
+  padding: 0 24rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.search-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 0 16rpx;
+  font-size: 26rpx;
+  color: #86868B;
+}
+.search-section-clear {
+  color: #C4A08A;
+  font-size: 24rpx;
+}
+.search-result-count {
+  font-size: 24rpx;
+  color: #C4A08A;
+}
+.search-history-item {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid #F5F5F5;
+  gap: 16rpx;
+}
+.search-history-name {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1D1D1F;
+}
+.search-history-del {
+  padding: 8rpx;
+}
+.search-empty-tip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+  gap: 16rpx;
+  font-size: 26rpx;
+  color: #86868B;
+}
+.search-result-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+.search-result-info {
+  flex: 1;
+}
+.search-result-name {
+  font-size: 28rpx;
+  color: #1D1D1F;
+  font-weight: 500;
+}
+.search-result-addr {
+  font-size: 24rpx;
+  color: #86868B;
+  margin-top: 6rpx;
+}
+.search-result-go {
+  padding: 12rpx;
+}
+/* 搜索结果底部 tabbar 避让占位（≥4条结果时生效） */
+.search-safe-bottom {
+  width: 100%;
+  height: var(--tabbar-occupy);
+  flex-shrink: 0;
+}

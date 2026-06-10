@@ -1,0 +1,46 @@
+<view wx:if="{{isSkeleton}}" class="page-loading">
+  <van-loading size="24px" vertical>加载中...</van-loading>
+</view>
+
+<view wx:elif="{{showPage}}" class="page">
+  <!-- 空状态 -->
+  <view wx:if="{{!isNull}}" class="empty">
+    <view class="empty-icon">📭</view>
+    <view class="empty-title">暂无收货地址</view>
+    <view class="empty-hint">点击下方按钮添加新地址</view>
+  </view>
+
+  <!-- 地址列表 -->
+  <view wx:else class="addr-list">
+    <view class="addr-card" wx:for="{{userAddressList}}" wx:key="id">
+      <navigator class="addr-body" hover-class="addr-body-hover" url="/saleAct/pages/myAddress/edit?id={{item.id}}">
+        <view class="addr-head">
+          <text class="addr-region">{{item.province}}{{item.city}}{{item.district}}</text>
+          <view wx:if="{{item.type == '1'}}" class="default-tag">默认</view>
+        </view>
+        <view class="addr-detail">{{item.address}}</view>
+        <view class="addr-contact">
+          <text class="contact-name">{{item.name}}</text>
+          <text class="contact-phone">{{item.phone}}</text>
+        </view>
+        <view wx:if="{{item.remark}}" class="addr-remark">
+          <text class="remark-label">备注</text>
+          <text class="remark-value">{{item.remark}}</text>
+        </view>
+      </navigator>
+      <!-- 非默认地址操作栏 -->
+      <view wx:if="{{item.type == '2'}}" class="addr-actions">
+        <view class="action-btn action-delete" catchtap="toDelAddress" data-id="{{item.id}}">删除</view>
+        <view class="action-btn action-set-default" catchtap="setDefaultAddress" data-id="{{item.id}}">设为默认</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部新建按钮 -->
+  <view class="add-bar">
+    <navigator class="add-btn" url="/saleAct/pages/myAddress/add" hover-class="add-btn-hover">
+      <text class="add-plus">+</text>
+      新建收货地址
+    </navigator>
+  </view>
+</view>

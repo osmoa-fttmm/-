@@ -1,0 +1,488 @@
+<!-- #18: 固定定位背景图层 -->
+<view class="page-bg" />
+
+<!-- ==================== 骨架屏 ==================== -->
+<view class="skeleton-screen" wx:if="{{loading}}">
+    <view class="status-bar-placeholder"></view>
+    <view class="skeleton-header">
+        <view class="skeleton-block skeleton-shimmer" style="width:62rpx;height:34rpx;border-radius:8rpx;"></view>
+    </view>
+    <view class="skeleton-banner skeleton-shimmer"></view>
+    <view class="skeleton-body">
+        <view class="skeleton-line skeleton-shimmer" style="width:180rpx;height:36rpx;"></view>
+        <view class="skeleton-line skeleton-shimmer" style="width:120rpx;height:24rpx;margin-top:12rpx;"></view>
+        <view class="skeleton-card skeleton-shimmer" style="height:400rpx;margin-top:32rpx;border-radius:32rpx;"></view>
+        <view class="skeleton-line skeleton-shimmer" style="width:160rpx;height:36rpx;margin-top:48rpx;"></view>
+        <view class="skeleton-prize-row" wx:for="{{[1,2,3]}}" wx:key="*this">
+            <view class="skeleton-prize-img skeleton-shimmer"></view>
+            <view class="skeleton-prize-info">
+                <view class="skeleton-line skeleton-shimmer" style="width:100rpx;height:24rpx;"></view>
+                <view class="skeleton-line skeleton-shimmer" style="width:200rpx;height:28rpx;margin-top:12rpx;"></view>
+            </view>
+            <view class="skeleton-block skeleton-shimmer" style="width:64rpx;height:64rpx;border-radius:32rpx;"></view>
+        </view>
+    </view>
+</view>
+
+<!-- ==================== 主页面 ==================== -->
+<scroll-view
+    class="page-container {{loading ? 'page-hidden' : ''}} {{anyDialogOpen ? 'container-push-back' : ''}}"
+    scroll-y="{{true}}"
+    enhanced="{{true}}"
+    bounces="{{false}}"
+    show-scrollbar="{{false}}"
+    bindscroll="onPageScroll"
+>
+    <!-- 吸顶导航栏 -->
+    <view class="sticky-header {{isScrolled ? 'scrolled' : ''}}">
+        <view class="status-bar-placeholder"></view>
+        <view class="custom-top-bar">
+            <view class="left-icon" bindtap="goBack">
+                <van-icon name="arrow-left" color="#333" />
+            </view>
+            <view class="logo-box">
+                <image src="{{logoImg}}" mode="aspectFit" style="width:100%;height:100%;" />
+            </view>
+            <block wx:if="{{isScrolled}}">
+                <view class="sticky-header-subtitle anim-fade-slide-down">我的满分闺蜜</view>
+            </block>
+        </view>
+    </view>
+
+    <!-- 顶部大图 — push-back 转场 -->
+    <view class="top-box {{pageReady ? 'anim-push-back-in' : ''}}">
+        <image src="{{topImg}}" mode="aspectFit" style="width:100%;height:100%;" />
+    </view>
+
+    <!-- 主要内容 -->
+    <view class="ac-main-box">
+        <!-- 标题区 stagger-1 -->
+        <view class="ac-title-box entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.05s">
+            <view class="ac-title-brand">OSM 欧诗漫</view>
+            <view class="ac-title-time">2026/3/1 - 3/31</view>
+        </view>
+        <view class="ac-subtitle entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.12s">我的满分闺蜜</view>
+        <view class="ac-description entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.18s">邀约好友成搭档，赢取珍珠好礼</view>
+
+        <!-- 积分卡 stagger-2 -->
+        <view class="score-box entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.25s">
+            <view class="score-item">
+                <view class="score-info">
+                    <view class="score-text">当前积分 / 分值进度</view>
+                    <view class="score-value">
+                        <text class="score-value-text">{{currentScore}}</text>
+                        /{{maxScore}}
+                    </view>
+                </view>
+                <view class="rule-info" bindtap="showRules">
+                    <view class="rule-info-text">活动规则</view>
+                    <view class="rule-info-icon">
+                        <van-icon name="arrow" color="#000000" size="10px" />
+                    </view>
+                </view>
+            </view>
+            <view class="stats-box">
+                <view class="stat-item" bindtap="showInvitedList">
+                    <view class="stat-title">
+                        <view class="stat-icon">
+                            <image src="{{peoplesIconImg}}" mode="aspectFit" style="width:100%;height:100%;" />
+                        </view>
+                        <view class="stat-label">成功邀约人数</view>
+                    </view>
+                    <view class="stat-value">
+                        <view class="stat-num">{{invitedCount}}</view>
+                        <view class="stat-unit">位闺蜜</view>
+                    </view>
+                </view>
+                <view class="stat-item">
+                    <view class="stat-title">
+                        <view class="stat-icon">
+                            <image src="{{prizeIconImg}}" mode="aspectFit" style="width:100%;height:100%;" />
+                        </view>
+                        <view class="stat-label">已解锁奖励</view>
+                    </view>
+                    <view class="stat-value">
+                        <view class="stat-num">{{unlockedRewards}}</view>
+                        <view class="stat-unit">项礼包</view>
+                    </view>
+                </view>
+            </view>
+            <view class="progress-section">
+                <view class="progress-track">
+                    <view class="progress-fill {{pageReady ? 'progress-animate' : ''}}" style="width: {{pageReady ? progressPercent : 0}}%;"></view>
+                </view>
+                <view class="progress-labels">
+                    <view class="progress-label" style="left:0;">0 分</view>
+                    <view class="progress-label" style="left:25%;transform:translateX(-50%);">20 分</view>
+                    <view class="progress-label" style="left:50%;transform:translateX(-50%);">50 分</view>
+                    <view class="progress-label" style="right:0;">100 分</view>
+                </view>
+            </view>
+        </view>
+
+        <!-- 积分大礼包标题 stagger-3 -->
+        <view class="exchange-subtitle entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.35s">积分大礼包</view>
+        <view class="exchange-description entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.38s">
+            <view class="exchange-description-text">集满对应分值，解锁满分惊喜</view>
+            <view class="exchange-info" bindtap="showExchangeRecords">
+                <view class="exchange-info-text">兑换记录</view>
+                <view class="exchange-info-icon">
+                    <van-icon name="arrow" color="#000000" size="10px" />
+                </view>
+            </view>
+        </view>
+
+        <!-- 奖品列表 — 动态渲染 + stagger -->
+        <view class="prize-list-box">
+            <view
+                class="prize-item entrance-item {{pageReady ? 'entrance-visible' : ''}}"
+                style="--delay:{{0.42 + index * 0.08}}s"
+                wx:for="{{prizeList}}"
+                wx:key="id"
+                data-index="{{index}}"
+            >
+                <view class="prize-image">
+                    <image src="{{item.image}}" mode="aspectFit" style="width:100%;height:100%;" />
+                    <!-- 锁定蒙层 -->
+                    <view class="prize-image-overlay" wx:if="{{!item.unlocked}}">
+                        <van-icon name="lock" color="#FFF" size="28px" />
+                    </view>
+                </view>
+                <view class="prize-info">
+                    <view class="prize-description">{{item.description}}</view>
+                    <view class="prize-title">{{item.title}}</view>
+                </view>
+                <!-- 按钮状态切换 -->
+                <view
+                    wx:if="{{item.exchanged}}"
+                    class="prize-action exchanged btn-morph"
+                >✓</view>
+                <view
+                    wx:elif="{{item.unlocked}}"
+                    class="prize-action btn-morph"
+                    bindtap="onExchange"
+                    data-index="{{index}}"
+                >兑</view>
+                <view
+                    wx:else
+                    class="prize-action disabled btn-morph"
+                >兑</view>
+            </view>
+        </view>
+
+        <!-- 隐藏奖励 (活动加码) -->
+        <view class="bonus-box entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.68s">
+            <view class="bonus-header">
+                <image class="bonus-header-icon" src="{{magicWandIconImg}}" mode="aspectFit" />
+                <text>活动加码，赢珍珠好礼！</text>
+            </view>
+            <view class="bonus-title">{{bonusInfo.title}}</view>
+            <view class="bonus-subtitle">{{bonusInfo.subtitle}}</view>
+            <view class="bonus-image-wrapper">
+                <image src="{{bonusImg}}" mode="aspectFit" style="width:100%;height:100%;" />
+            </view>
+            <view class="bonus-rules">
+                <view class="bonus-rule-title">活动规则：</view>
+                <view class="bonus-rule-item" wx:for="{{bonusInfo.rules}}" wx:key="*this">{{item}}</view>
+            </view>
+            <!-- 加码按钮状态 -->
+            <view
+                wx:if="{{bonusInfo.claimed}}"
+                class="bonus-btn exchanged btn-morph"
+                bindtap="onClaimBonus"
+            >查看详情</view>
+            <view
+                wx:elif="{{bonusClaimLoading}}"
+                class="bonus-btn btn-morph btn-loading"
+            >
+                <van-loading color="#FFF" size="16px" />
+                <text style="margin-left:8rpx;">领取中...</text>
+            </view>
+            <view
+                wx:elif="{{firstOrderReward.wait_address}}"
+                class="bonus-btn btn-morph"
+                bindtap="onClaimBonus"
+            >填写收货地址</view>
+            <view
+                wx:elif="{{bonusInfo.eligible}}"
+                class="bonus-btn btn-morph"
+                bindtap="onClaimBonus"
+            >立即领取</view>
+            <view wx:else class="bonus-btn disabled btn-morph">首单消费达标即可领取</view>
+        </view>
+    </view>
+
+    <!-- 底部装饰图 -->
+    <view class="bottom-box">
+        <image src="{{bottomImg}}" mode="aspectFit" style="width:100%;height:100%;" />
+    </view>
+
+    <!-- 底部安全占位 -->
+    <view style="height:280rpx;"></view>
+</scroll-view>
+
+<!-- ==================== 底部固定栏 ==================== -->
+<view class="fixed-bottom-bar entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.8s" wx:if="{{!loading}}">
+    <!-- 会员状态标签 -->
+    <view class="member-status-bar" wx:if="{{mode !== 2}}">
+        <view class="member-badge {{$.isVip ? 'member-badge-done' : ''}}">
+            <van-icon name="{{$.isVip ? 'passed' : 'info-o'}}" size="13px" color="{{$.isVip ? '#52c41a' : '#999'}}" />
+            <text class="member-badge-text">小程序会员{{$.isVip ? '已开通' : '未开通'}}</text>
+        </view>
+        <view class="member-badge-divider"></view>
+        <view class="member-badge {{isPOSMember ? 'member-badge-done' : ''}}">
+            <van-icon name="{{isPOSMember ? 'passed' : 'info-o'}}" size="13px" color="{{isPOSMember ? '#52c41a' : '#999'}}" />
+            <text class="member-badge-text">品牌会员{{isPOSMember ? '已开通' : '未开通'}}</text>
+        </view>
+    </view>
+    <button
+        class="invite-btn btn-morph {{inviteBtnLoading ? 'btn-loading' : ''}}"
+        bindtap="onInvite"
+    >
+        <van-icon wx:if="{{!inviteBtnLoading}}" name="share-o" color="#FFF" size="20px" />
+        <van-loading wx:else color="#FFF" size="20px" />
+        <text class="invite-btn-text">{{inviteBtnLoading ? '分享中...' : '立即邀请满分闺蜜'}}</text>
+    </button>
+    <view class="invite-slogan">每一份遇见，都是满分惊喜</view>
+</view>
+
+<!-- ==================== 分享选择面板（校验通过后弹出） ==================== -->
+<view class="dialog-overlay {{showSharePanel ? 'dialog-overlay-show' : ''}}" wx:if="{{showSharePanel}}" catchtap="closeSharePanel">
+    <view class="share-panel {{showSharePanel ? 'share-panel-show' : ''}}" catchtap="">
+        <view class="share-panel-title">邀请方式</view>
+        <view class="share-panel-btns">
+            <button class="share-panel-item" open-type="share" bindtap="closeSharePanel">
+                <image class="share-panel-icon" src="https://img.yzcdn.cn/vant/share-sheet-wechat.png" mode="aspectFit" />
+                <text class="share-panel-label">微信好友</text>
+            </button>
+            <view class="share-panel-item" catchtap="onShareToTimeline">
+                <image class="share-panel-icon" src="https://img.yzcdn.cn/vant/share-sheet-wechat-moments.png" mode="aspectFit" />
+                <text class="share-panel-label">朋友圈</text>
+            </view>
+        </view>
+        <view class="share-panel-cancel" catchtap="closeSharePanel">取消</view>
+    </view>
+</view>
+
+<!-- ==================== 朋友圈分享提示（右上角三个点） ==================== -->
+<van-overlay show="{{ showTimelineNotice }}" z-index="1000" bind:click="onCloseTimelineNotice">
+    <view class="timeline-notice-arrow" style="top: {{menuBtnTop + 35}}px; right: {{menuBtnRight + menuBtnWidth / 2 + 10}}px;">
+        <van-icon name="arrow-up" color="white" size="24px" />
+    </view>
+    <view class="timeline-notice-box" style="top: {{menuBtnBottom + 30}}px; right: {{menuBtnRight}}px;">
+        <text class="timeline-notice-text">点击右上角</text>
+        <text class="timeline-notice-dot">···</text>
+        <text class="timeline-notice-text">分享到朋友圈</text>
+    </view>
+</van-overlay>
+
+<!-- ==================== 会员注册弹窗（简化版） ==================== -->
+<view class="dialog-overlay {{showRegisterDialog ? 'dialog-overlay-show' : ''}}" wx:if="{{showRegisterDialog}}">
+    <view class="dialog-content dialog-blur-scale reg-dialog {{showRegisterDialog ? 'dialog-content-show' : ''}}" catchtap="">
+        <view class="dialog-close" catchtap="closeRegisterDialog">
+            <van-icon name="cross" color="#999" size="20px" />
+        </view>
+        <view class="dialog-title">完善信息</view>
+        <view class="dialog-subtitle">完成注册即可参与活动</view>
+
+        <scroll-view scroll-y class="dialog-body reg-scroll-body">
+            <view class="reg-form">
+
+                <!-- 手机号授权（仅未注册小程序会员时需要） -->
+                <block wx:if="{{!$.isVip}}">
+                    <view class="reg-field">
+                        <view class="reg-label">手机号 <text class="reg-required">*</text></view>
+                        <button class="reg-phone-btn {{registerForm.phone ? 'reg-phone-btn-done' : ''}}" open-type="getPhoneNumber" bindgetphonenumber="onRegGetPhoneNumber">
+                            <text wx:if="{{registerForm.phone}}">{{registerForm.phone}}</text>
+                            <text wx:else class="reg-phone-placeholder">点击授权手机号</text>
+                        </button>
+                    </view>
+                    <view class="reg-field">
+                        <view class="reg-label">昵称</view>
+                        <input class="reg-input" type="nickname" placeholder="点击填写昵称" value="{{registerForm.nickName}}" bindinput="onRegNickNameInput" />
+                    </view>
+                </block>
+
+                <!-- 姓名 -->
+                <view class="reg-field">
+                    <view class="reg-label">姓名 <text class="reg-required">*</text></view>
+                    <input class="reg-input" placeholder="请输入您的真实姓名" value="{{registerForm.name}}" bindinput="onRegNameInput" />
+                </view>
+
+                <!-- 性别 -->
+                <view class="reg-field" catchtap="">
+                    <view class="reg-label">性别</view>
+                    <picker mode="selector" range="{{genderOptions}}" value="{{registerForm.gender}}" bindchange="onRegGenderChange">
+                        <view class="reg-input reg-picker">
+                            <text>{{genderOptions[registerForm.gender]}}</text>
+                            <van-icon name="arrow-down" color="#999" size="14px" />
+                        </view>
+                    </picker>
+                </view>
+
+                <!-- 出生年份 + 生日（横排紧凑） -->
+                <view class="reg-field-row">
+                    <view class="reg-field reg-field-half">
+                        <view class="reg-label">出生年份</view>
+                        <input class="reg-input" type="number" maxlength="4" placeholder="如 1995" value="{{registerForm.birthYear}}" bindinput="onRegBirthYearInput" />
+                    </view>
+                    <view class="reg-field reg-field-half">
+                        <view class="reg-label">生日（月日）</view>
+                        <input class="reg-input" type="number" maxlength="4" placeholder="如 0308" value="{{registerForm.birthDay}}" bindinput="onRegBirthDayInput" />
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+        <view class="dialog-footer">
+            <view class="dialog-btn-primary {{registerLoading ? 'btn-loading' : ''}}" catchtap="submitRegister">
+                <van-loading wx:if="{{registerLoading}}" color="#FFF" size="16px" />
+                <text wx:else>确认注册</text>
+            </view>
+        </view>
+    </view>
+</view>
+
+<!-- ==================== 邀约闺蜜列表弹窗 ==================== -->
+<view class="dialog-overlay {{showInvitedDialog ? 'dialog-overlay-show' : ''}}" wx:if="{{showInvitedDialog}}" catchtap="closeInvitedDialog">
+    <view class="dialog-content dialog-blur-scale {{showInvitedDialog ? 'dialog-content-show' : ''}}" catchtap="">
+        <view class="dialog-close" catchtap="closeInvitedDialog">
+            <van-icon name="cross" color="#999" size="20px" />
+        </view>
+        <view class="dialog-title">邀约闺蜜 ({{invitedList.length}}人)</view>
+        <view class="dialog-body">
+            <view wx:if="{{invitedList.length === 0}}" class="invited-empty">暂无邀约记录</view>
+            <view wx:else class="invited-list">
+                <view class="invited-row invited-row-header">
+                    <text class="invited-col-index">#</text>
+                    <text class="invited-col-phone">手机号</text>
+                    <text class="invited-col-time">邀约完成时间</text>
+                </view>
+                <view class="invited-row" wx:for="{{invitedList}}" wx:key="phone">
+                    <text class="invited-col-index">{{index + 1}}</text>
+                    <text class="invited-col-phone">{{item.maskedPhone}}</text>
+                    <text class="invited-col-time">{{item.time}}</text>
+                </view>
+            </view>
+        </view>
+        <view class="dialog-footer">
+            <view class="dialog-btn-primary" catchtap="closeInvitedDialog">我知道了</view>
+        </view>
+    </view>
+</view>
+
+<!-- ==================== 规则弹窗 ==================== -->
+<view class="dialog-overlay {{showRuleDialog ? 'dialog-overlay-show' : ''}}" wx:if="{{showRuleDialog}}" catchtap="closeRuleDialog">
+    <view class="dialog-content dialog-blur-scale {{showRuleDialog ? 'dialog-content-show' : ''}}" catchtap="">
+        <view class="dialog-close" catchtap="closeRuleDialog">
+            <van-icon name="cross" color="#999" size="20px" />
+        </view>
+        <view class="dialog-title">活动规则</view>
+        <view class="dialog-body">
+            <view class="rule-item" wx:for="{{ruleList}}" wx:key="index">
+                <text class="rule-num">{{index + 1}}.</text>
+                <text class="rule-text">{{item}}</text>
+            </view>
+        </view>
+        <view class="dialog-footer">
+            <view class="dialog-btn-primary" catchtap="closeRuleDialog">我知道了</view>
+        </view>
+    </view>
+</view>
+
+<!-- ==================== 兑换确认弹窗 ==================== -->
+<view class="dialog-overlay {{showExchangeDialog ? 'dialog-overlay-show' : ''}}" wx:if="{{showExchangeDialog}}" catchtap="cancelExchange">
+    <view class="dialog-content dialog-blur-scale {{showExchangeDialog ? 'dialog-content-show' : ''}}" catchtap="">
+        <view class="dialog-close" catchtap="cancelExchange">
+            <van-icon name="cross" color="#999" size="20px" />
+        </view>
+        <view class="dialog-title">确认兑换</view>
+        <view class="dialog-body" wx:if="{{exchangeTarget}}">
+            <view class="exchange-preview">
+                <view class="exchange-preview-img">
+                    <image src="{{exchangeTarget.image}}" mode="aspectFit" style="width:100%;height:100%;" />
+                </view>
+                <view class="exchange-preview-info">
+                    <view class="exchange-preview-score">{{exchangeTarget.description}}</view>
+                    <view class="exchange-preview-title">{{exchangeTarget.title}}</view>
+                </view>
+            </view>
+            <view class="exchange-confirm-text">确认使用 {{exchangeTarget.scoreRequired}} 积分兑换该奖品？</view>
+        </view>
+        <view class="dialog-footer dialog-footer-dual">
+            <view class="dialog-btn-cancel" catchtap="cancelExchange">取消</view>
+            <view class="dialog-btn-primary {{exchangeBtnLoading ? 'btn-loading' : ''}}" catchtap="confirmExchange">
+                <van-loading wx:if="{{exchangeBtnLoading}}" color="#FFF" size="16px" />
+                <text wx:else>确认兑换</text>
+            </view>
+        </view>
+    </view>
+</view>
+
+<!-- ==================== 结果反馈弹窗 ==================== -->
+<view class="dialog-overlay {{showResultDialog ? 'dialog-overlay-show' : ''}}" wx:if="{{showResultDialog}}" catchtap="closeResultDialog">
+    <view class="result-dialog result-anim {{showResultDialog ? 'result-dialog-show' : ''}}" catchtap="">
+        <!-- 成功 -->
+        <block wx:if="{{resultType === 'success'}}">
+            <view class="result-icon result-success-icon">
+                <van-icon name="checked" color="#52c41a" size="64px" />
+            </view>
+            <view class="result-title">兑换成功</view>
+            <view class="result-desc">恭喜您获得</view>
+            <view class="result-prize">【{{prizeInfo.title}}】</view>
+        </block>
+        <!-- 失败 -->
+        <block wx:else>
+            <view class="result-icon result-fail-icon">
+                <van-icon name="warning-o" color="#ff4d4f" size="64px" />
+            </view>
+            <view class="result-title">兑换失败</view>
+            <view class="result-desc">请稍后重试</view>
+        </block>
+        <view class="result-btn" catchtap="closeResultDialog">我知道了</view>
+    </view>
+</view>
+
+<!-- ==================== 首单奖励收货地址 ==================== -->
+<x-address 
+    id="bonusAddressForm" 
+    show="{{showBonusAddress}}" 
+    activityType="0" 
+    goodsId="{{firstOrderGiftId}}" 
+    awardedId="{{bonusExchangeId}}"
+    name="{{defaultAddress.name}}"
+    mobile="{{defaultAddress.phone}}"
+    address="{{defaultAddress.address}}"
+    userAddressDetail="{{defaultAddress.pcd}}"
+    bind:changeAddressStatus="onBonusAddressSubmitted"
+></x-address>
+
+<!-- ==================== Mock 调试悬浮按钮 ==================== -->
+<block wx:if="{{mockMode}}">
+    <!-- 悬浮触发按钮 -->
+    <view class="mock-fab {{showMockPanel ? 'mock-fab-active' : ''}}" catchtap="toggleMockPanel">
+        <text>🔧</text>
+    </view>
+    <!-- 调试面板 -->
+    <view class="mock-panel {{showMockPanel ? 'mock-panel-show' : ''}}" wx:if="{{showMockPanel}}" catchtap="">
+        <view class="mock-panel-title">Mock 调试面板</view>
+        <view class="mock-panel-status">
+            <text class="mock-tag {{$.isVip ? 'mock-tag-on' : 'mock-tag-off'}}">小程序: {{$.isVip ? '✓' : '✗'}}</text>
+            <text class="mock-tag {{isPOSMember ? 'mock-tag-on' : 'mock-tag-off'}}">POS: {{isPOSMember ? '✓' : '✗'}}</text>
+        </view>
+        <view class="mock-panel-section">单项切换</view>
+        <view class="mock-btn-row">
+            <view class="mock-btn" catchtap="mockToggleVip">切换小程序会员</view>
+            <view class="mock-btn" catchtap="mockTogglePOS">切换品牌会员</view>
+        </view>
+        <view class="mock-panel-section">快捷场景</view>
+        <view class="mock-btn-row">
+            <view class="mock-btn mock-btn-green" catchtap="mockSetAll">全部已注册</view>
+            <view class="mock-btn mock-btn-red" catchtap="mockResetAll">全部未注册</view>
+        </view>
+        <view class="mock-btn-row">
+            <view class="mock-btn mock-btn-blue" catchtap="mockVipOnly">仅小程序会员</view>
+            <view class="mock-btn mock-btn-orange" catchtap="mockPosOnly">仅POS会员</view>
+        </view>
+        <view class="mock-hint">修改后点击「邀请闺蜜」测试分享流程</view>
+    </view>
+</block>

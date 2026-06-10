@@ -1,0 +1,101 @@
+<view class="container {{ (showResult || isLayer) ? 'ofno' : ''}}">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" header-bg="header-bg" title-style="header-color"/>
+  <view wx:if="{{showDiv}}" class="ab main flex-1">
+    <view class="main-1">
+      <view class="title-box">
+        <view class="time">活动时间：{{actTimeRange}}</view>
+        <view class="title"><text>{{actTitle}}</text>{{actTitle}}</view>
+      </view>
+      <view class="timers"><text>还剩{{timers}}次机会</text></view>
+      <view class="blind-box flex-box" bindtap="clickBox">
+        <view data-pos="li" class="blind-box-li"></view>
+        <view data-pos="li" class="blind-box-li"></view>
+        <view data-pos="li" class="blind-box-li"></view>
+        <view data-pos="li" class="blind-box-li"></view>
+        <view data-pos="li" class="blind-box-li"></view>
+        <view data-pos="li" class="blind-box-li"></view>
+        <view data-pos="li" class="blind-box-li"></view>
+        <view data-pos="li" class="blind-box-li"></view>
+        <view data-pos="li" class="blind-box-li"></view>
+      </view>
+      <view class="btns-box blind-box-btn">
+        <navigator hover-class="none" url="/saleAct/pages/blindBox/orders/index?id={{activityId}}" class="box-btn">抽奖记录</navigator>
+        <button wx:if="{{showShareBtn}}" class="box-btn" open-type="share">分享得次数</button>
+        <view wx:if="{{showShareBtn && helpers <= 0}}" class="btn-mask share-btn-mask" catchtap="noChance"></view>
+        <view wx:if="{{!$.isVip || $.isBan || showIconMask || !$.isWxChat}}" class="btn-mask" catchtap="noJoinPower"></view>
+      </view>
+      <view class="rule-btn" bindtap="showLayer"><text>规则</text></view>
+    </view>
+    <view class="main-2" style="padding-bottom:{{$.bottomLift + ((showAnalogBtn || buyMoney > 0) ? 60 : 0)}}px">
+      <image src="https://zfs.osmyxy.com/osmum-xcx/xcximg/blindBox/list_top.png" mode="widthFix" class="prize-list-top"></image>
+      <view class="prize-list-box">
+        <scroll-view type="list" scroll-y class="prize-list" scroll-with-animation="{{true}}" lower-threshold="100" bindscrolltolower="getMore">
+          <block wx:for="{{prizeList}}" wx:key="index" wx:for-item="clist">
+            <view class="prize-li" wx:for="{{clist}}" wx:key="index">
+              <navigator wx:if="{{item.type == 1}}" hover-class="none" url="/saleAct/pages/blindBox/productDetail/index?id={{item.id}}">
+                <view class="prod-img-box">
+                  <view class="prod-img"><image src="{{item.img}}" mode="aspectFit"></image></view>
+                  <text>剩余{{item.num}}件</text>
+                </view>
+                <view class="prod-name">{{item.name}}</view>
+              </navigator>
+              <block wx:else>
+                <view class="prod-img-box">
+                  <view class="prod-img"><image src="{{item.img}}" mode="aspectFit"></image></view>
+                  <text>无限量</text>
+                </view>
+                <view class="prod-name">{{item.name}}</view>
+              </block>
+            </view>
+          </block>
+          <!--加载完毕-->
+          <view class="load-more"><x-more show="{{showMore}}" noMore="{{noMore}}" /></view>
+        </scroll-view>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{showDiv && (showAnalogBtn || buyMoney > 0)}}" class="btns-box page-btns" style="padding-bottom: {{$.bottomLift + 5}}px">
+    <view wx:if="{{showAnalogBtn}}" class="box-btn imitate-btn {{isAnalog ? 'gray' : ''}}" bindtap="clickAnalog">模拟抽一次</view>
+    <view wx:if="{{buyMoney > 0}}" class="box-btn buy-btn" bindtap="buyTimers">{{buyMoney}}珍珠币买一次</view>
+  </view>
+  <!--悬浮分享按钮-->
+  <x-floatmenu wx:if="{{showDiv}}" btnText="分享" floatType="4">
+    <view slot="item1" class="share-icon float-share-icon">
+      <button class="share-icon" open-type="share"><van-icon name="share" /></button>
+    </view>
+    <view slot="item2" class="share-icon creat-poster-icon" catchtap="creatPoster"><text>生成\n海报</text></view>
+    <view slot="mask" wx:if="{{!$.isVip || $.isBan || showIconMask || !$.isWxChat}}" class="btn-mask" catchtap="noJoinPower"></view>
+  </x-floatmenu>
+  <!--生成页面分享海报-->
+  <x-creatSharePoster id="creatSharePoster" shareImage="{{sharePostImage}}" posterTitle="{{sharePostTitle}}"></x-creatSharePoster>
+  <!--活动规则-->
+  <x-rule isShow="{{isLayer}}" ruleTexts="{{ruleTexts}}"></x-rule>
+  <!--助力成功浮层-->
+  <view hidden="{{!isHelp}}" class="layer-box">
+    <view class="layer-cont">
+      <view class="layer-main">
+        <view class="help-suc">成功帮助好友获得一次抽盲盒机会</view>
+      </view>
+      <view class="layer-close" bindtap="closeHelpLayer"><view class="button"><text>我了解了</text></view></view>
+    </view>
+  </view>
+  <!--结果浮层-->
+  <view wx:if="{{showResult}}" class="result-box">
+    <view class="result-cont">
+      <view class="prize-name"><text>{{prizeResult}}</text></view>
+      <view class="close-btn" catchtap="closeResult"></view>
+      <view class="result-btn" catchtap="closeResult">我了解了</view>
+    </view>
+  </view>
+  <van-toast id="van-toast" />
+  <van-dialog id="van-dialog" />
+  <!-- 门店二维码 -->
+<van-popup show="{{ showQrcode }}" bind:close="onCloseStorePopup" closeable round close-on-click-overlay="{{ false }}">
+    <view class="storeQr-bg" hover-class="none" hover-stop-propagation="false">
+        <!-- https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/825843a5-308e-4dca-9d68-b4afb7af8b33.png -->
+        <view class="storeQr-card">
+            <image class="Qr-image" show-menu-by-longpress="{{true}}" src="{{qrcode}}" mode="aspectFit" />
+        </view>
+    </view>
+</van-popup>
+</view>

@@ -1,0 +1,71 @@
+<view class="page-wrap">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" bind:goScrollTop="goScrollTop"/>
+  <scroll-view
+    class="page-scroll"
+    scroll-y
+    enhanced
+    show-scrollbar="false"
+    lower-threshold="120"
+    bindscrolltolower="getMore"
+    scroll-top="{{scrollTopNum}}"
+  >
+    <view class="page-scroll-content">
+      <!-- 积分总览 + 商城入口 -->
+      <view class="top-card">
+        <view class="top-left">
+          <view class="balance-num">{{$.userInfo.integral || 0}}</view>
+          <view class="balance-label">珍珠币余额</view>
+        </view>
+        <view class="top-divider"></view>
+        <navigator class="top-right" hover-class="top-right-hover" url="/pages/integral/prefecture">
+          <view class="shop-title">珍珠币商城</view>
+          <view class="shop-desc">兑换精选好礼 ›</view>
+        </navigator>
+      </view>
+
+      <!-- 明细标题 -->
+      <view class="section-title">明细记录</view>
+
+      <!-- 明细列表 -->
+      <view class="detail-list">
+        <block wx:for="{{lists}}" wx:key="index" wx:for-item="clist">
+          <view wx:for="{{clist}}" wx:key="index" wx:for-index="key">
+            <!-- 月份分组 -->
+            <view class="group-header" hidden="{{item.isHide}}">{{key}}</view>
+            <!-- 明细条目 -->
+            <view class="detail-item" wx:for="{{item.data}}" wx:key="index" wx:for-item="citem">
+              <view class="detail-left">
+                <view class="detail-title">{{citem.title}}</view>
+                <view class="detail-remark" wx:if="{{citem.remark}}">{{citem.remark}}</view>
+                <view class="detail-time">{{citem.time}}</view>
+              </view>
+              <view class="detail-score {{citem.integralProperty == '1' ? 'score-add' : 'score-cut'}}">
+                {{citem.integralProperty == '1' ? '+' : '-'}}{{citem.score}}
+              </view>
+            </view>
+          </view>
+        </block>
+
+        <!-- 加载更多 -->
+        <view class="load-more" wx:if="{{showMore}}">
+          <block wx:if="{{noMore}}">
+            <view class="load-more-end">
+              <view class="load-more-line"></view>
+              <text class="load-more-text">没有更多记录了</text>
+              <view class="load-more-line"></view>
+            </view>
+          </block>
+          <block wx:else>
+            <view class="load-more-loading">
+              <view class="load-dot load-dot-1"></view>
+              <view class="load-dot load-dot-2"></view>
+              <view class="load-dot load-dot-3"></view>
+              <text class="load-more-text">正在加载更多</text>
+            </view>
+          </block>
+        </view>
+      </view>
+      <view class="scroll-safe-bottom"></view>
+    </view>
+  </scroll-view>
+</view>

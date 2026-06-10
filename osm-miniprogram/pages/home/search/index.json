@@ -1,0 +1,12 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "van-popup": "@vant/weapp/popup/index",
+    "x-header": "/components/header/header",
+    "x-waterfall": "/components/waterFall/waterfall",
+    "x-more": "/components/more/index",
+    "x-hotTopic": "/components/hotTopic/index",
+    "van-toast": "@vant/weapp/toast/index",
+    "van-dialog": "@vant/weapp/dialog/index"
+  }
+}

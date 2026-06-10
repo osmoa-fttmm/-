@@ -1,0 +1,11 @@
+<view class="container ab" hidden="{{sharepros.length == 0}}" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" hasBorder="{{true}}" />
+  <view class="list ofhty" bindtap="clickPro">
+    <view class="li flex-box flex-center" wx:for="{{sharepros}}" wx:key="index" data-id="{{item.id}}">
+      <view class="flex-1"># {{item.name}}</view>
+      <van-icon class="icon" wx:if="{{item.status == 1}}" name="success" />
+    </view>
+  </view>
+  <view class="sub-btn" bindtap="clickSub">确定</view>
+</view>
+<view wx:if="{{isLoaded && sharepros.length == 0}}" class="no-content">暂无分享产品……</view>

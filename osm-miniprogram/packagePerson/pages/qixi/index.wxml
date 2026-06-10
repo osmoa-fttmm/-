@@ -1,0 +1,57 @@
+<view class="container" style="background: url({{step == '1' ? bgImg : step == '2' ? bgImg2 : step == '3' ? bgImg3 : step == '4' ? bgImg4 : ''}}) no-repeat;background-size: 100% 100%;">
+    <van-nav-bar custom-style="" title="" left-text="返回" fixed="{{true}}" border="{{false}}" left-arrow="{{true}}" bind:click-left="onClickLeft" />
+    <button class="share-box" open-type="share" wx:if="{{step == '1'}}">
+        <van-icon name="share"  color="#FF91B3"/>
+        <view class="share-text">分享</view>
+    </button>
+    <block wx:if="{{step == '1'}}">
+        <view class="logo">
+            <image class="img-full" src="{{logoImg}}" mode="aspectFit"></image>
+        </view>
+        <view class="text1" catch:tap="changeStep" data-step="2">
+            <image class="img-full" src="{{textImg1}}" mode="aspectFit"></image>
+        </view>
+        <view class="text2">
+            <image class="img-full" src="{{textImg2}}" mode="aspectFit"></image>
+        </view>
+    </block>
+    <block wx:if="{{step == '2'}}">
+        <view class="text3">
+            <image class="img-full" src="{{textImg3}}" mode="aspectFit"></image>
+        </view>
+        <view class="operation-box">
+            <view class="button1" catch:tap="changeStep" data-choose="1" data-step="3">
+                <image class="img-full" src="{{button1}}" mode="aspectFit"></image>
+            </view>
+            <view class="button1" catch:tap="changeStep" data-choose="2" data-step="3">
+                <image class="img-full" src="{{button2}}" mode="aspectFit"></image>
+            </view>
+        </view>
+    </block>
+    <block wx:if="{{step == '3'}}">
+        <view class="text4">
+            <image class="img-full" src="{{textImg4}}" mode="aspectFit"></image>
+        </view>
+        <view class="operation-box">
+            <view class="button1" catch:tap="changeStep" data-choose="1" data-step="4">
+                <image class="img-full" src="{{button1}}" mode="aspectFit"></image>
+            </view>
+            <view class="button1" catch:tap="changeStep" data-choose="2" data-step="4">
+                <image class="img-full" src="{{button2}}" mode="aspectFit"></image>
+            </view>
+        </view>
+    </block>
+    <block wx:if="{{step == '4'}}">
+        <view class="text5">
+            <image class="img-full" src="{{textImg5}}" mode="aspectFit"></image>
+        </view>
+        <view class="operation-box">
+            <view class="button1" catch:tap="changeStep" data-choose="1" data-step="5">
+                <image class="img-full" src="{{button1}}" mode="aspectFit"></image>
+            </view>
+            <view class="button1" catch:tap="changeStep" data-choose="2" data-step="5">
+                <image class="img-full" src="{{button2}}" mode="aspectFit"></image>
+            </view>
+        </view>
+    </block>
+</view>

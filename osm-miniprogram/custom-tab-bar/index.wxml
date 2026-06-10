@@ -1,0 +1,9 @@
+<view class="tab-bar">
+  <view class="tab-bar-inner">
+    <view wx:for="{{list}}" wx:key="index" class="tab-bar-item" data-path="{{item.pagePath}}" data-index="{{index}}" bindtap="switchTab">
+      <image src="{{selected === index ? item.selectedIconPath : item.iconPath}}" class="tab-icon {{item.isBrand ? 'tab-icon-brand' : ''}}"></image>
+      <view class="tab-label" style="color: {{selected === index ? selectedColor : color}}; font-weight: {{selected === index ? '600' : 'normal'}}">{{item.text}}</view>
+      <view wx:if="{{selected === index}}" class="tab-indicator"></view>
+    </view>
+  </view>
+</view>

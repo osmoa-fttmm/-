@@ -1,0 +1,239 @@
+.body{
+  height: 100%;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: 'FangZhengKaiTiJianTi';
+  background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/2d5e6c50-a8f4-4b52-a653-b8972c2f3fbc.jpg) no-repeat;
+  background-size: cover;
+  background-position: center center;
+}
+.transparent-layer{
+  height: 924rpx;
+}
+.info-card{
+  width: 692rpx;
+  height: 286rpx;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: white;
+  border-radius: 20rpx;
+  box-shadow: 0 0 10rpx rgba(0, 0, 0, 0.3);  
+  display: flex;
+}
+.info-card-left{
+  margin-top: 60rpx;
+  margin-left: 60rpx;
+  width: 310rpx;
+  height: 200rpx;
+  display: flex;
+  flex-direction: column;
+}
+.title-main{
+ display: flex;
+ flex-direction: column;
+}
+.title-main-title{
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-top: 10rpx;
+
+}
+.underline-diy{
+  height: 8rpx;
+  background-color: rgba(215, 191, 249, 0.6);
+  margin-top: -18rpx;
+} 
+.title-sub{
+  letter-spacing: 2rpx;
+  margin-top: 18rpx;
+  font-size: 24rpx; 
+} 
+.info-card-right{
+  flex: 1;
+  height: 100%;
+  margin-right: 10rpx;
+}
+.info-card-image{
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center center;
+}
+.intro-one{
+  width: 710rpx;
+  height: 1972rpx;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 30rpx;
+  background-color: white;
+}
+.intro-two{
+  width: 710rpx;
+  height: 2922rpx;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 30rpx;
+  background-color: white;
+}
+.pay-card{
+  width: 692rpx;
+  margin-top: 52rpx;
+  margin-bottom: 84rpx;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: white;
+  border-radius: 20rpx;
+  box-shadow: 0 0 10rpx rgba(0, 0, 0, 0.3);  
+}
+.pay-card-top{
+  height: 276rpx;
+  width: 654rpx;
+  margin-left: 36rpx;
+  display: flex;
+}
+.pay-line{
+  width: 96%;
+  margin-left: auto;
+  margin-right: auto;
+  height: 1rpx;
+  background-color: rgb(238, 238, 238);
+
+}
+.pay-card-bottom{
+  width: 612rpx;
+  margin-left: 36rpx;
+  margin-right: 36rpx;
+}
+.pay-card-left{
+  margin-top: 20rpx;
+  width: 310rpx;
+  height:100%-20rpx;
+  display: flex;
+  flex-direction: column;
+  display: flex;
+  flex-direction: column;
+}
+.pay-card-title{
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-top: 10rpx;
+  margin-left: 10rpx;
+}
+.pay-card-right{
+  flex: 1;
+  height: 100%;
+  margin-right: 10rpx;
+} 
+.pay-card-button{
+  margin-top: 18rpx;
+  width: 100%;
+  height: 104rpx;
+  /* background: url() no-repeat; */
+  background-size: cover;
+  background-position: center center;
+}
+.pay-card-title1{
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-top: 10rpx;
+  margin-left: 10rpx;
+  width: 72%;
+}
+.pay-card-title2{
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-top: 10rpx;
+  margin-left: 10rpx;
+  width: 55%;
+}
+.pay-card-title3{
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-top: 10rpx;
+  margin-left: 10rpx;
+  width: 72%;
+}
+.footer-card{
+  height: 15rpx;
+  margin: 0 auto;
+}
+.clear {
+  clear: both;
+}
+.rule-info-subtitle{
+  width: 95%;
+  margin: 0 auto;
+  text-align: left;
+  font-size: 18rpx;
+  line-height: 24rpx;
+  margin-left: 19rpx;
+  font-weight: bold;
+  padding: 0;
+  font-weight: lighter;
+}
+.rule-info{
+  width: 620rpx;
+  margin-top: 20rpx;
+}
+.rule-info-title{
+  display: inline-block;
+  height: 50rpx;
+  line-height: 50rpx;
+  text-align: left;
+  font-size: 34rpx;
+  font-weight: bold;
+}
+.rule-info-underline-diy{
+  height: 8rpx;
+  background-color: rgba(215, 191, 249, 0.6);
+  margin-top: -22rpx;
+}
+.rule-info-notic{
+  width: 620rpx;
+  margin: 0 auto;
+}
+.rule-info-subtitle{
+  width: 95%;
+  margin: 0 auto;
+  text-align: left;
+  font-size: 18rpx;
+  line-height: 24rpx;
+  margin-left: 19rpx;
+  font-weight: bold;
+  padding: 0;
+  font-weight: lighter;
+}
+.store{
+  width: 588rpx;
+  height: 50rpx;
+  line-height: 30rpx;
+  text-align: left;
+  font-weight: bold;
+  font-size: 17rpx;
+  line-height: 17rpx;
+  margin-left: 19rpx;
+}
+.inbl{
+  display: inline;
+}
+.store-underline-diy{
+  height: 15rpx;
+  width: 75%;
+  background-color: rgba(215, 191, 249, 0.6);
+  margin-top: -10rpx;
+}
+
+.store-subtitle{
+  display: block;
+  width: 95%;
+  height: 30rpx;
+  margin-top: 10rpx;
+  line-height: 50rpx;
+  text-align: left;
+  font-size: 17rpx;
+  line-height: 17rpx;
+  position: relative; left: 16rpx; top: -30rpx;
+}

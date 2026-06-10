@@ -1,0 +1,3 @@
+<!-- test pay -->
+<button class="weui-btn btn-radius" bindtap="confirm">支付1分钱</button>
+<button class="weui-btn btn-radius" bindtap="confirm2">支付2分钱</button>

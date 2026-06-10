@@ -1,0 +1,47 @@
+<view class="container ab container2" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" header-bg="header-bg"/>
+  <view wx:if="{{bannerList.length > 0}}" class="banner">
+    <swiper autoplay="{{autoplay}}" interval="{{5000}}" duration="{{500}}" circular="{{true}}" previous-margin="32rpx" next-margin="16rpx" current="{{current}}" class="swiper">
+      <block wx:for="{{bannerList}}" wx:key="index">
+        <swiper-item data-gameid="{{item.gameId}}" data-gameurl="{{item.link}}" catchtap="goBannerLink" class="swiper-li">
+          <view class="swiper-top nohand">{{item.activityMethod}}</view>
+          <view class="swiper-title nohand">{{item.title}}</view>
+          <view class="swiper-intro nohand">{{item.summary}}</view>
+          <view class="swiper-img nohand"><image wx:if="{{item.picture}}" src="{{item.picture}}" mode="aspectFill"></image></view>
+        </swiper-item>
+      </block>
+    </swiper>
+  </view>
+  <view class="list-title">游戏专区列表</view>
+  <view class="list flex-1" bindtap="gotoGame">
+    <view wx:if="{{isLoaded && list[0].length <= 0}}" class="no-data">暂无游戏~</view>
+    <scroll-view type="list" scroll-y class="ab" scroll-with-animation="{{true}}" lower-threshold="100" bindscrolltolower="getMore">
+      <block wx:for="{{list}}" wx:key="index" wx:for-item="clist">
+        <view class="li flex-box flex-center" wx:for="{{clist}}" wx:key="index">
+          <view class="left"><image wx:if="{{item.gameImg}}" src="{{item.gameImg}}" mode="aspectFit"></image></view>
+          <view class="right flex-1 flex-box flex-center">
+            <view class="info">
+              <view class="name">{{item.gameTitle}}</view>
+              <view class="intro">{{item.gameSubtitle}}</view>
+            </view>
+            <view class="button-box" data-gameid="{{item.gameId}}" data-gameurl="{{item.gameUrl}}" data-actid="{{item.id}}"><view class="button">打开</view></view>
+          </view>
+        </view>
+      </block>
+      <!--加载完毕-->
+      <x-more show="{{showMore}}" noMore="{{noMore}}" custom-class="more-bgcolor"/>
+    </scroll-view>
+  </view>
+  <!--悬浮分享按钮-->
+  <x-floatmenu btnText="分享" floatType="4">
+    <view slot="item1" class="share-icon float-share-icon">
+      <button class="share-icon" open-type="share"><van-icon name="share" /></button>
+    </view>
+    <view slot="item2" class="share-icon creat-poster-icon" catchtap="creatPoster"><text>生成\n海报</text></view>
+    <view slot="mask" wx:if="{{!$.isVip || $.isBan}}" class="btn-mask" catchtap="checkActJoin"></view>
+  </x-floatmenu>
+  <!--生成页面分享海报-->
+  <x-creatSharePoster id="creatSharePoster" shareImage="{{sharePostImage}}" posterTitle="{{sharePostTitle}}"></x-creatSharePoster>
+  <van-dialog id="van-dialog" />
+  <van-toast id="van-toast" />
+</view>

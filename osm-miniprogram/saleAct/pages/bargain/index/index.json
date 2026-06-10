@@ -1,0 +1,14 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "van-icon": "@vant/weapp/icon/index",
+    "van-popup": "@vant/weapp/popup/index",
+    "x-header": "../../../../components/header/header",
+    "x-floatmenu": "/components/floatmenu/index",
+    "x-more": "../../../../components/more/index",
+    "x-creatSharePoster": "/components/creatSharePoster/index",
+    "x-countDown": "../../../../components/countDown/index",
+    "van-toast": "@vant/weapp/toast/index",
+    "van-dialog": "@vant/weapp/dialog/index"
+  }
+}

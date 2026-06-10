@@ -1,0 +1,162 @@
+<!--
+此文件为开发者工具生成，生成时间: 2026/4/10下午5:43:32
+使用方法：
+在 /Users/zhangzhiwei/Desktop/code/miniprogram/osm-miniprogram/pages/home/maps.wxml 引入模板
+
+```
+<import src="maps.skeleton.wxml"/>
+<template is="skeleton" wx:if="{{loading}}" />
+```
+
+在 /Users/zhangzhiwei/Desktop/code/miniprogram/osm-miniprogram/pages/home/maps.wxss 中引入样式
+```
+@import "./maps.skeleton.wxss";
+```
+
+更多详细信息可以参考文档：https://developers.weixin.qq.com/miniprogram/dev/devtools/skeleton.html
+-->
+<template name="skeleton">
+  <view class="sk-container">
+    <view class="ab page-content-transition">
+      <view is="components/header/header">
+        <view class="header--my-header header-bg-trans">
+          <view class="header--header-box" style="margin-top:48px;margin-bottom:10px;min-height:32px;">
+            <view class="header--title title-underline sk-transparent sk-text-28-1250-184 sk-text sk-pseudo sk-pseudo-circle" style="width: 187px; height: 32px; line-height: 32px; margin-left: 7px; background-position-x: 50%;">附近门店</view>
+          </view>
+        </view>
+        <view class="header--proup-up header-bg-trans" style="height:90px;"></view>
+      </view>
+      <view class="listPanel view-fade-enter">
+        <view is="components/header/header">
+          <view class="header--my-header ">
+            <view class="header--header-box" style="margin-top:48px;margin-bottom:10px;min-height:32px;">
+              <view class="header--title title-underline sk-transparent sk-text-28-1250-570 sk-text sk-pseudo sk-pseudo-circle" style="width: 187px; height: 32px; line-height: 32px; margin-left: 7px; background-position-x: 50%;">门店列表</view>
+            </view>
+          </view>
+          <view class="header--proup-up " style="height:90px;"></view>
+        </view>
+        <view class="list-toolbar entrance-item entrance-visible" style="--delay:0s">
+          <view class="toolbar-city touch-feedback" hover-class="touch-feedback-hover">
+            <view class="toolbar-city-content">
+              <view is="miniprogram_npm/@vant/weapp/icon/index">
+                <view class="van-icon icon-index--van-icon van-icon-shop-o icon-index--van-icon-shop-o sk-pseudo sk-pseudo-circle" style="color:#1D1D1F;font-size:14px"></view>
+              </view>
+              <text class="toolbar-city-name sk-transparent sk-text-14-2857-933 sk-text">上海市</text>
+              <view is="miniprogram_npm/@vant/weapp/icon/index">
+                <view class="van-icon icon-index--van-icon van-icon-arrow-down icon-index--van-icon-arrow-down sk-pseudo sk-pseudo-circle" style="color:#C7C7CC;font-size:10px"></view>
+              </view>
+            </view>
+          </view>
+          <view class="toolbar-search touch-feedback" hover-class="touch-feedback-hover">
+            <view is="miniprogram_npm/@vant/weapp/icon/index">
+              <view class="van-icon icon-index--van-icon van-icon-search icon-index--van-icon-search sk-pseudo sk-pseudo-circle" style="color:#AEAEB2;font-size:14px"></view>
+            </view>
+            <text class="toolbar-search-text sk-transparent sk-text-14-2857-929 sk-text">搜索门店</text>
+          </view>
+          <view class="mode-toggle" data-mode="map" hover-class="mode-toggle-hover">
+            <view is="miniprogram_npm/@vant/weapp/icon/index">
+              <view class="van-icon icon-index--van-icon van-icon-map-marked icon-index--van-icon-map-marked sk-pseudo sk-pseudo-circle" style="color:#C4A08A;font-size:14px"></view>
+            </view>
+            <text class="mode-toggle-text sk-transparent sk-text-14-2857-557 sk-text">切换地图</text>
+          </view>
+        </view>
+        <view class="list-header entrance-item entrance-visible" style="--delay:0.04s">
+          <text class="panel-city sk-transparent sk-text-14-2857-221 sk-text">上海市</text>
+          <text class="panel-count sk-transparent sk-text-14-2857-588 sk-text">共6家门店</text>
+        </view>
+        <scroll-view enhanced="true" scroll-y="true" class="list-scroll" type="list">
+          <view class="storeCard touch-feedback entrance-item entrance-visible" data-id="1b60fc5baa954b7ba3d8b6429a347224" hover-class="touch-feedback-hover" style="--delay:0.08s">
+            <image lazy-load="true" class="store-img sk-image" mode="aspectFit"></image>
+            <view class="storeInfo">
+              <view class="store-name-row">
+                <view class="storeNames sk-transparent sk-text-12-5000-462 sk-text">东方商厦奉贤百货</view>
+              </view>
+              <view class="storeTimes sk-transparent sk-text-14-7059-946 sk-text">奉贤区 · 上海市奉贤区百齐路588号1楼欧诗漫专柜</view>
+            </view>
+            <view is="miniprogram_npm/@vant/weapp/icon/index">
+              <view class="van-icon icon-index--van-icon van-icon-arrow icon-index--van-icon-arrow sk-pseudo sk-pseudo-circle" style="color:#C7C7CC;font-size:14px"></view>
+            </view>
+          </view>
+          <view class="storeCard touch-feedback entrance-item entrance-visible" data-id="6267645736fa471e88b78f0206ff78ed" hover-class="touch-feedback-hover" style="--delay:0.12s">
+            <image lazy-load="true" class="store-img sk-image" mode="aspectFit"></image>
+            <view class="storeInfo">
+              <view class="store-name-row">
+                <view class="storeNames sk-transparent sk-text-12-5000-570 sk-text">上海宝山花园城店</view>
+              </view>
+              <view class="storeTimes sk-transparent sk-text-14-7059-831 sk-text">宝山区 · 上海市宝山区水产路2069号宝山花园城一楼欧诗漫专柜</view>
+            </view>
+            <view is="miniprogram_npm/@vant/weapp/icon/index">
+              <view class="van-icon icon-index--van-icon van-icon-arrow icon-index--van-icon-arrow sk-pseudo sk-pseudo-circle" style="color:#C7C7CC;font-size:14px"></view>
+            </view>
+          </view>
+          <view class="storeCard touch-feedback entrance-item entrance-visible" data-id="4b8f50f892d1424f9d6ea8dc68bc5577" hover-class="touch-feedback-hover" style="--delay:0.16s">
+            <image lazy-load="true" class="store-img sk-image" mode="aspectFit"></image>
+            <view class="storeInfo">
+              <view class="store-name-row">
+                <view class="storeNames sk-transparent sk-text-12-5000-226 sk-text">上海文峰百货</view>
+              </view>
+              <view class="storeTimes sk-transparent sk-text-14-7059-460 sk-text">浦东新区 · 上海市浦东新区张扬北路801号文峰广场2楼欧诗漫专柜</view>
+            </view>
+            <view is="miniprogram_npm/@vant/weapp/icon/index">
+              <view class="van-icon icon-index--van-icon van-icon-arrow icon-index--van-icon-arrow sk-pseudo sk-pseudo-circle" style="color:#C7C7CC;font-size:14px"></view>
+            </view>
+          </view>
+          <view class="storeCard touch-feedback entrance-item entrance-visible" data-id="82017422bfff4831965c8e68a37b1d83" hover-class="touch-feedback-hover" style="--delay:0.2s">
+            <image lazy-load="true" class="store-img sk-image" mode="aspectFit"></image>
+            <view class="storeInfo">
+              <view class="store-name-row">
+                <view class="storeNames sk-transparent sk-text-12-5000-738 sk-text">南汇浦东商场玉湖店</view>
+              </view>
+              <view class="storeTimes sk-transparent sk-text-14-7059-262 sk-text">浦东新区 · 上海市浦东新区惠南镇东门大街200号1楼欧诗漫专柜</view>
+            </view>
+            <view is="miniprogram_npm/@vant/weapp/icon/index">
+              <view class="van-icon icon-index--van-icon van-icon-arrow icon-index--van-icon-arrow sk-pseudo sk-pseudo-circle" style="color:#C7C7CC;font-size:14px"></view>
+            </view>
+          </view>
+          <view class="storeCard touch-feedback entrance-item entrance-visible" data-id="20a78741772f44248e8b0da89327f197" hover-class="touch-feedback-hover" style="--delay:0.24s">
+            <image lazy-load="true" class="store-img sk-image" mode="aspectFit"></image>
+            <view class="storeInfo">
+              <view class="store-name-row">
+                <view class="storeNames sk-transparent sk-text-12-5000-734 sk-text">上海金山东方商厦</view>
+              </view>
+              <view class="storeTimes sk-transparent sk-text-14-7059-319 sk-text">金山区 · 上海市金山区卫清西路168弄99号1楼欧诗漫专柜</view>
+            </view>
+            <view is="miniprogram_npm/@vant/weapp/icon/index">
+              <view class="van-icon icon-index--van-icon van-icon-arrow icon-index--van-icon-arrow sk-pseudo sk-pseudo-circle" style="color:#C7C7CC;font-size:14px"></view>
+            </view>
+          </view>
+          <view class="storeCard touch-feedback entrance-item entrance-visible" data-id="12d6844ec0e443b4b4306f3053801cbd" hover-class="touch-feedback-hover" style="--delay:0.28s">
+            <image lazy-load="true" class="store-img sk-image" mode="aspectFit"></image>
+            <view class="storeInfo">
+              <view class="store-name-row">
+                <view class="storeNames sk-transparent sk-text-12-5000-700 sk-text">上海永安百货</view>
+              </view>
+              <view class="storeTimes sk-transparent sk-text-14-7059-979 sk-text">黄浦区 · 上海市黄浦区南京东路635号1楼欧诗漫专柜</view>
+            </view>
+            <view is="miniprogram_npm/@vant/weapp/icon/index">
+              <view class="van-icon icon-index--van-icon van-icon-arrow icon-index--van-icon-arrow sk-pseudo sk-pseudo-circle" style="color:#C7C7CC;font-size:14px"></view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+      <view is="miniprogram_npm/@vant/weapp/popup/index">
+        <view is="miniprogram_npm/@vant/weapp/overlay/index">
+          <view is="miniprogram_npm/@vant/weapp/transition/index"></view>
+        </view>
+      </view>
+      <view class="marker-canvas sk-transparent sk-text-14-2857-191 sk-text sk-image" id="markerCanvas" type="2d">绘图区域</view>
+      <view is="components/store-popup/store-popup">
+        <view is="miniprogram_npm/@vant/weapp/popup/index">
+          <view is="miniprogram_npm/@vant/weapp/overlay/index">
+            <view is="miniprogram_npm/@vant/weapp/transition/index"></view>
+          </view>
+        </view>
+      </view>
+      <view is="miniprogram_npm/@vant/weapp/popup/index">
+        <view is="miniprogram_npm/@vant/weapp/overlay/index">
+          <view is="miniprogram_npm/@vant/weapp/transition/index"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>

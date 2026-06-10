@@ -1,0 +1,208 @@
+<wxs src="../../../utils/store.wxs" module="storeUtil" />
+<!-- 自定义导航栏：返回按钮 -->
+<view class="custom-nav" style="padding-top:{{$.topLift}}px">
+  <view class="nav-back" bindtap="goBack">
+    <van-icon name="arrow-left" size="20px" color="#fff" />
+  </view>
+</view>
+
+<view wx:if="{{isSkeleton}}" class="page-loading" style="padding-top:{{$.topLift + 44}}px">
+  <van-loading size="24px" vertical>加载中...</van-loading>
+</view>
+
+<!-- 主内容 + page-content-transition 转场 -->
+<view wx:else class="page-content-transition">
+  <scroll-view scroll-y class="scrollPage">
+    <!-- 头图: 优先使用门店真实门头照 -->
+    <image class="storeImg blur-scale-enter" src="{{storeIdInfo.contentStore.headimage || 'https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/220559d8-d319-4e95-827e-d38b844d1f48.png'}}" mode="aspectFill" />
+    <!-- 门店信息: entrance-item 分步入场 -->
+    <view class="storeInfo entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0s">
+      <view class="storeTitle">
+        <view>
+          <view class="cu-tag bg-osmy">{{storeIdInfo.storeSort.sort_name == '百货渠道' ? '百货专柜' : storeIdInfo.storeSort.sort_name == 'CS渠道' ? 'CS门店' : '线上门店'}}</view>
+          <view class="storeName">{{storeIdInfo.contentStore.name}}</view>
+          <view class="storeAdd">{{storeUtil.fmtFullArea(storeIdInfo.contentStore.province, storeIdInfo.contentStore.city, storeIdInfo.contentStore.area, '-')}}</view>
+        </view>
+        <!-- 分享按钮: btn-morphing + btn-ripple -->
+        <view class="going-button btn-morphing btn-ripple {{isShareLoading ? 'btn-loading' : ''}}" catchtap="shareStore">分享门店</view>
+      </view>
+      <view class="storeAddress">
+        <text bindtap="goMap" class="cuIcon-locationfill lg text-blue" selectable="false" space="false" decode="false">查看定位</text>
+       {{storeIdInfo.contentStore.address}}
+        <view class="error-report" hover-class="none" hover-stop-propagation="false">
+          若存在地址错误或定位偏差，请进入<text bindtap="goStoreMana" class="contact-text text-blue" selectable="false" space="false" decode="false">门店配置</text>内上报位置纠错
+        </view>
+      </view>
+    </view>
+    <!-- 会员数据同步卡片 -->
+    <view class="sync-card entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.08s" wx:if="{{storeIdInfo.contentStore.id}}">
+
+      <!-- 空闲态 -->
+      <block wx:if="{{syncStatus === 'idle'}}">
+        <view class="sync-row-between">
+          <view class="sync-label-group">
+            <view class="sync-icon-wrap sync-icon-blue">
+              <van-icon name="replay" size="28rpx" color="#3b82f6" />
+            </view>
+            <view>
+              <text class="sync-title">会员数据同步</text>
+              <text class="sync-subtitle" wx:if="{{lastSyncTime}}">上次 {{lastSyncTime}}</text>
+              <text class="sync-subtitle" wx:else>尚未同步</text>
+            </view>
+          </view>
+          <view class="sync-btn-primary" hover-class="sync-btn-primary-active" bindtap="onStartSync">同步数据</view>
+        </view>
+      </block>
+
+      <!-- 运行中 -->
+      <block wx:elif="{{syncStatus === 'running'}}">
+        <view class="sync-row-between">
+          <view class="sync-label-group">
+            <view class="sync-icon-wrap sync-icon-blue">
+              <view class="sync-icon-spin">
+                <van-icon name="replay" size="28rpx" color="#3b82f6" />
+              </view>
+            </view>
+            <view>
+              <text class="sync-title">正在同步...</text>
+              <text class="sync-subtitle">{{syncCurrentMember || '准备中'}}</text>
+            </view>
+          </view>
+          <view class="sync-btn-ghost" hover-class="sync-btn-ghost-active" bindtap="onCancelSync">取消</view>
+        </view>
+        <!-- 进度条 -->
+        <view class="sync-progress-wrap">
+          <view class="sync-progress-track">
+            <view class="sync-progress-bar" style="width: {{syncProgress}}%"></view>
+          </view>
+          <view class="sync-progress-meta">
+            <text class="sync-meta-text">{{syncProcessedCount}} / {{syncTotalMembers}}</text>
+            <text class="sync-meta-percent">{{syncProgress}}%</text>
+          </view>
+        </view>
+      </block>
+
+      <!-- 完成态 -->
+      <block wx:elif="{{syncStatus === 'completed'}}">
+        <view class="sync-result sync-result-success">
+          <view class="sync-label-group">
+            <view class="sync-icon-wrap sync-icon-green">
+              <van-icon name="checked" size="28rpx" color="#10b981" />
+            </view>
+            <view>
+              <text class="sync-title" style="color:#059669">同步完成</text>
+              <text class="sync-subtitle">成功 {{syncSuccessCount}} · 失败 {{syncFailCount}} · 共 {{syncTotalMembers}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 失败态 -->
+      <block wx:elif="{{syncStatus === 'failed'}}">
+        <view class="sync-result sync-result-fail">
+          <view class="sync-label-group">
+            <view class="sync-icon-wrap sync-icon-red">
+              <van-icon name="warning-o" size="28rpx" color="#ef4444" />
+            </view>
+            <view>
+              <text class="sync-title" style="color:#dc2626">同步异常</text>
+              <text class="sync-subtitle">{{syncErrorMessage || '同步过程中发生错误'}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="sync-fail-meta">
+          <text class="sync-meta-text">已处理 {{syncProcessedCount}} / {{syncTotalMembers}}</text>
+        </view>
+        <view class="sync-actions">
+          <view class="sync-btn-primary sync-btn-flex" hover-class="sync-btn-primary-active" bindtap="onResumeSync">继续同步</view>
+          <view class="sync-btn-ghost sync-btn-flex" hover-class="sync-btn-ghost-active" bindtap="onStartSync">重新开始</view>
+        </view>
+      </block>
+
+    </view>
+    <!-- 企微二维码状态卡片 -->
+    <view class="wecom-qr-card entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.12s" wx:if="{{$.isGuide && wecomStatus}}">
+      <!-- 未找到企微账号 -->
+      <block wx:if="{{wecomStatus.status === 'not_found'}}">
+        <view class="sync-row-between">
+          <view class="sync-label-group">
+            <view class="sync-icon-wrap" style="background:rgba(250,204,21,0.12)">
+              <van-icon name="warning-o" size="28rpx" color="#eab308" />
+            </view>
+            <view>
+              <text class="sync-title" style="color:#a16207">企微账号未关联</text>
+              <text class="sync-subtitle">如已加入企业微信，请前往工作台完成员工授权；如未加入，请联系管理员</text>
+            </view>
+          </view>
+        </view>
+      </block>
+      <!-- 已授权，无二维码 -->
+      <block wx:elif="{{wecomStatus.status === 'no_qrcode'}}">
+        <view class="sync-row-between">
+          <view class="sync-label-group">
+            <view class="sync-icon-wrap sync-icon-blue">
+              <van-icon name="qr" size="28rpx" color="#3b82f6" />
+            </view>
+            <view>
+              <text class="sync-title">企微「联系我」二维码</text>
+              <text class="sync-subtitle">尚未生成，点击右侧按钮生成</text>
+            </view>
+          </view>
+          <view class="sync-btn-primary {{wecomGenerating ? 'sync-btn-disabled' : ''}}" hover-class="{{wecomGenerating ? '' : 'sync-btn-primary-active'}}" bindtap="onGenerateWecomQr">{{wecomGenerating ? '生成中...' : '生成二维码'}}</view>
+        </view>
+      </block>
+      <!-- 已有二维码 -->
+      <block wx:elif="{{wecomStatus.status === 'ready'}}">
+        <view class="sync-row-between">
+          <view class="sync-label-group">
+            <view class="sync-icon-wrap sync-icon-green">
+              <van-icon name="qr" size="28rpx" color="#10b981" />
+            </view>
+            <view>
+              <text class="sync-title" style="color:#059669">我的企微二维码</text>
+              <text class="sync-subtitle">客户扫码可添加您为好友</text>
+            </view>
+          </view>
+          <view class="sync-btn-primary" hover-class="sync-btn-primary-active" bindtap="onViewWecomQr">查看</view>
+        </view>
+      </block>
+    </view>
+    <!-- 导航网格: entrance-item 分步入场, 每项 touch-feedback -->
+    <view class="nav-list">
+      <view bindtap="goNav" hover-class="none" data-link="{{item.path}}" class="nav-li bg-{{item.color}} touch-feedback entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:{{(index+1) * 0.06}}s" wx:key="index" wx:for="{{elements}}">
+        <view class="nav-title">{{item.title}}</view>
+        <view class="nav-name">{{item.name}}</view>
+        <text class="cuIcon-{{item.icon}}"></text>
+      </view>
+    </view>
+    <view class="cu-tabbar-height"></view>
+    <van-share-sheet show="{{ showShare }}" options="{{ options }}" bind:select="onSelectShareType" bind:close="onCloseShare" title="立即分享给客户" description="新客户进入则绑定该门店，若客户已存在门店，则无法绑定，需联系客服处理" />
+  </scroll-view>
+</view>
+
+<van-popup show="{{ showQrcode }}" bind:close="onCloseQrcodePopup" round closeable custom-style="width: 90%;height:600rpx">
+  <view class="qrcode-image-box" hover-class="none" hover-stop-propagation="false">
+    <image class="qrcode-image" src="{{popupType == 2 ? qaUrl : storeQrcode}}" mode="aspectFit"></image>
+  </view>
+</van-popup>
+
+<!-- 会员查询弹窗 -->
+<van-popup show="{{ showMemberSearch }}" bind:close="onCloseMemberSearch" round closeable position="bottom" custom-style="padding: 40rpx 32rpx 60rpx;">
+  <view class="ms-title">会员查询</view>
+  <view class="ms-desc">输入会员手机号或会员卡号精确查询</view>
+  <view class="ms-input-wrap">
+    <van-field
+      value="{{ searchKeyword }}"
+      placeholder="请输入手机号或会员卡号"
+      border="{{ false }}"
+      clearable
+      bind:change="onSearchInput"
+      bind:confirm="onSearchMember"
+      custom-style="background:#f8fafc;border-radius:16rpx;padding:8rpx 0;"
+    />
+  </view>
+  <view class="ms-btn {{searchKeyword ? '' : 'ms-btn-disabled'}}" hover-class="{{searchKeyword ? 'ms-btn-active' : ''}}" bindtap="onSearchMember">
+    <van-icon wx:if="{{searchLoading}}" name="loading" size="28rpx" color="#fff" class="ms-loading" />
+    <text wx:else>查询</text>
+  </view>
+</van-popup>

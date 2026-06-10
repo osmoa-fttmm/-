@@ -1,0 +1,177 @@
+<block wx:if="{{showPage}}">
+    <view wx:if="{{isSkeleton}}" class="page-loading">
+      <van-loading size="24px" vertical>加载中...</van-loading>
+    </view>
+    <view class="container">
+        <van-tabs custom-class="van-tabs" active="{{ active }}" bind:change="onChangeActiveTag" sticky animated swipeable>
+            <van-tab title="客户详情">
+                <!-- 顾客基本信息 -->
+                <view class="custom-card">
+                    <van-cell-group title="顾客基本信息">
+                        <van-cell title="姓名" value="{{customerInfo.name}}" />
+                        <van-cell title="生日" value="{{customerInfo.birthday}}" />
+                        <van-cell title="性别" value="{{customerInfo.gender == '1' ? '男' : '女'}}" />
+                        <van-cell title="手机号" value="{{customerInfo.phone}}" />
+                        <van-cell>
+                            <van-button size="normal" bindtap="call" type="primary" block>一键拨打电话</van-button>
+                        </van-cell>
+                    </van-cell-group>
+                    <view class="clean"></view>
+                </view>
+                <!-- 门店会员信息 -->
+                <view class="custom-card">
+                    <van-cell-group title="门店会员信息">
+                        <van-cell title="顾客等级" value="{{customerInfo.type_text}}" />
+                        <van-cell title="会员id" value="{{customerInfo.memberId}}" />
+                        <van-cell title="累计获得积分" value="{{customerInfo.totalGet}}" />
+                        <van-cell title="累计消耗积分" value="{{customerInfo.totalConsume}}" />
+                        <van-cell title="当前可用积分" value="{{customerInfo.currentScore}}" />
+                        <!-- <van-cell is-link title="查看积分明细" link-type="navigateTo" url="/pages/dashboard/index" /> -->
+                        <!-- <van-cell>
+                            <van-button size="normal" type="info" block bindtap="showIntegrelOperation">
+                                积分不对？点此变更
+                            </van-button>
+                        </van-cell> -->
+                    </van-cell-group>
+                    <view class="clean"></view>
+                </view>
+            </van-tab>
+            <van-tab title="时间线">
+                <block wx:if="{{!timeLineListIsNull}}">
+                    
+                
+                <view class="cu-timeline">
+                    <block wx:for="{{timeLineList}}">
+                        <view class="cu-time">{{item.timeText}}</view>
+                        <block wx:for="{{item.list}}" wx:key="subindex" wx:for-item="subitem">
+                            <view class="cu-item cur cuIcon-noticefill">
+                                <view class="content shadow-blur">
+                                    <text>{{subitem.production_time}}</text>
+                                    <text class="" selectable="false" space="false" decode="false">
+                                        {{subitem.content}}
+                                    </text>
+                                    
+                                </view>
+                            </view>
+                        </block>
+                    </block>
+            </view>
+            </block>
+            <block wx:else>
+                该消费者时间线后台数据整理中，请后续再来查看
+            </block>
+
+            </van-tab>
+            <van-tab title="购买记录" bind:click="getShopOrderList">
+                <van-divider contentPosition="center" dashed>订单类型</van-divider>
+                <view class="nav">
+                    <view bindtap="clickNav" data-id="{{item.buttonIndex}}" wx:for="{{operationArray}}" wx:key="unique" class="nav-item {{item.buttonIndex==defaultIndex ? 'clicked' : '' }}">
+                        {{ item.name }}
+                    </view>
+                </view>
+                <!-- 内容区 -->
+                <block wx:if="{{isNull}}" wx:for="{{storeOrderList}}" wx:key="orderno">
+                    <view class="content">
+                        <view class="baseInfoBox">
+                            <view class="baseInfoBox-image">
+                                <image class="product-base-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0217668b-82d1-4851-a30d-5112ee075e8e.png" mode="aspectFit"></image>
+                            </view>
+                            <view class="baseInfoBox-title">
+                                <view class="baseInfoBox-title-main">
+                                    顾客：{{item.customername ? item.customername : '散客'}}({{item.orderstatus == 1 ? '正常订单' : item.orderstatus == 2 ? '已删除订单' : '草稿'}})
+                                </view>
+                                <view class="baseInfoBox-title-sub" style="margin-top:-10rpx;">
+                                    正装{{item.normalnum }}件：实收 ￥{{item.actualtotalprice / 100}}
+                                </view>
+                                <view class="baseInfoBox-title-sub" style="margin-top:-10rpx;">
+                                    销售单订单号：{{item.orderno}}
+                                </view>
+                            </view>
+                        </view>
+                        <view class="remarksBox">
+                            <view class="remarksBox-title">创建时间：</view>
+                            <view class="gift-tag">{{item.createtimeFormat}}</view>
+                        </view>
+                        <view class="remarksBox">
+                            <view class="remarksBox-title">正装清单：</view>
+                            <block wx:for="{{item.productList}}" wx:for-item="subItem" wx:key="id" wx:if="{{subItem.type == '1'}}">
+                                <view class="gift-tag">{{subItem.itemname}} x {{subItem.num}}</view>
+                            </block>
+                        </view>
+                        <view class="remarksBox">
+                            <view class="remarksBox-title">赠品清单：</view>
+                            <block wx:for="{{item.productList}}" wx:for-item="subItem" wx:key="id" wx:if="{{subItem.type == '2'}}">
+                                <view class="gift-tag">{{subItem.itemname}} x {{subItem.num}}</view>
+                            </block>
+                        </view>
+                        <view class="configurationBox">
+                            <view bindtap="updateOrderStatus" data-id="{{ item.id }}" data-orderstatus="2" wx:if="{{item.orderstatus == '1' }}" class="configurationBox-button focused">
+                                删除订单
+                            </view>
+                            <view bindtap="updateOrderStatus" data-id="{{ item.id }}" data-orderstatus="1" wx:if="{{item.orderstatus == '2' }}" class="configurationBox-button focusedtwo">
+                                恢复订单
+                            </view>
+                            <view bindtap="toOrderDetail" data-id="{{ item.id }}" wx:if="{{item.orderstatus == '1' || item.orderstatus == '2'}}" class="configurationBox-button">
+                                查看销售单详情
+                            </view>
+                            <view bindtap="toOrderDetail" data-id="{{ item.id }}" wx:if="{{item.orderstatus == '0'}}" class="configurationBox-button focused">
+                                继续录入
+                            </view>
+                        </view>
+                        <view class="clear"></view>
+                        <view class="footer-card"></view>
+                    </view>
+                </block>
+                <view wx:if="{{!isNull}}" style="margin-top:60rpx;text-align:center;">暂无订单</view>
+                <!-- 分页区 -->
+                <view wx:if="{{isNull}}" class="pages">
+                    <view wx:if="{{page > 1}}" class="pages-item-button" bindtap="lastPage">
+                        上一页
+                    </view>
+                    <view class="pages-item" style="font-size:25rpx;">
+                        {{page}}/{{lastpage}}页,每页最多{{size}}条
+                    </view>
+                    <view wx:if="{{page < lastpage}}" class="pages-item-button" bindtap="nextPage">
+                        下一页
+                    </view>
+                </view>
+                <view class="footer"></view>
+            </van-tab>
+            <van-tab title="回访记录">
+                本周内开放
+            </van-tab>
+
+        </van-tabs>
+        <!-- 底高 -->
+        <view class="bottom-height"></view>
+    </view>
+    <!-- 扫码返回多个产品时，选择一项 -->
+    <van-popup closeable z-index="{{1001}}" show="{{ showIntegrelOperation }}" bind:close="hideIntegrelOperation">
+        <view class="operation-box">
+            <van-cell-group title="当前可用积分">
+                <van-cell title="当前可用积分" value="{{customerInfo.currentScore}}" />
+            </van-cell-group>
+            <van-radio-group value="{{ radio }}" bind:change="onChange">
+                <van-cell-group title="操作类型">
+                    <van-cell title="为其新增积分" clickable data-name="1" bind:click="onClick">
+                        <van-radio slot="right-icon" name="1" />
+                    </van-cell>
+                    <van-cell title="为其扣减积分" clickable data-name="2" bind:click="onClick">
+                        <van-radio slot="right-icon" name="2" />
+                    </van-cell>
+                </van-cell-group>
+            </van-radio-group>
+            <van-cell-group title="新增或者扣减的数量">
+                <van-cell>
+                    <van-field model:value="{{ opertionNumber }}" placeholder="请输入操作的积分数量" border="{{ true }}" />
+                </van-cell>
+                <van-cell>
+                    <van-button size="normal" type="danger" block bindtap="changeIntegrel">
+                        确认变更积分
+                    </van-button>
+                </van-cell>
+            </van-cell-group>
+            <view class="clean"></view>
+        </view>
+    </van-popup>
+</block>

@@ -1,0 +1,102 @@
+/**
+ * 品牌故事 — 视差滚动（WXS 渲染线程，60fps）
+ *
+ * Hero：绝对视差 — 各层不同速率漂移 + 渐隐
+ * 下方区块：视口中心引力 — 靠近屏幕中央时减速、远离时加速
+ *           营造元素"悬浮在更深一层"的纵深感
+ */
+var _screenH = 0
+
+function _getScreenH(ownerInstance) {
+  if (_screenH > 0) return _screenH
+  var cont = ownerInstance.selectComponent('.main-cont')
+  if (cont) {
+    var h = parseInt(cont.getDataset().screenh)
+    if (h > 0) _screenH = h
+  }
+  if (_screenH <= 0) _screenH = 750
+  return _screenH
+}
+
+/**
+ * 视口中心引力视差
+ * 元素在屏幕下方时被微微"拉"向中心（提前上移）
+ * 元素经过屏幕中心时偏移为零（最自然位置）
+ * 元素在屏幕上方时被微微"拽"住（延迟离开）
+ *
+ * 视觉效果：元素像悬浮在更深一层，缓缓漂过视口
+ */
+function _applyCenterGravity(ownerInstance, selector, st, rate) {
+  var el = ownerInstance.selectComponent(selector)
+  if (!el) return
+  var offset = parseInt(el.getDataset().offset)
+  if (!offset || offset <= 0) return
+
+  var screenH = _getScreenH(ownerInstance)
+
+  // 元素顶部在视口中的位置（0 = 视口顶部，screenH = 视口底部）
+  var viewportY = offset - st
+
+  // 只在元素靠近视口时生效
+  if (viewportY > screenH + 200 || viewportY < -400) return
+
+  // 距视口中心的距离（正 = 在中心下方，负 = 在中心上方）
+  var distFromCenter = viewportY - screenH * 0.5
+
+  // 视差偏移：方向取反，使元素被"吸"向中心
+  // rate 建议 0.03 ~ 0.06
+  var py = distFromCenter * rate * -1
+
+  el.setStyle({
+    transform: 'translateY(' + py.toFixed(1) + 'px)'
+  })
+}
+
+function onScroll(event, ownerInstance) {
+  var st = event.detail.scrollTop
+
+  // ===== Hero — 绝对视差 =====
+  var title = ownerInstance.selectComponent('.ph-title')
+  if (title) {
+    var ty = st * 0.3
+    var op = 1 - st / 420
+    if (op < 0) op = 0
+    title.setStyle({
+      transform: 'translateY(' + ty + 'px)',
+      opacity: op.toFixed(3)
+    })
+  }
+
+  var sub = ownerInstance.selectComponent('.ph-sub')
+  if (sub) {
+    var ty2 = st * 0.4
+    var op2 = 1 - st / 360
+    if (op2 < 0) op2 = 0
+    sub.setStyle({
+      transform: 'translateY(' + ty2 + 'px)',
+      opacity: op2.toFixed(3)
+    })
+  }
+
+  var divider = ownerInstance.selectComponent('.ph-divider')
+  if (divider) {
+    var ty3 = st * 0.45
+    var op3 = 1 - st / 300
+    if (op3 < 0) op3 = 0
+    divider.setStyle({
+      transform: 'translateY(' + ty3 + 'px)',
+      opacity: op3.toFixed(3)
+    })
+  }
+
+  // ===== 品牌标题 — 视口中心引力（较明显） =====
+  _applyCenterGravity(ownerInstance, '.ph-brand', st, 0.05)
+
+  // ===== 引用分隔 — 视口中心引力（更柔和） =====
+  _applyCenterGravity(ownerInstance, '.ph-quote1', st, 0.035)
+  _applyCenterGravity(ownerInstance, '.ph-quote2', st, 0.035)
+}
+
+module.exports = {
+  onScroll: onScroll
+}

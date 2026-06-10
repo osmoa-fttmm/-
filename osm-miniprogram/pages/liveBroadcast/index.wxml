@@ -1,0 +1,90 @@
+<block wx:if="{{showPage}}">
+  <view wx:if="{{isSkeleton}}" class="page-loading">
+    <van-loading size="24px" vertical>加载中...</van-loading>
+  </view>
+  <block wx:else>
+    <view class="showWeComQr" wx:if="{{showWeComQr}}" bindtap="hideWeComQr">
+      <view class="showWeComQrBox">
+        <image class="showWeComQrBoxImage" src="{{showWeComQrImgUrl}}" mode="aspectFill" />
+        <view class="showWeComQrBoxClose" bindtap="hideWeComQr">
+          <van-icon name="close" />
+        </view>
+        <view class="showWeComQrBoxText" hover-class="none" hover-stop-propagation="false">
+          {{ showWeComQrText }}
+        </view>
+      </view>
+    </view>
+    <view wx:else class="container">
+      <x-header bind:goScrollTop="goScrollTop" />
+      <view class="tabs flex-box flex-center" bindtap="changeTab">
+        <view class="tab-li {{tabIdx == 1 ? 'on' : ''}}" data-id="1">直播</view>
+        <view class="tab-li {{tabIdx == 2 ? 'on' : ''}}" data-id="2">回放</view>
+      </view>
+      <scroll-view type="list" class="eventsList flex-1" scroll-y="true" scroll-top='{{scrollTopNum}}' scroll-with-animation="{{true}}" style="height:{{$.screenHeight - $.topLift}}px" class="list-box" lower-threshold="500" bindscrolltolower="getMore">
+        <block wx:if="{{showDiv}}">
+          <view wx:if="{{isLoaded && liveList[0].length == 0 }}" class="no-data">
+            暂无{{tabIdx == 1 ? '直播' : '回放'}}~
+          </view>
+          <view class="living_list">
+            <block wx:for="{{liveList}}" wx:key="index" wx:for-item="clist">
+              <!-- 直播列表 -->
+              <block wx:if="{{tabIdx == 1}}">
+                <view class="llist_li" wx:for="{{clist}}" wx:key="index" data-id="{{item.id}}" data-time="{{item.orderTime}}" data-type="{{item.type}}" data-link="{{item.liveLink}}" data-page="{{item.currpage}}" data-idx="{{index}}" data-order="{{item.orderPush}}" data-templateid="{{item.templateId}}" data-title="{{item.title}}" bindtap="goLink">
+                  <view wx:if="{{item.type == 3 && item.orderTime && item.orderTime > nowTime}}" class="cut-time">
+                    {{item.cutTime}}
+                  </view>
+                  <view class="list_img">
+                    <image class="limg" mode="aspectFill" src="{{item.src}}"></image>
+                    <image class="limgs" src="{{$.siteResources.playIcon}}"></image>
+                    <view class="living_img">
+                      <image class="living_imgs" src="{{$.siteResources.liveIcon}}" />
+                      <text>
+                        {{(item.type == 3 && item.orderTime && item.orderTime > nowTime) ? '预约' : '直播中'}}
+                      </text>
+                    </view>
+                  </view>
+                  <view class="list_txt">
+                    <view class="lt_title">{{item.title}}</view>
+                    <view class="lt_txt">{{item.txt}}</view>
+                    <view class="lt_interactive">
+                      <view class="lti_left">
+                        <image class="lti_views" src="{{$.siteResources.viewsIcon}}"></image>
+                        <text class="views_num">{{item.views}}</text>
+                      </view>
+                      <view class="lti_right" data-id="{{item.id}}" data-page="{{item.currpage}}" data-idx="{{index}}" data-like="{{item.isPraise}}" catchtap="clickLike">
+                        <image class="lti_like" src="{{$.siteResources.likeIcon}}"></image>
+                        <text class="like_num">{{item.like}}</text>
+                      </view>
+                    </view>
+                  </view>
+                </view>
+              </block>
+              <!-- 回放列表 -->
+              <block wx:if="{{tabIdx == 2}}">
+                <view class="back_dl" wx:for="{{clist}}" wx:key="index" data-id="{{item.id}}" data-link="{{item.playback}}" bindtap="goLink">
+                  <view class="back-dt">
+                    <image src="{{item.src}}" mode="aspectFill"></image>
+                    <view class="look-num">
+                      <view class="fire-icon">
+                        <van-icon name="fire" />
+                      </view>
+                      {{item.views}}人已看过
+                    </view>
+                  </view>
+                  <view class="back-dd">
+                    <view class="live-title">{{item.title}}</view>
+                    <view class="live-intro">{{item.txt}}</view>
+                  </view>
+                </view>
+              </block>
+            </block>
+          </view>
+          <!-- 加载完毕 -->
+          <x-more show="{{showMore}}" noMore="{{noMore}}" />
+        </block>
+      </scroll-view>
+      <van-toast id="van-toast" />
+      <van-dialog id="van-dialog" />
+    </view>
+  </block>
+</block>

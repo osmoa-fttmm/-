@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "线上排名（内部查看）",
+  "usingComponents": {
+    "van-cell": "@vant/weapp/cell/index",
+    "van-cell-group": "@vant/weapp/cell-group/index"
+  }
+}

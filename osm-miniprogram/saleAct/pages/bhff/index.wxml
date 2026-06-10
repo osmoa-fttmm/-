@@ -1,0 +1,40 @@
+<view class="bhff-main">
+    <view class="bhff-bg" style="background: url({{bgUrl}}) no-repeat;background-size: cover;"></view>
+</view>
+<view class="bhff-contentbg1" style="background: url({{contentbg1Url}}) no-repeat;background-size: cover;">
+    <view catch:tap="goUser" class="bhff-contentbg1-head" style="background: url({{headUrl}}) no-repeat;background-size: cover;"></view>
+    <view catch:tap="goUser" class="bhff-contentbg1-name">欧气福利官</view>
+    <view class="bhff-contentbg1-icon1" style="background: url({{icon1Url}}) no-repeat;background-size: cover;"></view>
+    <view class="bhff-contentbg1-slogan" style="background: url({{sloganUrl}}) no-repeat;background-size: cover;"></view>
+</view>
+<view class="bhff-contentbg2" style="background: url({{contentbg2Url}}) no-repeat;background-size: cover;">
+    <view catch:tap="showShare" class="bhff-contentbg2-icon2" style="background: url({{icon2Url}}) no-repeat;background-size: cover;"></view>
+    <view catch:tap="showShare" class="bhff-contentbg2-title">分享福利</view>
+</view>
+<view catch:tap="sendGift" class="operation-button">
+    {{isGetDone ? '核销踏春礼' : '点此领取踏春礼'}}
+</view>
+<van-share-sheet
+  show="{{ showShare }}"
+  title="立即分享给好友"
+  options="{{ options }}"
+   bind:select="onSelect"
+    bind:close="onClose"
+/>
+
+<van-overlay show="{{ showTimelineNotice }}" bind:click="onClickHide" >
+    <view class="overlay-time-icon">
+        <van-icon name="arrow-up" color="white"/>
+    </view>
+    <view class="overlay-time">
+        <view class="overlay-time-text">
+           点击 
+        </view>
+        <view class="overlay-time-icon1" style="background: url({{buttonUrl}}) no-repeat;background-size: cover;"></view>
+        <view class="overlay-time-text-right">
+        分享到朋友圈    
+        </view>
+
+    </view>
+</van-overlay>
+

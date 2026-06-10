@@ -1,0 +1,386 @@
+<wxs src="./customerList.wxs" module="utils" />
+
+<!-- 任一 popup 打开时锁住 page 滚动，防止背景穿透 (van-popup 的 lock-scroll 只锁 overlay 不锁 page) -->
+<page-meta page-style="{{ showPopup || showDatePopup || showFaqPopup || showTagPopup ? 'overflow: hidden;' : '' }}" />
+
+<!-- 加载态 -->
+<view wx:if="{{isSkeleton}}" class="page-loading">
+  <van-loading size="24px" vertical>加载中...</van-loading>
+</view>
+
+<!-- 主内容 -->
+<view wx:else class="page-container page-content-transition">
+
+  <!-- 钻取来源提示条 -->
+  <view wx:if="{{drillFrom}}" class="drill-banner">
+    <view class="drill-banner-body">
+      <van-icon name="chart-trending-o" size="28rpx" color="#667eea" />
+      <text class="drill-banner-text">来自: {{drillTitle}}</text>
+    </view>
+    <view class="drill-banner-close" bindtap="clearDrill">
+      <van-icon name="cross" size="24rpx" color="#94a3b8" />
+    </view>
+  </view>
+
+  <!-- 筛选区 — 水平滚动 Chip 标签 -->
+  <scroll-view scroll-x class="filter-scroll" enhanced show-scrollbar="{{false}}">
+    <!-- 等级 -->
+    <view class="chip {{levelCode ? 'chip-active' : ''}}" bindtap="showFilterPopup" data-type="level">
+      <text>{{levelCode ? activeFilterLabels.level : '等级'}}</text>
+      <van-icon wx:if="{{levelCode}}" name="cross" size="22rpx" class="chip-clear" catchtap="clearFilter" data-type="level" />
+      <van-icon wx:else name="arrow-down" size="20rpx" color="#94a3b8" />
+    </view>
+    <!-- 累计消费 -->
+    <view class="chip {{amountRange ? 'chip-active' : ''}}" bindtap="showFilterPopup" data-type="amount">
+      <text>{{amountRange ? activeFilterLabels.amount : '累计消费'}}</text>
+      <van-icon wx:if="{{amountRange}}" name="cross" size="22rpx" class="chip-clear" catchtap="clearFilter" data-type="amount" />
+      <van-icon wx:else name="arrow-down" size="20rpx" color="#94a3b8" />
+    </view>
+    <!-- 最后消费 -->
+    <view class="chip {{lastShopDays ? 'chip-active' : ''}}" bindtap="showFilterPopup" data-type="lastShop">
+      <text>{{lastShopDays ? activeFilterLabels.lastShop : '最后消费'}}</text>
+      <van-icon wx:if="{{lastShopDays}}" name="cross" size="22rpx" class="chip-clear" catchtap="clearFilter" data-type="lastShop" />
+      <van-icon wx:else name="arrow-down" size="20rpx" color="#94a3b8" />
+    </view>
+    <!-- 生日月 -->
+    <view class="chip {{birthMonth ? 'chip-active' : ''}}" bindtap="showFilterPopup" data-type="birthMonth">
+      <text>{{birthMonth ? activeFilterLabels.birthMonth : '生日月'}}</text>
+      <van-icon wx:if="{{birthMonth}}" name="cross" size="22rpx" class="chip-clear" catchtap="clearFilter" data-type="birthMonth" />
+      <van-icon wx:else name="arrow-down" size="20rpx" color="#94a3b8" />
+    </view>
+    <!-- 性别 -->
+    <view class="chip {{gender ? 'chip-active' : ''}}" bindtap="showFilterPopup" data-type="gender">
+      <text>{{gender ? activeFilterLabels.gender : '性别'}}</text>
+      <van-icon wx:if="{{gender}}" name="cross" size="22rpx" class="chip-clear" catchtap="clearFilter" data-type="gender" />
+      <van-icon wx:else name="arrow-down" size="20rpx" color="#94a3b8" />
+    </view>
+    <!-- 消费年份 -->
+    <view class="chip {{shopYear ? 'chip-active' : ''}}" bindtap="showFilterPopup" data-type="shopYear">
+      <text>{{shopYear ? activeFilterLabels.shopYear : '消费年份'}}</text>
+      <van-icon wx:if="{{shopYear}}" name="cross" size="22rpx" class="chip-clear" catchtap="clearFilter" data-type="shopYear" />
+      <van-icon wx:else name="arrow-down" size="20rpx" color="#94a3b8" />
+    </view>
+    <!-- 消费月份 -->
+    <view class="chip {{shopMonth ? 'chip-active' : ''}}" bindtap="showFilterPopup" data-type="shopMonth">
+      <text>{{shopMonth ? activeFilterLabels.shopMonth : '消费月份'}}</text>
+      <van-icon wx:if="{{shopMonth}}" name="cross" size="22rpx" class="chip-clear" catchtap="clearFilter" data-type="shopMonth" />
+      <van-icon wx:else name="arrow-down" size="20rpx" color="#94a3b8" />
+    </view>
+    <!-- 消费日期 -->
+    <view class="chip {{shopDateStart ? 'chip-active' : ''}}" bindtap="showDateFilter">
+      <text>{{shopDateStart ? activeFilterLabels.shopDate : '消费日期'}}</text>
+      <van-icon wx:if="{{shopDateStart}}" name="cross" size="22rpx" class="chip-clear" catchtap="clearFilter" data-type="shopDate" />
+      <van-icon wx:else name="arrow-down" size="20rpx" color="#94a3b8" />
+    </view>
+    <!-- 标签筛选 -->
+    <view class="chip {{selectedTagIds.length > 0 ? 'chip-active' : ''}}" bindtap="onTagChipTap">
+      <text>{{selectedTagIds.length > 0 ? '标签(' + selectedTagIds.length + ')' : '标签'}}</text>
+      <van-icon wx:if="{{selectedTagIds.length > 0}}" name="cross" size="22rpx" class="chip-clear" catchtap="clearTagFilter" />
+      <van-icon wx:else name="arrow-down" size="20rpx" color="#94a3b8" />
+    </view>
+    <view class="chip-spacer"></view>
+  </scroll-view>
+
+  <!-- 筛选 Popup 弹窗 -->
+  <van-popup
+    show="{{ showPopup }}"
+    position="bottom"
+    round
+    bind:close="closePopup"
+    custom-style="max-height: 60vh"
+  >
+    <view class="popup-content">
+      <view class="popup-title">{{popupTitle}}</view>
+      <view class="popup-grid">
+        <view
+          wx:for="{{popupOptions}}"
+          wx:key="value"
+          class="popup-tag {{popupTempValue === item.value ? 'popup-tag-active' : ''}}"
+          bindtap="selectPopupOption"
+          data-value="{{item.value}}"
+        >{{item.text}}</view>
+      </view>
+      <view class="popup-actions">
+        <view class="popup-btn popup-btn-reset" bindtap="resetPopup">重置</view>
+        <view class="popup-btn popup-btn-confirm" bindtap="confirmPopup">确认</view>
+      </view>
+    </view>
+  </van-popup>
+
+  <!-- 日期筛选 Popup -->
+  <van-popup
+    show="{{ showDatePopup }}"
+    position="bottom"
+    round
+    bind:close="closeDatePopup"
+    custom-style="max-height: 60vh"
+  >
+    <view class="popup-content">
+      <view class="popup-title">消费日期范围</view>
+      <view class="date-picker-row">
+        <view class="date-picker-label">开始日期</view>
+        <picker mode="date" value="{{dateTempStart}}" bindchange="onDateStartChange">
+          <view class="date-picker-value">{{dateTempStart || '选择日期'}}</view>
+        </picker>
+      </view>
+      <view class="date-picker-row">
+        <view class="date-picker-label">结束日期</view>
+        <picker mode="date" value="{{dateTempEnd}}" bindchange="onDateEndChange">
+          <view class="date-picker-value">{{dateTempEnd || '选择日期'}}</view>
+        </picker>
+      </view>
+      <view class="popup-actions">
+        <view class="popup-btn popup-btn-reset" bindtap="resetDatePopup">重置</view>
+        <view class="popup-btn popup-btn-confirm" bindtap="confirmDatePopup">确认</view>
+      </view>
+    </view>
+  </van-popup>
+
+  <!-- 数据说明 FAQ 弹窗 -->
+  <van-popup
+    show="{{ showFaqPopup }}"
+    position="bottom"
+    round
+    bind:close="closeFaqPopup"
+    custom-style="max-height: 70vh"
+  >
+    <view class="popup-content">
+      <view class="popup-title">数据说明</view>
+      <view class="faq-section">
+        <view class="faq-subtitle">列表页（每日同步）</view>
+        <view class="faq-item">
+          <view class="faq-dot faq-dot-cache"></view>
+          <text class="faq-text">姓名、手机号、会员等级、累计消费金额、积分、消费次数、最后消费时间等数据来自系统定期同步，可能存在延迟</text>
+        </view>
+      </view>
+      <view class="faq-section">
+        <view class="faq-subtitle">详情页（实时查询）</view>
+        <view class="faq-item">
+          <view class="faq-dot faq-dot-live"></view>
+          <text class="faq-text">会员等级与升级进度 — 实时从POS查询</text>
+        </view>
+        <view class="faq-item">
+          <view class="faq-dot faq-dot-live"></view>
+          <text class="faq-text">优惠券（可用/已核销/已过期）— 实时从POS查询</text>
+        </view>
+        <view class="faq-item">
+          <view class="faq-dot faq-dot-live"></view>
+          <text class="faq-text">积分明细 — 实时从POS查询</text>
+        </view>
+        <view class="faq-item">
+          <view class="faq-dot faq-dot-live"></view>
+          <text class="faq-text">消费记录 — 实时从POS查询</text>
+        </view>
+        <view class="faq-item">
+          <view class="faq-dot faq-dot-live"></view>
+          <text class="faq-text">基本信息（积分/等级/消费额）— 进入详情时自动同步最新</text>
+        </view>
+      </view>
+      <view class="faq-tip">点击列表中的客户卡片即可查看实时数据</view>
+    </view>
+  </van-popup>
+
+  <!-- 标签筛选 Popup -->
+  <van-popup
+    show="{{ showTagPopup }}"
+    position="bottom"
+    round
+    bind:close="onTagPopupClose"
+    custom-style="height: 70vh;"
+  >
+    <view class="tag-filter-popup">
+      <view class="tag-popup-header">
+        <text class="tag-popup-title">按标签筛选</text>
+        <view class="tag-popup-close" bindtap="onTagPopupClose">
+          <van-icon name="cross" size="32rpx" color="#94a3b8" />
+        </view>
+      </view>
+      <scroll-view scroll-y class="tag-popup-body">
+        <block wx:for="{{tagTree}}" wx:key="id" wx:for-item="group">
+          <view class="tag-group">
+            <view class="tag-group-title">
+              {{group.name}}
+              <text class="tag-group-mode">{{group.selectMode === 'single' ? '(单选)' : '(多选)'}}</text>
+            </view>
+            <view class="tag-group-options">
+              <view wx:for="{{group.tags}}" wx:key="id" wx:for-item="tag"
+                class="tag-option {{utils.arrIncludes(tempSelectedTagIds, tag.id) ? 'tag-option-active' : ''}}"
+                data-tag-id="{{tag.id}}"
+                data-group-id="{{group.id}}"
+                data-select-mode="{{group.selectMode}}"
+                bindtap="onTagSelect">
+                {{tag.name}}
+              </view>
+            </view>
+          </view>
+        </block>
+      </scroll-view>
+      <view class="tag-popup-footer">
+        <view class="tag-popup-footer-reset" bindtap="onTagFilterReset">重置</view>
+        <view class="tag-popup-footer-confirm" bindtap="onTagFilterConfirm">确定</view>
+      </view>
+    </view>
+  </van-popup>
+
+  <!-- 搜索栏 + 分享邀请 + 数据分析（三合一同栏） -->
+  <view class="search-action-bar">
+    <view class="search-input-wrap">
+      <van-icon name="search" size="28rpx" color="#94a3b8" custom-class="search-input-icon" />
+      <input
+        class="search-input"
+        type="text"
+        value="{{ keyword }}"
+        placeholder="搜索姓名或手机号"
+        placeholder-class="search-input-placeholder"
+        confirm-type="search"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch"
+      />
+      <view wx:if="{{ keyword }}" class="search-clear-btn" bindtap="onSearchClear">
+        <van-icon name="clear" size="32rpx" color="#cbd5e1" />
+      </view>
+    </view>
+    <button
+      class="action-btn action-btn-share"
+      open-type="share"
+      hover-class="action-btn-hover"
+    >
+      <van-icon name="share-o" size="32rpx" color="#ffffff" />
+      <text class="action-btn-label">邀请</text>
+    </button>
+    <view
+      class="action-btn action-btn-analytics"
+      bindtap="goAnalytics"
+      hover-class="action-btn-hover"
+    >
+      <van-icon name="chart-trending-o" size="32rpx" color="#ffffff" />
+      <text class="action-btn-label">数据</text>
+    </view>
+  </view>
+
+  <!-- 排序栏 + 筛选结果总数 -->
+  <view class="sort-section">
+    <view class="sort-bar">
+      <view
+        class="sort-btn {{sortIdx === 0 ? 'sort-btn-active' : ''}}"
+        data-idx="0"
+        bindtap="changeSort"
+      >最近消费</view>
+      <view
+        class="sort-btn {{sortIdx === 1 ? 'sort-btn-active' : ''}}"
+        data-idx="1"
+        bindtap="changeSort"
+      >累计最高</view>
+      <view
+        class="sort-btn {{sortIdx === 2 ? 'sort-btn-active' : ''}}"
+        data-idx="2"
+        bindtap="changeSort"
+      >最近入会</view>
+    </view>
+    <view class="sort-meta">
+      <view class="sort-count">
+        <text>共 </text>
+        <text>{{totalCount || 0}}</text>
+        <text> 人</text>
+      </view>
+      <view class="sync-hint" bindtap="showSyncFaq">
+        <text>数据每日同步</text>
+        <van-icon name="question-o" size="24rpx" color="#94a3b8" custom-class="faq-icon" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 消费者列表 -->
+  <block wx:if="{{list.length > 0}}">
+    <view
+      wx:for="{{list}}"
+      wx:key="member_code"
+      class="card-item entrance-item {{pageReady ? 'entrance-visible' : ''}}"
+      style="--delay:{{item._delay}}"
+      bindtap="goDetail"
+      data-member-code="{{item.member_code}}"
+    >
+      <!-- 卡片头部: 头像 + 姓名 + 标签 + 小程序/拉新 -->
+      <view class="card-header">
+        <view class="card-avatar-wrap">
+          <image
+            class="card-avatar"
+            src="{{item.mini_headimgurl || 'https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/9e2ba227-8513-495e-b1d1-c9a89cd87408.png'}}"
+            mode="aspectFill"
+          />
+        </view>
+        <view class="card-info">
+          <view class="card-name-row">
+            <text class="card-name">{{item.nick_name || item.name || '未知'}}</text>
+            <view
+              wx:if="{{item.level_name}}"
+              class="card-level-tag"
+              style="color:{{utils.levelColor(item.level_code)}};background:{{utils.levelBg(item.level_code)}}"
+            >{{item.level_name}}</view>
+            <!-- 小程序会员标签 -->
+            <view wx:if="{{item.has_mini_bindingd}}" class="card-mini-tag">已注册小程序</view>
+            <view wx:else class="card-unregistered-tag">未注册</view>
+          </view>
+          <view class="card-phone-row">
+            <text class="card-phone">{{utils.maskPhone(item.mobile_phone)}}</text>
+          </view>
+        </view>
+        <van-icon name="arrow" size="28rpx" color="#cbd5e1" custom-class="card-arrow" />
+      </view>
+
+      <!-- POS标签 -->
+      <view wx:if="{{item.pos_tags && item.pos_tags.length > 0}}" class="card-tags">
+        <view wx:for="{{item.pos_tags}}" wx:key="id" wx:for-item="ptag" wx:if="{{index < 3}}" class="pos-tag-item">{{ptag.name}}</view>
+        <view wx:if="{{item.pos_tags.length > 3}}" class="pos-tag-more">+{{item.pos_tags.length - 3}}</view>
+      </view>
+
+      <!-- 分割线 -->
+      <view class="card-divider"></view>
+
+      <!-- 卡片数据行 -->
+      <view class="card-data-grid">
+        <view class="card-data-col">
+          <text class="card-data-value">{{utils.formatPoint(item.total_point)}}</text>
+          <text class="card-data-label">积分</text>
+        </view>
+        <view class="card-data-col">
+          <text class="card-data-value card-data-amount">¥{{utils.formatAmount(item.total_sale_amount)}}</text>
+          <text class="card-data-label">累计消费</text>
+        </view>
+        <view class="card-data-col">
+          <text class="card-data-value">{{item.sale_count || 0}}</text>
+          <text class="card-data-label">消费次数</text>
+        </view>
+        <view wx:if="{{utils.birthMonth(item.birth_day)}}" class="card-data-col">
+          <text class="card-data-birthday">{{utils.birthMonth(item.birth_day)}}</text>
+          <text class="card-data-label">生日</text>
+        </view>
+      </view>
+
+      <!-- 底部时间行 -->
+      <view class="card-time-row">
+        <text class="card-time-text">最后消费 {{utils.shortDate(item.last_shop_time) || '--'}}</text>
+        <text class="card-time-text">入会 {{utils.shortDate(item.join_date_str) || '--'}}</text>
+      </view>
+    </view>
+
+    <!-- 底部加载更多 -->
+    <view class="load-more-section">
+      <van-divider contentPosition="center">
+        {{isLastPages ? '暂无更多消费者' : '上滑加载更多'}}
+      </van-divider>
+    </view>
+  </block>
+
+  <!-- 空状态 -->
+  <block wx:elif="{{!isSkeleton}}">
+    <view class="empty-section">
+      <van-empty
+        image="search"
+        description="暂无消费者数据"
+      />
+    </view>
+  </block>
+
+  <view class="page-bottom-spacer"></view>
+</view>

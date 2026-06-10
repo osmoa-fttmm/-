@@ -1,0 +1,5 @@
+<van-cell-group inset title="消费者留资工具">
+    <van-cell title="顾客留资" value="点此分享给顾客" label="留资内容：收件地址" is-link bindtap="shareRetention" />
+</van-cell-group>
+
+<van-share-sheet show="{{ showShare }}" options="{{ options }}" bind:select="onSelectShareType" bind:close="onCloseShare" title="立即分享给客户" description="新客户进入则绑定该门店，若客户已存在门店，则无法绑定，需联系客服处理" />

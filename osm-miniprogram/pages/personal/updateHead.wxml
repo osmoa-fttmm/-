@@ -1,0 +1,56 @@
+<view class="container ab">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}"/>
+
+  <!-- 当前头像预览 -->
+  <view class="current-avatar-box">
+    <image class="current-avatar" src="{{selectedAvatar ? selectedAvatar.url : $.userInfo.headimgurl}}" mode="aspectFill"></image>
+    <view class="current-label">当前头像</view>
+  </view>
+
+  <!-- 预设头像选择区域 -->
+  <view class="preset-section">
+    <view class="divider" style="padding: 20rpx 36rpx;">
+      <view class="divider-line"></view>
+      <text class="divider-text">或使用我们为您精选的头像</text>
+      <view class="divider-line"></view>
+    </view>
+
+    <!-- 头像网格（全部展示，不分性别） -->
+    <view class="avatar-grid">
+      <view
+        wx:for="{{allAvatars}}"
+        wx:key="id"
+        class="avatar-item {{selectedAvatar && selectedAvatar.id === item.id ? 'selected' : ''}}"
+        data-avatar="{{item}}"
+        bindtap="selectPreset"
+      >
+        <image class="avatar-img" src="{{item.url}}" mode="aspectFill"></image>
+        <view wx:if="{{selectedAvatar && selectedAvatar.id === item.id}}" class="check-mark">
+          <view class="check-icon"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 确认使用按钮 -->
+    <view wx:if="{{selectedAvatar}}" class="confirm-btn" bindtap="confirmPreset">使用该头像</view>
+  </view>
+
+  <!-- 分割线 -->
+  <view class="divider">
+    <view class="divider-line"></view>
+    <text class="divider-text">或者</text>
+    <view class="divider-line"></view>
+  </view>
+
+  <!-- 原有的上传功能 -->
+  <view class="upload-btns">
+    <view class="upload-btn" data-type="1" bindtap="chooseImg">
+      <view class="upload-icon camera-icon"></view>
+      <text class="upload-label">拍照</text>
+    </view>
+    <view class="upload-btn" data-type="2" bindtap="chooseImg">
+      <view class="upload-icon album-icon"></view>
+      <text class="upload-label">相册</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,12 @@
+<import src="../../wxParse/wxParse.wxml"/>
+<view hidden="{{!showLayer}}" class="layer-box" catchtouchmove="preventTouchMove">
+  <view class="layer-cont">
+    <view class="layer-title">{{title}}</view>
+    <view class="layer-main">
+      <scroll-view class="ofhty" scroll-y enhanced show-scrollbar="{{false}}">
+        <template is="wxParse" data="{{wxParseData:content.nodes}}"></template>
+      </scroll-view>
+    </view>
+    <view class="layer-close" hover-class="layer-close-hover" hover-stay-time="100" bindtap="closeLayer">×</view>
+  </view>
+</view>

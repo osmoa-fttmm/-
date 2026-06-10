@@ -1,0 +1,99 @@
+/* ===== Category page — left rail + right grid ===== */
+
+page {
+  background: #FAFAF9;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Horizontal split; flex height chain: page = 100vh, root = flex:1 with height:0
+   (avoided via skill:wechat-scrollview-flex-height-chain). */
+.root {
+  flex: 1;
+  height: 0;
+  display: flex;
+  flex-direction: row;
+}
+
+/* Left rail */
+.rail {
+  width: 180rpx;
+  flex-shrink: 0;
+  background: #F5F5F7;
+  height: 100%;
+}
+.rail-item {
+  position: relative;
+  padding: 32rpx 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  transition: background-color 0.2s ease;
+}
+.rail-item-on {
+  background: #FAFAF9;
+}
+.rail-bar {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6rpx;
+  height: 40rpx;
+  background: linear-gradient(180deg, #C4A08A, #9B8577);
+  border-radius: 3rpx;
+}
+.rail-label {
+  font-size: 26rpx;
+  color: #86868B;
+  letter-spacing: 1rpx;
+  text-align: center;
+}
+.rail-item-on .rail-label {
+  color: #1D1D1F;
+  font-weight: 500;
+}
+
+/* Right body */
+.body {
+  flex: 1;
+  height: 100%;
+  background: #FAFAF9;
+  padding: 24rpx 24rpx 80rpx;
+  box-sizing: border-box;
+}
+.body-title {
+  font-size: 30rpx;
+  color: #1D1D1F;
+  letter-spacing: 2rpx;
+  font-weight: 500;
+  padding: 8rpx 0 20rpx;
+}
+
+/* 用 flex wrap 替代 grid：WeChat 小程序部分版本对 CSS Grid 1fr 两列布局支持不稳定
+   会 fallback 成单列列表，改为 flex 两列保证 native WebKit 兼容 */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.grid-item {
+  width: calc((100% - 16rpx) / 2);
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.hint {
+  padding: 32rpx 0;
+  text-align: center;
+  font-size: 24rpx;
+  color: #AEAEB2;
+  letter-spacing: 2rpx;
+}

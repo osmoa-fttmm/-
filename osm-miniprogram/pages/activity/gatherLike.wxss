@@ -1,0 +1,322 @@
+page{
+  overflow: hidden;
+}
+.container{
+  min-height: 100%;
+  height: auto;
+}
+.main-box{
+  position: relative;
+  width: 100%;
+}
+.page1 .top{
+  position: relative;
+  top: 34rpx;
+  width: 586rpx;
+  height: 128rpx;
+  background: #FFFFFF;
+  box-shadow: 0 4rpx 32rpx 0 rgba(0,0,0,0.20);
+  border-radius: 38rpx;
+  margin: auto;
+  padding-left: 56rpx;
+  padding-right: 24rpx;
+  box-sizing: border-box;
+  color: #000000;
+  font-size: 36rpx;
+  line-height: 128rpx;
+}
+.page1 .top text{
+  color: #E02020;
+  font-size: 44rpx;
+  text-align: right;
+  margin-left: 20rpx;
+}
+.bg{
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: -1;
+}
+.page1 .btns{
+  position: absolute;
+  bottom: 90rpx;
+  left: 50%;
+  margin-left: -320rpx;
+}
+.page1 .btns > button{
+  width: 640rpx;
+  height: 104rpx;
+  background: #298FFD;
+  box-shadow: 0 4px 8px 0 #EFB736;
+  border-radius: 16rpx;
+  color: #fff;
+  font-size: 32rpx;
+  text-align: center;
+  line-height: 104rpx;
+  box-sizing: border-box;
+}
+.page1 .btns > button::after{
+  border: 0 none;
+}
+.page1 .btns > navigator{
+  color: #0091FF;
+  font-size: 28rpx;
+  text-decoration: underline;
+  text-align: center;
+  margin-top: 20rpx;
+  padding: 20rpx 0;
+}
+.page2 .like-num{
+  position: relative;
+  width: 140rpx;
+  height: 140rpx;
+  background: #FFFFFF;
+  box-shadow: 0 4rpx 20rpx 0 rgba(0,0,0,0.50);
+  border-radius: 50%;
+  margin: auto;
+}
+.page2 .like-num van-icon{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%,-50%);
+  transform: translate(-50%,-50%);
+  color: #0091FF;
+  font-size: 100rpx;
+  margin-top: -2rpx;
+  margin-left: 2rpx;
+}
+.page2 .like-num.on{
+  background: #0091FF;
+  box-shadow: none;
+}
+.page2 .like-num.on van-icon{
+  color: #fff;
+}
+.page2 .like-num .num-txt{
+  position: absolute;
+  top: 0;
+  right: -70rpx;
+  width: 100rpx;
+  height: 50rpx;
+  background: #F6F9FA;
+  border: 4rpx solid #0091FF;
+  border-radius: 14rpx;
+  box-sizing: border-box;
+  font-size: 28rpx;
+  color: #0091FF;
+  text-align: center;
+  line-height: 42rpx;
+}
+.page2 .go-btn{
+  width: 256rpx;
+  height: 68rpx;
+  background: #298FFD;
+  box-shadow: 0 4rpx 8rpx 0 #EFB736;
+  border-radius: 16rpx;
+  color: #FFFFFF;
+  font-size: 28rpx;
+  text-align: center;
+  line-height: 68rpx;
+  margin: 30rpx auto 0;
+}
+.rule-btn{
+  color: #0091FF;
+  font-size: 28rpx;
+  text-decoration: underline;
+}
+.page1 .rule-btn{
+  position: absolute;
+  right: 25rpx;
+  bottom: 54rpx;
+}
+.page2 .rule-btn{
+  margin-top: 20rpx;
+  float: right;
+  margin-bottom: 30rpx;
+  margin-right: 40rpx;
+}
+.bot-btn{
+  width: 750rpx;
+  height: 112rpx;
+  background-color: #fff;
+  color: #000;
+  font-size: 28rpx;
+  padding: 0 30rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 2px 16px 0 rgba(0,0,0,0.05);
+  box-sizing: border-box;
+}
+.page1 .bot-btn{
+  position: absolute;
+  bottom: -160rpx;
+  left: 0;
+  margin: 0 auto 68rpx;
+}
+.page2 .bot-btn{
+  margin: 0 auto 68rpx;
+}
+.bot-btn .gray{
+  color: #6D7278;
+}
+.top-img{
+  width: 668rpx;
+  display: block;
+  margin: 60rpx auto 0;
+}
+.page2-cont{
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+.suc-layer-box{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.8);
+}
+.suc-layer-cont{
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 750rpx;
+  height: 782rpx;
+  margin-top: -391rpx;
+}
+.layer-bg{
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.award{
+  position: absolute;
+  top: 140rpx;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: #df1341;
+  font-size: 120rpx;
+  font-weight: 600;
+}
+.layer-text{
+  position: absolute;
+  top: 430rpx;
+  width: 100%;
+  color: #ffe2c4;
+  font-size: 70rpx;
+  text-align: center;
+}
+.layer-text text{
+  display: block;
+  font-size: 40rpx;
+  margin-top: 6rpx;
+}
+.layer-btn{
+  position: absolute;
+  bottom: 80rpx;
+  left: 50%;
+  margin-left: -190.5rpx;
+  width: 381rpx;
+  height: 77rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/layerBtn.png') no-repeat;
+  background-size: cover;
+  background-position: center;
+  color: #c41713;
+  font-size: 40rpx;
+  text-align: center;
+  line-height: 77rpx;
+}
+
+.dialog-box{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  z-index: 99999;
+}
+.dialog-cont{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 620rpx;
+  height: auto;
+  transform: translate(-50%,-50%);
+  background: #CCE7F7;
+  border-radius: 27px;
+  margin-top: 50rpx;
+  padding-bottom: 50rpx;
+}
+.dialog-text{
+  color: #000000;
+  font-size: 30rpx;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.4;
+  margin-top: 110rpx;
+}
+.dialog-btn{
+  position: relative;
+  width: 482rpx;
+  height: 98rpx;
+  background: #FDCB50;
+  border: 2rpx solid #000000;
+  border-radius: 18rpx;
+  box-sizing: border-box;
+  color: #fff;
+  font-size: 48rpx;
+  text-align: center;
+  line-height: 94rpx;
+  margin: 60rpx auto;
+}
+.dialog-btn::after{
+  content: "";
+  position: absolute;
+  left: -2rpx;
+  bottom: -10rpx;
+  width: 482rpx;
+  height: 98rpx;
+  background: #F96123;
+  border: 2rpx solid #000000;
+  border-radius: 18rpx;
+  box-sizing: border-box;
+  z-index: -1;
+}
+.dialog-icon{
+  position: absolute;
+  left: 10rpx;
+  top: -40rpx;
+  width: 156rpx;
+  height: 154rpx;
+}
+.close-icon{
+  position: absolute;
+  top: -100rpx;
+  right: -10rpx;
+  width: 64rpx;
+  height:64rpx;
+  border: 2rpx solid #fff;
+  border-radius: 50%;
+  box-sizing: border-box;
+  color: #fff;
+  font-size: 50rpx;
+  text-align: center;
+  line-height: 54rpx;
+}
+.dialog-cut-item{
+  width: 64rpx;
+  height: 64rpx;
+  color: #333;
+  font-size: 28rpx;
+  text-align: center;
+  line-height: 64rpx;
+}
+.van-count-down{
+  text-align: center;
+  margin-top: 20rpx;
+  margin-bottom: 20rpx;
+}

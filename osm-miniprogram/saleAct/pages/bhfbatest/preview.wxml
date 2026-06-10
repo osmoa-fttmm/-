@@ -1,0 +1,107 @@
+<!-- 加载中 -->
+<view wx:if="{{isSkeleton}}" class="page-loading">
+  <van-loading size="24px" vertical>加载中...</van-loading>
+</view>
+
+<!-- 主内容 -->
+<view wx:else class="body page-content-transition">
+    <!-- 顶部信息区 -->
+    <view class="info-box blur-scale-enter">
+        <view class="exam-title">{{examTitle}}</view>
+        <view class="score-row">
+            <text class="score-label">您的得分：</text>
+            <text class="score-value">{{score}}</text>
+            <text class="score-unit">分</text>
+        </view>
+        <view class="stat-row">
+            <text class="stat-right">答对 {{rightCount}} 题</text>
+            <text class="stat-divider">/</text>
+            <text class="stat-wrong">答错 {{wrongCount}} 题</text>
+            <text class="stat-divider">/</text>
+            <text class="stat-total">共 {{totalCount}} 题</text>
+        </view>
+        <view wx:if="{{!showCorrectAnswer}}" class="tip-row">
+            <text class="tip-text">考试结束后可查看错题的正确答案</text>
+        </view>
+    </view>
+
+    <!-- 筛选 Tab 栏 -->
+    <view class="filter-tabs">
+        <view wx:if="{{previewMode == 1}}" class="filter-tab {{filterMode == 'all' ? 'filter-tab-active' : ''}}"
+              bindtap="switchFilter" data-mode="all">
+            全部题目({{totalCount}})
+        </view>
+        <view class="filter-tab {{filterMode == 'wrong' ? 'filter-tab-active' : ''}}"
+              bindtap="switchFilter" data-mode="wrong">
+            仅错题({{wrongCount}})
+        </view>
+    </view>
+
+    <!-- 题目卡片列表 -->
+    <block wx:for="{{questionList}}" wx:key="index">
+        <!-- 按筛选模式显示 -->
+        <block wx:if="{{filterMode == 'all' || (filterMode == 'wrong' && !item.isAnserRight)}}">
+            <view class="question-card {{!item.isAnserRight ? 'question-card-wrong' : ''}} entrance-item {{pageReady ? 'entrance-visible' : ''}}"
+                  style="--delay:{{item._delay}}">
+                <!-- 题目头部：题型 + 得分 + 对错 -->
+                <view class="question-header">
+                    <view class="tag-type">{{item.typeText}}</view>
+                    <view class="tag-score {{item.isAnserRight ? 'tag-score-right' : 'tag-score-wrong'}}">
+                        {{item.isAnserRight ? '+5' : '-5'}}分
+                    </view>
+                    <view class="tag-result {{item.isAnserRight ? 'tag-result-right' : 'tag-result-wrong'}}">
+                        {{item.isAnserRight ? '答对' : '答错'}}
+                    </view>
+                </view>
+
+                <!-- 题目标题 -->
+                <view class="question-title">{{item.sort}}. {{item.title}}</view>
+
+                <!-- 选项列表 -->
+                <view class="option-list">
+                    <block wx:for="{{item.answerList}}" wx:key="id" wx:for-item="opt" wx:for-index="optIdx">
+                        <!-- 考试期间：不揭示正确答案 -->
+                        <block wx:if="{{!showCorrectAnswer}}">
+                            <view class="option-item {{opt.isCheck == '1' ? 'option-selected' : 'option-default'}}">
+                                <text class="option-text">{{opt.title}}</text>
+                                <text wx:if="{{opt.isCheck == '1'}}" class="option-badge-selected">已选</text>
+                            </view>
+                        </block>
+                        <!-- 考试结束后：完整展示 -->
+                        <block wx:else>
+                            <!-- 选对：正确答案 + 用户选了 -->
+                            <view wx:if="{{opt.isRight == '1' && opt.isCheck == '1'}}"
+                                  class="option-item option-correct-checked">
+                                <text class="option-text">{{opt.title}}</text>
+                                <text class="option-icon-right">&#10003;</text>
+                            </view>
+                            <!-- 漏选：正确答案 + 用户没选 + 该题答错了 -->
+                            <view wx:elif="{{opt.isRight == '1' && opt.isCheck != '1' && !item.isAnserRight}}"
+                                  class="option-item option-correct-missed">
+                                <text class="option-text">{{opt.title}}</text>
+                                <text class="option-badge-missed">正确答案</text>
+                            </view>
+                            <!-- 正确答案 + 用户没选 + 该题答对了（答对时无需特别标记） -->
+                            <view wx:elif="{{opt.isRight == '1' && opt.isCheck != '1' && item.isAnserRight}}"
+                                  class="option-item option-default">
+                                <text class="option-text">{{opt.title}}</text>
+                            </view>
+                            <!-- 错选：错误答案 + 用户选了 -->
+                            <view wx:elif="{{opt.isRight != '1' && opt.isCheck == '1'}}"
+                                  class="option-item option-wrong-checked">
+                                <text class="option-text">{{opt.title}}</text>
+                                <text class="option-icon-wrong">&#10007;</text>
+                            </view>
+                            <!-- 未涉及：错误答案 + 用户没选 -->
+                            <view wx:else class="option-item option-default">
+                                <text class="option-text">{{opt.title}}</text>
+                            </view>
+                        </block>
+                    </block>
+                </view>
+            </view>
+        </block>
+    </block>
+
+    <view class="footer"></view>
+</view>

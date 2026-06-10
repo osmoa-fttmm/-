@@ -1,0 +1,505 @@
+.bhfto-acmian-main {
+    width: 100vw;
+    min-height: 100vh;
+    color: #1A191E;
+    background-position: center center;
+    display: flex;
+    flex-direction: column;
+}
+
+.pic-box {
+    width: 100vw;
+    height: 480rpx;
+    position: relative;
+}
+
+.logo-box {
+    width: 140rpx;
+    height: 78rpx;
+    background-position: center center;
+    position: absolute;
+    top: 38rpx;
+    left: 168rpx;
+}
+
+.title-box {
+    width: 464rpx;
+    height: 148rpx;
+    background-position: center center;
+    position: absolute;
+    top: 164rpx;
+    left: 18rpx;
+}
+
+.people-box {
+    width: 416rpx;
+    height: 446rpx;
+    background-position: center center;
+    position: absolute;
+    top: 28rpx;
+    right: 0rpx;
+}
+.info-box{
+    margin-top: 120rpx;
+}
+.info-text1{
+    font-size: 32rpx;
+    color: #000000;
+    text-align: center;
+    line-height: 60rpx;
+}
+.info-text2{
+    font-size: 32rpx;
+    color: #000000;
+    text-align: center;
+    line-height: 60rpx;
+    font-weight: 600;
+    
+}
+.info-text3{
+    font-size: 20rpx;
+    color: #000000;
+    text-align: center;
+    line-height: 60rpx;
+}
+.info-text4{
+    font-size: 20rpx;
+    color: rgba(0, 0, 0, 0.5);
+    text-align: center;
+    line-height: 48rpx;
+    font-weight: 600;
+}
+.down-box{
+    width: 32rpx;
+    height: 32rpx;
+    background-position: center center;
+    margin-top: 48rpx;
+    margin-left: auto;
+    margin-right: auto;
+}
+.operation-button{
+    background: #0091FF;
+    box-shadow: 0 8rpx 46rpx 0 rgba(0,0,0,0.11);
+    border-radius: 36rpx;
+    font-size: 28rpx;
+    color: #FFFFFF;
+    letter-spacing: 1.6rpx;
+    text-align: center;
+    margin-top: 60rpx;
+    padding: 16rpx 20rpx;
+    width: max-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+.operation-button1{
+    background: #0091FF;
+    box-shadow: 0 8rpx 46rpx 0 rgba(0,0,0,0.11);
+    border-radius: 36rpx;
+    font-size: 28rpx;
+    color: #FFFFFF;
+    letter-spacing: 1.6rpx;
+    text-align: center;
+    margin-top: 30rpx;
+    padding: 16rpx 30rpx 16rpx 30rpx;
+    width: max-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+.operation-button2{
+    background: #0091FF;
+    box-shadow: 0 8rpx 46rpx 0 rgba(0,0,0,0.11);
+    border-radius: 36rpx;
+    font-size: 28rpx;
+    color: #FFFFFF;
+    letter-spacing: 1.6rpx;
+    text-align: center;
+    padding: 16rpx 30rpx 16rpx 30rpx;
+    width: max-content;
+    position: absolute;
+    top: 380rpx;
+    left: 30rpx;
+}
+.areabox{
+    width: 100vw;
+    padding-left: 42rpx;
+    padding-right: 42rpx;
+    margin-top: 14rpx;
+}
+.areabox-title{
+    font-size: 38rpx;
+    color: #000000;
+    font-weight: 600;
+}
+.areabox-subtitle{
+    font-size: 24rpx;
+    color: #000000;
+}
+
+.areabox-main{
+    margin-top: 34rpx;
+    background: #FFFFFF;
+    box-shadow: 0 8rpx 46rpx 0 rgba(0,0,0,0.11);
+    border-radius: 10rpx;
+    padding-top: 56rpx;
+    padding-bottom: 56rpx;
+    padding-left: 36rpx;
+    padding-right: 36rpx;
+}
+.gift-select-box{
+    margin-top: 24rpx;
+    
+}
+.gift-select-title{
+    font-size: 28rpx;
+    color: #4D0099;
+    letter-spacing: 0; 
+    font-weight: 600;
+}
+.gift-row{
+    display: flex;
+    flex-direction: row;
+    /* 靠左 */
+    justify-content: flex-start;
+    margin-top: 18rpx;
+    gap: 60rpx; /* 设置子元素之间的间隔 */
+}
+
+
+.gift-box{
+   display: flex;
+   flex-direction: column;
+   background-color: transparent;
+}
+.gift-image{
+    border-radius: 8rpx; 
+    width: 80rpx;
+    height: 120rpx;
+    /* 背景透明 */
+}
+.gift-num{
+    width: 100%;
+    height: 26rpx;
+    background: #DDE9F0;
+    border-radius: 0 0 8rpx 8rpx;
+    font-size: 16rpx;
+    color: rgba(0,0,0,0.50);
+    text-align: center;
+    line-height: 26rpx;
+    font-weight: 600;
+}
+.giftup{
+    color: #6DD400 !important;
+ 
+}
+.footer-box{
+    width: 100vw;
+    height: 100rpx;
+}
+
+.base-box {
+    width: 100vw;
+    /* 视口宽度的100% */
+    height: 100vh;
+    position: fixed;
+    /* 视口高度的100% */
+    background-color: rgba(0, 0, 0, 0.70);
+    z-index: 10;
+  }
+  
+  .gift-box1 {
+    width: 393rpx;
+    height: 426rpx;
+    position: absolute;
+    /* 垂直水平居中 */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  
+  .full-image {
+    width: 100%;
+    height: 100%;
+  }
+  
+  .shake-box {
+    animation: shake 0.5s 2;
+    /* 应用动画 */
+  }
+  
+  @keyframes shake {
+  
+    0%,
+    100% {
+      transform: translate(-50%, -50%) translateX(0);
+    }
+  
+    25% {
+      transform: translate(-50%, -50%) translateX(-10rpx);
+      /* 向左晃动 */
+    }
+  
+    50% {
+      transform: translate(-50%, -50%) translateX(10rpx);
+      /* 向右晃动 */
+    }
+  
+    75% {
+      transform: translate(-50%, -50%) translateX(-10rpx);
+      /* 再次向左晃动 */
+    }
+  }
+  
+  .rotate-box {
+    animation: rotate 2s 1;
+    /* 应用动画 */
+  }
+  
+  /* 左右旋转动画 */
+  @keyframes rotate {
+  
+    0%,
+    100% {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+  
+    25% {
+      transform: translate(-50%, -50%) rotate(-15deg);
+    }
+  
+    50% {
+      transform: translate(-50%, -50%) rotate(15deg);
+    }
+  
+    75% {
+      transform: translate(-50%, -50%) rotate(-15deg);
+    }
+  }
+  
+  /* 渐入消失动画 */
+  .fade-out {
+    animation: fadeOut 1s 1;
+    /* 应用动画 */
+  }
+  
+  .fade-out2 {
+    animation: fadeOut 2s 1;
+    /* 应用动画 */
+  }
+  
+  @keyframes fadeOut {
+    0% {
+      opacity: 1;
+    }
+  
+    100% {
+      opacity: 0;
+    }
+  }
+  
+  .card-box {
+    width: 100%;
+    position: absolute;
+    /* 垂直水平居中 */
+    top: 10%;
+  
+  }
+  
+  .card-main {
+    width: max-content;
+    display: flex;
+    flex-direction: row;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .card1-box {
+    width: 281rpx;
+    height: 281rpx;
+    z-index: 11;
+  }
+  
+  .card2-box {
+    width: 196rpx;
+    height: 290rpx;
+    z-index: 22;
+    margin-left: -128rpx;
+  }
+  
+  .card3-box {
+    width: 196rpx;
+    height: 290rpx;
+    z-index: 13;
+    margin-left: -96rpx;
+  }
+  
+  .card4-box {
+    width: 281rpx;
+    height: 281rpx;
+    z-index: 14;
+    margin-left: -126rpx;
+  }
+  
+  /* 渐入的动画 */
+  .fade-in {
+    animation: fadeIn 1s 1;
+    /* 应用动画 */
+  }
+  
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+  
+    100% {
+      opacity: 1;
+    }
+  }
+  
+  .final-box {
+    width: 100%;
+    position: absolute;
+    /* 垂直水平居中 */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .check-box {
+    width: 100%;
+    position: absolute;
+    /* 垂直水平居中 */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+  }
+  
+
+  .info-submain{
+    margin-top: 24rpx;
+  }
+  
+  .cencel-box {
+    width: 640rpx;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .final-title {
+    font-size: 48rpx;
+    color: white;
+    text-align: center;
+    font-weight: 600;
+  }
+  
+  .final-subtitle {
+    font-size: 32rpx;
+    color: white;
+    text-align: center;
+    font-weight: 600;
+    margin-top: 24rpx;
+  }
+  
+  .prize-box {
+    width: 550rpx;
+    border-radius: 24rpx;
+    background-color: white;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 32rpx;
+    padding-top: 24rpx;
+    padding-bottom: 48rpx;
+  }
+  
+  .prize-title {
+    font-size: 32rpx;
+    color: #000;
+    text-align: center;
+    font-weight: 600;
+  }
+  
+  .prize-image {
+    width: 400rpx;
+    height: 400rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 24rpx;
+  }
+  
+  .operation-box {
+    display: flex;
+    flex-direction: row;
+    width: 500rpx;
+    justify-content: space-between;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 32rpx;
+  }
+  
+  .operation-item1 {
+    border-radius: 24rpx;
+    width: 220rpx;
+    padding-top: 12rpx;
+    padding-bottom: 12rpx;
+    text-align: center;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #5900ff;
+    background-color: white;
+  }
+  
+  .operation-item2 {
+    border-radius: 24rpx;
+    width: 220rpx;
+    padding-top: 12rpx;
+    padding-bottom: 12rpx;
+    text-align: center;
+    font-size: 32rpx;
+    font-weight: 600;
+    background-color: #5900ff;
+    color: white;
+  }
+  
+  .cencel-box {
+    display: flex;
+    flex-direction: row;
+  }
+  
+  .cancel-button {
+    width: 222rpx;
+    height: 68rpx;
+    line-height: 68rpx;
+    text-align: center;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: black;
+    background-color: white;
+    border-radius: 24rpx;
+  }
+  
+  .submit-button {
+    width: 222rpx;
+    height: 68rpx;
+    line-height: 68rpx;
+    text-align: center;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: white;
+    background-color: black;
+    border-radius: 24rpx;
+    margin-left: auto;
+   margin-right: auto; 
+   margin-top: 48rpx;  
+  }
+
+  .navi-box{
+    position: absolute;
+    top: 100rpx;
+    left: 20rpx;
+    width: 54rpx;
+    height: 54rpx;
+    z-index: 20;
+  }

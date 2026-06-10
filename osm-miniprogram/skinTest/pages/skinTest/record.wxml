@@ -1,0 +1,46 @@
+<van-tabs active="{{ active }}" bind:change="onChangeTab">
+    <view class="container">
+        <van-tab title="近半年">
+            <view wx:if="{{recordNumber == 0}}" class="options-button" bindtap="goTestPage">
+                <!-- button-info -->
+                <view class="button-info">
+                    <!-- button-text -->
+                    <view class="button-text">开始测肤</view>
+                    <!-- button-icon -->
+                    <view class="button-icon"></view>
+                </view>
+            </view>
+            <block wx:for="{{recordList}}" wx:key="index">
+                <view class="record-box shadow" data-id="{{item.resultId}}" bindtap="goResultPage">
+                    <view class="record-image"></view>
+                    <view class="record-text">
+                        <view class="record-title">{{item.createAt}}</view>
+                        <view class="record-subtitle">肌肤档案</view>
+                    </view>
+                </view>
+            </block>
+            <view class="" bindtap="getMore">
+                <van-divider contentPosition="center">{{isLastPages? lastText : '点击加载更多~'}}</van-divider>
+            </view>
+            <!-- xx -->
+            <view class="zhanwei"></view>
+        </van-tab>
+        <van-tab title="半年前">
+            <block wx:for="{{recordList}}" wx:key="index">
+                <view class="record-box shadow" data-id="{{item.resultId}}" bindtap="goResultPage">
+                    <view class="record-image"></view>
+                    <view class="record-text">
+                        <view class="record-title">{{item.createAt}}</view>
+                        <view class="record-subtitle">肌肤档案</view>
+                    </view>
+                </view>
+            </block>
+            <!-- xx -->
+            <view class="" bindtap="getMore">
+                <van-divider contentPosition="center">{{isLastPages? lastText : '点击加载更多~'}}</van-divider>
+            </view>
+            <view class="zhanwei"></view>
+
+        </van-tab>
+    </view>
+</van-tabs>

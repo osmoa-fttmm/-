@@ -1,0 +1,49 @@
+<view class="container" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" />
+  <block wx:if="{{showDiv}}">
+    <image wx:if="{{bgImg}}" class="bg-img ab" src="{{bgImg}}" mode="widthFix" style="top:{{$.topLift}}px"></image>
+    <view class="main-box flex-box" style="height:{{$.screenHeight - $.topLift - $.bottomLift}}px">
+      <view class="main-top">
+        <view class="top-btn" bindtap="goPublish">去发稿</view>
+        <view class="time"><text>{{time}}</text></view>
+      </view>
+      <view class="flex-1">
+        <view class="flex-box">
+          <view class="list-top flex-box flex-center">
+            <view class="tit">榜单</view>
+            <view wx:if="{{ranking}}" class="flex-1">你当前排名 第 {{ranking}} 名</view>
+            <view wx:else class="flex-1">您当前尚未参加该活动</view>
+            <view class="rule" bindtap="showLayer">活动规则</view>
+          </view>
+          <view class="lists-box flex-1">
+            <view class="lists ofhty">
+              <view wx:if="{{isLoaded && lists.length == 0}}" class="no-data">暂无人上榜,快去发稿吧~</view>
+              <view class="li flex-box flex-center" wx:for="{{lists}}" wx:key="index">
+                <view class="rank"><text wx:if="{{index+1<10}}">0</text>{{index+1}}.<text class="red" wx:if="{{item.userId == $.openid}}">我</text></view>
+                <view class="head-img"><image src="{{item.headImg}}" mode="aspectFill"></image></view>
+                <view class="name">
+                  {{item.name}}
+                  <text wx:if="{{index < 3}}">第{{index == 0 ? '一' : (index == 1 ? '二' : '三')}}名</text>
+                </view>
+                <view class="like-num flex-1">{{item.likesNum}}赞</view>
+              </view>
+            </view>
+          </view>
+          <navigator class="bot-btn flex-box flex-center" hover-class="none" url="/pages/activity/index" open-type="switchTab">
+            <view class="flex-1">参加更多活动</view>
+            <view class="gray flex-box flex-center">活动 <van-icon name="arrow" /></view>
+          </navigator>
+        </view>
+      </view>
+    </view>
+    <!--悬浮分享按钮-->
+    <x-floatmenu floatType="2">
+      <button class="share-icon" open-type="share"><van-icon name="share" /></button>
+      <view wx:if="{{!$.isVip || $.isBan || showIconMask || !$.isWxChat}}" class="ab" bindtap="checkActJoin"></view>
+    </x-floatmenu>
+  </block>
+  <!--活动规则-->
+  <x-rule isShow="{{isLayer}}" ruleTexts="{{ruleTexts}}"></x-rule>
+  <van-toast id="van-toast" />
+  <van-dialog id="van-dialog" />
+</view>

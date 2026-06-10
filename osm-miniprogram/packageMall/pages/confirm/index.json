@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "确认订单",
+  "navigationBarBackgroundColor": "#FAFAF9",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#FAFAF9",
+  "usingComponents": {
+    "merchant-group": "../../components/merchant-group/index"
+  }
+}

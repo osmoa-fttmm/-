@@ -1,0 +1,191 @@
+@import '../../bargain/detail/index.wxss';
+
+.container .header-bg{
+  background-image: none;
+}
+.bargain-btn{
+  background-image: linear-gradient(0deg,rgba(0,0,0,0.48),rgba(255,255,255,0.48));
+  box-shadow: 2rpx 2rpx 7rpx rgba(1,30,48,0.3);
+  padding: 2rpx;
+  margin-bottom: 25rpx;
+}
+.bargain-btn .button{
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/button_bg6.jpg') no-repeat;
+  background-size: 100% 100%;
+}
+.panel-box{
+  background-color: rgba(255,255,255,0.3);
+  max-height: initial;
+}
+.panel-box.prod-info-box{
+  height: 696rpx;
+}
+.prod-price{
+  color: #be48a5;
+  font-size: 24rpx;
+  text-align: center;
+}
+.prod-price text{
+  font-size: 38rpx;
+}
+.prod-price text.gray{
+  color: #bbbbbb;
+  font-size: 24rpx;
+  text-decoration: line-through;
+  margin-left: 10rpx;
+}
+.prod-img{
+  width: 335rpx;
+  height: 250rpx;
+  border-radius: 10rpx;
+  overflow: hidden;
+  margin: 30rpx auto 35rpx;
+}
+.prod-title{
+  color: #140f4b;
+  font-size: 24rpx;
+  margin-bottom: 44rpx;
+  justify-content: center;
+}
+.prod-title text:first-child{
+  width: 30rpx;
+  height: 30rpx;
+  border-radius: 6rpx;
+  background-image: linear-gradient(0deg,#be6ec8,#98a8e8);
+  color: #fff;
+  font-size: 20rpx;
+  text-align: center;
+  line-height: 30rpx;
+  margin-right: 14rpx;
+}
+.prod-title text:last-child{
+  max-width: 330rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.groups-li{
+  color: #140f4b;
+  font-size: 20rpx;
+  padding: 0 27rpx;
+  box-sizing: border-box;
+  margin-bottom: 43rpx;
+}
+.groups-li .head-img{
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 15rpx;
+}
+.groups-li .head-img image{
+  width: 100%;
+  height: 100%;
+}
+.groups-li .head-name{
+  width: 130rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.groups-li .group-li-text{
+  text-align: right;
+}
+.groups-li .group-li-text text{
+  color: #c257ab;
+}
+.groups-li .group-li-btn{
+  width: 181rpx;
+  height: 68rpx;
+  border-radius: 24rpx;
+  margin-bottom: 0;
+  margin-left: 15rpx;
+}
+.groups-li .group-li-btn .button{
+  border-radius: 24rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/button_bg4.jpg') no-repeat;
+  background-size: 100% 100%;
+  font-size: 25rpx;
+  line-height: 60rpx;
+}
+.groups-li .cut-times{
+  color: #131c3f;
+  text-align: right;
+}
+.groups-li .time-item{
+  background-color: transparent;
+  color: #c257ab;
+  padding: 0 2rpx;
+  margin: 0;
+}
+.rule-box{
+  padding-bottom: 59rpx;
+}
+.steps-img{
+  width: 602rpx;
+  height: 149rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/group_step.png') no-repeat;
+  background-size: 100% 100%;
+  display: block;
+  margin: 0 auto 57rpx;
+}
+.groups-grade{
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 0 42rpx;
+  box-sizing: border-box;
+}
+.grade-item{
+  width: 50%;
+  color: #131c3f;
+  font-size: 22rpx;
+  margin-bottom: 20rpx;
+}
+.grade-item:nth-child(2n){
+  padding-left: 18rpx;
+  box-sizing: border-box;
+}
+.grade-item text{
+  width: 130rpx;
+  height: 47rpx;
+  background-color: #c6dcff;
+  border-radius: 24rpx;
+  text-align: center;
+  font-weight: bolder;
+  line-height: 47rpx;
+  margin-right: 10rpx;
+}
+.warn-box{
+  margin-top: 24rpx;
+  padding: 0 42rpx;
+  box-sizing: border-box;
+}
+.warn-box .wran-tit, .warn-box .wxParse-inline{
+  color: #6d9de0;
+}
+.warn-box .wran-tit{
+  font-size: 24rpx;
+  margin-bottom: 12rpx;
+}
+.warn-box .wxParse-inline{
+  font-size: 22rpx;
+}
+.panel-bg{
+  position: absolute;
+  top: 97rpx;
+  left: 0;
+  width: 686rpx;
+  height: 631rpx;
+  border-radius: 0 0 24rpx 24rpx;
+  z-index: 0;
+}
+.panel-bg image{
+  width: 100%;
+  height: 100%;
+}
+.prod-box{
+  position: relative;
+  width: 400rpx;
+  margin: auto;
+  z-index: 10;
+}

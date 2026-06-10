@@ -1,0 +1,49 @@
+/* page-level lock-scroll: page-wrap + scroll-view 自滚 */
+.page-wrap {
+  height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.page-scroll {
+  flex: 1;
+  min-height: 0;
+}
+
+.page-scroll-content {
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.scroll-safe-bottom {
+  /* dynamic height = safe-area + bottomLift, set inline in WXML */
+}
+
+video{
+  width: 100%;
+}
+.main{
+  width: 100%;
+  padding: 0 30rpx;
+  box-sizing: border-box;
+  margin-top: 50rpx;
+  text-align: left;
+}
+.h1{
+  color: #333;
+  font-size: 36rpx;
+  font-weight: 500;
+  margin-bottom: 40rpx;
+}
+.texts{
+  color: #666;
+  font-size: 32rpx;
+  line-height: 1.6;
+}
+.bot-img{
+  width: 100%;
+  display: block;
+  margin-top: 20rpx;
+}

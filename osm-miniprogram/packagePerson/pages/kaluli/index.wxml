@@ -1,0 +1,29 @@
+<view class="container" style="background: url({{bgUrl}}) no-repeat;background-size: 100% 100%;">
+    <view catch:tap="goHome" class="return-home-box" style="background: url({{returnHomeUrl}}) no-repeat;background-size: cover;"></view>
+    <view class="illustration" style="background: url({{illustrationUrl}}) no-repeat;background-size: cover;"></view>
+    <view class="gameList" style="background: url({{gameListUrl}}) no-repeat;background-size: cover;"></view>
+    <view class="whiteBackgroundOne" style="background: url({{whiteBackgroundOneUrl}}) no-repeat;background-size: cover;">
+        <view catch:tap="goRunGame" class="runningExpert" style="background: url({{runningExpertUrl}}) no-repeat;background-size: cover;"></view>
+        <view class="whiteBackgroundOneText">完成游戏可获得300卡路里值</view>
+        <view class="whiteBackgroundOneText">达成20分及以上可额外获得200卡路里值</view>
+        <view catch:tap="goArcheryGame" class="archer" style="background: url({{archerUrl}}) no-repeat;background-size: cover;"></view>
+        <view class="whiteBackgroundOneText">完成游戏可获得300卡路里值</view>
+        <view class="whiteBackgroundOneText">达成5分及以上可额外获得200卡路里值</view>
+        <view catch:tap="goSwimmingGame" class="swimmingChampion" style="background: url({{swimmingChampionUrl}}) no-repeat;background-size: cover;"></view>
+        <view class="whiteBackgroundOneText">完成游戏可获得300卡路里值</view>
+        <view class="whiteBackgroundOneText">达成20分及以上可额外获得200卡路里值</view>
+    </view>
+    <view class="twistedEggLottery" style="background: url({{twistedEggLotteryUrl}}) no-repeat;background-size: cover;"></view>
+    <view class="whiteBackgroundTwo" style="background: url({{whiteBackgroundTwoUrl}}) no-repeat;background-size: cover;">
+        <view class="whiteBackgroundTwoLabel">卡路里值</view>
+        <view class="whiteBackgroundTwoText">{{kaluli}}</view>
+        <view catch:tap="goActivityga" class="goToTheTwistedEggLottery" style="background: url({{goToTheTwistedEggLotteryUrl}}) no-repeat;background-size: cover;"></view>
+        <view catch:tap="goExchange" class="rewardRecord" style="background: url({{rewardRecordUrl}}) no-repeat;background-size: cover;"></view>
+    </view>
+</view>
+<van-action-sheet
+  show="{{ showActionSheet }}"
+  actions="{{ actions }}"
+  bind:close="onCloseActionSheet"
+  bind:select="onSelectActionSheet"
+/>

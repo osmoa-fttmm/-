@@ -1,0 +1,93 @@
+<!-- xx -->
+<view class="bg">
+    <!-- xx -->
+    <view class="placeholder-box"></view>
+    <view class="sort-box">
+        <view class="sort-name">潍坊</view>
+        <view class="sort-time-switch-box">
+            <view class="sort-time-switch-name">全部时间</view>
+            <view class="sort-time-icon">
+                <van-icon name="arrow" size="26rpx" />
+            </view>
+        </view>
+    </view>
+    <view class="placeholder-box"></view>
+
+    <view class="notice-box">
+        <view class="notice-title">温馨提示</view>
+        <view class="placeholder-box"></view>
+        <view class="notice-content">
+            此处统计数据仅限于通过管理通发起的流程产生的数据
+        </view>
+    </view>
+    <view class="placeholder-box"></view>
+
+    <view class="data-box">
+        <view class="data-title-box">
+            <view class="data-title">组织架构</view>
+        </view>
+        <view class="data-item-box">
+            <view class="data-subitem-box">
+                <view class="data-subitem-title">累计申请</view>
+                <view class="data-subitem-value">24</view>
+            </view>
+            <view class="data-subitem-box">
+                <view class="data-subitem-title">审批通过</view>
+                <view class="data-subitem-value">8</view>
+            </view>
+        </view>
+    </view>
+      <view class="placeholder-box"></view>
+
+     <view class="data-box">
+        <view class="data-title-box">
+            <view class="data-title">门店</view>
+        </view>
+        <view class="data-item-box">
+            <view class="data-subitem-box">
+                <view class="data-subitem-title">累计申请</view>
+                <view class="data-subitem-value">24</view>
+            </view>
+            <view class="data-subitem-box">
+                <view class="data-subitem-title">审批通过</view>
+                <view class="data-subitem-value">8</view>
+            </view>
+        </view>
+    </view>
+          <view class="placeholder-box"></view>
+
+     <view class="data-box">
+        <view class="data-title-box">
+            <view class="data-title">代理商人员</view>
+        </view>
+        <view class="data-item-box">
+            <view class="data-subitem-box">
+                <view class="data-subitem-title">累计申请</view>
+                <view class="data-subitem-value">24</view>
+            </view>
+            <view class="data-subitem-box">
+                <view class="data-subitem-title">审批通过</view>
+                <view class="data-subitem-value">8</view>
+            </view>
+        </view>
+    </view>
+          <view class="placeholder-box"></view>
+
+     <view class="data-box">
+        <view class="data-title-box">
+            <view class="data-title">门店人员（总店、分店组、门店）</view>
+        </view>
+        <view class="data-item-box">
+            <view class="data-subitem-box">
+                <view class="data-subitem-title">累计申请</view>
+                <view class="data-subitem-value">24</view>
+            </view>
+            <view class="data-subitem-box">
+                <view class="data-subitem-title">审批通过</view>
+                <view class="data-subitem-value">8</view>
+            </view>
+        </view>
+    </view>
+    <view class="placeholder-box"></view>
+    <view class="placeholder-box"></view>
+</view>

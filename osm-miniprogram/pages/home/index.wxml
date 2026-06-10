@@ -1,0 +1,199 @@
+<import src="index.skeleton.wxml"/>
+<block wx:if="{{showPage}}">
+  <template is="skeleton" wx:if="{{isSkeleton}}" />
+  <view wx:else class="container ab" style="background-color: #FAFAF9;">
+    <view class="main-box flex-1">
+      <!-- ===== 吸顶：搜索栏 + Tab ===== -->
+      <view hidden="{{!tabFix}}" class="fix-tab-new" style="padding-top:{{statusBarHeight}}px">
+        <view class="fix-search-row">
+          <navigator class="search-bar" hover-class="none" url="search/index">
+            <image class="search-bar-icon" src="{{iconSearch}}" mode="aspectFit"></image>
+            <text class="search-bar-text">搜索笔记、话题</text>
+          </navigator>
+        </view>
+        <view class="pill-tabs-inner" catchtap="tabChange">
+          <view class="pill-tab-item {{active == index ? 'pill-tab-active' : ''}}" wx:for="{{tabs}}" wx:key="index" data-id="{{item.id}}" data-idx="{{index}}">
+            {{item.name}}
+          </view>
+        </view>
+      </view>
+      <!-- ===== 搜索栏（正常流） ===== -->
+      <view id="search-header" class="search-row entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="padding-top:{{statusBarHeight}}px;--delay:0s">
+        <navigator class="search-bar" hover-class="none" url="search/index">
+          <image class="search-bar-icon" src="{{iconSearch}}" mode="aspectFit"></image>
+          <text class="search-bar-text">搜索笔记、话题</text>
+        </navigator>
+      </view>
+      <scroll-view type="list" enhanced bounces="{{false}}" class="scroll-box" scroll-y="true" scroll-top='{{scrollTopNum}}' style="height:{{$.screenHeight}}px" scroll-with-animation="{{true}}" scroll-into-view="{{scrollIntoName}}" bindscroll="pageScroll" upper-threshold="40" bindscrolltoupper="onScrollToUpper" lower-threshold="500" bindscrolltolower="getMore">
+
+        <!-- ===== 珍珠币专区（浅色卡片） ===== -->
+        <view class="pearl-card entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.05s">
+          <view class="pearl-task-row" catchtap="goSign">
+            <view class="pearl-task-icon-wrap">
+              <image class="pearl-task-icon" src="{{iconCalendarCheck}}" mode="aspectFit"></image>
+            </view>
+            <view class="pearl-task-info">
+              <text class="pearl-task-label">每日签到</text>
+              <text class="pearl-task-desc">每天签到领珍珠币 +2</text>
+            </view>
+            <view class="pearl-task-btn {{isSign ? 'pearl-task-done' : ''}}">
+              <text>{{isSign ? '已签到' : '签到'}}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- ===== Banner ===== -->
+        <view wx:if="{{bannerList.length > 0}}" class="banner-wrap entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:.16s">
+          <x-banner autoplay="{{true}}" imgs="{{bannerList}}" boxWidth="670" boxHeight="260" swiper-li="swiper-li" />
+        </view>
+
+        <!-- ===== 内容区域 ===== -->
+        <view class="waterfall-box {{(dataList.length > 0 || topicList.length > 0) ? 'bgcolor' : ''}} entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:.2s;{{isMinH ? 'min-height:100vh' : ''}}" id="waterfall-box">
+          <!-- Pill Tab 栏 -->
+          <view class="pill-tabs {{tabFix ? 'op0' : ''}}" id="waterfall-tab">
+            <view class="pill-tabs-inner" catchtap="tabChange">
+              <view class="pill-tab-item {{active == index ? 'pill-tab-active' : ''}}" wx:for="{{tabs}}" wx:key="index" data-id="{{item.id}}" data-idx="{{index}}">
+                {{item.name}}
+              </view>
+            </view>
+          </view>
+          <!-- 品牌活动 Hot Banner 列表 -->
+          <block wx:if="{{type == 1}}">
+            <block wx:if="{{hotBannerList.length > 0}}">
+              <view class="topic-card entrance-item {{pageReady ? 'entrance-visible' : ''}}" wx:for="{{hotBannerList}}" wx:key="id" style="--delay:{{index * 0.08}}s" hover-class="topic-card-hover" hover-stay-time="150">
+                <view class="topic-header" catchtap="onHotBannerTap" data-link="{{item.link}}">
+                  <view class="topic-meta" style="margin-left:0">
+                    <view class="topic-title">{{item.title}}</view>
+                    <view class="topic-intro">{{item.subtitle}}</view>
+                  </view>
+                  <van-icon name="arrow" color="#cbd5e1" size="28rpx" />
+                </view>
+                <view class="hot-banner-img-wrap" catchtap="onHotBannerTap" data-link="{{item.link}}">
+                  <image class="hot-banner-img" src="{{item.picture}}" mode="aspectFill" lazy-load></image>
+                </view>
+              </view>
+            </block>
+            <view wx:if="{{hotBannerLoaded && hotBannerList.length == 0}}" class="activity-empty">暂无活动~</view>
+            <block wx:if="{{!hotBannerLoaded && hotBannerList.length == 0}}">
+              <view class="loading-box">
+                <van-loading color="#C4A08A" />
+                <view class="loading-box-text">加载中</view>
+              </view>
+            </block>
+          </block>
+          <!-- 品牌资讯/官方话题 瀑布流 -->
+          <block wx:else>
+            <!-- 置顶话题信息卡 -->
+            <view wx:if="{{type == 2 && pinnedTopic && pinnedTopicInfos.title}}" class="pinned-info-card entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:.08s">
+              <view class="pinned-info-title">
+                <image src="/images/hot_tags_icon.png" class="pinned-info-icon"></image>
+                <text>{{pinnedTopicInfos.title}}</text>
+              </view>
+              <view wx:if="{{pinnedTopicInfos.topicIntro}}" class="pinned-info-intro">{{pinnedTopicInfos.topicIntro}}</view>
+              <view class="pinned-info-handle">
+                <view class="pinned-info-stats">{{pinnedTopicInfos.recordCount || 0}}篇内容｜{{pinnedTopicInfos.userCount || 0}}人参与</view>
+                <!-- ISSUE-104：按钮置灰（UX §1.3 / PRD §8.0.4）—— 文案保持"发笔记"不变 -->
+                <view class="pinned-info-follow {{!pinnedCanPublish ? 'pinned-info-follow-disabled' : ''}}" catchtap="goPinnedPublish">
+                  <text>发笔记</text>
+                </view>
+              </view>
+            </view>
+            <!-- 置顶话题排序切换 -->
+            <view wx:if="{{type == 2 && pinnedTopic}}" class="pinned-sort-tabs">
+              <view class="pinned-sort-item {{pinnedTabIdx == 1 ? 'pinned-sort-active' : ''}}" data-id="1" catchtap="changePinnedTab">最热</view>
+              <view class="pinned-sort-item {{pinnedTabIdx == 2 ? 'pinned-sort-active' : ''}}" data-id="2" catchtap="changePinnedTab">最新</view>
+            </view>
+            <view wx:if="{{dataList.length==0 && isLoaded}}" class="no-data">暂无数据~</view>
+            <block wx:if="{{!loadNoteDone}}">
+              <view class="loading-box">
+                <van-loading color="#C4A08A" />
+                <view class="loading-box-text">加载中</view>
+              </view>
+            </block>
+            <block wx:else>
+              <x-waterfall id="waterfalls" my-class="water-box" datas="{{dataList}}" typeChange="{{typeChange}}" url="pages/home/detail" partUpdate="{{partUpdate}}" />
+            </block>
+          </block>
+        </view>
+        <!-- 加载完毕 -->
+        <x-more show="{{showMore}}" noMore="{{noMore}}" custom-class="x-more-bg" />
+        <!-- 底部安全区：浮动 tabbar 高度 + 安全区 -->
+        <view class="home-safe-bottom-space"></view>
+      </scroll-view>
+    </view>
+    <!-- 返回顶部按钮 -->
+    <view class="back-to-top {{showBackTop ? 'show' : ''}}" bindtap="goScrollTop" aria-role="button" aria-label="返回顶部" hover-class="back-to-top-hover" hover-stay-time="150">
+      <view class="back-icon"></view>
+    </view>
+
+    <!-- 悬浮菜单 -->
+    <!-- <x-floatmenu /> -->
+    <!-- 企业微信按钮 -->
+    <x-floatmenu wx:if="{{wechatPoster}}" floatType="1">
+      <view class="dialog-icon" bindtap="showWechatPoster">
+        <image src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/ba1970dc-fbb6-4e7d-99ec-a8a722267ad1.png" mode="widthFix"></image>
+      </view>
+    </x-floatmenu>
+    <!-- 千人千面弹窗（跨页面共享组件） -->
+    <x-home-popup />
+    <!-- 企业微信海报浮层 -->
+    <view class="layer-box" hidden="{{hideWechatPoster}}">
+      <view class="wechat-poster">
+        <view class="img-box">
+          <image wx:if="{{wechatPoster}}" src="{{wechatPoster}}" mode="aspectFit" lazy-load></image>
+        </view>
+        <view class="save-poster-btn" bindtap="savePoster" aria-role="button">保存海报</view>
+        <button bindtap="openSetting" hidden="{{!$.settingBtnshow}}" class="save-poster-btn poster-btn-mask"></button>
+      </view>
+      <view class="poster-mask" bindtap="closeWechatPoster"></view>
+    </view>
+    <!-- ba基础奖励完成浮层 -->
+    <view wx:if="{{isBaComplete}}" class="layer-box">
+      <view class="ba-complete-cont">
+        <view wx:if="{{baBaseCompleteInfo.baPullOrder > 0}}" class="ba-complete-p">
+          已完成拉新
+          <text>{{baBaseCompleteInfo.baPullOrder}}</text>
+          人，恭喜您共获得
+          <text>{{baBaseCompleteInfo.baPullIntegral}}</text>
+          珍珠币
+        </view>
+        <view wx:if="{{baBaseCompleteInfo.baWriteoffOrder > 0}}" class="ba-complete-p">
+          已完成核销
+          <text>{{baBaseCompleteInfo.baWriteoffOrder}}</text>
+          单，恭喜您共获得
+          <text>{{baBaseCompleteInfo.baWriteoffIntegral}}</text>
+          珍珠币
+        </view>
+        <view wx:if="{{baBaseCompleteInfo.baActShareOrder > 0}}" class="ba-complete-p">
+          已完成活动分享
+          <text>{{baBaseCompleteInfo.baActShareOrder}}</text>
+          次，恭喜您共获得
+          <text>{{baBaseCompleteInfo.baActShareIntegral}}</text>
+          珍珠币
+        </view>
+        <view class="ba-complete-close" bindtap="closeLayer">
+          <view>
+            <text>知道了</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{isBhUnSend}}" class="layer-box">
+      <view class="ba-complete-cont">
+        <view class="ba-complete-p">
+          您有
+          <text>{{BhisSendNum}}</text>
+          张520券待查看
+        </view>
+        <view class="ba-complete-close" bindtap="goExchangeList">
+          <view>
+            <text>去查看</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <!-- 提醒注册会员浮层 -->
+    <van-dialog id="van-dialog" />
+    <van-toast id="van-toast" />
+  </view>
+</block>

@@ -1,0 +1,161 @@
+/* 组件样式隔离，需本地声明flex工具类 */
+.flex-box{
+  display: flex;
+}
+.flex-1{
+  flex: 1;
+  min-width: 0;
+}
+.flex-center{
+  align-items: center;
+}
+.waterfall{
+  position: relative;
+  width: 100%;
+  padding: 0;
+  box-sizing: border-box;
+}
+.conts{
+  overflow-x: hidden;
+  background-color: transparent;
+}
+.conts.op0{
+  opacity: 0;
+  visibility: hidden;
+}
+.dl{
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 16rpx;
+  background-color: #fff;
+  border-radius: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+.dt{
+  position: relative;
+  overflow: hidden;
+  min-height: 200rpx;
+  max-height: 200rpx;
+  background: linear-gradient(90deg, #F5F5F7 25%, #EEEEF0 37%, #F5F5F7 63%);
+  background-size: 400% 100%;
+  -webkit-animation: shimmer 1.4s ease infinite;
+  animation: shimmer 1.4s ease infinite;
+  -webkit-transition: max-height 0.4s ease-out, min-height 0.4s ease-out;
+  transition: max-height 0.4s ease-out, min-height 0.4s ease-out;
+}
+.dt.dt-show{
+  min-height: 0;
+  max-height: 480rpx;
+  animation: none;
+}
+.dt .tag{
+  position: absolute;
+  background: linear-gradient(132deg, #FDBAF9 4%, #CDDFFF 100%);
+  border-radius: 0 0 8px 0;
+  font-size: 24rpx;
+  padding: 6rpx 20rpx;
+}
+.dt .image{
+  width: 100%;
+  display: block;
+  opacity: 0;
+  -webkit-transition: opacity 0.35s ease;
+  transition: opacity 0.35s ease;
+}
+.dt.dt-show .image{
+  opacity: 1;
+}
+.dd{
+  padding: 16rpx 20rpx 8rpx;
+  box-sizing: border-box;
+}
+.title{
+  font-size: 24rpx;
+  line-height: 1.5;
+  color: #1D1D1F;
+  font-weight: 600;
+  text-align: left;
+  margin: 0 0 12rpx;
+  letter-spacing: 1rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.user{
+  margin-bottom: 16rpx;
+}
+.user .head-img{
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 10rpx;
+  flex-shrink: 0;
+}
+.user .head-img .image2{
+  width: 100%;
+  height: 100%;
+}
+.user .text, .user {
+  font-size: 20rpx;
+  color: #6E6E73;
+  font-weight: 400;
+  text-align: left;
+}
+.praise{
+  font-size: 20rpx;
+  color: #7C7C82;
+  font-weight: 400;
+  text-align: left;
+  padding: 8rpx 4rpx;
+  min-height: 40rpx;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+.user .icons{
+  width: 28rpx;
+  height: 28rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/praise_icon2.png') no-repeat;
+  background-size: 28rpx 53.6rpx;
+  background-position: right 2rpx;
+  margin-left: 8rpx;
+  margin-right: 4rpx;
+}
+.user .icons.on{
+  background-position: right bottom;
+  -webkit-animation: likeScale ease-out 0.5s 1 both;
+  animation: likeScale ease-out 0.5s 1 both;
+}
+.waterfall.prod .dl, .waterfall.prod .dt, .waterfall.prod .dt .image{
+  height: 460rpx;
+}
+.waterfall.prod .dt{
+  min-height: 0;
+  max-height: none;
+  transition: none;
+  animation: none;
+}
+.waterfall.prod .dt .image{
+  opacity: 1;
+  transition: none;
+}
+@-webkit-keyframes likeScale{
+  0%,100%{transform: scale(1); transform-origin: bottom}
+  50%{transform: scale(1.6); transform-origin: bottom}
+}
+
+@keyframes likeScale{
+  0%,100%{transform: scale(1); transform-origin: bottom}
+  50%{transform: scale(1.6); transform-origin: bottom}
+}
+
+@-webkit-keyframes shimmer{
+  0%{background-position: 100% 50%}
+  100%{background-position: 0 50%}
+}
+@keyframes shimmer{
+  0%{background-position: 100% 50%}
+  100%{background-position: 0 50%}
+}

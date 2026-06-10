@@ -1,0 +1,15 @@
+<view class="bhembj-acmian-main" style="background: url({{images.bg}}) no-repeat;background-size: cover;">
+            <view class="left-box" catch:tap="goBack">
+            <van-icon name="arrow-left" size="20px" />
+        </view>
+    <view class="eng-1" style="background: url({{images.eng1}}) no-repeat;background-size: cover;"></view>
+    <view class="logo" style="background: url({{images.logo}}) no-repeat;background-size: cover;"></view>
+    <view class="ch-1" style="background: url({{images.ch1}}) no-repeat;background-size: cover;"></view>
+    <view class="ch-2" style="background: url({{images.ch2}}) no-repeat;background-size: cover;"></view>
+    <view class="mf" style="background: url({{images.mf}}) no-repeat;background-size: cover;"></view>
+    <view class="zjl" style="background: url({{images.zjl}}) no-repeat;background-size: cover;"></view>
+    <view class="ch-3" style="background: url({{images.ch3}}) no-repeat;background-size: cover;"></view>
+    <view class="bg-2" style="background: url({{images.bg2}}) no-repeat;background-size: cover;"></view>
+    <view catch:tap="goTopic" class="lijicanyu" style="background: url({{images.lijicanyu}}) no-repeat;background-size: cover;"></view>
+    <view class="content-text" style="background: url({{images.content}}) no-repeat;background-size: cover;"></view>
+</view>

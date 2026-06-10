@@ -1,0 +1,12 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "珍珠币兑换",
+  "usingComponents": {
+    "van-icon": "@vant/weapp/icon/index",
+    "x-header": "/components/header/header",
+    "x-more": "/components/more/index",
+    "x-creatSharePoster": "/components/creatSharePoster/index",
+    "van-loading": "@vant/weapp/loading/index",
+    "van-toast": "@vant/weapp/toast/index"
+  }
+}

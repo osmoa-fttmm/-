@@ -1,0 +1,107 @@
+.container {
+    width: 100%;
+    height: 100%;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/22d97523-9f11-4fcf-9bcc-657f841e3c22.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    position: fixed;
+}
+.exchange-mode{
+    height: 50rpx;
+    width: 690rpx;
+    margin-top: 24rpx;
+    /* 右对齐 */
+    display: flex;
+    flex-direction: row;
+    line-height: 70rpx;
+    align-items: end;
+}
+.exchange-mode-text{
+    font-size: 24rpx;
+    font-weight: 500;
+    /* color: #fff; */
+    margin-left: auto;
+    margin-left: 24rpx;
+
+}
+.add{
+    width: 600rpx;
+    /* margin-left: 75rpx; */
+    position: fixed;
+    bottom: 100rpx;
+}
+.placeholder{
+    height: 200rpx;
+}
+.image-show{
+    width: 700rpx;
+    height: 800rpx;  
+}
+.praise-name-box{
+    width: 600rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 24rpx;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background-color: rgba(88, 105, 168, 0.55);
+    padding-left: 20rpx;
+    padding-right: 20rpx;
+    padding-top: 10rpx;
+    padding-bottom: 10rpx;
+    border-radius: 20rpx;
+
+}
+.praise-name-box-text{
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: 12rpx;
+    color: white;
+    font-weight: 600;
+}
+.comment-name-box{
+    width: 600rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 24rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    background-color: rgba(88, 105, 168, 0.55);
+    padding-left: 20rpx;
+    padding-right: 20rpx;
+    padding-top: 10rpx;
+    padding-bottom: 10rpx;
+    border-radius: 20rpx;
+}
+.comment-name-box-text{
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: 12rpx;
+    color: white;
+    font-weight: 600;
+
+}
+.comment-input-box{
+    margin-top: 70rpx;
+}
+.comment-input-button{
+    width: 300rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    color: white;
+    font-weight: 600;
+    border-radius: 20rpx;
+    margin-top: 24rpx;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #0081ff;
+    text-align: center;
+}
+.box-shadow{
+    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+}
+.safe-height{
+    height: 54rpx;
+}

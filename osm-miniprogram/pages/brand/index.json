@@ -1,0 +1,7 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "van-loading": "@vant/weapp/loading/index",
+    "x-more": "/components/more/index"
+  }
+}

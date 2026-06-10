@@ -1,0 +1,3 @@
+<view wx:if="{{!isfromSend}}">
+    请扫码进入
+</view>

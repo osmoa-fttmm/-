@@ -1,0 +1,8 @@
+<view class="button-list">
+  <block wx:for="{{list}}" wx:key="index">
+    <view class="button-box" bindtap="onTap" data-link="{{item.url}}">
+      <view class="button-image" style="background-image: url('{{item.iconUrl}}');"></view>
+      <view class="button-text">{{item.name}}</view>
+    </view>
+  </block>
+</view>

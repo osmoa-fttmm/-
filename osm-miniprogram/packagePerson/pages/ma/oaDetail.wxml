@@ -1,0 +1,80 @@
+<view class="margin-top" hover-class="none" hover-stop-propagation="false">
+    <van-cell-group inset>
+        <van-cell value="{{oaInfo.statusText}}">
+            <view slot="title">
+                <!-- <view class="van-cell-text">结果</view> -->
+                <van-tag type="{{oaInfo.oa_status == '4'?'success':oaInfo.oa_status == '5'?'danger':'warning'}}">
+                    {{oaInfo.oa_status == '4'?'审核通过':oaInfo.oa_status == '5'?'审核不通过':oaInfo.oa_status == '7'?'退回申请者':'审核中'}}
+                </van-tag>
+            </view>
+        </van-cell>
+        <van-cell title="流程编号" value="{{oaInfo.oa_code}}" />
+        <van-cell title="申请类型" value="{{oaInfo.typeText}}" />
+        <van-cell title="申请人" value="{{oaInfo.defaultRoleInfo.name}}" label="{{oaInfo.create_at}}" border="{{ false }}" />
+    </van-cell-group>
+</view>
+<view class="margin-top" hover-class="none" hover-stop-propagation="false">
+    <van-tabs bind:click="onClickTab" active="{{ active }}" bind:change="onChange">
+        <van-tab title="申请详情">
+            <block wx:if="{{oaInfo.type == '1' || oaInfo.type == '2' || oaInfo.type == '5'}}">
+                <view class="margin-top" hover-class="none" hover-stop-propagation="false">
+                    <van-cell-group>
+                        <van-cell title="姓名" value="{{oaInfo.relationInfo.name}}" />
+                        <van-cell title="手机号" value="{{oaInfo.relationInfo.phone}}" />
+                        <van-cell title="角色" value="{{oaInfo.relationInfo.roleSortInfo.role_name}}" />
+                        <van-cell title="组织架构" value="{{oaInfo.relationInfo.roleSortInfo.data_authority}}" border="{{ false }}" />
+                        <van-cell wx:if="{{isJ}}" title="门店" value="{{oaInfo.relationInfo.storeInfo.name}}" border="{{ false }}" />
+                    </van-cell-group>
+                </view>
+            </block>
+            <block wx:if="{{oaInfo.type == '4'}}">
+                <view class="margin-top" hover-class="none" hover-stop-propagation="false">
+                    <van-cell-group title="当前申请部门信息">
+                        <van-cell title="申请部门层级" value="{{oaInfo.relationInfo.sortTypeText}}" />
+                        <van-cell title="申请部门名称" value="{{oaInfo.relationInfo.sort_name}}" border="{{ false }}" />
+                    </van-cell-group>
+                </view>
+                <view class="margin-top" hover-class="none" hover-stop-propagation="false">
+                    <van-cell-group title="所属上级部门">
+                        <van-cell title="部门层级" value="{{oaInfo.relationInfo.parent.sortTypeText}}" />
+                        <van-cell title="部门名称" value="{{oaInfo.relationInfo.parent.sort_name}}" border="{{ false }}" />
+                    </van-cell-group>
+                </view>
+            </block>
+            <block wx:if="{{oaInfo.type == '3'}}">
+                <view class="margin-top" hover-class="none" hover-stop-propagation="false">
+                    <van-cell-group title="当前申请部门信息">
+                        <van-cell title="总部" value="{{oaInfo.relationInfo.sortHeadquartersText}}" />
+                        <van-cell title="品牌" value="{{oaInfo.relationInfo.sortBrandText}}" />
+                        <van-cell title="渠道" value="{{oaInfo.relationInfo.sortChannelText}}" />
+                        <van-cell title="战区/销售部" value="{{oaInfo.relationInfo.sortSellGroupText}}" />
+                        <van-cell title="大区" value="{{oaInfo.relationInfo.sortRegionText}}" />
+                        <van-cell title="省份" value="{{oaInfo.relationInfo.sortProvinceText}}" />
+                        <van-cell title="城市组" value="{{oaInfo.relationInfo.sortCityGroupText}}" />
+                        <van-cell title="城市" value="{{oaInfo.relationInfo.sortCityText}}" />
+                        <van-cell title="门店组" value="{{oaInfo.relationInfo.sortStoreGroupText}}" />
+                        <van-cell title="总店" value="{{oaInfo.relationInfo.sortHeadOfficeText}}" />
+                        <van-cell title="分店组" value="{{oaInfo.relationInfo.sortBranchGroupText}}" border="{{ false }}" />
+                    </van-cell-group>
+                </view>
+                <view class="margin-top" hover-class="none" hover-stop-propagation="false">
+                    <van-cell-group title="门店信息">
+                        <van-cell title="名称" value="{{oaInfo.relationInfo.name}}" />
+                        <van-cell title="联系人" value="{{oaInfo.relationInfo.telephone == '' || oaInfo.relationInfo.telephone == null ? '暂无电话' : oaInfo.relationInfo.telephone}}" label="{{oaInfo.relationInfo.linkman == '' || oaInfo.relationInfo.linkman == null? '暂无人员' : oaInfo.relationInfo.linkman}}" />
+                        <van-cell title="省份" value="{{oaInfo.relationInfo.province}}" />
+                        <van-cell title="城市" value="{{oaInfo.relationInfo.city}}" />
+                        <van-cell title="区县" value="{{oaInfo.relationInfo.area}}" />
+                        <van-cell title="详细地址" value="{{oaInfo.relationInfo.address}}" />
+                        <van-cell title="当前状态" value="{{oaInfo.relationInfo.status == '3' ? '待审核未启用' : oaInfo.relationInfo.status == '1' ? '已启用' : '已关闭'}}" />
+                        <van-cell title="编号" value="{{oaInfo.relationInfo.relation_id}}" border="{{ false }}" />
+                    </van-cell-group>
+                </view>
+            </block>
+        </van-tab>
+        <van-tab title="流程节点">
+            <view class="margin-top" hover-class="none" hover-stop-propagation="false">
+                <van-steps steps="{{ steps }}" active="{{ oaNode }}" direction="vertical" active-color="{{oaInfo.oa_status == '4'?'#39b54a':oaInfo.oa_status == '5'?'#e54d42':'#fbbd08'}}" />
+            </view>
+        </van-tab>
+    </van-tabs>
+</view>

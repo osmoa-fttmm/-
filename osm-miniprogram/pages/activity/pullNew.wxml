@@ -1,0 +1,105 @@
+<view class="container" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" />
+  <block wx:if="{{showDiv}}">
+    <view wx:if="{{isDZPullNewActivity}}" class="step-box">
+      <van-steps steps="{{ steps }}" active="{{ active }}" />
+      <view class="step-user-box">
+        <van-image wx:for="{{sharePullNewList}}" wx:key="index" wx:for-item="item" round width="25" height="25" src="{{item.headimgurl}}" />
+      </view>
+    </view>
+    <image wx:if="{{pullNumBg}}" class="bg-img ab" src="{{pullNumBg}}" mode="widthFix" bindload="showPage" style="top:{{$.topLift}}px"></image>
+    <view class="main-box">
+      <scroll-view type="list" scroll-y style="height:{{$.screenHeight - $.bottomLift - $.topLift}}px;">
+        <view class="main-top">
+          <view class="rule-btn" bindtap="showLayer">活动规则</view>
+          <view class="handle-icon"></view>
+          <view wx:if="{{isSuccess}}" class="pull-num">你已完成邀请活动</view>
+          <view wx:else class="pull-num">
+            你已{{newChoice == 1 ? '成功' : '累计'}}邀请
+            <text>{{pullNum}}</text>
+            人
+          </view>
+        </view>
+        <view class="panel draw">
+          <view class="img-box draw">
+            <image wx:if="{{posterBg}}" class="draw" src="{{posterBg}}" mode="aspectFill"></image>
+            <view class="draw flex-box flex-center">
+              <view class="draw head-img" wx:if="{{$.userInfo.headimgurl}}">
+                <image class="draw" src="{{$.userInfo.headimgurl}}" mode="aspectFill"></image>
+              </view>
+              <view class="draw nick-name" wx:if="{{$.userInfo.nickName}}">
+                {{$.userInfo.nickName}}
+              </view>
+            </view>
+          </view>
+          <view class="draw panle-text"># 欧诗漫</view>
+          <view class="draw panle-text h2">{{actTitle}}</view>
+          <view class="draw h2-line"></view>
+          <view class="draw panle-text">{{subActivityText}}</view>
+          <view wx:if="{{newChoice == 1}}" class="draw panle-text">活动时间：{{actTime}}</view>
+        </view>
+        <view class="tip">快来邀请小伙伴一起参与吧</view>
+        <view class="icon-btns">
+          <view wx:if="{{showIconMask}}" class="mask" catchtap="clickMask"></view>
+          <block wx:if="{{isTime && isDZPullNewActivity}}">
+            <view>
+              微信好友
+              <button bind:tap="notAllowShare"></button>
+            </view>
+             <view bind:tap="notAllowShare">生成海报</view>
+          </block>
+          <block wx:else>
+            <view>
+              微信好友
+              <button open-type="share"></button>
+            </view>
+             <view bindtap="creatPoster">生成海报</view>
+          </block>
+         
+        </view>
+        <navigator class="bot-btn flex-box flex-center" hover-class="none" url="/pages/activity/index" open-type="switchTab">
+          <view class="flex-1">参加更多活动</view>
+          <view class="gray flex-box flex-center">
+            活动
+            <van-icon name="arrow" />
+          </view>
+        </navigator>
+      </scroll-view>
+    </view>
+  </block>
+  <!-- 活动规则 -->
+  <x-rule isShow="{{isLayer}}" ruleTexts="{{ruleTexts}}"></x-rule>
+  <!-- 合成海报 -->
+  <painter style="position: absolute; top: -9999rpx;" palette="{{imgDraw}}" bind:imgOK="onImgOK" widthPixels="896" />
+  <view hidden="{{!showPoster}}" class="save-poster-box" bindtap="closePoster">
+    <view class="save-cont" data-name="cont">
+      <image src="{{posterPath}}" mode="widthFix"></image>
+      <view class="save-btn" data-name="cont" catchtap="saveImg">保存海报</view>
+      <button bindtap="openSetting" data-name="cont" hidden="{{!$.settingBtnshow}}" class="save-btn"></button>
+    </view>
+  </view>
+  <!-- 活动完成浮层 -->
+  <view wx:if="{{showSucLayer}}" class="suc-layer-box">
+    <view class="suc-layer-cont">
+      <image class="layer-bg" src="{{$.siteResources.pullNewActSucImg}}" mode="aspectFill" bindload="showLayerText"></image>
+      <block wx:if="{{showLayerText}}">
+        <view class="award">恭喜中奖</view>
+        <view class="layer-text">
+          <text>我的-活动奖励中查看奖品</text>
+        </view>
+        <view class="layer-btn" bindtap="goAward">查看奖品</view>
+      </block>
+    </view>
+  </view>
+  <van-toast id="van-toast" />
+  <van-dialog id="van-dialog" />
+  <!-- 门店二维码 -->
+  <van-popup show="{{ showQrcode }}" bind:close="onCloseStorePopup" closeable round close-on-click-overlay="{{ false }}">
+    <view class="storeQr-bg">
+      <!-- https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/825843a5-308e-4dca-9d68-b4afb7af8b33.png -->
+      <view class="storeQr-card">
+        <image class="Qr-image" show-menu-by-longpress="{{true}}" src="{{qrcode}}" mode="aspectFit" />
+      </view>
+    </view>
+  </van-popup>
+</view>

@@ -1,0 +1,11 @@
+{
+  "disableScroll": true,
+  "usingComponents": {
+    "store-popup": "/components/store-popup/store-popup",
+    "van-icon": "@vant/weapp/icon/index",
+    "van-loading": "@vant/weapp/loading/index",
+    "van-popup": "@vant/weapp/popup/index",
+    "x-header": "/components/header/header"
+  },
+  "navigationStyle": "custom"
+}

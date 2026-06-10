@@ -1,0 +1,57 @@
+/**
+ * 绑定状态枚举 WXS（ISSUE-066）
+ *
+ * 仅负责模板渲染所需的 label / colorClass，helpText 不在 WXS 里——
+ * 因为 WXS 不能在 JS 事件处理器中被复用，HELP_MAP 由 utils/bindStatus.js
+ * 单一源提供给 onBindTagTap。
+ *
+ * 本文件的 LABEL_MAP / CLASS_MAP 必须与 utils/bindStatus.js 保持同步。
+ */
+var LABEL_MAP = {
+  fully_bound: '全渠道',
+  wecom_only: '企微可用',
+  mp_only: '小程序可用',
+  phone_only: '待激活',
+  no_phone: '信息不全',
+  disabled: '已停用',
+  no_pos: '无工号'
+}
+
+var CLASS_MAP = {
+  fully_bound: 'bind-tag bind-tag--green',
+  wecom_only: 'bind-tag bind-tag--green-soft',
+  mp_only: 'bind-tag bind-tag--blue',
+  phone_only: 'bind-tag bind-tag--yellow',
+  no_phone: 'bind-tag bind-tag--gray',
+  disabled: 'bind-tag bind-tag--red',
+  no_pos: 'bind-tag bind-tag--gray'
+}
+
+/* ISSUE-068 返工: 渠道覆盖改为 3 列 mp/oa/wecom + overall 色调，对齐 customerDetail
+   与 utils/bindStatus.js CHANNEL_MAP 保持同步；oa 暂与 mp 同值（后端字段未独立） */
+var CHANNEL_MAP = {
+  fully_bound: { mp: 1, oa: 1, wecom: 1, overall: 'green'  },
+  wecom_only:  { mp: 0, oa: 0, wecom: 1, overall: 'green'  },
+  mp_only:     { mp: 1, oa: 1, wecom: 0, overall: 'green'  },
+  phone_only:  { mp: 0, oa: 0, wecom: 0, overall: 'gray'   },
+  no_phone:    { mp: 0, oa: 0, wecom: 0, overall: 'gray'   },
+  disabled:    { mp: 0, oa: 0, wecom: 0, overall: 'red'    },
+  no_pos:      { mp: 1, oa: 1, wecom: 1, overall: 'yellow' }
+}
+
+var EMPTY_CHANNEL = { mp: 0, oa: 0, wecom: 0, overall: 'gray' }
+
+module.exports = {
+  label: function (status) {
+    if (!status) return '未知'
+    return LABEL_MAP[status] || '未知'
+  },
+  colorClass: function (status) {
+    if (!status) return 'bind-tag bind-tag--gray'
+    return CLASS_MAP[status] || 'bind-tag bind-tag--gray'
+  },
+  channelMap: function (status) {
+    if (!status) return EMPTY_CHANNEL
+    return CHANNEL_MAP[status] || EMPTY_CHANNEL
+  }
+}

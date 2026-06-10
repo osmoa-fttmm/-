@@ -1,0 +1,8 @@
+@import '../../collage/productDetail/index.wxss';
+
+.dis-price{
+  padding-right: 0;
+}
+.price{
+  padding-left: 0;
+}

@@ -1,0 +1,13 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "x-success-dialog": "/components/successDialog/index",
+    "x-wecom-popup": "/components/wecomPopup/index",
+    "van-loading": "@vant/weapp/loading/index",
+    "van-toast": "@vant/weapp/toast/index",
+    "van-dialog": "@vant/weapp/dialog/index",
+    "x-home-popup": "/components/homePopup/index"
+  },
+  "enablePullDownRefresh": false,
+  "disableScroll": true
+}

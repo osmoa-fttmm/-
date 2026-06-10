@@ -1,0 +1,9 @@
+{
+ "navigationStyle": "custom",
+  "usingComponents": {
+    "van-popup": "@vant/weapp/popup/index",
+    "x-header": "/components/header/header",
+    "x-more": "/components/more/index"
+  },
+  "navigationBarTitleText": "我的关注"
+}

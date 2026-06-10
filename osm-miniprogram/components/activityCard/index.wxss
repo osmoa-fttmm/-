@@ -1,0 +1,51 @@
+.list_li {
+  position: relative;
+  width: 712rpx;
+  margin: auto;
+}
+
+.listLi_image {
+  width: 100%;
+  height: 214rpx;
+  border-radius: 18rpx;
+  margin-bottom: 24rpx;
+  overflow: hidden;
+}
+
+.listLi_image image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.listLi_image image.img-loaded {
+  opacity: 1;
+}
+
+.join-num {
+  position: absolute;
+  top: 16rpx;
+  right: 8rpx;
+  min-width: 176rpx;
+  height: 42rpx;
+  background-image: linear-gradient(90deg, #E2B660 0%, #F0C38A 100%);
+  box-shadow: 0 4rpx 8rpx 0 rgba(0,0,0,0.50);
+  border-radius: 18rpx;
+  color: #FFFFFF;
+  text-shadow: 0 4rpx 8rpx rgba(0,0,0,0.50);
+  font-size: 20rpx;
+  font-weight: 400;
+  text-align: center;
+  line-height: 42rpx;
+  padding: 0 28rpx;
+  box-sizing: border-box;
+}
+
+.join-num.finish {
+  min-width: auto;
+  background-image: none;
+  background: #ccc;
+}

@@ -1,0 +1,268 @@
+/* ==========================================================
+   珍珠币明细 — Apple 式安静高级感
+   设计令牌:
+     页面背景: #FAFAF9
+     文本主色: #1D1D1F
+     文本次色: #6E6E73
+     文本三级: #7C7C82
+     卡片背景: #FFFFFF
+     边框: #F0F0F0
+     增加: #34C759 (Apple Green)
+     减少: #FF3B30 (Apple Red)
+   ========================================================== */
+
+page {
+  background-color: #FAFAF9;
+}
+
+.page-wrap {
+  background-color: #FAFAF9;
+  height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.page-wrap .header-bg {
+  background-color: #FAFAF9;
+}
+
+.page-scroll {
+  flex: 1;
+  min-height: 0;
+}
+
+.page-scroll-content {
+  min-height: 100%;
+  padding-bottom: 48rpx;
+  box-sizing: border-box;
+}
+
+.scroll-safe-bottom {
+  height: env(safe-area-inset-bottom);
+}
+
+/* ========== 顶部卡片 ========== */
+.top-card {
+  display: flex;
+  align-items: center;
+  margin: 24rpx 32rpx 0;
+  padding: 40rpx 0;
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.06);
+}
+.top-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.top-divider {
+  width: 2rpx;
+  height: 80rpx;
+  background: repeating-linear-gradient(to bottom, #E0E0E0 0, #E0E0E0 8rpx, transparent 8rpx, transparent 16rpx);
+}
+.top-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.top-right-hover {
+  opacity: 0.7;
+}
+
+/* ========== 珍珠币余额 ========== */
+.balance-num {
+  font-size: 60rpx;
+  font-weight: 700;
+  color: #1D1D1F;
+  line-height: 1.1;
+  letter-spacing: 2rpx;
+}
+.balance-label {
+  font-size: 22rpx;
+  color: #86868B;
+  margin-top: 8rpx;
+  letter-spacing: 2rpx;
+}
+
+/* ========== 珍珠币商城 ========== */
+.shop-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+  letter-spacing: 1rpx;
+}
+.shop-desc {
+  font-size: 22rpx;
+  color: #C4A08A;
+  margin-top: 8rpx;
+  font-weight: 500;
+}
+.shop-card-arrow{
+  width: 12rpx;
+  height: 12rpx;
+  border-top: 3rpx solid #C7C7CC;
+  border-right: 3rpx solid #C7C7CC;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+/* ========== 明细标题 ========== */
+.section-title {
+  padding: 40rpx 40rpx 16rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+  letter-spacing: 2rpx;
+}
+
+/* ========== 明细列表 ========== */
+.detail-list {
+  padding: 0 32rpx;
+  box-sizing: border-box;
+}
+
+/* 月份分组标题 */
+.group-header {
+  padding: 28rpx 8rpx 12rpx;
+  font-size: 22rpx;
+  color: #7C7C82;
+  letter-spacing: 2rpx;
+  font-weight: 500;
+}
+
+/* 明细条目 */
+.detail-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 32rpx;
+  background: #FFFFFF;
+  margin-bottom: 2rpx;
+  position: relative;
+}
+
+.detail-item:first-of-type {
+  border-radius: 24rpx 24rpx 0 0;
+}
+
+.detail-item:last-of-type {
+  border-radius: 0 0 24rpx 24rpx;
+  margin-bottom: 0;
+}
+
+.detail-item:first-of-type:last-of-type {
+  border-radius: 24rpx;
+}
+
+.detail-left {
+  flex: 1;
+  min-width: 0;
+  padding-right: 24rpx;
+}
+
+.detail-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #1D1D1F;
+  letter-spacing: 1rpx;
+  line-height: 1.4;
+}
+
+.detail-remark {
+  font-size: 22rpx;
+  color: #7C7C82;
+  margin-top: 6rpx;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detail-time {
+  font-size: 22rpx;
+  color: #9D9DA3;
+  margin-top: 6rpx;
+  letter-spacing: 1rpx;
+}
+
+/* 积分数字 */
+.detail-score {
+  font-size: 32rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+  letter-spacing: 1rpx;
+}
+
+.score-add {
+  color: #34C759;
+}
+
+.score-cut {
+  color: #FF3B30;
+}
+
+/* ========== 加载更多 ========== */
+.load-more {
+  padding: 36rpx 0 56rpx;
+  text-align: center;
+}
+
+.load-more-text {
+  font-size: 22rpx;
+  color: #9D9DA3;
+  letter-spacing: 2rpx;
+}
+
+.load-more-loading,
+.load-more-end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.load-more-loading {
+  gap: 10rpx;
+}
+
+.load-more-end {
+  gap: 20rpx;
+}
+
+.load-more-line {
+  width: 96rpx;
+  height: 2rpx;
+  background: linear-gradient(90deg, rgba(157,157,163,0), rgba(157,157,163,0.35), rgba(157,157,163,0));
+}
+
+.load-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #C7C7CC;
+  animation: loadDotPulse 1s ease-in-out infinite;
+}
+
+.load-dot-2 {
+  animation-delay: 0.15s;
+}
+
+.load-dot-3 {
+  animation-delay: 0.3s;
+}
+
+@keyframes loadDotPulse {
+  0%, 80%, 100% {
+    transform: scale(0.72);
+    opacity: 0.45;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

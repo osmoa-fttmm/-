@@ -1,0 +1,34 @@
+<block wx:if="{{showPage}}">
+    <view wx:if="{{isSkeleton}}" class="page-loading">
+      <van-loading size="24px" vertical>加载中...</van-loading>
+    </view>
+    <!-- 录入商品信息 -->
+    <view class="container">
+        <van-popup z-index="{{101}}" show="{{ showTypePicker }}" closeable close-icon-position="top-right" position="bottom" custom-style="width: 100%;height: 40%;" bind:close="onClosePopup2">
+            <van-picker columns="{{ columns2 }}" bind:change="onChangeType" default-index="{{ 0 }}" />
+        </van-popup>
+        <!-- 商品信息区 -->
+        <view class="product-card">
+            <van-cell-group title="新增客户信息">
+                <van-field required label="姓名" model:value="{{ name }}" placeholder="请输入客户姓名" />
+                <van-field required bind:blur="checkPhone" label="手机号" model:value="{{ phone }}" placeholder="请输入客户手机号" error-message="{{havePhone ? '该手机号已存在' : ''}}" />
+                <van-field bind:click-input="clickShowTypePicker" required readonly label="客户类型" model:value="{{ type }}" placeholder="请输入客户类型" />
+                <van-field label="客户所在城市" model:value="{{ city }}" placeholder="请输入客户所在城市" />
+                <van-field label="备注" model:value="{{ reamrk }}" border="{{ false }}" placeholder="请输入备注" />
+            </van-cell-group>
+            <view class="clean"></view>
+        </view>
+    </view>
+    <view class="button-card" hover-class="none" hover-stop-propagation="false">
+        <view class="button-card-item" hover-class="none" hover-stop-propagation="false">
+            <van-button bind:click="saveProductInfo" type="primary" size="large" block>
+                保存客户信息
+            </van-button>
+        </view>
+        <view class="button-card-item" hover-class="none" hover-stop-propagation="false">
+            <van-button bind:click="cancelManualInput" type="default" size="large" block>
+                取消并返回
+            </van-button>
+        </view>
+    </view>
+</block>

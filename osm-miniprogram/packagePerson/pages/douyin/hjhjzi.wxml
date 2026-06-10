@@ -1,0 +1,41 @@
+  <view class="body" style="width: 100%;height: 100%;background: url({{pageBackgroundImage}}) no-repeat;background-size: cover;background-position: center center;z-index: 100;display: flex;flex-direction: column;">
+    <view class="transparent-layer-top">
+        
+    </view>
+    <view class="transparent-layer-bottom">
+        <view class="button-card">
+            <image bindtap="goAppointment" class="button-image" src="{{pageButtonImage}}" mode="aspectFit"></image>
+        </view>
+    </view>
+</view>
+<!-- 选择门店 -->
+<van-popup show="{{ showStorePopup }}" bind:close="onCloseStorePopup" closeable round close-on-click-overlay="{{ false }}">
+    <view class="choose-card">
+        <van-radio-group value="{{ radio }}" bind:change="onChangeRadio">
+            <van-cell-group title="请选择预约的门店" inset>
+                <block wx:for="{{storeList}}">
+                    <van-cell title="{{item.name}}" label="{{item.address}}" clickable data-id="{{item.id}}" data-name="{{item.name}}" data-address="{{item.address}}" data-province="{{item.store_province}}" data-city="{{item.store_city}}" data-district="{{item.store_district}}" bind:click="onClickRadio" custom-class="cell">
+                        <van-radio slot="right-icon" name="{{item.name}}" />
+                    </van-cell>
+                </block>
+                <view class="submit-button">
+                    <van-button type="info" block round custom-class="van-button" disabled="{{!radio}}" bind:click="onSubmitStore">
+                        确认选择
+                    </van-button>
+                </view>
+                <view class="clear"></view>
+            </van-cell-group>
+        </van-radio-group>
+    </view>
+</van-popup>
+<!-- 消息通知 -->
+<van-notify id="van-notify" />
+<!-- 门店二维码 -->
+<van-popup show="{{ showQrcode }}" bind:close="onCloseStorePopup" closeable round close-on-click-overlay="{{ false }}">
+    <view class="storeQr-bg" hover-class="none" hover-stop-propagation="false">
+        <!-- https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/825843a5-308e-4dca-9d68-b4afb7af8b33.png -->
+        <view class="storeQr-card">
+            <image class="Qr-image" show-menu-by-longpress="{{true}}" src="{{qrcode}}" mode="aspectFit" />
+        </view>
+    </view>
+</van-popup>

@@ -1,0 +1,25 @@
+<block wx:if="{{ total > 0 }}">
+    <block wx:for="{{list}}">
+        <view class="margin-top" hover-class="none" hover-stop-propagation="false">
+            <van-cell-group inset>
+                <van-cell value="{{item.typeText}}" is-link data-oacode="{{item.oa_code}}" bindtap="goOaDetail">
+                    <view slot="title">
+                        <!-- <view class="van-cell-text">结果</view> -->
+                        <van-tag type="{{item.oa_status == '4'?'success':item.oa_status == '5'?'danger':'warning'}}">
+                            {{item.oa_status == '4'?'审核通过':item.oa_status == '5'?'审核不通过':'审核中'}}
+                        </van-tag>
+                    </view>
+                </van-cell>
+                <van-cell title="当前进度" value="{{item.statusText}}" />
+                <van-cell title="申请人" value="{{item.phone}}" label="{{item.create_at}}" border="{{ false }}" />
+            </van-cell-group>
+        </view>
+    </block>
+    <van-divider contentPosition="center">{{ isLastPages == true ? '暂无更多申请记录' : '上滑加载更多'}}</van-divider>
+</block>
+<block wx:else>
+    <view class="empty-box">
+        <van-empty class="custom-image" image="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0d6ad662-0c6d-4a18-8a2a-2bb775327c93.png" description="无流程" />
+    </view>
+</block>
+<view class="bottom"></view>

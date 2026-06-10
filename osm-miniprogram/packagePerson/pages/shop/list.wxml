@@ -1,0 +1,87 @@
+<block wx:if="{{showPage}}">
+    <view wx:if="{{isSkeleton}}" class="page-loading">
+      <van-loading size="24px" vertical>加载中...</van-loading>
+    </view>
+    <view wx:else class="container">
+        <view class="container-title">商品橱窗</view>
+        <!-- product card -->
+        <view wx:for="{{ goodsList }}" wx:for-item="OneModuleObj" class="product-card" >
+            <view bindtap="toProductDetail" data-id="{{OneModuleObj.id}}">
+                <!-- product info -->
+                <view class="product-info">
+                    <!-- product image -->
+                    <view class="product-image">
+                        <image class="product-base-image" src="{{ OneModuleObj.cover_image }}" mode="aspectFit"></image>
+                    </view>
+                    <!-- product name -->
+                    <view class="product-name">
+                        <!-- product base name -->
+                        <view class="product-base-name">
+                            <view class="card-text">{{ OneModuleObj.goods_name }}</view>
+                            <view class="card-subtext">￥{{ OneModuleObj.price }}</view>
+                            <!-- <view class="card-subtext">
+                                周边数量：{{OneModuleObj.goods_gifts.total}}
+                                <text style="color:blue;font-weight:600;">查看</text>
+                            </view> -->
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="tag-box" >
+                <view class="cu-tag bg-blue round">{{ OneModuleObj.distribution_type_text }}</view>
+                <view class="add-shopcar">
+                    <button bindtap="showSpecifications" class="add-shopcar-button" data-name="{{OneModuleObj.goods_name}}" data-goodsid="{{OneModuleObj.id}}" data-specifications="{{ OneModuleObj.goods_specifications }}">
+                        选规格
+                    </button>
+                </view>
+            </view>
+            <!-- add shopcar -->
+            <view class="clear"></view>
+        </view>
+        <view class="footer"></view>
+    </view>
+    <van-goods-action custom-class='van-goods-action-fixed'>
+        <van-goods-action-icon icon="chat-o" text="客服" bind:click="showCustomerServiceChat" />
+        <van-goods-action-button plain color="#0A2140" text="查看购物车（{{shopCarTotalPrice}}）￥{{shopCarNum}}" bind:click="onClickButton" />
+    </van-goods-action>
+</block>
+<van-popup show="{{ isShowSpecifications }}" closeable bind:close="onCloseSpecifications" round custom-style="width:80%;">
+    <view class="zhanwei" >{{currentGoodsName}}</view>
+    <van-radio-group value="{{ radio }}" bind:change="onChange">
+        <van-cell-group title="站点">
+            <block wx:for="{{specificationsList}}">
+                <van-cell title="{{item.specification_name}}" clickable data-goodsgifts="{{item.goods_gifts}}" data-surplusstock="{{item.surplus_stock}}" data-price="{{item.price}}" data-id="{{item.id}}" data-name="{{item.specification_name}}" bind:click="onClick">
+                    <van-radio slot="right-icon" name="{{item.specification_name}}" />
+                   </van-cell>
+            </block>
+        </van-cell-group>
+        <van-cell-group title="数量">
+                    <van-cell title="请选择规格数量:{{pickGoodsNum}}件">
+                <van-stepper input-width="40px" button-size="32px"  value="{{ pickGoodsNum }}" integer bind:change="onStepperChange" long-press="{{ false }}"/>
+             </van-cell>
+        </van-cell-group>
+        <van-cell-group wx:if="{{currentGoodsGiftsList.count >0}}" title="赠品">
+            <block  wx:for="{{currentGoodsGiftsList.list}}" wx:for-item="gifstitem">
+                <van-cell title="{{gifstitem.gift_name}}" value="{{gifstitem.gift_quantity}}件" label="{{gifstitem.gift_type_text}}"/>
+            </block>
+        </van-cell-group>
+        <van-cell-group title="库存">
+              <van-cell title="剩余库存" value="{{currentSurplusStock}}件" label="库存若不足无法加购物车" border="{{ false }}" />
+        </van-cell-group>
+    </van-radio-group>
+
+    <view class="click-radio" >
+        已选规格:<text style="margin-left:20rpx;color:#000;font-weight:600;">{{ radio }}</text>
+    </view>
+    <view class="price-box">
+        <!-- 价格 -->
+        <view class="price-text" >
+            <view class="text-price text-red">{{currentPrice * pickGoodsNum}}</view>
+        </view>
+        <!-- 操作按钮 bg-darkGray blue + 加购物车-->
+        <view class="addcart-button {{currentSurplusStock > 0 ? 'bg-blue' : 'bg-grey text-gray'}}  padding radius text-center shadow-blur" data-surplusstock="{{currentSurplusStock}}" bindtap="addGiftBoxToCart">
+            {{currentSurplusStock > 0 ? '+ 加购物车' : '库存不足'}}
+        </view>
+    </view>
+    <view class="zhanwei2" ></view>
+</van-popup>

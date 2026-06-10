@@ -1,0 +1,66 @@
+<view class="container-box" style="background: url({{bg}}) no-repeat;background-size: 100% 100%;background-position: center;">
+    <block wx:if="{{mode == 0}}">
+        <van-overlay show="{{ mode == 0 }}">
+            <view class="tiem2-box">{{time2}}</view>
+        </van-overlay>
+    </block>
+    <block wx:if="{{mode == 1}}">
+        <block wx:for="{{redRainList}}" wx:key="index" wx:for-index="index" wx:for-item="item">
+            <view wx:if="{{item.isShow}}" catch:tap="clickRed" class="red-envelope" data-index="{{index}}" style="animation-duration:{{item.duration}};width: {{item.unClick ? item.width : getRed.width}}rpx;height: {{item.unClick ? item.height : getRed.height}}rpx;background: url({{item.unClick ? item.url : getRed.url}}) no-repeat;top:0;left: {{item.left}}%;background-size: contain;background-position: center center;"></view>
+        </block>
+    </block>
+    <block wx:if="{{mode == 2}}">
+        <van-overlay show="{{ mode == 2 }}">
+            <view class="prize-box">
+                <view class="close-box" catch:tap="goHome" style="background: url({{closeBg}}) no-repeat;background-size: 100% 100%;background-position: center;"></view>
+                <block wx:if="{{currentGet == 20}}">
+                    <view class="prize-info" style="background: url({{get20}}) no-repeat;background-size: 100% 100%;background-position: center;"></view>
+                </block>
+                <block wx:if="{{currentGet == 30}}">
+                    <view class="prize-info" style="background: url({{get30}}) no-repeat;background-size: 100% 100%;background-position: center;"></view>
+                </block>
+                <block wx:if="{{currentGet == 50}}">
+                    <view class="prize-info" style="background: url({{get50}}) no-repeat;background-size: 100% 100%;background-position: center;"></view>
+                </block>
+                <view class="prize-button" catch:tap="goExchange" style="background: url({{button}}) no-repeat;background-size: 100% 100%;background-position: center center;">
+                    立即使用红包
+                </view>
+            </view>
+        </van-overlay>
+    </block>
+    <view class="time-box" hover-class="none" hover-stop-propagation="false">
+        <view class="timeicon-box" style="background: url({{timeicon}}) no-repeat;background-size: 100% 100%;background-position: center;"></view>
+        <view class="time-label">倒计时</view>
+        <view class="time-number">{{time}}</view>
+        <view class="">s</view>
+    </view>
+    <view class="bottom-height">
+        <view class="bottomUrl-box" style="background: url({{bottomUrl}}) no-repeat;background-size: 100% 100%;background-position: center center;"></view>
+    </view>
+    <van-overlay show="{{ showEndPopup }}" z-index="1000">
+        <view class="un-can-join-box">
+            <view class="un-can-join-main">
+                <view class="un-can-join-title">来晚了</view>
+                <block wx:if="{{ isJoinHistory && isJoinDone }}">
+                    <view class="un-can-join-subtitle">活动已结束，您已参与（奖励以实际发放为准）</view>
+                    <view class="un-can-join-operation-box1">
+                        <view class="un-can-join-operation-item">
+                            <van-button type="default" catch:tap="goHome">返回主页</van-button>
+                        </view>
+                        <view class="un-can-join-operation-item">
+                            <van-button color="#b779f1" catch:tap="goExchange">去核销</van-button>
+                        </view>
+                    </view>
+                </block>
+                <block wx:else>
+                    <view class="un-can-join-subtitle">活动已结束</view>
+                    <view class="un-can-join-operation-box2">
+                        <view class="un-can-join-operation-item">
+                            <van-button color="#b779f1" catch:tap="goHome">返回主页</van-button>
+                        </view>
+                    </view>
+                </block>
+            </view>
+        </view>
+    </van-overlay>
+</view>

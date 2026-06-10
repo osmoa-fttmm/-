@@ -1,0 +1,651 @@
+.bhfqa-acmian-main {
+    width: 100vw;
+    height: 100vh;
+    color: #1A191E;
+    background-position: center center;
+    display: flex;
+    flex-direction: column;
+}
+.info-box{
+    width: 700rpx;
+    height: 252rpx;
+    background: rgba(255,255,255,0.38);
+    box-shadow: 2rpx 2rpx 4rpx 0 rgba(134,134,134,0.50);
+    border-radius: 26rpx;
+    margin: 0 auto;
+    margin-top: 36rpx;
+    position: relative;
+}
+.chahua-box{
+    width: 365rpx;
+    height: 222rpx;
+    bottom: 0;
+    left: 20rpx;
+    z-index: 1;
+    background-position: center center; 
+    position: absolute;
+}
+.logo-box{
+    width: 82rpx;
+    height: 26rpx;
+    top: 72rpx;
+    right: 180rpx;
+    z-index: 1;
+    background-position: center center; 
+    position: absolute;
+}
+.slogan-box{
+    width: 393rpx;
+    height: 158rpx;
+    bottom: 0;
+    right: 51rpx;
+    z-index: 2;
+    background-position: center center; 
+    position: absolute;
+}
+.pd-one-box{
+    width: 93rpx;
+    height: 158rpx;
+    bottom: 0;
+    left: -16rpx;
+    z-index: 3;
+    background-position: center center; 
+    position: absolute;
+}
+.pd-two-box{
+    width: 63rpx;
+    height: 78rpx;
+    bottom: 104rpx;
+    right: -26rpx;
+    z-index: 4;
+    background-position: center center; 
+    position: absolute;
+}
+.location-icon{
+    width: 122rpx;
+    height: 78rpx;
+    bottom: 34rpx;
+    right: -30rpx;
+    z-index: 3;
+    background-position: center center; 
+    position: absolute;
+}
+.info-title-box{
+    width: 100%;
+    height: 62rpx;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: row;
+    background: #000000;
+    border-radius: 26rpx 26rpx 0 0;
+    padding-left: 48rpx;
+    padding-right: 48rpx;
+    justify-content: space-around;
+    font-size: 24rpx;
+    color: #FFFFFF;
+    letter-spacing: 0.4rpx;
+    line-height: 62rpx;
+    z-index: 3;
+}
+.left-icon{
+    width: 30rpx;
+    height: 30rpx;
+    background-position: center center; 
+    margin: auto 0; 
+}
+.maincontent-box{
+    width: 700rpx;
+    padding-top: 44rpx;
+    padding-bottom: 140rpx;
+    background: rgba(255,255,255,0.38);
+    box-shadow: 2rpx 2rpx 4rpx 0 rgba(134,134,134,0.50);
+    border-radius: 26rpx;
+    margin: 0 auto;
+    margin-top: 36rpx;
+    position: relative;
+}
+.qa-info{
+    width: 575rpx;
+    margin: 0 auto; 
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+.qa-slogan-box{
+    width: 292rpx;
+    height: 134rpx;
+    background-position: center center; 
+}
+.qa-info-box{
+    width: 220rpx;
+    height: 64rpx;
+    background-position: center center; 
+    /* 100 */
+
+    margin: auto 0;
+}
+.num-icon-box{
+    width: 160rpx;
+    height: 80rpx;
+    margin-top: 116rpx;
+    margin-left: 56rpx;
+    background-position: center center; 
+}
+.line-box{
+    width: 575rpx;
+    margin: 0 auto; 
+    margin-top: 32rpx;
+    padding-left: 16rpx;
+    padding-right: 16rpx;
+    position: relative;
+}
+.line-one-box{
+    width: 108rpx;
+    height: 40rpx;
+    background-position: center center; 
+}
+.line-two-box{
+    width: 108rpx;
+    height: 40rpx;
+    margin-top: 32rpx;
+    background-position: center center; 
+}
+.line-text{
+    padding-left: 62rpx;
+    margin-top: 24rpx;
+    text-align: left;
+    font-size: 32rpx;
+    color: #000000;
+    letter-spacing: 0.6rpx;
+    font-weight: 600;
+}
+.pd-name{
+    position: absolute;
+    top: -100rpx;
+    left: 200rpx;
+    font-size: 32rpx;
+    color: #000000;
+    letter-spacing: 0.6rpx;
+    font-weight: 600;
+}
+.pd-moni-one-box{
+    position: absolute;
+    width: 100rpx;
+    height: 166rpx;
+    background-position: center center; 
+    right: 41rpx;
+    top: 60rpx;
+}
+.pd-moni-one-box{
+    position: absolute;
+    width: 100rpx;
+    height: 166rpx;
+    background-position: center center; 
+    right: 41rpx;
+    top: 60rpx;
+}
+.operation-box{
+    padding-left: 88rpx;
+    padding-right: 88rpx;
+    padding-top: 22rpx;
+    padding-bottom: 22rpx;
+    margin: 0 auto; 
+    background: #194600;
+    box-shadow: 2rpx 2rpx 4rpx 0 rgba(134,134,134,0.50);
+    border-radius:36rpx;
+    width: max-content;
+    margin-top: 80rpx;
+    color: white;
+    font-size: 16px;
+    letter-spacing: 1.8rpx;
+    text-align: center;
+    font-weight: 600;
+
+}
+.operation-button {
+    padding-left: 96rpx;
+    padding-right: 96rpx;
+    padding-top: 20rpx;
+    padding-bottom: 20rpx;
+    text-align: center;
+    background-image: linear-gradient(269deg, #2d0c70 0%, #a826d9 100%);
+    border-radius: 36rpx;
+    font-size: 32rpx;
+    color: #FFFFFF;
+    letter-spacing: 1.8rpx;
+    width: max-content;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 48rpx;
+}
+.fail-icon-box{
+    width: 300rpx;
+    height: 334rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 88rpx;
+    background-position: center center;    
+}
+.fail-text{
+    font-size: 32rpx;
+    color: rgba(0,0,0,0.80);
+    letter-spacing: 1.81rpx;
+    text-align: center; 
+    margin-top: 24rpx;
+}
+.try-icon-box{
+    width: 330rpx;
+    height: 89rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 88rpx;
+    background-position: center center;    
+}
+.success-icon-box{
+    width: 300rpx;
+    height: 271rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 88rpx;
+    background-position: center center;    
+}
+.success-text{
+    font-size: 32rpx;
+    color: rgba(0,0,0,1);
+    letter-spacing: 1.81rpx;
+    text-align: center; 
+    font-weight: 600;
+}
+.success-text1{
+    font-size: 32rpx;
+    color: rgba(0,0,0,1);
+    letter-spacing: 1.81rpx;
+    text-align: center; 
+    margin-top: 36rpx;
+    font-weight: 600;
+}
+
+.choujian-icon-box{
+    width: 350rpx;
+    height: 107rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 88rpx;
+    background-position: center center;    
+}
+.base-box {
+    width: 100vw;
+    /* 视口宽度的100% */
+    height: 100vh;
+    position: fixed;
+    /* 视口高度的100% */
+    background-color: rgba(0, 0, 0, 0.70);
+    z-index: 10;
+  }
+  
+  .gift-box1 {
+    width: 393rpx;
+    height: 426rpx;
+    position: absolute;
+    /* 垂直水平居中 */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  
+  .full-image {
+    width: 100%;
+    height: 100%;
+  }
+  
+  .shake-box {
+    animation: shake 0.5s 2;
+    /* 应用动画 */
+  }
+  
+  @keyframes shake {
+  
+    0%,
+    100% {
+      transform: translate(-50%, -50%) translateX(0);
+    }
+  
+    25% {
+      transform: translate(-50%, -50%) translateX(-10rpx);
+      /* 向左晃动 */
+    }
+  
+    50% {
+      transform: translate(-50%, -50%) translateX(10rpx);
+      /* 向右晃动 */
+    }
+  
+    75% {
+      transform: translate(-50%, -50%) translateX(-10rpx);
+      /* 再次向左晃动 */
+    }
+  }
+  
+  .rotate-box {
+    animation: rotate 2s 1;
+    /* 应用动画 */
+  }
+  
+  /* 左右旋转动画 */
+  @keyframes rotate {
+  
+    0%,
+    100% {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+  
+    25% {
+      transform: translate(-50%, -50%) rotate(-15deg);
+    }
+  
+    50% {
+      transform: translate(-50%, -50%) rotate(15deg);
+    }
+  
+    75% {
+      transform: translate(-50%, -50%) rotate(-15deg);
+    }
+  }
+  
+  /* 渐入消失动画 */
+  .fade-out {
+    animation: fadeOut 1s 1;
+    /* 应用动画 */
+  }
+  
+  .fade-out2 {
+    animation: fadeOut 2s 1;
+    /* 应用动画 */
+  }
+  
+  @keyframes fadeOut {
+    0% {
+      opacity: 1;
+    }
+  
+    100% {
+      opacity: 0;
+    }
+  }
+  
+  .card-box {
+    width: 100%;
+    position: absolute;
+    /* 垂直水平居中 */
+    top: 10%;
+  
+  }
+  
+  .card-main {
+    width: max-content;
+    display: flex;
+    flex-direction: row;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .card1-box {
+    width: 281rpx;
+    height: 281rpx;
+    z-index: 11;
+  }
+  
+  .card2-box {
+    width: 196rpx;
+    height: 290rpx;
+    z-index: 22;
+    margin-left: -128rpx;
+  }
+  
+  .card3-box {
+    width: 196rpx;
+    height: 290rpx;
+    z-index: 13;
+    margin-left: -96rpx;
+  }
+  
+  .card4-box {
+    width: 281rpx;
+    height: 281rpx;
+    z-index: 14;
+    margin-left: -126rpx;
+  }
+  
+  /* 渐入的动画 */
+  .fade-in {
+    animation: fadeIn 1s 1;
+    /* 应用动画 */
+  }
+  
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+  
+    100% {
+      opacity: 1;
+    }
+  }
+  
+  .final-box {
+    width: 100%;
+    position: absolute;
+    /* 垂直水平居中 */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    /* 背景 */
+  }
+  
+  .check-box {
+    width: 100%;
+    position: absolute;
+    /* 垂直水平居中 */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+  }
+  
+
+  .info-submain{
+    margin-top: 24rpx;
+  }
+  
+  .cencel-box {
+    width: 640rpx;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .final-title {
+    font-size: 48rpx;
+    color: white;
+    text-align: center;
+    font-weight: 600;
+  }
+  
+  .final-subtitle {
+    font-size: 32rpx;
+    color: white;
+    text-align: center;
+    font-weight: 600;
+    margin-top: 24rpx;
+  }
+  
+  .prize-box {
+    width: 550rpx;
+    border-radius: 24rpx;
+    background-color: white;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 32rpx;
+    padding-top: 24rpx;
+    padding-bottom: 48rpx;
+  }
+  
+  .prize-title {
+    font-size: 32rpx;
+    color: #000;
+    text-align: center;
+    font-weight: 600;
+  }
+  
+  .prize-image {
+    width: 400rpx;
+    height: 400rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 24rpx;
+  }
+  
+  .operation-box1 {
+    display: flex;
+    flex-direction: row;
+    width: 500rpx;
+    justify-content: space-between;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 32rpx;
+  }
+  
+  .operation-item1 {
+    border-radius: 24rpx;
+    width: 220rpx;
+    padding-top: 12rpx;
+    padding-bottom: 12rpx;
+    text-align: center;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #9ae135;
+    background-color: white;
+  }
+  
+  .operation-item2 {
+    border-radius: 24rpx;
+    width: 220rpx;
+    padding-top: 12rpx;
+    padding-bottom: 12rpx;
+    text-align: center;
+    font-size: 32rpx;
+    font-weight: 600;
+    background-color: #9ae135;
+    color: white;
+  }
+  
+  .cencel-box {
+    display: flex;
+    flex-direction: row;
+  }
+  
+  .cancel-button {
+    width: 222rpx;
+    height: 68rpx;
+    line-height: 68rpx;
+    text-align: center;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: black;
+    background-color: white;
+    border-radius: 24rpx;
+  }
+  
+  .submit-button {
+    width: 222rpx;
+    height: 68rpx;
+    line-height: 68rpx;
+    text-align: center;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: white;
+    background-color: black;
+    border-radius: 24rpx;
+    margin-left: auto;
+   margin-right: auto; 
+   margin-top: 48rpx;  
+  }
+
+  .navi-box{
+    position: absolute;
+    top: 100rpx;
+    left: 20rpx;
+    width: 54rpx;
+    height: 54rpx;
+    z-index: 20;
+  }
+  .pd-1-img{
+    width: 200rpx;
+    height: 300rpx;
+    position: absolute;
+    top: 10rpx;
+    right: 20rpx;
+  }
+  .pd-2-img{
+    width: 200rpx;
+    height: 300rpx;
+    position: absolute;
+    top: 0rpx;
+    right: 20rpx;
+  }
+  .pd-3-img{
+    width: 200rpx;
+    height: 300rpx;
+    position: absolute;
+    top: 20rpx;
+    right: -40rpx;
+  }
+  /* 父容器设置 */
+.radio-group {
+    width: 100%;
+}
+
+/* 选项容器 */
+.radio-container {
+    display: flex;
+    flex-wrap: wrap;
+    /* 允许换行 */
+    width: 100%;
+}
+
+/* 调整后的样式 */
+.radio-item {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.option-image {
+    width: 200rpx;
+    height: 200rpx;
+    border-radius: 50%;
+    margin-bottom: 16rpx;
+    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.radio-content {
+    width: 100% !important;
+    display: flex;
+    justify-content: center;
+}
+
+/* 调整文字样式 */
+.van-radio__label {
+    font-size: 28rpx;
+    color: #333;
+    white-space: nowrap;
+}

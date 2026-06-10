@@ -1,0 +1,224 @@
+.info-box {
+    width: 670rpx;
+    margin-top: 24rpx;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 20rpx;
+    padding: 32rpx 24rpx;
+    box-shadow: 0 4rpx 16rpx rgba(1, 47, 168, 0.08);
+}
+
+.result {
+    width: 670rpx;
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    color: #6D7278;
+    letter-spacing: 0;
+    font-weight: 500;
+    font-size: 28rpx;
+    line-height: 55rpx;
+}
+
+.result-text {
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #E02020;
+    line-height: 50rpx;
+
+}
+.result-text-pass{
+    color: #6DD400;
+
+}
+.result-number {
+    font-size: 56rpx;
+    font-weight: 800;
+    color: #012FA8;
+    line-height: 68rpx;
+    letter-spacing: 2rpx;
+    margin-left: 8rpx;
+}
+
+.result-unit {
+    font-size: 28rpx;
+    font-weight: 500;
+    color: #012FA8;
+    margin-left: 4rpx;
+}
+
+.result-import {
+    font-weight: 600;
+    color: black;
+}
+
+.question-box{
+    background-color: white;
+    margin-top: 24rpx;
+    width: 670rpx;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 20rpx;
+    padding: 24rpx;
+    padding-bottom: 36rpx;
+}
+.question-box-fail{
+    /* 边框为红色 */
+    border: 2rpx solid #E02020;
+}
+
+.question-info-box {
+    width: 628rpx;
+    margin-top: 24rpx;
+    height: 36rpx;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-direction: row;
+    /* 允许换行 */
+    flex-wrap: wrap;
+    /* 换行之后两行得高度间隔 */
+    gap: 10rpx; 
+}
+
+.question-info-type {
+    background: #D7EEFF;
+    border-radius: 3px;
+    font-size: 20rpx;
+    padding-left: 12rpx;
+    padding-right: 12rpx;
+    line-height: 36rpx;
+    color: black;
+}
+
+.question-info-score {
+    background: #6DD400;
+    border-radius: 3px;
+    font-size: 20rpx;
+    margin-left: 12rpx;
+    line-height: 36rpx;
+    padding-left: 12rpx;
+    padding-right: 12rpx;
+    color: white;
+    font-weight: 600;
+}
+.question-info-score-fail{
+    background: #E02020 !important;
+}
+
+.question-info-result{
+    color: #6D7278;
+    font-size: 20rpx;
+    margin-left: 12rpx;
+    line-height: 36rpx;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    font-size: 24rpx;
+}
+.question-info-result-success{
+    color: #6DD400;
+    font-weight: 600;
+
+}
+
+.question-info-result-error{
+    color: #E02020;
+    font-weight: 600;
+}
+
+.question-title{
+    width: 628rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 48rpx;
+    font-size: 28rpx;
+    font-weight: 600;
+    color: black;
+}
+
+.choose-item-sec{
+    margin-top: 24rpx;
+    width: 600rpx;
+    /* height: 0rpx; */
+    padding: 20rpx;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 40rpx;
+    background-color: #eeeeee;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    text-align: center;
+    border: 4rpx solid #fff;
+    color: darkgray;
+}
+
+
+
+.choose-item-active{
+    background-color: #6DD400;
+    color: #fff;
+    font-weight: 600;
+}
+
+.choose-item-error{
+    background-color: #E02020;
+    color: #fff;
+    font-weight: 600;
+}
+
+.choose-item-active::after{
+    content: "√";
+    float: right;
+    clear: both;
+}
+
+.choose-item-error::after{
+    content: "x";
+    float: right;
+    clear: both;
+}
+/* 查看答题详情按钮 */
+.detail-btn {
+    width: 670rpx;
+    margin: 24rpx auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20rpx 0;
+    background: #fff;
+    border-radius: 16rpx;
+    box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.detail-btn text {
+    font-size: 28rpx;
+    color: #012FA8;
+    font-weight: 600;
+}
+
+.detail-btn .arrow {
+    margin-left: 8rpx;
+    font-size: 28rpx;
+    color: #012FA8;
+}
+
+.footer{
+    height: 56rpx;
+}
+
+/* 错题标题区域加强 */
+.result-section-title {
+    width: 670rpx;
+    margin: 32rpx auto 8rpx;
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #333;
+}
+
+/* 骨架屏占位 */
+.skel-score-line { width: 400rpx; height: 40rpx; border-radius: 8rpx; margin-bottom: 16rpx; }
+.skel-score-line-short { width: 300rpx; height: 40rpx; border-radius: 8rpx; }
+.skel-question-card { width: 670rpx; height: 300rpx; margin: 24rpx auto; border-radius: 20rpx; }

@@ -1,0 +1,38 @@
+<view wx:if="{{isSkeleton}}" class="page-loading">
+  <van-loading size="24px" vertical>加载中...</van-loading>
+</view>
+
+<!-- 主内容 -->
+<view wx:else class="container ab">
+  <x-header isArrow="{{true}}" bind:goScrollTop="goScrollTop"/>
+  <view class="main-box flex-1">
+    <view class="tree-layout" style="height:{{$.screenHeight - $.topLift}}px">
+      <!-- 左侧分类 -->
+      <scroll-view scroll-y class="sidebar-nav" style="height:{{$.screenHeight - $.topLift}}px">
+        <view class="select-left {{classIndex == index ? 'select-left-on' : ''}}" wx:for="{{classifys}}" wx:key="index" data-index="{{index}}" bindtap="onClickNav">{{item.text}}</view>
+      </scroll-view>
+      <!-- 右侧内容 -->
+      <scroll-view type="list" scroll-y="true" scroll-top='{{scrollTopNum}}' scroll-with-animation="{{true}}" class="right-cont" style="height:{{$.screenHeight - $.topLift}}px" lower-threshold="500" bindscrolltolower="getMore">
+        <navigator class="right-top" hover-class="none" url="{{classifys[classIndex].link ? classifys[classIndex].link : '#'}}"><image wx:if="{{classifys[classIndex].topImg}}" src="{{classifys[classIndex].topImg}}" mode="aspectFit"></image></navigator>
+        <view wx:if="{{classifys[classIndex].childs.length>0}}" class="child-class {{arrowUp ? 'on' : ''}}" catchtap="clickChildTag">
+          <view class="child-tag {{tagIdx == index ? 'on' : ''}} {{index == classifys[classIndex].childs.length-1 ? 'last-tag' : ''}}" wx:for="{{classifys[classIndex].childs}}" wx:key="index" data-idx="{{index}}" data-pid="{{classifys[classIndex].id}}" data-id="{{item.id}}">{{item.text}}</view>
+          <view class="arrow-icon" catchtap="clickArrowUp">
+            <van-icon wx:if="{{arrowUp}}" name="arrow-up" />
+            <van-icon wx:else name="arrow-down" />
+          </view>
+        </view>
+        <view class="right-lists">
+          <view wx:if="{{rightLists.length==0 && isLoaded}}" class="no-data">抱歉！该分类下还未上传产品~</view>
+          <block wx:else>
+            <view class="li" wx:for="{{rightLists}}" wx:key="index" data-id="{{item.id}}" bindtap="goProDetail">
+              <image src="{{item.img}}" mode="widthFix" lazy-load></image>
+              <view class="prod-name">{{item.name}}</view>
+            </view>
+          </block>
+        </view>
+        <!--加载完毕-->
+        <x-more show="{{showMore}}" noMore="{{noMore}}" custom-class="prod-more"/>
+      </scroll-view>
+    </view>
+  </view>
+</view>

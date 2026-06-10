@@ -1,0 +1,155 @@
+
+.body {
+  width: 100%;
+  height: 100%;
+  background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/29f91241-1c29-4bd7-b424-1a3ec6668935.png) no-repeat;
+  background-size: cover;
+  background-position: center center;
+  z-index: -1;
+  /* overflow-x:hidden; */
+}
+
+.placeholder {
+  width: 750rpx;
+  height: 1067rpx;
+  margin: 0 auto;
+}
+
+.info-card {
+  width: 716rpx;
+  /* height: 364rpx; */
+  margin-left: auto;
+  margin-right: auto;
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 20rpx;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  margin-top: 30rpx;
+}
+
+.rule-card {
+  width: 716rpx;
+  /* height: 456rpx; */
+  margin-left: auto;
+  margin-right: auto;
+  background-color: rgba(255, 255, 255, 0.5);
+  margin-top: 20rpx;
+  border-radius: 20rpx;
+  display: flex;
+  flex-direction: column;
+
+}
+
+.footer {
+  height: 40rpx;
+}
+
+.info-title{
+  /* height: 32rpx; */
+  width: 100%;
+  margin-top: -50rpx;
+  /* background-color: aqua; */
+}
+
+.cut-one{
+  display: inline-block;
+  color: #eda012;
+  font-size: 46rpx;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.cut-two{
+  display: inline-block;
+  color: #eda012;
+  font-size: 30rpx;
+  margin-left: 15rpx;
+}
+
+.cut-three{
+  display: inline-block;
+  color: black;
+  margin-left: 30rpx;
+  font-size: 30rpx;
+}
+
+.info-image{
+  height: 220rpx;
+  width: 380rpx;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 10rpx;
+}
+
+.info-image-base{
+  height: 220rpx;
+  width: 380rpx;
+}
+
+.info-remark{
+  height: 18rpx;
+  width: 100%;
+  /* background-color: blue; */
+  font-size: 16rpx;
+}
+
+.info-button{
+  height: 78rpx;
+  width: 104rpx;
+  /* background-color: palevioletred; */
+  margin-left: auto;
+  margin-right: auto;
+}
+.info-button-image{
+  height: 78rpx;
+  width: 264rpx;
+  margin-top: 10rpx;
+}
+.nearly-store{
+  height: 67rpx;
+  width: 508rpx;
+}
+.botton-image{
+  height: 55rpx;
+  width: 508rpx;
+  margin-top: 20rpx;
+}
+.rule-body{
+  margin-left: 50rpx;
+  font-size: 20rpx;
+  margin-top: 25rpx;
+  width: 630rpx;
+  font-weight: 600;
+}
+.field-box{
+  width: 600rpx;
+
+  margin-left: auto;
+  margin-right: auto;
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.popup-placeholder{
+  margin-top: 100rpx;
+  height: 60rpx;
+  text-align: center;
+}
+.popup-remark{
+  font-size: 24rpx;
+  margin-left: 20rpx;
+  text-align: center;
+}
+.submit-button{
+  margin-top: 40rpx;
+  width: 96%;
+  margin-left: auto;
+  margin-right: auto;
+
+}
+
+.clear{
+  clear: both;
+}

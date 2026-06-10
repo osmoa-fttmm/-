@@ -1,0 +1,18 @@
+<!-- Dual-mode product card. Variant selected via `mode` prop. -->
+<view class="pc pc-{{mode}}" bindtap="onTap" hover-class="pc-hover" hover-stay-time="60">
+  <view class="pc-image-wrap">
+    <image class="pc-image" src="{{product.cover_image}}" mode="aspectFill" lazy-load="true"></image>
+  </view>
+  <view class="pc-body">
+    <view class="pc-title">{{product.title}}</view>
+    <view wx:if="{{mode === 'list' && product.subtitle}}" class="pc-subtitle">{{product.subtitle}}</view>
+    <view class="pc-price-row">
+      <view class="pc-price">
+        <text class="pc-price-sign">¥</text>
+        <text class="pc-price-num">{{priceStr}}</text>
+      </view>
+      <view wx:if="{{marketPriceStr}}" class="pc-market-price">¥{{marketPriceStr}}</view>
+    </view>
+    <view class="pc-sales">已售 {{salesStr}}</view>
+  </view>
+</view>

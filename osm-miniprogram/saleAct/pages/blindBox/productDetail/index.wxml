@@ -1,0 +1,33 @@
+<import src="../../../../wxParse/wxParse.wxml"/>
+
+<view class="container" style="padding-bottom:{{$.bottomLift}}px" hidden="{{!showDiv}}">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}"/>
+  <view class="main-box">
+    <view class="banner"><x-banner id="myBanner" autoplay="{{false}}" dotsmall="{{true}}" infos="{{authorInfos}}" imgs="{{bannerList}}" bind:bannerCurrent="getBannerIndex" bind:bannerLayer="showBannerLayer"/></view>
+    <view class="title">{{title}}</view>
+    <view class="intros">{{intros}}</view>
+    <view class="flex-box flex-center">
+      <view class="dis-price flex-box flex-center"><text>￥</text>{{price}}</view>
+    </view>
+    <view class="content">
+      <template is="wxParse" data="{{wxParseData:content.nodes}}"></template>
+    </view>
+  </view>
+  <!--提醒注册会员浮层-->
+  <van-dialog id="van-dialog" />
+  <!--banner浏览浮层-->
+  <view hidden="{{!bannerShow}}" class="bannerlayer-box" style="margin-top:{{$.topLift}}px">
+    <view class="close-icon" style="top:{{$.topLift+30}}px" catchtap="hideBannerLayer">×</view>
+    <swiper interval="2000" duration="500" current="{{bannerIndex}}" class="banner-layer" bindchange="changeBanner">
+      <block wx:for="{{bannerList}}" wx:key="index">
+        <swiper-item>
+          <view class="swiper-item">
+            <video wx:if="{{item.video}}" id="myvideo" src="{{item.video}}" object-fit="contain" play-btn-position="center" bindloadedmetadata="videoLoaded" style="height:{{videoHight}}rpx"></video>
+            <image wx:else src="{{item.img}}" mode="aspectFit" data-imgsrc="{{item.img}}" bindlongpress="saveImgs"></image>
+          </view>
+        </swiper-item>
+      </block>
+    </swiper>
+  </view>
+  <van-toast id="van-toast" />
+</view>

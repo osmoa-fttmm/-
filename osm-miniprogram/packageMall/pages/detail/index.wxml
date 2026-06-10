@@ -1,0 +1,78 @@
+<import src="../../../wxParse/wxParse.wxml"/>
+
+<view class="page">
+  <view class="scroll-wrap">
+    <scroll-view scroll-y class="scroller" enable-back-to-top="{{true}}">
+      <!-- Main image carousel -->
+      <swiper
+        class="carousel"
+        indicator-dots="{{images.length > 1}}"
+        indicator-color="rgba(255,255,255,0.5)"
+        indicator-active-color="#FFFFFF"
+        circular="{{true}}"
+        autoplay="{{false}}"
+        duration="300"
+        current="{{swiperIndex}}"
+        bindchange="onSwiperChange"
+      >
+        <swiper-item wx:for="{{images}}" wx:key="*this">
+          <image class="carousel-img" src="{{item}}" mode="aspectFill" bindtap="onPreviewImage"></image>
+        </swiper-item>
+      </swiper>
+
+      <!-- Price block -->
+      <view wx:if="{{product}}" class="block block-price">
+        <view class="price-row">
+          <view class="price">
+            <text class="price-sign">¥</text>
+            <text class="price-num">{{priceStr}}</text>
+          </view>
+          <view wx:if="{{marketPriceStr}}" class="market-price">¥{{marketPriceStr}}</view>
+        </view>
+        <view class="sales-row">
+          <text class="sales">已售 {{salesStr}}</text>
+        </view>
+      </view>
+
+      <!-- Title + subtitle -->
+      <view wx:if="{{product}}" class="block block-title">
+        <view class="title">{{product.title}}</view>
+        <view wx:if="{{product.subtitle}}" class="subtitle">{{product.subtitle}}</view>
+      </view>
+
+      <!-- Merchant + delivery -->
+      <view wx:if="{{product}}" class="block block-meta">
+        <view class="meta-row">
+          <text class="meta-label">商户</text>
+          <text class="meta-value">{{product.merchant_name || product.merchant_code}}</text>
+        </view>
+        <view class="meta-row">
+          <text class="meta-label">发货方式</text>
+          <text class="meta-value meta-value-accent">{{deliveryText}}</text>
+        </view>
+      </view>
+
+      <!-- Rich text detail -->
+      <view wx:if="{{product && product.detail_rich_text}}" class="block block-detail">
+        <view class="detail-head">商品详情</view>
+        <view class="detail-body">
+          <template is="wxParse" data="{{wxParseData:richContent.nodes}}"/>
+        </view>
+      </view>
+
+      <view wx:if="{{loading}}" class="loading-mask">加载中…</view>
+
+      <view class="bottom-spacer"></view>
+    </scroll-view>
+  </view>
+
+  <!-- Bottom action bar -->
+  <view wx:if="{{product}}" class="action-bar">
+    <view class="action-icon-btn" bindtap="onGoCart" hover-class="action-icon-btn-hover">
+      <image class="action-icon-cart" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDFEMUYiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjgiIGN5PSIyMSIgcj0iMSIvPjxjaXJjbGUgY3g9IjE5IiBjeT0iMjEiIHI9IjEiLz48cGF0aCBkPSJNMi4wNSAyLjA1aDJsMi42NiAxMi40MmEyIDIgMCAwIDAgMiAxLjU4aDkuNzhhMiAyIDAgMCAwIDEuOTUtMS41N2wxLjY1LTcuNDNINS4xMiIvPjwvc3ZnPg==" mode="aspectFit"></image>
+      <text>购物车</text>
+    </view>
+    <view class="action-btn action-btn-ghost" bindtap="onAddToCart" hover-class="action-hover">加入购物车</view>
+    <view class="action-btn action-btn-primary" bindtap="onBuyNow" hover-class="action-hover">立即购买</view>
+  </view>
+</view>

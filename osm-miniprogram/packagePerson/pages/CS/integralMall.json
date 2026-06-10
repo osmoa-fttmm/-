@@ -1,0 +1,14 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "兑换专区",
+  "usingComponents": {
+    "van-icon": "@vant/weapp/icon/index",
+    "x-header": "/components/header/header",
+    "x-more": "/components/more/index",
+    "x-floatmenu": "/components/floatmenu/index",
+    "x-creatSharePoster": "/components/creatSharePoster/index",
+    "van-count-down": "@vant/weapp/count-down/index",
+    "van-toast": "@vant/weapp/toast/index",
+    "van-loading": "@vant/weapp/loading/index"
+  }
+}

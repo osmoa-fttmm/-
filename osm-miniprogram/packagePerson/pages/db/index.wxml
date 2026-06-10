@@ -1,0 +1,126 @@
+<!-- 页面导航 -->
+<view class="navi-box" catch:tap="backPage">
+    <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/db/back.png" mode="aspectFit"></image>
+</view>
+<block wx:if="{{getAcFail || emptyAc}}">
+    <view class="netfail" wx:if="{{getAcFail}}">
+        <van-empty image="network" description="获取活动信息失败，请稍后再试" />
+    </view>
+    <view class="netfail" wx:if="{{emptyAc}}">
+        <van-empty image="search" description="今日无相关活动信息，该活动已结束" />
+    </view>
+</block>
+<block wx:else>
+    <view class="bg-box">
+        <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/db/bg.png" mode="aspectFit"></image>
+    </view>
+    <view class="activity-main">
+        <view class="zhanwei">
+            <view class="role-box" catch:tap="showRule">
+                <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/db/rule-icon.png" mode="aspectFit"></image>
+            </view>
+            <view class="item-text">
+                限时兑换：{{acInfo.short_start_at}}
+                <text style="padding-left:8rpx;padding-right:8rpx;">至</text>
+                {{acInfo.short_end_at}}
+            </view>
+            <view class="record-box" catch:tap="goRecord">
+                <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/db/record-icon.png" mode="aspectFit"></image>
+            </view>
+        </view>
+        <view class="z-index2">
+            <view class="blind-box" wx:for="{{acInfo.box_list}}" wx:key="index" wx:for-item="item">
+                <view class="blind-title-box">
+                    <view class="blind-image">
+                        <image class="full-image " src="{{item.cover}}" mode="aspectFit"></image>
+                        <view class="blind-image-bd-box image-shadow"></view>
+                    </view>
+                    <view class="blind-title">{{item.name}}</view>
+                    <view class="flex-1"></view>
+                    <view class="exchange-button" style="background-color: #{{item.bg_c}};" data-id="{{item.id}}" catch:tap="exchangeGift">
+                        兑换
+                    </view>
+                </view>
+                <view class="prize-list-box">
+                    <view class="prize-list" >
+                        <view class="prize-text" wx:if="{{subitem.show == '1'}}" wx:for="{{item.prize_list}}" wx:key="subindex" wx:for-item="subitem">{{subitem.name}}</view>
+                    </view>
+                    <view class="flex-1"></view>
+                    <view class="prize-value-box">
+                        <view class="prize-value">{{item.score_limit}}</view>
+                        <view class="prize-label">珍珠币</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="bottom-box">
+            <image class="full-image1" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/db/bottom-bg.png" mode="aspectFit"></image>
+        </view>
+    </view>
+    <!-- 展示确认 -->
+    <view class="base-box" wx:if="{{showCheck}}">
+        <view class="check-box">
+            <view class="cencel-box">
+                <view class="flex-1"></view>
+                <view class="cancel-button" catch:tap="closeCheck">取消</view>
+            </view>
+            <view class="info-box">
+                <view class="">
+                    确认花费<text style="font-weight: 600;color:#863fe6;font-size: 40rpx;padding-left: 12rpx;padding-right: 12rpx;">{{coastNums}}</text>珍珠币
+                </view>
+                <view class="info-submain">兑换<text style="font-weight: 600;color:#863fe6;font-size: 40rpx;padding-left: 12rpx;padding-right: 12rpx;">{{coastName}}</text>
+                </view>
+                <view class="submit-button" catch:tap="checkScoreEnough">确认</view>
+            </view>
+        </view>
+    </view>
+    <!-- 抽奖效果 -->
+    <view class="base-box" wx:if="{{showAn}}">
+        <view wx:if="{{showgift}}" class="gift-box {{giftBoxClass1}} {{giftBoxClass2}}" id="gift-box">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/db/gift.png" mode="aspectFit"></image>
+        </view>
+        <view class="card-box fade-in" wx:if="{{showcard}}">
+            <view class="card-main">
+                <view class="card1-box {{card1.class}}" catch:tap="clickCard" data-id="card1" wx:if="{{card1.show}}">
+                    <image class="full-image" style="transition: all 1s;left:{{card1.left}}%;position: relative;top: {{card1.top}}rpx;transform: rotate({{card1.rotate}}deg);" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/db/card1.png" mode="aspectFit"></image>
+                </view>
+                <view class="card2-box {{card2.class}}" catch:tap="clickCard" data-id="card2" wx:if="{{card2.show}}">
+                    <image class="full-image" style="transition: all 1s;left:{{card2.left}}%;position: relative;top: {{card2.top}}rpx;transform: rotate({{card2.rotate}}deg);" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/db/card2.png" mode="aspectFit"></image>
+                </view>
+                <view class="card3-box {{card3.class}}" catch:tap="clickCard" data-id="card3" wx:if="{{card3.show}}">
+                    <image class="full-image" style="transition: all 1s;left:{{card3.left}}%;position: relative;top: {{card3.top}}rpx;transform: rotate({{card3.rotate}}deg);" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/db/card3.png" mode="aspectFit"></image>
+                </view>
+                <view class="card4-box {{card4.class}}" catch:tap="clickCard" data-id="card4" wx:if="{{card4.show}}">
+                    <image class="full-image" style="transition: all 1s;left:{{card4.left}}%;position: relative;top: {{card4.top}}rpx;transform: rotate({{card4.rotate}}deg);" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/db/card4.png" mode="aspectFit"></image>
+                </view>
+            </view>
+        </view>
+        <view class="final-box" wx:if="{{showFinal}}">
+            <view class="final-title">恭喜你，获得</view>
+            <view class="final-subtitle">{{cardResult.short_start_at}} 至 {{cardResult.short_end_at}}可在柜台核销</view>
+            <view class="prize-box">
+                <view class="prize-title">{{cardResult.name}}</view>
+                <view class="prize-image">
+                    <image class="full-image" src="{{cardResult.gift_info.cover_image}}" mode="aspectFit"></image>
+                </view>
+            </view>
+            <view class="operation-box">
+                <view class="operation-item1" catch:tap="closeFinal">关闭</view>
+                <view class="operation-item2" catch:tap="moreClick">再抽一个</view>
+            </view>
+        </view>
+    </view>
+    <!-- 展示规则 -->
+    <view class="base-box" wx:if="{{showRule}}">
+        <view class="check-box">
+            <view class="cencel-box">
+                <view class="flex-1"></view>
+                <view class="cancel-button" catch:tap="closeRule">关闭</view>
+            </view>
+            <view class="info-box">
+                <view class="rule-title">活动规则</view>
+                <view class="rule-main">{{acInfo.rule}}</view>
+            </view>
+        </view>
+    </view>
+</block>

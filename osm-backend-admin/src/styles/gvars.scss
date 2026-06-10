@@ -1,0 +1,17 @@
+@import './variables.scss';
+
+// Legacy variable aliases → mapped to new Tailwind-inspired tokens
+$primaryColor: $indigo-600;
+$secondaryColor: $indigo-400;
+$secondaryColor2: $color-danger;
+$secondaryColor3: $indigo-500;
+$secondaryColor4: $color-warning;
+$disabledBgColor: $slate-100;
+$disabledTxtColor: $slate-400;
+$primaryTxtColor: $slate-600;
+$borderColor: $slate-200;
+
+$primaryColor_op01: rgba(79, 70, 229, 0.1);
+$primaryColor_op02: rgba(79, 70, 229, 0.2);
+$secondaryColor2_op01: rgba(239, 68, 68, 0.1);
+$secondaryColor2_op02: rgba(239, 68, 68, 0.2);

@@ -1,0 +1,126 @@
+<view class="bhfmother-main" style="background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfpc/背景图.png) no-repeat;background-size: cover;">
+    <view class="left-box" catch:tap="goBack">
+        <van-icon name="arrow-left" size="20px" />
+    </view>
+    <view class="{{mode == '2' ? 'top-logo-box1' : 'top-logo-box'}}">
+        <view class="top-logo">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhsl/2.png" mode="aspectFit"></image>
+        </view>
+        <view class="top-x">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhsl/7.png" mode="aspectFit"></image>
+        </view>
+        <view class="top-618">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhsl/3.png" mode="aspectFit"></image>
+        </view>
+    </view>
+    <view class="{{mode == '2' ? 'slogan-box1' : 'slogan-box'}}">
+        <view class="slogan-eng">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhsl/6.png" mode="aspectFit"></image>
+        </view>
+        <view class="slogan-ch">
+            <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhsl/1.png" mode="aspectFit"></image>
+        </view>
+    </view>
+    <view class="punch-card-slogan">
+        <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfpc/评论有礼.png" mode="aspectFit"></image>
+    </view>
+    <view class="note-list-box">
+        <view class="note-list-row">
+            <view class="note-item-box {{configJosn.noteOne.isProceed ? 'note-item-active' : ''}}" data-canjoin="{{configJosn.noteOne.isCanNav}}" data-id="{{configJosn.noteOne.note_id}}" catch:tap="goNote">
+                <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfpc/容器.png" mode="aspectFit">
+                    <view class="note-title">{{configJosn.noteOne.title}}</view>
+                    <view class="note-underline"></view>
+                    <view class="note-time">{{configJosn.noteOne.time}}</view>
+                    <view class="note-nav-icon">
+                        <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfpc/go.png" mode="aspectFit"></image>
+                    </view>
+                    <block wx:if="{{configJosn.noteOne.isProceed}}">
+                        <view class="note-status">
+                            进行中
+                        </view>
+                    </block>
+                </image>
+                <view class="week-num-box {{configJosn.noteOne.isProceed ? 'week-num-active' : ''}}">
+                    <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfpc/第一周.png" mode="aspectFit"></image>
+                </view>
+            </view>
+            <view class="note-item-box" data-canjoin="{{configJosn.noteTwo.isCanNav}}" data-id="{{configJosn.noteTwo.note_id}}" catch:tap="goNote">
+                <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfpc/容器.png" mode="aspectFit">
+                    <view class="note-title">{{configJosn.noteTwo.title}}</view>
+                    <view class="note-underline"></view>
+                    <view class="note-time">{{configJosn.noteTwo.time}}</view>
+                    <view class="note-nav-icon">
+                        <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfpc/go.png" mode="aspectFit"></image>
+                    </view>
+                </image>
+                <view class="week-num-box {{configJosn.noteTwo.isProceed ? 'week-num-active' : ''}}">
+                    <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfpc/第二周.png" mode="aspectFit"></image>
+                </view>
+            </view>
+        </view>
+        <view class="note-list-row mar-top-60">
+            <view class="note-item-box" data-canjoin="{{configJosn.noteThree.isCanNav}}" data-id="{{configJosn.noteThree.note_id}}" catch:tap="goNote">
+                <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfpc/容器.png" mode="aspectFit">
+                    <view class="note-title">{{configJosn.noteThree.title}}</view>
+                    <view class="note-underline"></view>
+                    <view class="note-time">{{configJosn.noteThree.time}}</view>
+                    <view class="note-nav-icon">
+                        <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfpc/go.png" mode="aspectFit"></image>
+                    </view>
+                </image>
+                <view class="week-num-box {{configJosn.noteThree.isProceed ? 'week-num-active' : ''}}">
+                    <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfpc/第三周.png" mode="aspectFit"></image>
+                </view>
+            </view>
+            <view class="note-item-box" data-canjoin="{{configJosn.noteFour.isCanNav}}" data-id="{{configJosn.noteFour.note_id}}" catch:tap="goNote">
+                <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfpc/容器.png" mode="aspectFit">
+                    <view class="note-title">{{configJosn.noteFour.title}}</view>
+                    <view class="note-underline"></view>
+                    <view class="note-time">{{configJosn.noteFour.time}}</view>
+                    <view class="note-nav-icon">
+                        <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfpc/go.png" mode="aspectFit"></image>
+                    </view>
+                </image>
+                <view class="week-num-box {{configJosn.noteFour.isProceed ? 'week-num-active' : ''}}">
+                    <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfpc/第四周.png" mode="aspectFit"></image>
+                </view>
+            </view>
+        </view>
+        <block wx:if="{{mode == '1'}}">
+            <view class="prize-box">
+                <image class="full-image {{configJosn.isWeekJoin ? 'image-tremble' : ''}}" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhfpc/礼品图.png" mode="aspectFit"></image>
+                <block wx:if="{{mode == '1' && configJosn.isAcStart}}">
+                    <view class="join-notice">
+                        {{configJosn.isAcFinish ? '活动已结束' : configJosn.isWeekJoin ? '本周已参与，'+configJosn.drawTime+'开奖' : '本周尚未参与，'+configJosn.drawTime+'开奖'}}
+                    </view>
+                </block>
+            </view>
+            <view catch:tap="goExchange" class="operation-button">中奖记录</view>
+        </block>
+    </view>
+</view>
+<van-overlay show="{{ showPrize }}" bind:click="onClickHidePrize">
+  <view wx:if="{{!configJosn.isGetPrize}}" class="wrapper">
+    没有相关记录
+  </view>
+  <view wx:if="{{configJosn.isGetPrize}}" class="wrapper">
+    <view class="gift-text">
+        已获得
+    </view>
+    <view wx:if="{{configJosn.is_gift_1}}" class="gift-text1">
+        {{configJosn.gift_1_info.title}}
+    </view>
+    <view wx:if="{{configJosn.is_gift_2}}" class="gift-text1">
+        {{configJosn.gift_2_info.title}}
+    </view>
+    <view wx:if="{{configJosn.is_gift_3}}" class="gift-text1">
+        {{configJosn.gift_3_info.title}}
+    </view>
+    <view wx:if="{{configJosn.is_gift_4}}" class="gift-text1">
+        {{configJosn.gift_4_info.title}}
+    </view>        
+    <view class="ver-button" catch:tap="goVer">
+        去核销
+    </view>
+  </view>
+</van-overlay>

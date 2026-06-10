@@ -1,0 +1,119 @@
+.container .header-bg{
+  background-color: transparent;
+}
+.list-title{
+  width: 100%;
+  color: #140f4b;
+  font-size: 32rpx;
+  padding: 50rpx 32rpx 41rpx;
+  box-sizing: border-box;
+}
+.list{
+  position: relative;
+  width: 100%;
+  padding: 0 32rpx;
+  box-sizing: border-box;
+}
+.li{
+  margin-bottom: 24rpx;
+  padding: 0 34rpx 0 32rpx;
+  box-sizing: border-box;
+}
+.li .left{
+  width: 176rpx;
+  height: 176rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-right: 23rpx;
+}
+.li .left image{
+  width: 100%;
+  height: 100%;
+}
+.li .right{
+  height: 176rpx;
+  background: url(https://zfs.osmyxy.com/osmum-xcx/xcximg/line.png) no-repeat;
+  background-size: 100% auto;
+  background-position: left bottom;
+  justify-content: space-between;
+  padding-bottom: 2rpx;
+  box-sizing: border-box;
+}
+.name{
+  color: #140f4b;
+  font-size: 28rpx;
+  margin-bottom: 10rpx;
+  max-width: 270rpx;
+  max-height: 80rpx;
+  overflow: hidden;
+}
+.intro{
+  color: #9bb7e7;
+  font-size: 24rpx;
+  max-width: 270rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.button-box{
+  width: 200rpx;
+  height: 68rpx;
+  border-radius: 34rpx;
+  background-image: linear-gradient(0deg,#708bb0,#d0dcec);
+  padding: 2rpx;
+  box-sizing: border-box;
+  line-height: 60rpx;
+  overflow: hidden;
+}
+.button{
+  width: 100%;
+  height: 100%;
+  border-radius: 34rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/button_bg7.jpg') no-repeat;
+  background-size: 100% 100%;
+  border: 2rpx solid #fff;
+  box-sizing: border-box;
+  color: #fff;
+  font-size: 31rpx;
+  text-align: center;
+  pointer-events: none;
+}
+.banner{
+  width: 750rpx;
+  height: 545rpx;
+  padding-top: 15rpx;
+}
+.swiper{
+  width: 100%;
+  height: 100%;
+}
+.swiper-top{
+  color: #9294da;
+  font-size: 28rpx;
+}
+.swiper-title{
+  color: #140f4b;
+  font-size: 32rpx;
+  margin: 6rpx 0;
+}
+.swiper-intro{
+  color: #639dea;
+  font-size: 24rpx;
+  margin-bottom: 39rpx;
+}
+.swiper-top, .swiper-title, .swiper-intro{
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 80rpx;
+}
+.swiper-img{
+  width: 686rpx;
+  height: 375rpx;
+}
+.swiper-img image{
+  width: 100%;
+  height: 100%;
+  border-radius: 16rpx;
+}

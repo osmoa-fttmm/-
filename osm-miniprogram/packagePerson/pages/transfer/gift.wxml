@@ -1,0 +1,59 @@
+<view class="container-box">
+    <block wx:if="{{isGet}}">
+        <view class="notice-box">抱歉，当前活动仅可领取一次</view>
+    </block>
+    <block wx:if="{{isWhite}}">
+        <view class="notice-box">抱歉，您当前无法领取他人的卡券</view>
+    </block>
+    <view class="contact-info">
+        <view class="contact-info-title">分享的一张卡券</view>
+        <view class="prize-item">
+            <view class="hr-display-flex-column hr-margin-auto">
+                <view class="swiper-subitem hr-display-flex-row">
+                    <view class="hot-topic-img-box hr-display-flex-column">
+                        <image class="hot-topic-img" src="{{transferLogInfo.transferPrizeInfo.gift_info.coverImage}}" mode="aspectFit"></image>
+                    </view>
+                    <view class="swiper-subitem-text-box">
+                        <view class="swiper-subitem-text-label">
+                            {{transferLogInfo.transferPrizeInfo.gift_info.title}}
+                        </view>
+                        <view class="swiper-subitem-text-sublabel">
+                            {{transferLogInfo.transferPrizeInfo.gift_info.remark}}
+                        </view>
+                        <view class="hr-display-flex-row">
+                            <view class="product-tag">专柜使用</view>
+                        </view>
+                    </view>
+                    <view class="hr-flex-1"></view>
+                    <block wx:if="{{isWhite || isGet}}">
+                        <view class="hr-margin-height-auto hr-display-flex-column hr-display-flex-between">
+                            <view class="button-box button-gray">无法领取</view>
+                        </view>
+                    </block>
+                    <block wx:else>
+                        <view class="hr-margin-height-auto hr-display-flex-column hr-display-flex-between">
+                            <block wx:if="{{transferLogInfo.status == 'init'}}">
+                                <view data-id="{{id}}" class="button-box" catch:tap="getRecord">
+                                    收下
+                                </view>
+                            </block>
+                            <block wx:if="{{transferLogInfo.status == 'withdraw'}}">
+                                <view class="button-box button-gray">已被撤回</view>
+                            </block>
+                            <block wx:if="{{transferLogInfo.status == 'get' && !isMe}}">
+                                <view class="button-box button-gray">已被领取</view>
+                                <view class="button-box button-gray">{{$.userInfo.phone}}</view>
+                            </block>
+                            <block wx:if="{{transferLogInfo.status == 'get' && isMe}}">
+                                <view class="button-box button-blue" catch:tap="goTransferIndex">去券包</view>
+                            </block>
+                        </view>
+                    </block>
+                </view>
+                <view class="hr-flex-1"></view>
+                <view class="hr-margin-auto"></view>
+            </view>
+        </view>
+    </view>
+    <view class="my-gift" catch:tap="goTransferIndex">查看我的卡券</view>
+</view>

@@ -1,0 +1,385 @@
+<page-meta page-style="{{showStorePopup || showUnBindPopup || showMyGuidePopup ? 'overflow:hidden;' : ''}}" />
+<import src="index.skeleton.wxml"/>
+
+<!-- ========== 骨架屏 ========== -->
+<template is="skeleton" wx:if="{{isSkeleton}}" />
+
+<view wx:else class="container ab container2">
+  <x-header bind:goScrollTop="goScrollTop" header-bg="header-bg" custom-logo="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/2026_update/brand_logo_osm.png" />
+  <view class="main-box flex-1">
+    <scroll-view type="list" enhanced class="ab" scroll-y="true" scroll-top='{{scrollTopNum}}' scroll-with-animation="{{true}}" style="height:{{$.screenHeight - $.topLift}}px">
+      <view class="main-cont" style="background:#FAFAF9;">
+
+        <!-- =============================================
+             MODE: GUEST (未登录)
+             !$.isVip || $.isBan
+             ============================================= -->
+        <block wx:if="{{!$.isVip || $.isBan}}">
+          <!-- 登录提示行 -->
+          <view class="guest-login-row entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0s" bindtap="showVip">
+            <view class="guest-avatar-placeholder">
+              <image src="{{iconUser}}" mode="aspectFit" class="guest-avatar-icon"></image>
+            </view>
+            <view class="guest-login-text">
+              <view class="guest-login-title">登录 / 注册</view>
+              <view class="guest-login-subtitle">登录后享受专属服务</view>
+            </view>
+            <view class="chevron-right"></view>
+          </view>
+
+          <!-- 品牌邀请卡 -->
+          <view class="dark-card brand-invite-card entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.08s" bindtap="showVip">
+            <!-- 品牌视觉图 -->
+            <image class="dark-card-bg-img" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/2026_update/luxury_brand_visual.png" mode="aspectFill"></image>
+            <!-- 左渐变遮罩 -->
+            <view class="dark-card-mask-left"></view>
+            <!-- 上渐变遮罩 -->
+            <view class="dark-card-mask-top"></view>
+            <!-- 纹理叠加 -->
+            <view class="dark-card-texture"></view>
+            <!-- 缎面光泽 -->
+            <view class="dark-card-satin"></view>
+            <!-- 闪光扫过 -->
+            <view class="shimmer-bar"></view>
+            <!-- 内容 -->
+            <view class="dark-card-content">
+              <view class="dark-card-eng">MEMBERSHIP</view>
+              <view class="dark-card-cn">探索专属 会员权益</view>
+              <view class="dark-card-tags">
+                <text class="dark-card-tag">礼遇</text>
+                <view class="dark-card-tag-divider"></view>
+                <text class="dark-card-tag">积分</text>
+                <view class="dark-card-tag-divider"></view>
+                <text class="dark-card-tag">等级</text>
+              </view>
+            </view>
+          </view>
+
+          <!-- 门店查询行 -->
+          <view class="store-query-row entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.16s" bindtap="goStoreMa">
+            <image class="store-query-icon" src="{{iconStore}}" mode="aspectFit"></image>
+            <text class="store-query-text">查找附近门店</text>
+            <view class="chevron-right"></view>
+          </view>
+        </block>
+
+        <!-- =============================================
+             MODE: USER / MEMBER (已登录)
+             $.isVip && !$.isBan
+             ============================================= -->
+        <block wx:else>
+          <!-- 骨架屏：getMemberInfo 未返回前占位，避免"注册会员卡→member-card"闪跳（ISSUE-078 第三轮） -->
+          <block wx:if="{{!memberInfoReady}}">
+            <!-- 用户信息行骨架 -->
+            <view class="user-header-row entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0s">
+              <view class="user-avatar-wrap">
+                <view class="personal-sk-avatar"></view>
+              </view>
+              <view class="user-info-text flex-1">
+                <view class="personal-sk-line personal-sk-line--name"></view>
+                <view class="personal-sk-line personal-sk-line--subtitle"></view>
+              </view>
+              <view class="personal-sk-settings-btn"></view>
+            </view>
+            <!-- 会员卡骨架 -->
+            <view class="personal-sk-card entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.08s">
+              <view class="personal-sk-card-line personal-sk-card-line--title"></view>
+              <view class="personal-sk-card-line personal-sk-card-line--subtitle"></view>
+              <view class="personal-sk-card-line personal-sk-card-line--desc"></view>
+            </view>
+          </block>
+
+          <block wx:else>
+          <!-- 用户信息行 -->
+          <view class="user-header-row {{settingsOpen ? 'settings-active' : ''}} entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0s">
+            <view class="user-avatar-wrap" catchtap="goEdit">
+              <!-- 会员头像金环 (仅member) -->
+              <view wx:if="{{offlineMemberInfo}}" class="avatar-ring"></view>
+              <image class="user-avatar-img {{offlineMemberInfo ? 'user-avatar-member' : ''}}" src="{{$.userInfo.headimgurl || defaultHeadImg}}" mode="aspectFill"></image>
+            </view>
+            <view class="user-info-text flex-1">
+              <view class="user-name-row">
+                <text class="user-nickname">{{$.userInfo.nickName || '未设置昵称'}}</text>
+              </view>
+              <view class="user-subtitle-row">
+                <block wx:if="{{offlineMemberInfo}}">
+                  <text class="user-subtitle">专柜会员</text>
+                  <text class="user-subtitle-dot"> · </text>
+                  <text class="user-subtitle-companion">已陪伴您 {{companionDays}} 天</text>
+                </block>
+                <text wx:else class="user-subtitle">普通用户</text>
+              </view>
+            </view>
+            <!-- 设置按钮 + 下拉菜单容器 -->
+            <view class="settings-wrap">
+              <view class="settings-btn" catchtap="toggleSettings">
+                <image class="settings-icon" src="{{iconSettings}}" mode="aspectFit"></image>
+                <view wx:if="{{unReadNum > 0}}" class="settings-dot"></view>
+              </view>
+              <view class="settings-dropdown {{settingsOpen ? 'settings-dropdown-show' : ''}}">
+                <view class="settings-menu-item" hover-class="settings-menu-item--hover" catchtap="goMyNotice">
+                  <image class="settings-menu-icon" src="{{iconBell}}" mode="aspectFit"></image>
+                  <text class="settings-menu-text">消息通知</text>
+                  <view wx:if="{{unReadNum > 0}}" class="settings-menu-dot"></view>
+                </view>
+                <view class="settings-menu-item" hover-class="settings-menu-item--hover" catchtap="goAddress">
+                  <image class="settings-menu-icon" src="{{iconHome}}" mode="aspectFit"></image>
+                  <text class="settings-menu-text">收件地址</text>
+                </view>
+                <view wx:if="{{isRegisterOfficialBHMember}}" class="settings-menu-item" hover-class="settings-menu-item--hover" catchtap="showUnBind">
+                  <image class="settings-menu-icon" src="{{iconUnlinkMenu}}" mode="aspectFit"></image>
+                  <text class="settings-menu-text">公众号解绑</text>
+                </view>
+              </view>
+            </view>
+          </view>
+          <!-- 设置遮罩层 -->
+          <view wx:if="{{settingsOpen}}" class="settings-overlay" catchtap="closeSettings"></view>
+
+          <!-- ====== 会员卡区域 ====== -->
+          <!-- 非POS会员 — 注册会员卡 -->
+          <block wx:if="{{!offlineMemberInfo}}">
+            <view class="dark-card register-card entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.08s" catchtap="goRegisterPOS">
+              <image class="dark-card-bg-img" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/2026_update/luxury_brand_visual.png" mode="aspectFill"></image>
+              <view class="dark-card-mask-left"></view>
+              <view class="dark-card-mask-top"></view>
+              <view class="dark-card-texture"></view>
+              <view class="dark-card-satin"></view>
+              <view class="shimmer-bar"></view>
+              <view class="dark-card-content">
+                <view class="dark-card-eng">成为会员</view>
+                <view class="dark-card-cn">开启专属会员之旅</view>
+                <view class="dark-card-desc">一键注册成为品牌会员</view>
+                <view class="register-btn-row">
+                  <view class="register-btn">注册会员</view>
+                  <text class="register-btn-sub">享积分·享折扣·享礼遇</text>
+                </view>
+              </view>
+            </view>
+          </block>
+
+          <!-- POS会员 — 高端会员卡 -->
+          <block wx:else>
+            <view class="entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.08s;margin-bottom:40rpx;">
+              <member-card memberInfo="{{offlineMemberInfo}}" bind:tapCard="goOfflineMember" bind:levelLoaded="onMemberLevelLoaded" />
+            </view>
+
+            <!-- 信息补全提示条 -->
+            <view wx:if="{{profileIncomplete}}" class="profile-incomplete-bar entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.1s" catchtap="goCompleteProfile">
+              <view class="profile-incomplete-dot"></view>
+              <text class="profile-incomplete-text">补充会员信息以便我们能为您提供更好的服务</text>
+              <view class="chevron-right"></view>
+            </view>
+
+            <!-- 门店行：优先POS门店，其次小程序绑定门店，都没有则隐藏 -->
+            <view wx:if="{{$.userInfo.csStore || $.userInfo.offlineStoreName}}" class="store-info-row entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.12s" catchtap="openStorePopup">
+              <image class="store-info-icon" src="{{iconStore}}" mode="aspectFit"></image>
+              <text class="store-info-name">{{$.userInfo.csStore || $.userInfo.offlineStoreName}}</text>
+              <view class="chevron-right"></view>
+            </view>
+          </block>
+          </block>
+
+          <!-- ====== 功能卡片区域 ====== -->
+          <!-- 会员中心 -->
+          <view class="func-card entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.2s">
+            <view class="func-card-title">会员中心</view>
+            <view class="func-grid">
+              <navigator wx:if="{{offlineMemberInfo}}" class="func-grid-item" hover-class="func-item-hover" url="/packagePerson/pages/offlineMember/index/index?memberCode">
+                <view class="func-icon-wrap func-icon-amber">
+                  <image src="{{iconReceipt}}" mode="aspectFit" class="func-icon-img"></image>
+                </view>
+                <text class="func-icon-label">全部订单</text>
+              </navigator>
+              <navigator wx:if="{{offlineMemberInfo}}" class="func-grid-item" hover-class="func-item-hover" url="/pages/coupon/index?tab=pos">
+                <view class="func-icon-wrap func-icon-amber">
+                  <image src="{{iconTicket}}" mode="aspectFit" class="func-icon-img"></image>
+                </view>
+                <text class="func-icon-label">我的卡券</text>
+              </navigator>
+              <navigator class="func-grid-item" hover-class="func-item-hover" url="/pages/integral/posPrefecture">
+                <view class="func-icon-wrap func-icon-amber">
+                  <image src="{{iconShoppingBag}}" mode="aspectFit" class="func-icon-img"></image>
+                </view>
+                <text class="func-icon-label">积分商城</text>
+              </navigator>
+              <!-- ISSUE-105: 直播订单入口（跳转新商城订单列表，与 POS 全部订单解耦）
+                   临时隐藏（后端/前端功能联调中，待验收通过后恢复 wx:if="{{true}}"） -->
+              <navigator wx:if="{{false}}" class="func-grid-item" hover-class="func-item-hover" url="/packageMall/pages/order/list/index">
+                <view class="func-icon-wrap func-icon-amber">
+                  <image src="{{iconLiveOrder}}" mode="aspectFit" class="func-icon-img"></image>
+                </view>
+                <text class="func-icon-label">直播订单</text>
+              </navigator>
+            </view>
+          </view>
+
+          <!-- 我的服务 -->
+          <view class="func-card entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.28s">
+            <view class="func-card-title">我的服务</view>
+            <view class="func-grid">
+              <view class="func-grid-item" hover-class="func-item-hover" catchtap="goMyGuide">
+                <view class="func-icon-wrap func-icon-blue">
+                  <image src="{{iconUserCheck}}" mode="aspectFit" class="func-icon-img"></image>
+                </view>
+                <text class="func-icon-label">我的导购</text>
+              </view>
+              <navigator class="func-grid-item" hover-class="func-item-hover" url="/pages/integral/index">
+                <view class="func-icon-wrap func-icon-blue">
+                  <image src="{{iconCoins}}" mode="aspectFit" class="func-icon-img"></image>
+                </view>
+                <text class="func-icon-label">珍珠币</text>
+              </navigator>
+              <navigator class="func-grid-item" hover-class="func-item-hover" url="myContribute">
+                <view class="func-icon-wrap func-icon-blue">
+                  <image src="{{iconNotebookPen}}" mode="aspectFit" class="func-icon-img"></image>
+                </view>
+                <text class="func-icon-label">我的笔记</text>
+              </navigator>
+              <navigator wx:if="{{showNurseBtn}}" class="func-grid-item" hover-class="func-item-hover" url="/pages/subscribe/nurse/index">
+                <view class="func-icon-wrap func-icon-blue">
+                  <image src="{{iconCalendarCheckGray}}" mode="aspectFit" class="func-icon-img"></image>
+                </view>
+                <text class="func-icon-label">护理预约</text>
+              </navigator>
+              <navigator class="func-grid-item" hover-class="func-item-hover" url="feedback">
+                <view class="func-icon-wrap func-icon-blue">
+                  <image src="{{iconFeedback}}" mode="aspectFit" class="func-icon-img"></image>
+                </view>
+                <text class="func-icon-label">问题反馈</text>
+              </navigator>
+            </view>
+          </view>
+
+          <!-- 门店中心 (权限控制) -->
+          <view wx:if="{{$.isGuide || isHavingManager}}" class="func-card func-card-green entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.36s">
+            <view class="func-card-title">门店中心</view>
+            <view class="func-grid">
+              <view wx:if="{{$.isGuide}}" class="func-grid-item" hover-class="func-item-hover" catchtap="goStoreMa">
+                <view class="func-icon-wrap func-icon-green">
+                  <image src="{{iconScan}}" mode="aspectFit" class="func-icon-img"></image>
+                </view>
+                <text class="func-icon-label">门店通</text>
+              </view>
+              <view wx:if="{{$.isGuide}}" class="func-grid-item" hover-class="func-item-hover" catchtap="goTrain">
+                <view class="func-icon-wrap func-icon-green">
+                  <image src="{{iconCrownGreen}}" mode="aspectFit" class="func-icon-img"></image>
+                </view>
+                <text class="func-icon-label">员工榜单</text>
+              </view>
+            </view>
+          </view>
+
+          <!-- 功能管理 (权限控制) -->
+          <view wx:if="{{vmcAdmin || isBhFtSignin || $.userIdentity >= 8 || isHavingManager || isManagerOfficialBHMember || isVmcCode}}" class="func-card func-card-purple entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.44s">
+            <view class="func-card-title">功能管理</view>
+            <view class="func-grid">
+              <view wx:if="{{vmcAdmin}}" class="func-grid-item" hover-class="func-item-hover" catchtap="goVmcAdmin">
+                <view class="func-icon-wrap func-icon-purple">
+                  <image src="{{iconDroplets}}" mode="aspectFit" class="func-icon-img"></image>
+                </view>
+                <text class="func-icon-label">派样机</text>
+              </view>
+              <view wx:if="{{isBhFtSignin}}" class="func-grid-item" hover-class="func-item-hover" catchtap="goBhftSignin">
+                <view class="func-icon-wrap func-icon-purple">
+                  <image src="{{iconCalendarCheck}}" mode="aspectFit" class="func-icon-img"></image>
+                </view>
+                <text class="func-icon-label">签到礼</text>
+              </view>
+              <navigator wx:if="{{$.userIdentity >= 8}}" class="func-grid-item" hover-class="func-item-hover" url="/packagePerson/pages/actApply/index/index">
+                <view class="func-icon-wrap func-icon-purple">
+                  <image src="{{iconActivity}}" mode="aspectFit" class="func-icon-img"></image>
+                </view>
+                <text class="func-icon-label">活动申请</text>
+              </navigator>
+              <view wx:if="{{isHavingManager}}" class="func-grid-item" hover-class="func-item-hover" catchtap="goMa">
+                <view class="func-icon-wrap func-icon-purple">
+                  <image src="{{iconManage}}" mode="aspectFit" class="func-icon-img"></image>
+                </view>
+                <text class="func-icon-label">管理通</text>
+              </view>
+              <view wx:if="{{isManagerOfficialBHMember}}" class="func-grid-item" hover-class="func-item-hover" catchtap="goUnbind">
+                <view class="func-icon-wrap func-icon-purple">
+                  <image src="{{iconUnlink}}" mode="aspectFit" class="func-icon-img"></image>
+                </view>
+                <text class="func-icon-label">公众号解绑</text>
+              </view>
+              <view wx:if="{{isVmcCode}}" class="func-grid-item" hover-class="func-item-hover" catchtap="goVmcCode">
+                <view class="func-icon-wrap func-icon-purple">
+                  <image src="{{iconQrCode}}" mode="aspectFit" class="func-icon-img"></image>
+                </view>
+                <text class="func-icon-label">取货码</text>
+              </view>
+            </view>
+          </view>
+
+          <view class="footer"></view>
+        </block>
+
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 门店二维码弹窗 -->
+  <van-popup show="{{ storeQrPopup }}" round bind:close="hideStoreQrPopup" custom-style="background:transparent;" overlay-style="background:rgba(0,0,0,0.5);backdrop-filter:blur(8px);">
+    <view class="popup-card">
+      <view class="popup-title">门店新客招募</view>
+      <view class="popup-qr-wrap">
+        <image src="{{storeQrcode}}" mode="aspectFit" lazy-load class="popup-qr-img"></image>
+      </view>
+      <view class="popup-hint">长按识别二维码</view>
+    </view>
+  </van-popup>
+
+  <!-- 618活动二维码弹窗 -->
+  <van-popup show="{{ BaihuoLoQrPopup }}" round bind:close="hideBaihuoLoQrPopup" custom-style="background:transparent;" overlay-style="background:rgba(0,0,0,0.5);backdrop-filter:blur(8px);">
+    <view class="popup-card">
+      <view class="popup-title">618抽奖码</view>
+      <view class="popup-qr-wrap">
+        <image src="{{baihuoLoQrurl}}" mode="aspectFit" lazy-load class="popup-qr-img"></image>
+      </view>
+      <view class="popup-hint">长按识别二维码</view>
+    </view>
+  </van-popup>
+
+  <!-- 提醒注册会员浮层 -->
+  <van-dialog id="van-dialog" />
+  <van-toast id="van-toast" />
+
+  <!-- 门店详情弹窗 -->
+  <store-popup show="{{showStorePopup}}" storeId="{{$.userInfo.storeId}}" bind:close="onCloseStorePopup" />
+
+  <!-- 我的导购弹窗 -->
+  <my-guide-popup show="{{showMyGuidePopup}}" bind:close="onCloseMyGuidePopup" />
+
+  <!-- 公众号解绑弹窗 -->
+  <van-popup show="{{ showUnBindPopup }}" round closeable close-icon-class="popup-close-icon-lg" bind:close="closeUnBind" z-index="200" custom-style="background:transparent;" overlay-style="background:rgba(0,0,0,0.5);backdrop-filter:blur(8px);">
+    <view class="unbind-card">
+      <view class="unbind-header">
+        <view class="unbind-title">公众号绑定信息</view>
+        <view class="unbind-subtitle">欧诗漫美如珍珠</view>
+      </view>
+      <view class="unbind-profile">
+        <image class="unbind-avatar" src="{{RegisterOfficialBHMemberInfo.headimgurl}}" mode="aspectFill" lazy-load></image>
+        <view class="unbind-info">
+          <view class="unbind-name">{{RegisterOfficialBHMemberInfo.nickName}}</view>
+          <view class="unbind-phone">{{RegisterOfficialBHMemberInfo.phone}}</view>
+        </view>
+      </view>
+      <view class="unbind-detail-list">
+        <view class="unbind-detail-item">
+          <text class="unbind-label">会员号</text>
+          <text class="unbind-value">{{RegisterOfficialBHMemberInfo.memberCode}}</text>
+        </view>
+        <view class="unbind-detail-item">
+          <text class="unbind-label">绑定时间</text>
+          <text class="unbind-value">{{RegisterOfficialBHMemberInfo.registerTime}}</text>
+        </view>
+      </view>
+      <view class="unbind-btn" hover-class="unbind-btn--hover" catch:tap="unbindOfficialMember" aria-role="button">
+        <image wx:if="{{unbindIcon}}" class="unbind-btn-icon" src="{{unbindIcon}}" mode="aspectFill" lazy-load></image>
+        解除绑定
+      </view>
+    </view>
+  </van-popup>
+</view>

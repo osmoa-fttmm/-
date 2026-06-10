@@ -1,0 +1,13 @@
+{
+  "navigationStyle": "custom",
+  "disableScroll": true,
+  "usingComponents": {
+    "van-icon": "@vant/weapp/icon/index",
+    "x-floatmenu": "/components/floatmenu/index",
+    "x-creatSharePoster": "/components/creatSharePoster/index",
+    "x-address": "/components/address/index",
+    "x-rule": "/components/ruleDialog/index",
+    "van-dialog": "@vant/weapp/dialog/index",
+    "van-toast": "@vant/weapp/toast/index"
+  }
+}

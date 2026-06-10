@@ -1,0 +1,90 @@
+<block wx:if="{{showPage}}">
+    <view wx:if="{{isSkeleton}}" class="page-loading">
+      <van-loading size="24px" vertical>加载中...</van-loading>
+    </view>
+     <!-- <van-notice-bar left-icon="volume-o" color="#ed6a0c" background="#fffbe8" mode="closeable" text="" /> -->
+    <view class="container">
+        <!-- 功能区 -->
+        <view class="func-card">
+            <van-cell-group title="导购功能">
+                <block wx:for="{{funcList}}">
+                    <view class="func-card-grid-row">
+                        <block wx:for="{{item}}" wx:for-item="it">
+                            <view class="func-card-grid-item" bindtap="{{it.funcName}}">
+                                <image class="func-card-grid-item-icon" src="{{it.icon}}"></image>
+                                <text class="func-card-grid-item-text">{{it.name}}</text>
+                            </view>
+                        </block>
+                    </view>
+                    <view class="clean"></view>
+                </block>
+            </van-cell-group>
+            <view class="clean"></view>
+        </view>
+        <!-- 数据统计区 -->
+        <view class="data-card">
+            <van-cell-group title="今日开单">
+                <van-cell title="应收总额" value="￥{{todaySalesOverview.todayOrderTotalPrice/100}}" />
+                <van-cell title="实收总额" value="￥{{todaySalesOverview.todayOrderTotalRealPrice/100}}" />
+                <van-cell title="今日开单" is-link="{{todaySalesOverview.todayOrderTotal >0 ? true : false }}" value="{{todaySalesOverview.todayOrderTotal }}单{{todaySalesOverview.todayOrderTotal>0?'，查看明细':''}}" border="{{ false }}" bind:click="storeOrder" />
+            </van-cell-group>
+        </view>
+        <view class="clean"></view>
+        <!-- 门店信息区 -->
+        <view class="store-card">
+            <van-cell-group title="门店信息">
+                <van-cell title="门店名称" value="{{storeName}}" />
+                <van-cell title="当前操作人员" value="{{guideInfo.name}}" label="如人员信息错误请联系客服" border="{{ false }}" />
+            </van-cell-group>
+            <view class="clean"></view>
+        </view>
+                        <!-- 门店营销 -->
+        <view class="store-card">
+            <van-cell-group title="门店商品库">
+                <van-cell title="模式" value="{{currentProductModeText}}" is-link="{{isHaveProductMa ? true : false}}"  bind:click="changeProductMode"/>
+                <van-cell title="厂家商品库" value="查看" is-link bind:click="brandProduct"/>
+                <van-cell wx:if="{{isHaveProductMa}}" title="店铺商品库" value="编辑" is-link bind:click="storeProduct" border="{{ false }}" />
+            </van-cell-group>
+            <view class="clean"></view>
+        </view>
+                <!-- 门店营销 -->
+        <view class="store-card">
+            <van-cell-group title="消费者积分商城">
+                <van-cell title="积分商城预览" value="点此查看" is-link  bind:click="gitfMall"/>
+                <van-cell title="积分商城维护" value="点此编辑" is-link bind:click="editGiftMall" border="{{ false }}" />
+            </van-cell-group>
+            <view class="clean"></view>
+        </view>
+        <view class="store-card">
+            <van-cell-group title="活动设置">
+                <van-cell title="新增销售活动" value="点此新增" is-link  bind:click="addActivity"/>
+                <van-cell title="当前活动清单" value="点此查看" is-link bind:click="activityList" border="{{ false }}" />
+            </van-cell-group>
+            <view class="clean"></view>
+        </view>
+        <view class="store-card">
+            <van-cell-group title="优惠券设置">
+                <van-cell title="新增优惠券" value="点此新增" is-link  bind:click="addCoupon"/>
+                <van-cell title="当前优惠券清单" value="点此查看" is-link bind:click="couponList" border="{{ false }}" />
+            </van-cell-group>
+            <view class="clean"></view>
+        </view>
+        <!-- 便捷服务 -->
+        <view class="easy-card">
+            <van-cell-group title="操作帮助">
+                <van-cell title="联系客服" label="如信息错误请联系客服" is-link value="" border="{{ false }}" bind:click="showCustomerServiceChat" />
+            </van-cell-group>
+            <view class="clean"></view>
+        </view>
+        <van-action-sheet
+            show="{{ showChangeProductMode }}"
+            actions="{{ productModeActions }}"
+            bind:close="onCloseChangeProductMode"
+            bind:select="onSelectChangeProductMode"
+            bind:cancel="onCloseChangeProductMode"
+            cancel-text="取消"
+        />
+        <!-- 底高 -->
+        <view class="bottom-height"></view>
+    </view>
+</block>

@@ -1,0 +1,26 @@
+<view class="tab-box">
+    <view catch:tap="changeTab" data-id="1" class="{{tab == '1' ? 'tab-item-active' : ''}}">未使用{{unUsedAndNotExpired}}</view>
+    <view catch:tap="changeTab" data-id="2" class="{{tab == '2' ? 'tab-item-active' : ''}}">已使用{{isUsed}}</view>
+    <view catch:tap="changeTab" data-id="3" class="{{tab == '3' ? 'tab-item-active' : ''}}">已废弃{{unUsedAndExpired}}</view>
+</view>
+<block wx:if="{{empty}}">
+    <van-empty image="search" description="暂无数据" />
+</block>
+<block wx:else>
+    <block wx:for="{{lists}}" wx:key="index">
+        <view class="code-box">
+            <view class="code-left">
+                <view class="code-title">{{item.sessioncode}}</view>
+                <view class="code-subtitle">创建：<text style="color: #000;">{{item.create_at}}</text></view>
+                <view class="code-subtitle">过期：<text style="color: #000;">{{item.ex_at}}</text></view>
+            </view>
+            <view class="flex-1"></view>
+            <view class="code-icon">
+                <view class="code-icon-image">
+                    <image class="full-image" src="{{item.create_type == 'manual' ? manualImage : selfImage}}" mode="aspectFit"></image>
+                </view>
+                <view class="code-icon-name">{{item.create_type == 'manual' ? '人工生成' : '自助生成'}}</view>
+            </view>
+        </view>
+    </block>
+</block>

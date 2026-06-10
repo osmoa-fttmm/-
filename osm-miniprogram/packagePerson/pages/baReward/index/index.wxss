@@ -1,0 +1,157 @@
+.rule-btn{
+  width: 100%;
+  text-align: right;
+  padding: 20rpx 30rpx 0;
+  box-sizing: border-box;
+  margin-bottom: 15rpx;
+}
+.rule-btn text{
+  display: inline-block;
+  padding: 6rpx 16rpx;
+  border: 2rpx solid #333;
+  border-radius: 50rpx;
+  color: #333;
+  font-size: 26rpx;
+}
+.tabs-box{
+  width: 100%;
+  height: 60rpx;
+  background-color:#fff;
+  padding: 10rpx 15rpx 0;
+  box-sizing: border-box;
+}
+.tab-item{
+  position: relative;
+  min-width: 146rpx;
+  color: #3c3c3c;
+  font-size: 28rpx;
+  text-align: center;
+}
+.tab-item text{
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+.tab-item.on{
+  font-size: 34rpx;
+}
+.tab-item.on::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2rpx;
+  transform: translateX(-50%);
+  width: 150rpx;
+  height: 17rpx;
+  border-radius: 9rpx;
+  background-color: #e1e2f5;
+}
+.main{
+  position: relative;
+  width: 100%;
+  margin-top: 30rpx;
+}
+.ul{
+  padding-top: 30rpx;
+  box-sizing: border-box;
+}
+.li{
+  padding: 30rpx;
+  border-bottom: 2rpx solid #eee;
+}
+.li view{
+  pointer-events: none;
+}
+.prize-img{
+  width: 160rpx;
+  height: 160rpx;
+  margin-right: 26rpx;
+}
+.prize-img image{
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.prize-right{
+  position: relative;
+  height: 160rpx;
+}
+.prize-title{
+  color: #333;
+  font-size: 32rpx;
+  margin-bottom: 20rpx;
+}
+.prize-name{
+  color: #666;
+  font-size: 28rpx;
+}
+.prize-time{
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  color: #C1C4CB;
+  font-size: 26rpx;
+}
+.prize-status{
+  color: #333;
+  font-size: 28rpx;
+  margin-left: 30rpx;
+}
+.prize-status.finish{
+  color: #ccc;
+}
+.container .more-bgcolor{
+  margin-top: 20rpx;
+}
+.li.card{
+  width: 686rpx;
+  border-bottom: 0 none;
+  border-radius: 16rpx;
+  box-shadow: 0 0 20rpx rgba(0,0,0,0.2);
+  box-sizing: border-box;
+  margin: 0 auto 50rpx;
+  padding: 30rpx 20rpx;
+  color: #333;
+  font-size: 28rpx;
+}
+.card-item{
+  margin-bottom: 30rpx;
+}
+.card-item text{
+  display: inline-block;
+  width: 124rpx;
+  text-align: right;
+  margin-right: 20rpx;
+}
+.card-phase{
+  position: relative;
+  margin-bottom: 0;
+  padding: 15rpx 0;
+}
+.card-phase text{
+  white-space: nowrap;
+}
+.card-phase::after{
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 10rpx;
+  width: 20rpx;
+  height: 20rpx;
+  background-color: #e1e2f5;
+  border-radius: 50%;
+  margin-top: -10rpx;
+}
+.card-phase::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 17rpx;
+  width: 4rpx;
+  height: 100%;
+  background-color: #e1e2f5;
+}
+.card-phase.on::before, .card-phase.on::after{
+  background-color: #9bb7e7;
+}

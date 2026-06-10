@@ -1,0 +1,120 @@
+<view class="bhfto-infoput-main" style="background: url({{bgUrl}}) no-repeat;background-size: cover;">
+    <block wx:if="{{checkResult}}">
+        <view class="areabox">
+            <view class="areabox-title">抽奖次数赠送二维码生成</view>
+            <view class="areabox-subtitle">
+                当前用户：
+                <text style="font-weight: 600;">{{store_info.name}}/{{phone}}</text>
+            </view>
+            <view class="areabox-main">
+                <view class="POrCSelect-subtitle2">赠送抽奖次数</view>
+                <view class="select-show">
+                    <block wx:if="{{!isSetNums}}">
+                        <view class="select-show-text" catch:tap="showNumsInput">
+                            <text style="color:#E02020;">*</text>
+                            请输入抽奖满足次数
+                        </view>
+                    </block>
+                    <block wx:else>
+                        <view class="select-show-text" catch:tap="showNumsInput">
+                            {{inputNums}}次
+                        </view>
+                    </block>
+                    <view class="flex-1" catch:tap="showNumsInput"></view>
+                </view>
+                <view class="areabox-subtitle">当前可赠送抽奖次数：{{storeLimit}}（超过无法生成）</view>
+                <view class="areabox-subtitle">消费者领取次数将消耗库存</view>
+                <view class="operation-button" catch:tap="createSend">生成二维码</view>
+            </view>
+        </view>
+        <view class="areabox">
+            <view class="areabox-title">城市政策</view>
+            <view class="areabox-subtitle">
+                周边物料同城内调剂调配共享库存
+                <text style="font-weight: 600;">（{{city_info.name}}）</text>
+            </view>
+            <view class="areabox-main">
+                <view class="gift-select-box">
+                    <view class="gift-select-title">3寸小卡周边</view>
+                    <view class="gift-row">
+                        <view class="gift-box">
+                            <view class="gift-image" style="background: url({{card1Url}}) no-repeat;background-size: cover;"></view>
+                            <view class="gift-num  {{ gift1Nums >0 ? 'giftup' : ''}}">
+                                {{gift1Nums >0 ? "有库存" : '无库存'}}
+                            </view>
+                        </view>
+                        <view class="gift-box">
+                            <view class="gift-image sp-image" style="background: url({{card2Url}}) no-repeat;background-size: cover;"></view>
+                            <view class="gift-num {{ gift2Nums >0 ? 'giftup' : ''}}">
+                                {{gift2Nums >0 ? "有库存" : '无库存'}}
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <view class="gift-select-box">
+                    <view class="gift-select-title">手持扇子</view>
+                    <view class="gift-row">
+                        <view class="gift-box">
+                            <view class="gift-image" style="background: url({{shanziUrl}}) no-repeat;background-size: cover;"></view>
+                            <view class="gift-num  {{ gift3Nums >0 ? 'giftup' : ''}}">
+                                {{gift3Nums >0 ? "有库存" : '无库存'}}
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <view class="gift-select-box">
+                    <view class="gift-select-title">冰箱贴</view>
+                    <view class="gift-row">
+                        <view class="gift-box">
+                            <view class="gift-image" style="background: url({{bxt1Url}}) no-repeat;background-size: cover;"></view>
+                            <view class="gift-num  {{ gift4Nums >0 ? 'giftup' : ''}}">
+                                {{gift4Nums >0 ? "有库存" : '无库存'}}
+                            </view>
+                        </view>
+                        <view class="gift-box">
+                            <view class="gift-image" style="background: url({{bxt2Url}}) no-repeat;background-size: cover;"></view>
+                            <view class="gift-num  {{ gift5Nums >0 ? 'giftup' : ''}}">
+                                {{gift5Nums >0 ? "有库存" : '无库存'}}
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </block>
+    <block wx:else>
+        <view class="areabox">
+            <view class="areabox-main">
+                <view class="POrCSelect-subtitle2">无权限</view>
+            </view>
+        </view>
+    </block>
+    <!-- 底部 -->
+    <view class="footer-box"></view>
+</view>
+<view wx:if="{{checkResult}}" class="float-box" catch:tap="goRecord">
+    <view class="">生成</view>
+    <view class="">记录</view>
+</view>
+<van-popup show="{{ showNumsInput }}" position="bottom" custom-style="height: 50%;" bind:close="onCloseNumsInput" round closeable close-icon="close">
+    <view class="POrCSelect-main">
+        <view class="areabox-title">生成条件</view>
+        <view class="POrCSelect-subtitle">
+            <text style="color: #e02020;">*</text>
+            赠送次数（剩余{{storeLimit}}）次
+        </view>
+        <view class="select-pc-show" wx:if="{{storeLimit > 0}}">
+            <van-stepper bind:change="onChangeNumsInput" integer value="{{ inputNums }}" min="1" max="{{storeLimit}}" />
+        </view>
+        <view wx:if="{{storeLimit > 0}}" catch:tap="confirmNums" class="operation-button">确认</view>
+    </view>
+</van-popup>
+<van-popup show="{{ showQrCode }}" bind:close="closeQrCode" round closeable custom-style="width: 90%;min-height:600rpx;padding-bottom:24rpx;">
+    
+    <view class="qrcode-image-box" hover-class="none" hover-stop-propagation="false">
+        <image class="qrcode-image" src="{{ currentQrcode }}" mode="aspectFit"></image>
+    </view>
+    <view class="operation-button" catch:tap="saveQrCode" >
+        保存二维码
+    </view>
+</van-popup>

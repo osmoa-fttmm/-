@@ -1,0 +1,84 @@
+.card-box{
+    width: 700rpx;
+    height: 400rpx;
+    border-radius: 30rpx;
+    background-color: white;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 20rpx;
+    display: flex;
+    flex-direction: row;
+}
+.left{
+    width: 300rpx;
+    height: 400rpx;
+}
+.title{
+    width: 90%;
+    font-size: 36rpx;
+    font-weight: 600;
+    color: #F25A47;
+    text-align: center;
+    line-height: 80rpx;
+    margin-top: 40rpx;
+    margin-left: auto;
+    margin-right: auto; 
+    /* background-color: aqua; */
+}
+.subtitle{
+    width: 90%;
+    font-size: 28rpx;
+    font-weight: 300;
+    color: #F25A47;
+    text-align: center;
+    margin-top: 40rpx;
+    margin-left: auto;
+    margin-right: auto; 
+    /* background-color: aqua;  */
+}
+.line{
+    width: 40%;
+    height: 1rpx;
+    background-color: #F25A47;
+    margin-top: 20rpx;
+    margin-left: auto;
+    margin-right: auto; 
+
+}
+.options-box{
+    height: 50rpx;
+    width: 40%;
+   
+    margin-top: 40rpx;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 20rpx;
+    font-size: 28rpx;
+    font-weight: 600;
+    text-align: center;
+    line-height: 50rpx;
+    background-color: darkgray;
+    color: white;
+
+}
+.active{
+    background-color: #F25A47;
+    color: white;
+}
+
+.right{
+    width: 400rpx;
+    height: 400rpx;
+}
+.right-image{
+    width: 363rpx;
+    height: 360rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 20rpx;
+}
+.footer{
+    width: 700rpx;
+    height: 60rpx;
+}

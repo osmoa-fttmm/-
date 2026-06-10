@@ -1,0 +1,221 @@
+<page-meta page-style="{{showQrDialog ? 'overflow:hidden;' : ''}}" />
+<view class="page-wrapper">
+  <!-- ======================== -->
+  <!--  一级 Tab：专柜券 / 礼品券  -->
+  <!-- ======================== -->
+  <view class="sticky-header">
+    <view class="primary-tab-bar">
+      <view class="primary-tab-item {{activeTab == 0 ? 'active' : ''}}" bindtap="switchTab" data-tab="0">
+        专柜券({{pos.NOT_VERIFY_num}})
+      </view>
+      <view class="primary-tab-item {{activeTab == 1 ? 'active' : ''}}" bindtap="switchTab" data-tab="1">
+        礼品券
+      </view>
+    </view>
+  </view>
+
+  <!-- ============================================================ -->
+  <!--  专柜券 Tab                                                -->
+  <!-- ============================================================ -->
+  <view wx:if="{{activeTab == 0}}" class="tab-content">
+
+    <!-- 会员信息行 -->
+    <view class="member-info" wx:if="{{pos.memberCode}}">
+      <view class="info-row">
+        <text class="info-label">会员卡号</text>
+        <text class="info-value">{{pos.memberCode}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">核销方式</text>
+        <text class="info-value">门店使用平板核销</text>
+      </view>
+    </view>
+
+    <!-- 二级 Tab：未核销/已核销/已过期 -->
+    <view class="sub-tab-bar">
+      <view class="sub-tab-item {{pos.subTab == 1 ? 'active' : ''}}" bindtap="changePosSubTab" data-id="1">
+        未核销({{pos.NOT_VERIFY_num}})
+      </view>
+      <view class="sub-tab-item {{pos.subTab == 2 ? 'active' : ''}}" bindtap="changePosSubTab" data-id="2">
+        已核销({{pos.VERIFY_num}})
+      </view>
+      <view class="sub-tab-item {{pos.subTab == 3 ? 'active' : ''}}" bindtap="changePosSubTab" data-id="3">
+        已过期({{pos.OVERDUE_num}})
+      </view>
+    </view>
+
+    <!-- Loading 三点动画 -->
+    <view class="state-wrap" wx:if="{{pos.loading}}">
+      <view class="loading-dot-box">
+        <view class="loading-dot"></view>
+        <view class="loading-dot"></view>
+        <view class="loading-dot"></view>
+      </view>
+      <text class="state-text">加载中...</text>
+    </view>
+
+    <!-- 错误态 -->
+    <view class="state-wrap" wx:elif="{{pos.loadError && !pos.loading}}">
+      <image class="state-icon" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0d6ad662-0c6d-4a18-8a2a-2bb775327c93.png" mode="aspectFit"></image>
+      <text class="state-text">{{pos.errorMsg}}</text>
+      <view class="retry-btn" hover-class="retry-btn-hover" hover-stay-time="100" bindtap="retryPosLoad">点击重试</view>
+    </view>
+
+    <!-- 优惠券列表（需 loaded 防止未加载时显示空列表） -->
+    <block wx:elif="{{!pos.loading && !pos.loadError && pos.loaded}}">
+      <!-- 有券 -->
+      <view wx:if="{{pos.isHaveCoupons}}" class="pos-list">
+        <view
+          wx:for="{{pos.currentList}}"
+          wx:key="couponCode"
+          class="coupon-card {{pos.subTab != 1 ? 'disabled' : ''}}"
+          hover-class="coupon-card-hover"
+          hover-stay-time="100"
+          bindtap="clickCoupon"
+          data-couponcode="{{item.couponCode}}"
+          data-qrcode="{{item.qrCode}}"
+        >
+          <view class="coupon-badge {{pos.subTab == 1 ? 'badge-pending' : (pos.subTab == 2 ? 'badge-done' : 'badge-expired')}}">
+            <text wx:if="{{pos.subTab == 1}}">未核销</text>
+            <text wx:elif="{{pos.subTab == 2}}">已核销</text>
+            <text wx:else>已过期</text>
+          </view>
+          <view class="coupon-body">
+            <view class="coupon-main">
+              <view class="coupon-name">{{item.couponName}}</view>
+              <view class="coupon-date">{{item.fromDate}} ~ {{item.thruDate}}</view>
+              <view class="coupon-code-row">
+                <text class="code-label">券码</text>
+                <text class="code-value">{{item.couponCode}}</text>
+              </view>
+            </view>
+            <view class="coupon-qr-wrap">
+              <image class="coupon-qr" src="{{item.qrCode}}" mode="aspectFit"></image>
+            </view>
+          </view>
+        </view>
+
+        <view class="no-more">- 没有更多了 -</view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="state-wrap" wx:if="{{!pos.isHaveCoupons && pos.loaded}}">
+        <van-empty
+          image="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0d6ad662-0c6d-4a18-8a2a-2bb775327c93.png"
+          description="暂无优惠券"
+        />
+      </view>
+    </block>
+  </view>
+
+  <!-- ============================================================ -->
+  <!--  礼品券 Tab                                                   -->
+  <!-- ============================================================ -->
+  <view wx:if="{{activeTab == 1}}" class="tab-content">
+
+    <!-- 二级 Tab：可核销 / 已过期 / 已完成（refs ISSUE-173） -->
+    <view class="sub-tab-bar">
+      <view class="sub-tab-item {{gift.subTab == 1 ? 'active' : ''}}" bindtap="changeGiftSubTab" data-id="1">
+        可核销({{giftAvailableCount}})
+      </view>
+      <view class="sub-tab-item {{gift.subTab == 2 ? 'active' : ''}}" bindtap="changeGiftSubTab" data-id="2">
+        已过期({{giftExpiredCount}})
+      </view>
+      <view class="sub-tab-item {{gift.subTab == 3 ? 'active' : ''}}" bindtap="changeGiftSubTab" data-id="3">
+        已完成({{giftCompletedCount}})
+      </view>
+    </view>
+
+    <!-- 骨架屏 -->
+    <view wx:if="{{gift.loading && gift.list.length == 0}}" class="skeleton-wrapper">
+      <view class="skeleton-li shimmer" wx:for="{{5}}" wx:key="*this">
+        <view class="skeleton-left shimmer"></view>
+        <view class="skeleton-right">
+          <view class="skeleton-title shimmer"></view>
+          <view class="skeleton-time shimmer"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态：根据当前子Tab对应的计数判断（3 段 refs ISSUE-173） -->
+    <view wx:elif="{{gift.loaded && ((gift.subTab == 1 && giftAvailableCount == 0) || (gift.subTab == 2 && giftExpiredCount == 0) || (gift.subTab == 3 && giftCompletedCount == 0))}}" class="no-data">暂无兑换记录~</view>
+
+    <!-- 列表 -->
+    <view wx:else class="gift-list">
+      <block wx:for="{{gift.list}}" wx:key="index" wx:for-item="clist" wx:for-index="pidx">
+        <block wx:for="{{clist}}" wx:key="id" wx:for-index="idx">
+          <!-- 按子 Tab 过滤 3 段（refs ISSUE-173）：1=可核销 status!=2&&!isExpired / 2=已过期 status!=2&&isExpired / 3=已完成 status==2 -->
+          <view
+            wx:if="{{(gift.subTab == 1 && item.status != '2' && !item.isExpired) || (gift.subTab == 2 && item.status != '2' && item.isExpired) || (gift.subTab == 3 && item.status == '2')}}"
+            class="gift-card flex-box flex-top {{gift.animated ? 'row-item' : ''}}"
+            hover-class="gift-card-hover"
+            hover-stay-time="100"
+            bindtap="clickGiftItem"
+            data-id="{{item.id}}"
+            data-idx="{{idx}}"
+            data-address="{{item.isFillInAddress}}"
+            data-source="{{item._source}}"
+            style="{{gift.animated ? 'animation-delay:' + (idx + 1) * 0.1 + 's' : ''}}"
+          >
+            <!-- 商品图片 -->
+            <view class="gift-left">
+              <image
+                class="{{item._loaded ? 'img-loaded' : ''}}"
+                src="{{item.img}}"
+                mode="aspectFit"
+                lazy-load
+                bindload="onGiftImgLoad"
+                data-pidx="{{pidx}}"
+                data-idx="{{idx}}"
+              ></image>
+            </view>
+            <!-- 文字信息 -->
+            <view class="gift-right flex-1">
+              <view class="gift-title">
+                <text wx:if="{{item.sourceLabel}}" class="gift-source-tag">{{item.sourceLabel}}</text>
+                {{item.title}}
+              </view>
+              <view class="gift-bottom flex-box flex-center">
+                <view class="gift-time">{{item.time}}</view>
+                <view class="gift-integral" wx:if="{{item.integral}}">{{item.integral}}<text>珍珠币</text></view>
+              </view>
+            </view>
+            <!-- 状态胶囊（3 段 refs ISSUE-173） -->
+            <view class="gift-status {{item.status == '2' ? 'gift-status-done' : (item.isExpired ? 'gift-status-expired' : '')}}">
+              {{item.status == '2' ? '已完成' : (item.isExpired ? '已过期' : '可核销')}}
+            </view>
+          </view>
+        </block>
+      </block>
+
+      <x-more show="{{gift.showMore}}" noMore="{{gift.noMore}}" />
+      <view class="no-more" wx:if="{{gift.loaded && !gift.showMore && gift.currpage >= gift.allPages}}">- 没有更多了 -</view>
+    </view>
+  </view>
+</view>
+
+<!-- ======================== -->
+<!--  POS券 QR 弹窗            -->
+<!-- ======================== -->
+<van-dialog
+  use-slot
+  title="优惠券二维码"
+  show="{{showQrDialog}}"
+  confirm-button-text="关闭"
+  bind:close="onCloseQrDialog"
+  bind:confirm="onCloseQrDialog"
+>
+  <view class="dialog-body">
+    <view class="dialog-qr-box">
+      <image src="{{currentQrCode}}" mode="aspectFit" class="dialog-qr-img"/>
+    </view>
+    <view class="dialog-code-box">
+      <text class="dialog-code-label">券码：</text>
+      <text class="dialog-code-value">{{currentCouponCode}}</text>
+    </view>
+    <view class="dialog-hint">请在门店出示此二维码进行核销</view>
+  </view>
+</van-dialog>
+
+<!-- 礼品券地址填写组件（必须在最外层） -->
+<x-address id="addressForm" activityType="{{0}}" awardedId="{{awardedId}}"></x-address>

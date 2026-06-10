@@ -1,0 +1,44 @@
+<view class="tabbar-float {{show ? '' : 'tabbar-hidden'}}" style="padding-bottom: calc(16rpx + {{bottomLift}}px)">
+  <view class="tabbar-inner">
+    <view class="tab-item" bindtap="goPage" data-path="pages/activity/index">
+      <view class="tab-icon-wrap">
+        <image class="tab-icon" src="{{tabId=='2' ? 'https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/osm-content-miniapp/uploadfiles-uat/8c6b0834-d551-4483-8b22-cddea6bf5a1d.png' : 'https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/osm-content-miniapp/uploadfiles-uat/d7475d71-813e-4a88-aa87-4f2bcad71459.png'}}"></image>
+      </view>
+      <text class="tab-label {{tabId=='2' ? 'active' : ''}}">会员</text>
+      <view wx:if="{{tabId=='2'}}" class="tab-indicator"></view>
+    </view>
+
+    <view class="tab-item" bindtap="goPage" data-path="pages/home/index">
+      <view class="tab-icon-wrap">
+        <image class="tab-icon" src="{{tabId=='1' ? 'https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/osm-content-miniapp/uploadfiles/%E7%A4%BE%E5%8C%BA%E4%BA%92%E5%8A%A8-1.png' : 'https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/osm-content-miniapp/uploadfiles/%E7%A4%BE%E5%8C%BA%E4%BA%92%E5%8A%A8-2.png'}}"></image>
+      </view>
+      <text class="tab-label {{tabId=='1' ? 'active' : ''}}">互动</text>
+      <view wx:if="{{tabId=='1'}}" class="tab-indicator"></view>
+    </view>
+
+    <view class="tab-item" bindtap="goPage" data-path="pages/brand/index">
+      <view class="tab-icon-wrap">
+        <image class="tab-icon brand" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/osm-content-miniapp/uploadfiles/img_v2_c0bb187f-b80b-45c6-9984-623f6594f83g.png"></image>
+      </view>
+      <text class="tab-label {{tabId=='3' ? 'active' : ''}}">品牌</text>
+      <view wx:if="{{tabId=='3'}}" class="tab-indicator"></view>
+    </view>
+
+    <view class="tab-item" bindtap="goPage" data-path="pages/home/maps">
+      <view class="tab-icon-wrap">
+        <image class="tab-icon" src="{{tabId=='4' ? 'https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/osm-content-miniapp/uploadfiles/%E7%8F%8D%E7%8F%A0%E5%95%86%E5%9F%8E-1.png' : 'https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/osm-content-miniapp/uploadfiles/%E7%8F%8D%E7%8F%A0%E5%95%86%E5%9F%8E-2.png'}}"></image>
+      </view>
+      <text class="tab-label {{tabId=='4' ? 'active' : ''}}">门店</text>
+      <view wx:if="{{tabId=='4'}}" class="tab-indicator"></view>
+    </view>
+
+    <view class="tab-item" bindtap="goPage" data-path="pages/personal/index">
+      <view class="tab-icon-wrap">
+        <image class="tab-icon" src="{{tabId=='5' ? 'https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/osm-content-miniapp/uploadfiles/%E6%88%91%E5%BE%97-1.png' : 'https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/osm-content-miniapp/uploadfiles/%E6%88%91%E5%BE%97-2.png'}}"></image>
+        <view wx:if="{{$.unReadNum > 0}}" class="tab-badge"></view>
+      </view>
+      <text class="tab-label {{tabId=='5' ? 'active' : ''}}">我的</text>
+      <view wx:if="{{tabId=='5'}}" class="tab-indicator"></view>
+    </view>
+  </view>
+</view>

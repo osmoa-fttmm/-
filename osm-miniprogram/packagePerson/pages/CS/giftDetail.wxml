@@ -1,0 +1,48 @@
+<import src="../../../wxParse/wxParse.wxml"/>
+
+<view class="back-icon" bindtap="goback">
+    <image class="back-icon-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/756470e0-7045-4dd8-b3a6-47cc3e5dfec4.png" mode="aspectFit" lazy-load="false" binderror="" bindload="">
+        
+    </image>
+</view>
+<van-image 
+    width="375" 
+    height="425" 
+    fit="cover"
+    src="{{giftDetail.picture}}" 
+/>
+<view class="info">
+    <view class="gift-price" >
+        {{giftDetail.integral}}积分
+    </view>
+    <view class="gift-title" >
+        {{giftDetail.title}}
+    </view>
+    <view class="gift-number" >
+        剩余{{giftDetail.gift_number}}
+    </view>
+    <view class="clear">
+        
+    </view>
+</view>
+<view class="margin-top">
+    <van-cell-group inset>
+        <van-cell title="选择配送方式" value="快递配送" is-link label="15个工作日内发货" />
+    </van-cell-group>
+</view>
+<view class="margin-top detail">
+    <view class="detail-title">
+        <view class="detail-icon">
+            
+        </view>
+        礼品详情
+    </view>
+    <view class="detail-list">
+        <template is="wxParse" data="{{wxParseData:content.nodes}}"></template>
+    </view>
+</view>
+<van-goods-action>
+  <van-goods-action-icon icon="chat-o" text="首页" bind:click="onClickIcon" />
+  <van-goods-action-icon icon="cart-o" text="客服" bind:click="onClickIcon" />
+  <van-goods-action-button text="立即兑换" bind:click="onClickButton" />
+</van-goods-action>

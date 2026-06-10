@@ -1,0 +1,12 @@
+.more-hint {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx 0 50rpx;
+  box-sizing: border-box;
+}
+.more-end-text {
+  color: #8B8E95;
+  font-size: 24rpx;
+}

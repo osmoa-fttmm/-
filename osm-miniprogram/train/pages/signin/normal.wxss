@@ -1,0 +1,174 @@
+/* components/xx-calendar/xx-calendar.wxss */
+/* 头部样式start */
+.title-wrap{
+    background-color: #fff;
+    padding-top: 20rpx;
+    border-bottom: 1px solid #D4DBDC;
+    padding-bottom: 10rpx;
+}
+.change-date{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.change-date image{
+    width: 50rpx;
+    height: 50rpx;
+    transform: scale(1.5);
+    display: flex;
+}
+.year-mouth{
+    margin: 0 60rpx;
+}
+.week{
+    display: flex;
+    justify-content: space-between;
+    font-size: 24rpx;
+    margin-top: 30rpx;
+    color: #1F1F1F;
+}
+.week text{
+    flex: 1;
+    text-align: center;
+}
+/* 头部样式end */
+/* 日期区域样式start */
+.date-wrap{
+    /* height: 500rpx; */
+    background-color: #F8F9F9;
+    display: flex;
+    flex-wrap: wrap;
+}
+.mouth-date{
+    display: flex;
+    font-size: 24rpx;
+    flex-direction: column;
+    align-items: center;
+    width: calc(100% / 7);
+    border-bottom: 1rpx solid rgb(229, 234, 235);
+    padding-top: 10rpx;
+}
+.last-mouth text,.next-mouth text{
+    opacity: 0;
+}
+.mouth-date .day{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #1F1F1F;
+
+}
+.mouth-date  .day-nongli{
+    font-size: 18rpx;
+    color: #888888;
+    margin-bottom: 6rpx;
+}
+.mouth-date .color{
+    background-color: green;
+    color: white;
+    font-weight: 600;
+    /* 加一个圆圈绿色，代表已签到 */
+    border: 1rpx solid green;
+    /* border-radius: 50%; */
+    border-radius: 20rpx;
+}
+.mouth-date  .day-dot{
+    width: 8rpx;
+    height: 8rpx;
+    border-radius: 50%;
+    background-color: green;
+}
+.mouth-date .day-box{
+    border-radius: 10rpx;
+    width: 86rpx;
+    padding-top: 6rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 10rpx;
+    padding-bottom: 8rpx;
+}
+.mouth-date .active{
+    background-color: #A1D7EE;
+}
+.mouth-date .active text{
+    color: #fff;
+}
+.mouth-date .active .day-text{
+    font-weight: 600;
+}
+.not-dot{
+    width: 8rpx;
+    height: 8rpx;
+}
+.sign-in-box{
+    width: 300rpx;
+    height: 70rpx;
+    background-color: #8A713D;
+    margin-top: 100rpx;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 26rpx;
+    color: white;
+    font-weight: 600;
+    line-height: 70rpx;
+    text-align: center;
+}
+.is-signin{
+    /* 已签到 */
+    background-color: green;
+    color: white;
+}
+.label{
+    width: 700rpx;
+    text-align: start;
+    font-size: 30rpx;
+    font-weight: 600;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 100rpx;
+}
+.rule{
+    width: 700rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 24rpx;
+    display: flex;
+    flex-direction: column;
+}
+.rule-item{
+    width: 100%;
+    font-size: 24rpx;
+    color: darkgray;
+    font-weight: 300;
+    margin-top: 12rpx;
+}
+.is-done{
+    /* 已完成 */
+    background-color: green;
+    color: white;
+    padding: 20rpx;
+    text-align: center;
+}
+.is-sign{
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 20rpx;
+    /* 已签到 */
+    background-color: green;
+    color: white;
+    padding: 20rpx;
+    text-align: center;
+}
+.un-sign{
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 20rpx;
+    /* 未签到 */
+    background-color: #8A713D;
+    color: white;
+    padding: 20rpx;
+    text-align: center;
+}

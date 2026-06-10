@@ -1,0 +1,40 @@
+<view class="page-wrap">
+  <!-- ISSUE-104 v1.7：去掉 backPageUrl 强制跳 index，让 navigateBack 回到真实上一页（话题详情 / 我的页） -->
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" />
+
+  <scroll-view
+    class="page-scroll"
+    scroll-y
+    enhanced
+    show-scrollbar="{{false}}"
+    lower-threshold="120"
+    bindscrolltolower="getMore"
+  >
+    <view class="page-scroll-content">
+      <view class="list-body">
+        <!-- 空状态 -->
+        <view wx:if="{{lists.length==0 && isLoaded}}" class="empty-state">
+          <view class="empty-text">还没有发布笔记</view>
+        </view>
+
+        <!-- 笔记列表 -->
+        <navigator wx:for="{{lists}}" wx:key="index" class="note-card" hover-class="note-card-hover" url="{{item.link}}">
+          <view class="note-cover">
+            <image class="{{item._loaded ? 'img-loaded' : ''}}" src="{{item.img}}" mode="aspectFill" lazy-load bindload="onImgLoad" data-idx="{{index}}"></image>
+          </view>
+          <view class="note-content">
+            <view class="note-title">{{item.title}}</view>
+            <view class="note-footer">
+              <text class="note-time">{{item.time}}</text>
+              <text wx:if="{{type != 1}}" class="note-status {{item.statusId == 1 ? 'status-pass' : 'status-pending'}}">{{item.status}}</text>
+            </view>
+          </view>
+        </navigator>
+      </view>
+
+      <!--加载完毕-->
+      <x-more show="{{showMore}}" noMore="{{noMore}}" />
+      <view class="scroll-safe-bottom"></view>
+    </view>
+  </scroll-view>
+</view>

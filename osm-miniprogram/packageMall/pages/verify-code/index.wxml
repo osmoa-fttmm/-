@@ -1,0 +1,33 @@
+<view class="page">
+  <view class="card">
+    <view class="card-brand">欧诗漫 · 核销码</view>
+    <view class="card-hint">请向门店店员出示此码</view>
+
+    <view class="qr-wrap">
+      <canvas type="2d" id="verifyCanvas" class="qr-canvas"></canvas>
+    </view>
+
+    <view class="code-wrap" bindtap="onCopyCode" hover-class="code-wrap-hover">
+      <text class="code-digits">{{verifyCode || '——————'}}</text>
+      <text class="code-hint">点击复制</text>
+    </view>
+
+    <view wx:if="{{order && order.store_name}}" class="store">
+      <view class="store-row">
+        <text class="store-label">自提门店</text>
+        <text class="store-value">{{order.store_name}}</text>
+      </view>
+      <view wx:if="{{order.store_address}}" class="store-row">
+        <text class="store-label">门店地址</text>
+        <text class="store-value">{{order.store_address}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="tips">
+    <view class="tips-title">使用说明</view>
+    <view class="tips-item">· 到门店后向店员出示此核销码</view>
+    <view class="tips-item">· 店员扫码或输入 8 位码完成核销</view>
+    <view class="tips-item">· 核销后状态同步为"已完成"</view>
+  </view>
+</view>

@@ -1,0 +1,193 @@
+<!-- ISSUE-104 v1.7：page-meta 动态锁 page（3 件套件 3）——
+     只要任一 popup 显示，page 就 overflow:hidden，防止背景穿透滚动
+     依赖 wechat-van-popup-page-meta-3-piece skill -->
+<page-meta page-style="{{ tagsPopupShow || prosPopupShow ? 'overflow: hidden;' : '' }}"></page-meta>
+
+<view class="container ab">
+  <!-- ISSUE-104 v1.6：去掉 backPageUrl 强制跳转 myContribute —— 让 x-header 回退到 navigateBack，保留页面栈返回语义 -->
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" hasBorder="{{true}}" />
+  <view class="forms ofhty">
+    <!-- ISSUE-104 v1.6：顶部话题上下文（用户反馈 v1.5 紫粉渐变 banner 太重）
+         方案：一行黑色小字纯文本提示，无背景渐变、无图标、无 banner 感
+         显示条件：有 topicId + topicRule 已加载 + topicTitle 非空
+         数据来源：优先 topicRule.topicTitle（接口返回），次 URL 参数带过来的 topicTitle -->
+    <view class="topic-current-hint" wx:if="{{topicId && topicRuleLoaded && topicRule.topicTitle}}">当前话题：{{topicRule.topicTitle}}</view>
+    <view class="form-item upload-item">
+      <view class="item-top"><text class="red">*</text>{{contributeTitle}}</view>
+      <input class="input" type="text" value="{{title}}" disabled="{{isNoBtn}}" maxlength="25" bindinput="inputTitle" placeholder="{{contributeTitlePlaceholder}}"/>
+    </view>
+    <view class="form-item upload-item">
+      <view class="item-top"><text class="red">*</text>{{contributeTopImgTitle}}<text class="small">{{contributeTopImgTitleSmall}}</text></view>
+      <!-- ISSUE-104 v1.5：图片要求状态条（UX 增强 §2）
+           始终显示（只要 minImageCount>0 且非查看态），双态：
+           - pending：未达标，红底警示"还差 N 张"
+           - done：已达标，绿底勾"已满足图片要求"
+           保留原 topic-image-tip（仅当 imageRequirementText 非空作运营自定义文案补充） -->
+      <view
+        wx:if="{{topicId && topicRule.minImageCount > 0 && !isNoBtn}}"
+        class="image-req-bar {{imgsList.length >= topicRule.minImageCount ? 'image-req-bar-done' : 'image-req-bar-pending'}}"
+      >
+        <view class="image-req-status">
+          <text class="image-req-text" wx:if="{{imgsList.length >= topicRule.minImageCount}}">已满足图片要求（{{imgsList.length}}/{{topicRule.minImageCount}}）</text>
+          <text class="image-req-text" wx:else>至少上传 {{topicRule.minImageCount}} 张图片，还差 {{topicRule.minImageCount - imgsList.length}} 张（已上传 {{imgsList.length}}/{{topicRule.minImageCount}}）</text>
+        </view>
+      </view>
+      <!-- ISSUE-104：话题图片要求提示条（UX §2.2）—— 运营自定义文案补充
+           仅在 imageRequirementText 非空时展示，保留原有 v1.4 文案通路 -->
+      <view wx:if="{{topicId && topicRule.minImageCount > 0 && topicRule.imageRequirementText && !isNoBtn}}" class="topic-image-tip">
+        <text class="topic-image-tip-text">{{topicRule.imageRequirementText}}</text>
+      </view>
+      <view wx:if="{{isNoBtn}}" class="imgs-box">
+        <image wx:for="{{imgsList}}" wx:key="index" src="{{item.url}}"></image>
+      </view>
+      <van-uploader
+        wx:else
+        file-list="{{ imgsList }}"
+        multiple
+        max-count="9"
+        upload-icon="plus"
+        data-type="img"
+        status="uploading"
+        image-fit="aspectFit"
+        accept="image"
+        bind:after-read="uploadFiles"
+        bind:delete="deleteFiles"
+        use-before-read
+        bind:before-read="beforeReadImage"
+      />
+    </view>
+    <view class="form-item upload-item">
+      <view class="item-top">{{contributeContentImgTitle}}</view>
+      <view class="textarea-wrap">
+        <textarea class="textarea" auto-height disabled="{{isNoBtn}}" value="{{content}}" bindinput="inputContent" placeholder="{{contributeContentImgTitleSmall}}" placeholder-style="color:#c1c4cb;font-size:28rpx" maxlength="1000" />
+        <!-- ISSUE-104：字数计数（UX §2.3）
+             minContentLength === 0 时不显示；达 min 后变绿 -->
+        <view wx:if="{{topicRule.minContentLength > 0 && !isNoBtn}}" class="content-counter {{content.length >= topicRule.minContentLength ? 'content-counter-ok' : ''}}">
+          {{content.length}}/{{topicRule.minContentLength}}
+        </view>
+      </view>
+      <!-- ISSUE-104 v1.5：文案字数状态条（UX 增强 §3）
+           textarea 下方醒目状态条，与角标 content-counter 并存：
+           - pending：未达 min，红底警示"还差 N 字"
+           - done：达 min，绿底勾"已达最低字数要求" -->
+      <view
+        wx:if="{{topicId && topicRule.minContentLength > 0 && !isNoBtn}}"
+        class="content-req-bar {{content.length >= topicRule.minContentLength ? 'content-req-bar-done' : 'content-req-bar-pending'}}"
+      >
+        <text class="content-req-text" wx:if="{{content.length >= topicRule.minContentLength}}">已达最低字数要求</text>
+        <text class="content-req-text" wx:else>还差 {{topicRule.minContentLength - content.length}} 字（已输入 {{content.length}}/{{topicRule.minContentLength}}）</text>
+      </view>
+    </view>
+    <view wx:if="{{$.xcxVersion == 'release'}}" class="form-item upload-item">
+      <view class="item-top">稿件视频<text class="small">(长度180s内)</text></view>
+      <view wx:if="{{isNoBtn}}" class="videos-box">
+        <video wx:for="{{videos}}" wx:key="index" src="{{item.url}}"></video>
+      </view>
+      <van-uploader
+        wx:else
+        file-list="{{ videos }}"
+        max-count="1"
+        upload-icon="plus"
+        data-type="video"
+        accept="video"
+        camera="front"
+        use-before-read
+        bind:before-read="beforeRead"
+        bind:after-read="uploadFiles"
+        bind:delete="deleteFiles"
+      />
+    </view>
+    <!-- ISSUE-104 v1.7：选择标签改 popup 底部抽屉（原 navigator 跳 tags 页改为 bindtap 打开 tagsPopup）
+         查看态（isNoBtn=true）保持只展示标签，不触发 popup -->
+    <view class="form-item select-item tags-item" bindtap="openTagsPopup">
+      <view class="item-top"><text class="red">*</text>选择标签 (可多选)<van-icon wx:if="{{!isNoBtn}}" class="arrow-icon" name="arrow" /></view>
+      <view class="tags" wx:if="{{myTags.length > 0}}">
+        <view class="tag" wx:for="{{myTags}}" wx:key="index">{{item}}</view>
+      </view>
+    </view>
+    <!-- ISSUE-104 v1.7：分享产品改 popup 底部抽屉 -->
+    <view class="form-item select-item" bindtap="openProsPopup">
+      <view class="item-top">分享产品 (可多选)<van-icon wx:if="{{!isNoBtn}}" class="arrow-icon" name="arrow" /></view>
+      <view class="pros" wx:if="{{mypros.length > 0}}">
+        <view class="tag" wx:for="{{mypros}}" wx:key="index">{{item}}</view>
+      </view>
+    </view>
+    <view hidden="{{isNoBtn}}" class="btns flex-box flex-center">
+      <view wx:if="{{isHideStorage}}" class="stg-btn" bindtap="saveStorage">存为草稿</view>
+      <view class="sub-btn flex-1" bindtap="clickSubmit">提交</view>
+    </view>
+  </view>
+
+  <!-- vant弹窗 -->
+  <van-dialog id="van-dialog" />
+
+  <!-- ISSUE-104 v1.7：选择标签底部抽屉（3 件套：van-popup + scroll-view + page-meta 已在顶部）
+       custom-style 按产品要求 60vh；close-on-click-overlay 点遮罩关闭；bind:close 同步 show 状态
+       禁止在 scroll-view 或其祖先写 catch:touchmove（ios-webkit-catchtouchmove-kills-scroll-view）-->
+  <van-popup
+    show="{{tagsPopupShow}}"
+    position="bottom"
+    round
+    close-on-click-overlay
+    bind:close="closeTagsPopup"
+    custom-style="height: 60vh;"
+  >
+    <view class="popup-container">
+      <view class="popup-header">
+        <view class="popup-title">选择标签（可多选）</view>
+        <view class="popup-close" bindtap="closeTagsPopup">×</view>
+      </view>
+      <scroll-view scroll-y class="popup-body">
+        <view class="popup-chip-wrap">
+          <view
+            class="tag-item"
+            style="{{item._style}}"
+            wx:for="{{tagsPopupList}}"
+            wx:key="id"
+            bindtap="toggleTag"
+            data-id="{{item.id}}"
+            data-name="{{item.name}}"
+          ># {{item.name}}</view>
+        </view>
+        <view wx:if="{{tagsPopupLoaded && tagsPopupList.length == 0}}" class="popup-empty">暂无标签……</view>
+      </scroll-view>
+      <view class="popup-footer">
+        <view class="popup-btn-confirm" bindtap="confirmTags">确定（已选 {{tagsPopupSelectedIds.length}}）</view>
+      </view>
+    </view>
+  </van-popup>
+
+  <!-- ISSUE-104 v1.7：分享产品底部抽屉 -->
+  <van-popup
+    show="{{prosPopupShow}}"
+    position="bottom"
+    round
+    close-on-click-overlay
+    bind:close="closeProsPopup"
+    custom-style="height: 60vh;"
+  >
+    <view class="popup-container">
+      <view class="popup-header">
+        <view class="popup-title">分享产品（可多选）</view>
+        <view class="popup-close" bindtap="closeProsPopup">×</view>
+      </view>
+      <scroll-view scroll-y class="popup-body">
+        <view class="popup-chip-wrap">
+          <view
+            class="tag-item"
+            style="{{item._style}}"
+            wx:for="{{prosPopupList}}"
+            wx:key="id"
+            bindtap="togglePro"
+            data-id="{{item.id}}"
+            data-name="{{item.name}}"
+          ># {{item.name}}</view>
+        </view>
+        <view wx:if="{{prosPopupLoaded && prosPopupList.length == 0}}" class="popup-empty">暂无分享产品……</view>
+      </scroll-view>
+      <view class="popup-footer">
+        <view class="popup-btn-confirm" bindtap="confirmPros">确定（已选 {{prosPopupSelectedIds.length}}）</view>
+      </view>
+    </view>
+  </van-popup>
+</view>

@@ -1,0 +1,223 @@
+<block>
+    <view wx:if="{{isSkeleton}}" class="page-loading">
+      <van-loading size="24px" vertical>加载中...</van-loading>
+    </view>
+    <view wx:else>
+        <view class="body">
+            <view class="tab-box">
+                <view class="tab-item {{tab_id == 0 || tab_id == '0' ? 'tab-item-on' : ''}}" data-tabid="0" bind:tap="changeTab">
+                    合照AI绘图
+                </view>
+                <view class="tab-item {{tab_id == 1 || tab_id == '1' ? 'tab-item-on' : ''}}" data-tabid="1" bind:tap="changeTab">
+                    历史
+                </view>
+            </view>
+            <block wx:if="{{tab_id == 0 || tab_id == '0'}}">
+                <!-- 未上传 -->
+                <block wx:if="{{!isUpload}}">
+                    <view class="main2-box">
+                        <view class="main-image-box">
+                            <image class="main-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/a0668c7f-faf0-45f1-baec-1b5de817c688.png" mode="aspectFit"></image>
+                        </view>
+                        <view class="main-text">
+                            和妈妈的合照
+                            <!-- <image class="main-text-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/cc69998a-ccce-4c86-9801-00ddfb355c2d.png" mode="aspectFit"></image> -->
+                        </view>
+                    </view>
+                    <view class="info-box">
+                        <view>你好，欢迎来到欧诗漫母亲节特别活动。点击下方的“上传图片”，选择您与母亲的美好瞬间或者拍摄一张新的照片，等待照片生成。</view>
+                        <view>分享生成的照片，还可获得我们为您准备的的礼物！</view>
+                        <view>当前活动已结束，但是您仍能查看并分享您的历史生成记录！</view>
+                    </view>
+                    <view class="operation-box">
+                        活动已结束
+                        <!-- <van-uploader max-count="1" data-type="img" status="uploading" image-fit="aspectFit" accept="image" bind:after-read="uploadFiles" use-before-read bind:before-read="beforeReadImage">
+                            开始上传
+                        </van-uploader> -->
+                    </view>
+                </block>
+                <!-- 已上传 -->
+                <block wx:else>
+                    <view class="{{isDecorate ? 'main4-box' : 'main3-box'}}">
+                        <view class="main3-image-box">
+                            <image class="main3-image" src="{{currentImage}}" mode="aspectFit"></image>
+                        </view>
+                        <view wx:if="{{isDecorate}}" class="main4-decorate-box">
+                            <image class="main4-decorate-image" src="{{currentDecorateImage}}" mode="aspectFit"></image>
+                        </view>
+                    </view>
+                    <view class="main-text">
+                        和妈妈的合照
+                        <!-- <image class="main-text-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/cc69998a-ccce-4c86-9801-00ddfb355c2d.png" mode="aspectFit"></image> -->
+                    </view>
+                    <view class="decorate-text-box">
+                        <view class="">装饰你的照片</view>
+                        <view class="decorate-text-del" bind:tap="cleanDecorate">清除</view>
+                    </view>
+                    <view class="decorate-box">
+                        <view class="decorate-item-box" data-url="{{decorateImageOne}}" bind:tap="selectDecorate">
+                            <image class="decorate-item-image" src="{{decorateImageOne}}" mode="aspectFit"></image>
+                        </view>
+                        <view class="decorate-item-box" data-url="{{decorateImageTwo}}" bind:tap="selectDecorate">
+                            <image class="decorate-item-image" src="{{decorateImageTwo}}" mode="aspectFit"></image>
+                        </view>
+                        <view class="decorate-item-box" data-url="{{decorateImageThree}}" bind:tap="selectDecorate">
+                            <image class="decorate-item-image" src="{{decorateImageThree}}" mode="aspectFit"></image>
+                        </view>
+                    </view>
+                    <view class="decorate-box">
+                        <view class="decorate-item-box" data-url="{{decorateImageFour}}" bind:tap="selectDecorate">
+                            <image class="decorate-item-image" src="{{decorateImageFour}}" mode="aspectFit"></image>
+                        </view>
+                        <view class="decorate-item-box" data-url="{{decorateImageFive}}" bind:tap="selectDecorate">
+                            <image class="decorate-item-image" src="{{decorateImageFive}}" mode="aspectFit"></image>
+                        </view>
+                        <view class="decorate-item-box" data-url="{{decorateImageSix}}" bind:tap="selectDecorate">
+                            <image class="decorate-item-image" src="{{decorateImageSix}}" mode="aspectFit"></image>
+                        </view>
+                    </view>
+                    <view class="operation-box-row-box">
+                        <view class="operation-box-row-item-one">
+                            <van-uploader max-count="1" data-type="img" status="uploading" image-fit="aspectFit" accept="image" bind:after-read="uploadFiles" use-before-read bind:before-read="beforeReadImage">
+                                重新上传
+                            </van-uploader>
+                        </view>
+                        <view class="operation-box-row-item-two" bind:tap="getAiResult">
+                            {{isCreate ? '重新生成' : '开始生成'}}
+                        </view>
+                    </view>
+                </block>
+            </block>
+            <block wx:else>
+                <block wx:if="{{hisTotal == 0}}">
+                    <view class="operation-box" data-tabid="0" bind:tap="changeTab">去上传照片吧！</view>
+                </block>
+                <block wx:else>
+                    <view class="">
+                        <view class="his-box">
+                            <block wx:for="{{hisList}}" wx:for-index="index">
+                                <view class="his-item-box">
+                                    <view class="his-item-image-box" bind:tap="hisClick" data-clickurl="{{item.ai_pictures}}">
+                                        <image class="his-item-image" src="{{item.ai_pictures}}" mode="aspectFit"></image>
+                                    </view>
+                                    <view class="his-item-image-time">{{item.create_at}}</view>
+                                </view>
+                            </block>
+                        </view>
+                        <view class="divider-box" bindtap="getMore">
+                            <van-divider contentPosition="center">{{noticeLoadText}}</van-divider>
+                        </view>
+                        <view class="safe-height"></view>
+                    </view>
+                </block>
+            </block>
+        </view>
+        <view wx:if="{{tab_id == 0  || tab_id == '0'}}" class="fiexd-button-one" bind:tap="turnShare">
+            {{isCreate ? '分享有礼' : '活动分享'}}
+        </view>
+        <view wx:if="{{tab_id == 0  || tab_id == '0'}}" class="{{isUpload ? 'fiexd-button-two-next' : 'fiexd-button-two'}}" bind:tap="showRule">
+            规则
+        </view>
+        <view wx:if="{{tab_id == 0  || tab_id == '0'}}" class="{{isUpload ? 'fiexd-button-three-next' : 'fiexd-button-three'}}" bind:tap="goExchange">
+            礼品袋
+        </view>
+        <block wx:if="{{isUpload}}">
+            <view wx:if="{{tab_id == 0  || tab_id == '0'}}" class="fiexd-button-change">
+                {{currentAction}}风格
+                <view class="fiexd-button-change-text" bind:tap="showChangeAction">点此换</view>
+            </view>
+        </block>
+        <!-- 规则 -->
+        <van-popup show="{{ showRule }}" bind:close="onCloseRule" round closeable>
+            <view class="rule-label">活动规则</view>
+            <scroll-view scroll-y="true" style="padding-top:36rpx;padding-left:24rpx;padding-right:24rpx;width: 600rpx;height: 1000rpx;padding-bottom:54rpx;">
+                <view class="rule-text">
+                    <view>-活动规则-</view>
+                    <view>-活动时间：2024年5月11日-2024年5月12日</view>
+                    <view>-活动形式：</view>
+                    <view>1.参与小程序互动游戏 分享海报或者链接赢取珍珠光甘草定焕白面膜5折券*1</view>
+                    <view>（券使用时间：2024年5月11日-2024年5月12日）</view>
+                    <view>2.用户活动时间内购买珍珠光甘草定焕白面膜可使用该折扣券</view>
+                    <view>1.用户在"欧诗漫珍粉造福社"领取折扣券成功后，需前往所在地欧诗漫专柜进行购买使用，若当地无欧诗漫专柜则无法参与</view>
+                    <view>2.该活动仅限欧诗漫线下百货专柜使用，活动期间每手机号至多领取折扣券一张</view>
+                    <view>3.仅限活动时间内使用，逾期作废</view>
+                    <view>4.详情请咨询当地专柜销售人员，欧诗漫具有该活动最终解释权。</view>
+                </view>
+            </scroll-view>
+        </van-popup>
+        <van-action-sheet show="{{ showChange }}" actions="{{ actions }}" bind:close="onCloseChange" bind:select="onSelectChange" />
+        <!-- 活动分享 -->
+        <van-popup show="{{ showShare }}" custom-style="width: 700rpx;" bind:close="onCloseShare" round closeable>
+            <view class="safe-height"></view>
+            <canvas type="2d" canvas-id="mainpicbox" id="mainpicbox" class="{{isDecorate ? 'main4-box' : 'main3-box'}}">
+            <!-- <view class="{{isDecorate ? 'main4-box' : 'main3-box'}}" id="mainpicbox"> -->
+                <view class="main8-image-box">
+                    <block wx:if="{{tab_id == 0  || tab_id == '0'}}">
+                        <image class="main3-image" src="{{ isUpload ? currentImage : shareImage}}" mode="aspectFit"></image>
+                    </block>
+                    <block wx:else>
+                        <image class="main3-image" src="{{clickurl }}" mode="aspectFit"></image>
+                    </block>
+                </view>
+                <view class="main4-decorate-box" wx:if="{{isDecorate}}">
+                    <image class="main4-decorate-image" src="{{currentDecorateImage}}" mode="aspectFit"></image>
+                </view>
+            <!-- </view> -->
+            </canvas>
+            <view class="main-text">和妈妈的合照</view>
+            <view class="main-subtext">本图片由AI生成，仅供娱乐，不作为商业用途。</view>
+            <view class="share-way-box" bind:tap="creatPoster">
+                <view class="share-icon-box">
+                    <image class="share-icon-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/137edbef-44b5-4137-83f0-6e20cb3b0acb.png" mode="aspectFit"></image>
+                </view>
+                <view class="share-friend-text">分享到朋友圈</view>
+            </view>
+            <button class="share-chatway-box" open-type="share">
+                <view class="share-chat-text">分享到聊天</view>
+                <view class="share-chaticon-box">
+                    <image class="share-icon-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/8eeaba98-dbe2-4c62-8aed-b4ce3857bdd8.png" mode="aspectFit"></image>
+                </view>
+            </button>
+            <block wx:if="{{isCreate}}">
+                <view class="save-box" bind:tap="savaPic">
+                    <view class="save-icon-box">
+                        <view class="save-icon-image-box">
+                            <image class="save-icon-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/ee78178c-0c60-4a37-ac1e-fecbd6d34ef2.png" mode="aspectFit">
+                                
+                            </image>
+                        </view>
+                    </view>
+                    <view class="save-text-box">
+                        <view class="save-text-label">
+                            直接保存
+                        </view>
+                        <view class="save-text-info">
+                            保存到您的手机里
+                        </view>
+                    </view>
+                </view>
+            </block>
+            <block wx:else>
+                <view class="safe-height"></view>
+            </block>
+        </van-popup>
+        <!-- 合成海报 -->
+        <block wx:if="{{tab_id == 0  || tab_id == '0'}}">
+            <createAipicPoster id="creatSharePoster" isDecorateSome="{{isDecorate}}" decorateImg="{{currentDecorateImage}}" shareImage="{{isUpload ? currentImage : shareImage}}" posterTitle="{{title}}"></createAipicPoster>
+        </block>
+        <block wx:else>
+            <createAipicPoster id="creatSharePoster" isDecorateSome="{{false}}" decorateImg="{{currentDecorateImage}}" shareImage="{{clickurl}}" posterTitle="{{title}}"></createAipicPoster>
+        </block>
+        <!-- <van-popup custom-style="width: 700rpx;" show="{{ showPrice }}" bind:close="onClosePrice" round closeable>
+            <view class="rule-label">分享奖励</view>
+            <view class="main8-image-box">
+                <image class="main3-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/319d97fd-241b-4ba1-b8b5-1d4b78b1f51d.png" mode="aspectFit"></image>
+            </view>
+            <view class="main-price-text">获得母亲节礼物一份</view>
+            <view class="main-subtext">这是我们送给您的母亲节礼物</view>
+            <view class="operation-box" bind:tap="goExchange">前往礼品袋</view>
+            <view class="safe-height"></view>
+        </van-popup> -->
+          <createAipic id="creatSharePoster2" isDecorateSome="{{true}}" decorateImg="{{currentDecorateImage}}" shareImage="{{currentImage}}"></createAipic>
+    </view>
+</block>

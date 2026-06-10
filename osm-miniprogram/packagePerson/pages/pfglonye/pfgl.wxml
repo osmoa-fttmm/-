@@ -1,0 +1,88 @@
+<view class="navi-box" catch:tap="backPage">
+    <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/db/back.png" mode="aspectFit"></image>
+</view>
+<block wx:if="{{isLoading}}">
+    <view class="loading-box">
+        <van-loading type="spinner" color="#1989fa" />
+    </view>
+</block>
+<block wx:else>
+    <block wx:if="{{isDownloadAc}}">
+        <view class="container-box" style="background: url({{bg}}) no-repeat;background-size: 100% 100%;background-position: center;">
+            <view wx:if="{{prizePopup}}" class="prize-popop">
+                <view class="prize-box">
+                    <view class="close-mian">
+                        <view class="flex-1"></view>
+                        <view catch:tap="closePopup" class="close-box" style="background: url({{close}}) no-repeat;background-size: 100% 100%;background-position: center;"></view>
+                    </view>
+                    <view class="prize-content">
+                        <view class="prize-name">获得礼品</view>
+                        <view class="prize-image" style="background: url({{userAcInfo.gift_info.cover_image}}) no-repeat;background-size: 100% 100%;background-position: center;"></view>
+                    </view>
+                    <view catch:tap="toVerification" class="ver-box" style="background: url({{goVer}}) no-repeat;background-size: 100% 100%;background-position: center;"></view>
+                </view>
+            </view>
+            <view catch:tap="chooseLantern" data-id="1" class="lantern-one latern-shake-one" style="background: url({{lantern}}) no-repeat;background-size: 100% 100%;background-position: center;">
+                <view class="lantern-box">
+                    <view class="light-one light-shine-one" style="background: url({{light}}) no-repeat;background-size: 100% 100%;background-position: center;"></view>
+                    <block wx:if="{{checked == '1'}}">
+                        <view class="lantern-text-one {{checked == '1' ? 'lantern-text-textFadeIn' : ''}}">
+                            <view class="">即将搭乘2025快车</view>
+                            <view class="">愿来年...</view>
+                            <view class="">有趣有盼</view>
+                            <view class="">只增福气不长肉</view>
+                        </view>
+                    </block>
+                    <block wx:else>
+                        <view wx:if="{{!isChoose}}" class="lantern-text-one">点击翻转祈福心愿</view>
+                    </block>
+                </view>
+            </view>
+            <view catch:tap="chooseLantern" data-id="2" class="lantern-two latern-shake-two" style="background: url({{lantern}}) no-repeat;background-size: 100% 100%;background-position: center;">
+                <view class="lantern-box">
+                    <view class="light-two light-shine-two" style="background: url({{light}}) no-repeat;background-size: 100% 100%;background-position: center;"></view>
+                    <block wx:if="{{checked == '2'}}">
+                        <view class="lantern-text-two {{checked == '2' ? 'lantern-text-textFadeIn' : ''}}">
+                            <view class="">即将搭乘2025快车</view>
+                            <view class="">愿来年...</view>
+                            <view class="">有笑有甜</view>
+                            <view class="">只添吉祥不添烦</view>
+                        </view>
+                    </block>
+                    <block wx:else>
+                        <view wx:if="{{!isChoose}}" class="lantern-text-two">点击翻转祈福心愿</view>
+                    </block>
+                </view>
+            </view>
+            <view catch:tap="chooseLantern" data-id="3" class="lantern-three latern-shake-three" style="background: url({{lantern}}) no-repeat;background-size: 100% 100%;background-position: center;">
+                <view class="lantern-box">
+                    <view class="light-three light-shine-three" style="background: url({{light}}) no-repeat;background-size: 100% 100%;background-position: center;"></view>
+                    <block wx:if="{{checked == '3'}}">
+                        <view class="lantern-text-three {{checked == '3' ? 'lantern-text-textFadeIn' : ''}}">
+                            <view class="">即将搭乘2025快车</view>
+                            <view class="">愿来年...</view>
+                            <view class="">有喜有乐</view>
+                            <view class="">只增幸福不长愁</view>
+                        </view>
+                    </block>
+                    <block wx:else>
+                        <view wx:if="{{!isChoose}}" class="lantern-text-three">点击翻转祈福心愿</view>
+                    </block>
+                </view>
+            </view>
+            <view class="acname-box" style="background: url({{acname}}) no-repeat;background-size: 100% 100%;background-position: center;"></view>
+            <view class="logo-box" style="background: url({{logo}}) no-repeat;background-size: 100% 100%;background-position: center;"></view>
+            <view catch:tap="showPopup" wx:if="{{isHavePrize}}" class="rocord-box">奖品记录</view>
+            <view class="fireworks-one fireworks-fireworks-one" style="background: url({{fireworks}}) no-repeat;background-size: 100% 100%;background-position: center;"></view>
+            <view class="fireworks-two fireworks-fireworks-two" style="background: url({{fireworks}}) no-repeat;background-size: 100% 100%;background-position: center;"></view>
+            <view class="fireworks-three fireworks-fireworks-three" style="background: url({{fireworks}}) no-repeat;background-size: 100% 100%;background-position: center;"></view>
+            <view class="fireworks-four fireworks-fireworks-four" style="background: url({{fireworks}}) no-repeat;background-size: 100% 100%;background-position: center;"></view>
+            <view class="fireworks-five fireworks-fireworks-five" style="background: url({{fireworks}}) no-repeat;background-size: 100% 100%;background-position: center;"></view>
+        </view>
+    </block>
+    <block wx:else>
+        <view class="empty-box">
+            <van-empty image="error" description="活动初始化失败，请重进或稍后再试" />
+        </view>
+    </block>
+</block>

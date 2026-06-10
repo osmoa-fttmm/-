@@ -1,0 +1,100 @@
+<!-- ==================== 骨架屏 skeleton screen shimmer ==================== -->
+<view wx:if="{{loading}}" class="poll-skeleton">
+    <view class="sk-header">
+        <view class="sk-cell shimmer" style="height:88rpx;"></view>
+        <view class="sk-cell shimmer" style="height:88rpx;"></view>
+        <view class="sk-cell shimmer" style="height:88rpx;"></view>
+        <view class="sk-cell shimmer" style="height:88rpx;"></view>
+    </view>
+    <view class="sk-timeline">
+        <view class="sk-tl-item" wx:for="{{[1,2,3,4]}}" wx:key="*this">
+            <view class="sk-tl-dot shimmer"></view>
+            <view class="sk-tl-line shimmer"></view>
+            <view class="sk-tl-content shimmer"></view>
+        </view>
+    </view>
+</view>
+
+<!-- ==================== 主内容 ==================== -->
+<view class="poll-page {{loading ? 'poll-hidden' : ''}}" wx:if="{{!loading}}">
+    <!-- push-back transition 后推过渡 -->
+    <view class="poll-main {{showRefreshResult ? 'push-back' : ''}}">
+
+        <!-- 快递状态卡片 staggered entrance -->
+        <view class="poll-card fade-in-up" style="animation-delay: 0.1s">
+            <!-- 签收状态 tag -->
+            <view class="poll-sign-status {{ischeck == 1 ? 'signed' : (state == 99 ? 'no-info' : 'transit')}}">
+                <van-icon name="{{ischeck == 1 ? 'passed' : (state == 99 ? 'info-o' : 'logistics')}}" size="16px" />
+                <text>{{ischeck == 1 ? '已签收' : (state == 99 ? '暂无物流' : '运输中')}}</text>
+            </view>
+            <view class="poll-info-grid">
+                <view class="poll-info-item">
+                    <text class="poll-info-label">物流状态</text>
+                    <text class="poll-info-value">{{stateText}}</text>
+                </view>
+                <view class="poll-info-item">
+                    <text class="poll-info-label">配送公司</text>
+                    <text class="poll-info-value">{{comText}}</text>
+                    <text class="poll-info-sub" wx:if="{{conType}}">{{conType}}</text>
+                </view>
+                <view class="poll-info-item poll-info-nu" bindtap="copyText" data-text="{{nu}}">
+                    <text class="poll-info-label">快递单号</text>
+                    <text class="poll-info-value poll-info-link">{{nu}}</text>
+                    <text class="poll-info-copy">复制</text>
+                </view>
+            </view>
+            <!-- 刷新按钮 button state morphing -->
+            <view
+                class="poll-refresh-btn {{refreshState}}"
+                catchtap="onRefresh"
+            >
+                <van-loading wx:if="{{refreshState === 'loading'}}" color="#fff" size="16px" />
+                <van-icon wx:elif="{{refreshState === 'success'}}" name="passed" color="#fff" size="18px" />
+                <van-icon wx:elif="{{refreshState === 'error'}}" name="warning-o" color="#fff" size="18px" />
+                <block wx:else>
+                    <van-icon name="replay" color="#fff" size="16px" />
+                    <text style="margin-left:8rpx;">刷新</text>
+                </block>
+            </view>
+        </view>
+
+        <!-- 物流时间线 staggered entrance -->
+        <view class="poll-card poll-timeline-card fade-in-up" style="animation-delay: 0.25s" wx:if="{{timeLine.length > 0}}">
+            <view class="poll-section-title">物流轨迹</view>
+            <view class="poll-timeline">
+                <view
+                    class="poll-tl-item fade-in-up {{index === 0 ? 'poll-tl-active' : ''}}"
+                    style="animation-delay: {{0.35 + index * 0.06}}s"
+                    wx:for="{{timeLine}}"
+                    wx:key="index"
+                >
+                    <view class="poll-tl-left">
+                        <view class="poll-tl-dot {{index === 0 ? 'active' : ''}}"></view>
+                        <view class="poll-tl-line" wx:if="{{index < timeLine.length - 1}}"></view>
+                    </view>
+                    <view class="poll-tl-right">
+                        <view class="poll-tl-time">{{item.day1}} {{item.time}}</view>
+                        <view class="poll-tl-text">{{item.context}}</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+
+        <!-- 空状态 -->
+        <view class="poll-card poll-empty fade-in-up" style="animation-delay: 0.25s" wx:if="{{timeLine.length === 0 && !loading}}">
+            <van-icon name="logistics" size="64px" color="#dcdee0" />
+            <text class="poll-empty-text">暂无物流轨迹信息</text>
+            <text class="poll-empty-hint">小珍珠正在努力发货中，请耐心等待~</text>
+        </view>
+    </view>
+</view>
+
+<!-- Outcome feedback animation 操作结果反馈 -->
+<view class="poll-result-overlay {{showRefreshResult ? 'show' : ''}}" wx:if="{{showRefreshResult}}" catchtap="hideRefreshResult">
+    <view class="poll-result-box result-pop">
+        <van-icon name="{{refreshResultType === 'success' ? 'checked' : 'warning-o'}}" size="48px" color="{{refreshResultType === 'success' ? '#07c160' : '#faad14'}}" />
+        <text class="poll-result-text">{{refreshResultMsg}}</text>
+    </view>
+</view>
+
+<van-notify id="van-notify" />

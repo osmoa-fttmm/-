@@ -1,0 +1,87 @@
+<import src="../../../wxParse/wxParse.wxml" />
+<view class="container">
+  <!-- 课件 -->
+  <view class="section-box">
+    <!-- 1 视频 -->
+    <video wx:if="{{multimediaType == '1'}}" class="section-box-video" src="{{multimedia.content}}" initial-time="0" autoplay="false" loop="false" 	show-mute-btn="true" muted="false" direction="0" bindplay="" bindpause="" bindended="videoEnd" bindtimeupdate="" bindwaiting="" binderror=""></video>
+    <!-- 2 直播 -->
+    <image wx:if="{{multimediaType == '2'}}" class="section-box-image" bindtap="goLive" data-url="{{multimedia.content}}" src="{{defaultImage}}" mode="aspectFit"></image>
+    <!-- 3 单图片 -->
+    <image wx:if="{{multimediaType == '3'}}" class="section-box-image" bindtap="previewSingleImage" data-url="{{multimedia.content}}" src="{{multimedia.content}}" mode="aspectFit"></image>
+    <!-- 4 富文本 -->
+    <scroll-view wx:if="{{multimediaType == '4'}}"  class="section-box-content" scroll-x="true" scroll-y="true" upper-threshold="50" lower-threshold="50" scroll-top="0" scroll-left="0" scroll-into-view="" scroll-with-animation="false" enable-back-to-top="false" bindscrolltoupper="" bindscrolltolower="" bindscroll="">
+      <template is="wxParse" data="{{wxParseData:content.nodes}}"></template>
+    </scroll-view>
+    <!-- 5 多图片 -->
+    <swiper wx:if="{{multimediaType == '5'}}" bindtap="previewImages" class="screen-swiper square-dot" indicator-dots="true" circular="true" autoplay="true" interval="5000" duration="500">
+      <swiper-item wx:for="{{swiperList}}" wx:key="index">
+        <image src="{{item.url}}" mode="aspectFit"></image>
+      </swiper-item>
+    </swiper>
+  </view>
+  <van-tabs active="{{ active }}" bind:change="onChange">
+    <!-- <van-tab title="公告">
+      <view class="public-notice">
+          <van-divider contentPosition="center">暂无公告~</van-divider>
+      </view>
+    </van-tab> -->
+    <van-tab title="课件">
+      <!-- <view class="next-box"></view> -->
+      <view class="subtitle-box">
+        <view class="subtitle-box-icon"></view>
+        <view class="subtitle-box-text">课件列表</view>
+      </view>
+      <view class="downlist">
+        <block wx:if="{{courseDownloadsLen > 0 }}">
+          <block wx:for="{{courseDownloads}}" wx:key="index">
+            <view class="down-item-box shadow" catchtap="downloadFile" data-url="{{item.fileUrl}}">
+              <!-- xx -->
+              <view class="down-item-icon">
+                <van-icon name="link-o" />
+              </view>
+              <view class="down-item-text">{{item.fileName}}</view>
+              <view class="down-item-icon">
+                <van-icon name="down" />
+              </view>
+              <view class="down-item-text-two">点此下载</view>
+            </view>
+          </block>
+          <van-divider contentPosition="center">没有更多了~</van-divider>
+        </block>
+        <block wx:else>
+          <!-- xx -->
+          <view class="none-down">暂无课件</view>
+        </block>
+      </view>
+    </van-tab>
+    <van-tab title="讨论" wx:if="{{comment == '1'}}">
+      <!-- xx -->
+      <view class="subtitle-box">
+        <view class="subtitle-box-icon"></view>
+        <view class="subtitle-box-text">讨论</view>
+      </view>
+      <view class=" cu-list menu-avatar comment">
+        <block wx:for="{{commentList}}" wx:key="index">
+          <view class="cu-item comment-box">
+            <view class="cu-avatar round" style="background-image:url({{item.headimgurl}});"></view>
+            <view class="content">
+              <view class="text-grey">{{item.name}}</view>
+              <view class="text-gray text-content text-df">{{item.content}}</view>
+            </view>
+          </view>
+        </block>
+        <van-divider contentPosition="center">没有更多了~</van-divider>
+        <!-- 发布评论 -->
+      </view>
+      <view class="submit-box">
+        <van-cell-group>
+          <van-field border="{{ false }}" use-button-slot clearable center model:value="{{ commentString }}" placeholder="输入你的评论吧" border="{{ false }}" bind:change="onChange">
+            <van-button slot="button" size="small" type="primary" bind:click="saveComment">
+              发布
+            </van-button>
+          </van-field>
+        </van-cell-group>
+      </view>
+    </van-tab>
+  </van-tabs>
+</view>

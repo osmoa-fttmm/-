@@ -1,0 +1,5 @@
+<view class="container ab" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}"/>
+  <textarea maxlength="300" auto-height	disable-default-padding="{{true}}" placeholder="填写申述信息，不超过300字" value="{{texts}}" bindinput="inputTxt" class="texts"></textarea>
+  <view class="sub-btn" bindtap="clickSub">发送</view>
+</view>

@@ -1,0 +1,61 @@
+<view class="container" style="background: url({{step == '1' ? bgImg : step == '2' ? bgImg2 : ''}}) no-repeat;background-size: 100% 100%;">
+    <van-nav-bar custom-style="" title="" left-text="返回" fixed="{{true}}" border="{{false}}" left-arrow="{{true}}" bind:click-left="onClickLeft" />
+    <block wx:if="{{step == '1'}}">
+        <view class="text1">
+            <image class="img-full" src="{{textImg1}}" mode="aspectFit"></image>
+        </view>
+        <view class="button1" catch:tap="showPrize">请点击查收专属折扣</view>
+        <view class="seize-seat"></view>
+        <view class="button2" catch:tap="goData">查看大家的爱情态度</view>
+        <view class="button2" catch:tap="changeStep" data-step="2">回顾我的爱情态度</view>
+    </block>
+    <block wx:if="{{step == '2'}}">
+        <view class="text2">
+            <image class="img-full" src="{{textImg2}}" mode="aspectFit"></image>
+        </view>
+        <view class="button3" catch:tap="changeText">{{buttonText}}</view>
+        <view class="qusetion-left-box">
+            <view class="text3">
+                <image class="img-full" src="{{q1}}" mode="aspectFit"></image>
+            </view>
+            <view class="{{q_one == '1' ? 'text6' : 'text7'}}">
+                <image class="img-full" src="{{q_one == '1' ? yes : no}}" mode="aspectFit"></image>
+            </view>
+        </view>
+        <view class="question-right">
+            <view class="qusetion-right-box">
+                <view class="text4">
+                    <image class="img-full" src="{{q2}}" mode="aspectFit"></image>
+                </view>
+                <view class="{{q_two == '1' ? 'text6' : 'text7'}} text-right">
+                    <image class="img-full" src="{{q_two == '1' ? yes : no}}" mode="aspectFit"></image>
+                </view>
+            </view>
+        </view>
+        <view class="qusetion-left-box">
+            <view class="text5">
+                <image class="img-full" src="{{q3}}" mode="aspectFit"></image>
+            </view>
+            <view class="{{q_three == '1' ? 'text6' : 'text7'}}">
+                <image class="img-full" src="{{q_three == '1' ? yes : no}}" mode="aspectFit"></image>
+            </view>
+        </view>
+        <view class="button4" catch:tap="showPrize">请点击查收专属折扣</view>
+        <view class="button2" catch:tap="goData">查看大家的爱情态度</view>
+    </block>
+    <van-popup show="{{ showPrize }}" bind:close="onClose">
+        <view class="prize-box" catch:tap="goExchange">
+            <image class="img-full" src="{{prizeImg}}" mode="aspectFit"></image>
+        </view>
+    </van-popup>
+    <van-popup show="{{ showChangeButtonText }}" custom-style="background-color: rgba(0, 0, 0, 0);" bind:close="onCloseChangeButtonText">
+        <view class="change-box">
+            <view class="button5" data-id="1" catch:tap="chooseText">爱从来不是博弈，是坚定是坦诚相待</view>
+            <view class="button5" data-id="2" catch:tap="chooseText">爱不是控制和索取，是尊重和接纳</view>
+            <view class="button5" data-id="3" catch:tap="chooseText">所有温柔付出都有深情回应</view>
+            <view class="button5" data-id="4" catch:tap="chooseText">爱并不需要你与众不同</view>
+            <view class="button5" data-id="5" catch:tap="chooseText">永远把自己放在第一位</view>
+            <view class="button2" catch:tap="onCloseChangeButtonText">关闭</view>
+        </view>
+    </van-popup>
+</view>

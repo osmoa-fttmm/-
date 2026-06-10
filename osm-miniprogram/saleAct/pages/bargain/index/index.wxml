@@ -1,0 +1,83 @@
+<import src="../../../../wxParse/wxParse.wxml"/>
+
+<view class="container container2 ab ofht" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" header-bg="header-bg" title-style="header-color"/>
+  <view class="main flex-1" wx:if="{{showDiv}}">
+    <scroll-view type="list" scroll-y class="ab" scroll-with-animation="{{true}}" lower-threshold="100" bindscrolltolower="getMore">
+      <view class="page-title">{{actTitle}}</view>
+      <view class="page-tips">{{subTitle}}</view>
+      <image class="banner-img" src="{{insideChart}}" mode="widthFix"></image>
+      <view wx:for="{{myReceives}}" wx:key="index" class="receive-panel">
+        <view class="receive-title">砍价中商品</view>
+        <view class="flex-box flex-center">
+          <view class="receive-img"><image src="{{item.img}}" mode="aspectFit"></image></view>
+          <view class="receive-info flex-1">
+            <view class="cut-price">已砍<text>{{item.cutPrice}}</text>元，仅差<text>{{item.lavePrice}}</text>元</view>
+            <view class="cut-progress"><text style="width:{{item.progress}}%"></text></view>
+            <x-countDown endTimes="{{item.endTime}}" bindtimeFinish="actFinish">
+              <text slot="after">后结束</text>
+            </x-countDown>
+            <view class="bargain-btn" data-id="{{item.id}}" bindtap="clickContinue"><view class="button"><text>继续砍价</text></view></view>
+          </view>
+        </view>
+      </view>
+      <navigator wx:if="{{myReceives.length > 3}}" hover-class="none" url="/saleAct/pages/bargain/record/index?activityId={{activityId}}" class="more-receive">- 点击查看更多 -</navigator>
+      <view class="bargain-goods-list" bindtap="clickPro">
+        <view wx:if="{{isLoaded && list[0].length <= 0}}" class="no-data">暂无商品~</view>
+        <block wx:for="{{list}}" wx:key="index" wx:for-item="clist">
+          <view class="li" wx:for="{{clist}}" wx:key="index" data-id="{{item.proId}}">
+            <view class="pro-img-box nohand">
+              <view class="pro-img nohand">
+                <image src="{{item.img}}" mode="aspectFit" class="nohand"></image>
+              </view>
+            </view>
+            <view class="pro-title nohand">{{item.title}}</view>
+            <view class="pro-intro nohand">{{item.intros}}</view>
+            <view class="pro-button flex-box flex-center {{item.nowStockNum <= 0 ? 'not-num' : ''}}" data-type="btn" data-pindex="{{item.currpage}}" data-index="{{index}}" data-num="{{item.nowStockNum}}" data-cuttype="{{item.cutType}}">
+              <view class="flex-1 nohand">￥<text class="int-price">{{item.intPrice}}</text><text wx:if="{{item.decPrice}}" class="dec-price">.{{item.decPrice}}</text> 特价</view>
+              <text class="right-txt nohand">参与砍价</text>
+            </view>
+          </view>
+        </block>
+      </view>
+      <!--加载完毕-->
+      <view class="load-more"><x-more show="{{showMore}}" noMore="{{noMore}}" /></view>
+    </scroll-view>
+    <view class="bargain-btn bottom-btn no-ani" catchtap="goMyLogs"><view class="button"><text>我的砍价商品</text></view></view>
+  </view>
+  <!--悬浮分享按钮-->
+  <x-floatmenu wx:if="{{showDiv}}" btnText="分享" floatType="4">
+    <view slot="item1" class="share-icon float-share-icon">
+      <button class="share-icon" open-type="share"><van-icon name="share" /></button>
+    </view>
+    <view slot="item2" class="share-icon creat-poster-icon" catchtap="creatPoster"><text>生成\n海报</text></view>
+    <view slot="mask" wx:if="{{!$.isVip || $.isBan || showIconMask || !$.isWxChat}}" class="btn-mask" catchtap="checkActJoin"></view>
+  </x-floatmenu>
+  <!--确认砍价浮层-->
+  <van-popup show="{{popupShow}}" position="bottom" bind:close="popupClose">
+    <view class="pop-box">
+      <view class="pop-title">确认砍价信息<text bindtap="popupClose">×</text></view>
+      <view class="pop-info flex-box flex-center">
+        <view class="pop-pro-img"><image wx:if="{{choosePro.img}}" src="{{choosePro.img}}" mode="aspectFit"></image></view>
+        <view class="pop-pro-info">
+          <view class="pop-pro-title">{{choosePro.title}}</view>
+          <view class="pop-pro-intro">{{choosePro.intros}}</view>
+          <view class="pop-pro-price">专柜特价：￥{{choosePro.oldPrice}}</view>
+          <view class="pop-cut-price flex-box flex-center"><text>￥</text>{{choosePro.disPrice}} <text class="prod-disPrice-tag">最低特价</text></view>
+        </view>
+      </view>
+      <view class="cut-steps">
+        <image src="https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/bargain_step.png?v=1.0"></image>
+        <view class="warn-box" wx:if="{{notice}}">
+          <view class="wran-tit">注意事项：</view>
+          <scroll-view type="list" scroll-y class="wran-li"><template is="wxParse" data="{{wxParseData:content.nodes}}"></template></scroll-view>
+        </view>
+      </view>
+      <view class="bargain-btn pop-button" catchtap="startBargain"><view class="button"><text>开始砍价</text></view></view>
+    </view>
+  </van-popup>
+  <!--合成海报-->
+  <x-creatSharePoster id="creatSharePoster" shareImage="{{shareImage}}" posterTitle="{{shareTitle}}"></x-creatSharePoster>
+  <van-toast id="van-toast" />
+  <van-dialog id="van-dialog" />
+</view>

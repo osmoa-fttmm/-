@@ -1,0 +1,411 @@
+/* packagePerson/pages/index/storeMana.wxss */
+
+/* ===== 页面整体 ===== */
+.page-body {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+}
+
+/* ===== 通用卡片 ===== */
+.section-card {
+  background: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  padding: 30rpx;
+  margin-bottom: 24rpx;
+  overflow: hidden;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 20rpx;
+}
+
+/* ===== 门头照区域 ===== */
+.hero-card {
+  padding: 0;
+  position: relative;
+  height: 360rpx;
+  margin-top: 20rpx;
+}
+
+.hero-image {
+  width: 100%;
+  height: 360rpx;
+  display: block;
+  border-radius: 16rpx;
+}
+
+.hero-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.45));
+  border-radius: 0 0 16rpx 16rpx;
+}
+
+.hero-text {
+  font-size: 24rpx;
+  color: #fff;
+  margin-left: 10rpx;
+}
+
+.hero-placeholder {
+  width: 100%;
+  height: 360rpx;
+  background: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16rpx;
+}
+
+.hero-placeholder-text {
+  font-size: 26rpx;
+  color: #ccc;
+  margin-top: 16rpx;
+}
+
+.hero-uploading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 16rpx;
+}
+
+/* ===== 信息行 ===== */
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.info-row:last-of-type {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: #999;
+  flex-shrink: 0;
+  margin-right: 20rpx;
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: #333;
+  text-align: right;
+  word-break: break-all;
+}
+
+.info-value-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+/* ===== 地图小窗 ===== */
+.map-wrapper {
+  margin-top: 20rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  border: 1rpx solid #eee;
+}
+
+.map-preview {
+  width: 100%;
+  height: 300rpx;
+}
+
+.map-tip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14rpx 0;
+  background: #fafafa;
+}
+
+.map-tip-text {
+  font-size: 24rpx;
+  color: #666;
+  margin-left: 8rpx;
+}
+
+/* ===== 位置纠错入口 ===== */
+.report-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 20rpx 0;
+  margin-top: 8rpx;
+  min-height: 80rpx;
+  box-sizing: border-box;
+  border-radius: 8rpx;
+  transition: background-color 0.15s ease;
+}
+
+.report-link-hover {
+  background-color: rgba(25, 137, 250, 0.08);
+}
+
+.report-link-text {
+  font-size: 24rpx;
+  color: #1989fa;
+  margin-right: 4rpx;
+}
+
+/* ===== 导购列表 ===== */
+.clerk-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.clerk-item:last-child {
+  border-bottom: none;
+}
+
+.clerk-avatar-wrap {
+  flex-shrink: 0;
+  margin-right: 20rpx;
+}
+
+.clerk-avatar,
+.bind-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  display: block;
+  background: #f0f0f0;
+  border: 1rpx solid rgba(0, 0, 0, 0.04);
+}
+
+.clerk-avatar-fallback {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: #e8e8e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clerk-avatar-letter {
+  font-size: 28rpx;
+  color: #999;
+  font-weight: 500;
+}
+
+.clerk-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.clerk-name {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 6rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clerk-phone {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.clerk-tag {
+  flex-shrink: 0;
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  margin-left: 16rpx;
+}
+
+/* ===== ISSUE-065 绑定状态 tag（按 bind_status 枚举渲染） ===== */
+.bind-tag {
+  flex-shrink: 0;
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  margin-left: 16rpx;
+  line-height: 1.6;
+}
+
+/* fully_bound 全渠道：深绿（最正面） */
+.bind-tag--green {
+  background: #d7f5e0;
+  color: #0a8a3f;
+  font-weight: 500;
+}
+
+/* wecom_only 企微可用：普通绿 */
+.bind-tag--green-soft {
+  background: var(--bind-green-bg);
+  color: var(--bind-green);
+}
+
+/* mp_only 小程序可用：蓝色（正面） */
+.bind-tag--blue {
+  background: #e6f3ff;
+  color: #1989fa;
+}
+
+/* phone_only 待激活：黄色（提示动作） */
+.bind-tag--yellow {
+  background: var(--bind-yellow-bg);
+  color: var(--bind-yellow);
+}
+
+/* 兼容保留（老 class 名） */
+.bind-tag--orange {
+  background: var(--bind-orange-bg);
+  color: var(--bind-orange);
+}
+
+/* no_phone / no_pos / 未知 ：灰色 */
+.bind-tag--gray {
+  background: var(--bind-gray-bg);
+  color: var(--bind-gray);
+}
+
+/* disabled 已停用：红色 */
+.bind-tag--red {
+  background: var(--bind-red-bg);
+  color: var(--bind-red);
+}
+
+/* ===== ISSUE-068 返工：导购卡片两行布局 =====
+   第 1 行：姓名 + 脱敏手机号（.clerk-info）
+   第 2 行：3 列渠道点+label（完整复刻 customerDetail .channel-status-row / .channel-item / .channel-dot）
+   窄屏 360px (750rpx) 容器：头像 72rpx + margin 20rpx + 主区 ~620rpx，
+   第 2 行 3 列 × (12rpx点 + 8rpx gap + 4 字 label ≈ 110rpx) ≈ 350rpx + 状态 label ≈ 120rpx，
+   有 space-between 余量，不溢出。 */
+.clerk-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.channel-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 16rpx 0 0;
+  margin-top: 12rpx;
+  border-top: 1rpx solid #f1f5f9; /* 淡灰分隔线 */
+}
+
+.channel-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.channel-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.channel-dot--active {
+  background: #10b981; /* 与 customerDetail dot-active 同色 */
+}
+
+.channel-dot--inactive {
+  background: #d1d5db; /* 与 customerDetail dot-inactive 同色 */
+}
+
+.channel-label {
+  font-size: 22rpx;
+  color: #1e293b;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.channel-label--inactive {
+  color: #94a3b8;
+}
+
+/* overall 色调（驱动 3 点整体颜色覆盖）*/
+.channel-status-row--red .channel-dot--active,
+.channel-status-row--red .channel-dot--inactive {
+  background: #ef4444; /* disabled 红色警示 */
+  opacity: 0.55;
+}
+.channel-status-row--red .channel-label {
+  color: var(--bind-red);
+}
+
+.channel-status-row--yellow .channel-dot--active {
+  background: #f59e0b; /* no_pos 占位黄 */
+}
+
+/* 状态副标题 label（放在第 2 行右侧，一眼归纳） */
+.channel-summary {
+  flex-shrink: 0;
+  font-size: 22rpx;
+  padding: 2rpx 14rpx;
+  border-radius: 18rpx;
+  line-height: 1.6;
+  margin-left: auto;
+}
+
+.clerk-empty {
+  padding: 40rpx 0;
+  text-align: center;
+}
+
+.clerk-empty-text {
+  font-size: 26rpx;
+  color: #ccc;
+}
+
+/* ===== 弹窗内容 ===== */
+.dialog-body {
+  padding: 24rpx 32rpx;
+}
+
+.dialog-textarea {
+  width: 100%;
+  font-size: 28rpx;
+  color: #333;
+  padding: 20rpx;
+  border: 1rpx solid #e5e5e5;
+  border-radius: 12rpx;
+  box-sizing: border-box;
+  background: #fafafa;
+  line-height: 1.6;
+}

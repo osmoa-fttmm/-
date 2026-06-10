@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run dev 2>&1 | head -80)",
+      "Bash(npm run dev 2>&1 | head -50)",
+      "Bash(npx sass src/styles/variables.scss --no-source-map 2>&1 | tail -5)",
+      "Bash(npx sass src/styles/gvars.scss --no-source-map --load-path=src/styles 2>&1 | tail -5)",
+      "Bash(export NODE_OPTIONS=--openssl-legacy-provider && npx vue-cli-service build --no-clean 2>&1 | grep -i \"error\\\\|ERROR\\\\|warning\\\\|Compiled\\\\|DONE\\\\|Build\" | head -20)",
+      "Bash(npm run dev 2>&1 | head -30)",
+      "Bash(npx vue-cli-service build --mode development --no-clean 2>&1 | tail -20)"
+    ]
+  }
+}

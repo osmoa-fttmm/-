@@ -1,0 +1,311 @@
+/* ==========================================================
+   会员注册页 — 复刻设计稿视觉
+   设计令牌:
+     页面背景: #FAFAF9
+     文本主色: #1D1D1F
+     文本次色: #6E6E73
+     文本三级: #7C7C82 / #9D9DA3
+     输入背景: #F5F5F7
+     卡片背景: #FFFFFF
+     边框: #F0F0F0
+   ========================================================== */
+
+page {
+    background-color: #FAFAF9;
+}
+.page-wrap {
+    min-height: 100vh;
+    background-color: #FAFAF9;
+    padding: 0 40rpx;
+    box-sizing: border-box;
+}
+
+/* ========== Logo + 标题 ========== */
+.reg-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 140rpx;
+    padding-bottom: 16rpx;
+}
+.reg-logo {
+    height: 40rpx;
+    margin-bottom: 32rpx;
+}
+.reg-title {
+    font-size: 36rpx;
+    font-weight: 600;
+    color: #1D1D1F;
+    letter-spacing: 4rpx;
+}
+.reg-subtitle {
+    font-size: 24rpx;
+    color: #7C7C82;
+    letter-spacing: 3rpx;
+    margin-top: 8rpx;
+}
+
+/* ========== 表单卡片 ========== */
+.reg-card {
+    background: #FFFFFF;
+    border-radius: 32rpx;
+    padding: 48rpx;
+    box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+    border: 2rpx solid #F0F0F0;
+    margin-top: 48rpx;
+}
+
+/* ========== 字段组 ========== */
+.field-group {
+    margin-bottom: 32rpx;
+}
+.field-group:last-child {
+    margin-bottom: 0;
+}
+.field-label {
+    font-size: 24rpx;
+    color: #6E6E73;
+    letter-spacing: 3rpx;
+    font-weight: 500;
+    margin-bottom: 16rpx;
+}
+.field-row {
+    display: flex;
+    align-items: center;
+    background: #F5F5F7;
+    border-radius: 24rpx;
+    padding: 0 32rpx;
+    height: 88rpx;
+}
+.field-icon {
+    width: 32rpx;
+    height: 32rpx;
+    flex-shrink: 0;
+    margin-right: 24rpx;
+}
+.field-input {
+    flex: 1;
+    min-width: 0;
+    font-size: 28rpx;
+    color: #1D1D1F;
+    letter-spacing: 2rpx;
+    background: transparent;
+}
+.field-placeholder {
+    color: #9D9DA3;
+    letter-spacing: 2rpx;
+}
+.field-value {
+    flex: 1;
+    min-width: 0;
+    font-size: 28rpx;
+    color: #9D9DA3;
+    letter-spacing: 2rpx;
+}
+.field-value-filled {
+    color: #1D1D1F;
+}
+.field-arrow {
+    flex-shrink: 0;
+    margin-left: 8rpx;
+    font-size: 36rpx;
+    color: #7C7C82;
+    font-weight: 300;
+    line-height: 1;
+}
+
+/* 一键授权按钮 */
+.field-auth-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #1D1D1F;
+    color: #FFFFFF;
+    font-size: 22rpx;
+    font-weight: 500;
+    letter-spacing: 2rpx;
+    padding: 12rpx 24rpx;
+    border-radius: 16rpx;
+    line-height: 1.2;
+    flex-shrink: 0;
+    margin: 0;
+    min-height: 0;
+}
+.field-auth-btn::after {
+    border: none;
+}
+
+/* ========== POS 会员字段锁定 ========== */
+.field-disabled {
+  background-color: #EAEAEC;
+}
+.field-disabled .field-input,
+.field-disabled .field-value {
+  color: #7C7C82;
+}
+.field-pos-tag {
+  font-size: 20rpx;
+  color: #fff;
+  background: linear-gradient(135deg, #E8B67A, #D4A06A);
+  padding: 4rpx 12rpx;
+  border-radius: 16rpx;
+  white-space: nowrap;
+  margin-left: 12rpx;
+  flex-shrink: 0;
+}
+
+/* ========== 协议勾选 ========== */
+.agree-row {
+    display: flex;
+    align-items: flex-start;
+    margin-top: 40rpx;
+    padding: 0 8rpx;
+}
+.agree-checkbox {
+    width: 36rpx;
+    height: 36rpx;
+    border-radius: 8rpx;
+    border: 2rpx solid #D4D4D4;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2rpx;
+    margin-right: 20rpx;
+    transition: all 0.2s ease;
+}
+.agree-checkbox-checked {
+    background: #1D1D1F;
+    border-color: #1D1D1F;
+}
+.agree-check-icon {
+    width: 24rpx;
+    height: 24rpx;
+}
+.agree-text {
+    font-size: 22rpx;
+    color: #6E6E73;
+    line-height: 1.6;
+    letter-spacing: 2rpx;
+}
+.agree-link {
+    color: #1D1D1F;
+    font-weight: 500;
+}
+
+/* ========== 注册按钮 ========== */
+.reg-btn {
+    width: 100%;
+    height: 96rpx;
+    border-radius: 24rpx;
+    font-size: 30rpx;
+    font-weight: 600;
+    letter-spacing: 3rpx;
+    margin-top: 40rpx;
+    background: #E5E5E5;
+    color: #7C7C82;
+    border: none;
+    transition: all 0.2s ease;
+}
+.reg-btn::after {
+    border: none;
+}
+.reg-btn-active {
+    background: #1D1D1F;
+    color: #FFFFFF;
+    box-shadow: 0 8rpx 24rpx rgba(0,0,0,0.15);
+}
+
+/* ========== 底部条款抽屉弹窗（ISSUE-073） ========== */
+.agree-sheet {
+    padding: 48rpx 40rpx calc(48rpx + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.agree-sheet-title {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #1D1D1F;
+    letter-spacing: 3rpx;
+    margin-bottom: 24rpx;
+    text-align: center;
+}
+.agree-sheet-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 8rpx;
+    column-gap: 4rpx;
+    margin-bottom: 48rpx;
+    padding: 0 20rpx;
+}
+.agree-sheet-link {
+    font-size: 24rpx;
+    color: #1D1D1F;
+    line-height: 1.8;
+    letter-spacing: 1rpx;
+    font-weight: 500;
+}
+.agree-sheet-btn {
+    width: 100%;
+    height: 96rpx;
+    border-radius: 24rpx;
+    font-size: 30rpx;
+    font-weight: 600;
+    letter-spacing: 3rpx;
+    background: #1D1D1F;
+    color: #FFFFFF;
+    border: none;
+    box-shadow: 0 8rpx 24rpx rgba(0,0,0,0.15);
+    line-height: 96rpx;
+    padding: 0;
+    margin: 0;
+}
+.agree-sheet-btn::after {
+    border: none;
+}
+
+/* ========== 已登录提示（保留） ========== */
+.already-vip-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    padding: 0 60rpx;
+}
+.already-vip-avatar {
+    width: 160rpx;
+    height: 160rpx;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4rpx solid rgba(0,0,0,0.06);
+    box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.1);
+    margin-bottom: 30rpx;
+}
+.already-vip-img {
+    width: 100%;
+    height: 100%;
+}
+.already-vip-name {
+    font-size: 36rpx;
+    font-weight: 600;
+    color: #1D1D1F;
+    margin-bottom: 12rpx;
+}
+.already-vip-phone {
+    font-size: 28rpx;
+    color: #86868B;
+    margin-bottom: 40rpx;
+    letter-spacing: 2rpx;
+}
+.already-vip-hint {
+    font-size: 26rpx;
+    color: #7C7C82;
+    padding: 16rpx 40rpx;
+    background: #FFFFFF;
+    border-radius: 40rpx;
+    box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}

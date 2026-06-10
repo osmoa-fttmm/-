@@ -1,0 +1,102 @@
+@import "../../wxParse/wxParse.wxss";
+
+.flex-box{
+  display: -webkit-flex;
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  display: flex;
+}
+.flex-center{
+  align-items: center;
+}
+.ofhty{
+  overflow-x:hidden; 
+  overflow-y:auto; 
+  -webkit-overflow-scrolling:touch; 
+  -moz-overflow-scrolling:touch;
+  -ms-overflow-scrolling:touch;
+}
+.tab-btns-box{
+  justify-content: space-around;
+}
+.tab-btn{
+  position: relative;
+  padding: 20rpx 30rpx;
+}
+.tab-btn.on{
+  font-weight: bolder;
+}
+.tab-btn.on::after{
+  position: absolute;
+  left: 50%;
+  bottom: 10rpx;
+  content: "";
+  width: 60rpx;
+  height: 4rpx;
+  background-color: #000;
+  border-radius: 30rpx;
+  margin-left: -30rpx;
+}
+.layer-box{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  z-index: 1000;
+}
+.layer-cont{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%,-50%);
+  transform: translate(-50%,-50%);
+  width: 90%;
+  height: 70%;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+  margin-top: 8%;
+}
+.layer-title{
+  width: 100%;
+  height: 80rpx;
+  color: #333;
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+  line-height: 80rpx;
+}
+.layer-main{
+  width: 100%;
+  height: calc(100% - 180rpx);
+  border: 2rpx solid #999;
+  border-radius: 20rpx;
+  color: #333;
+  font-size: 28rpx;
+  line-height: 1.6;
+  padding: 15rpx;
+  box-sizing: border-box;
+}
+.layer-main > view, .layer-main > scroll-view{
+  width: 100%;
+  height: 100%;
+}
+.layer-main .p-txt{
+  margin-bottom: 15rpx;
+}
+.layer-main .p-txt:last-child{
+  margin-bottom: 0;
+}
+.layer-close{
+  width: 60rpx;
+  height: 60rpx;
+  border: 2rpx solid #999;
+  border-radius: 50%;
+  color: #999;
+  text-align: center;
+  font-size: 40rpx;
+  margin: 20rpx auto 0;
+}

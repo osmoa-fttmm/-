@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "员工龙虎榜",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "x-waterfall": "/components/waterFall/waterfall",
+    "x-more": "/components/more/index",
+    "van-loading": "@vant/weapp/loading/index"
+  }
+}

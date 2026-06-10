@@ -1,0 +1,106 @@
+<van-cell-group inset title="订单统计（{{handleData.total_order_num}}）">
+  <view class="padding flex text-center text-grey bg-white shadow-warp">
+    <view class="flex flex-sub flex-direction solid-right">
+      <view class="text-xxl text-orange">{{handleData.wait_pay_order_num}}单</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-time"></text>待支付</view>
+    </view>
+    <view class="flex flex-sub flex-direction">
+      <view class="text-xxl text-yellow">{{handleData.wait_order_num}}单</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-check"></text>待完成</view>
+    </view>
+        <view class="flex flex-sub flex-direction">
+      <view class="text-xxl text-green">{{handleData.normal_order_num}}单</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-check"></text>已完成</view>
+    </view>
+        <view class="flex flex-sub flex-direction">
+      <view class="text-xxl text-red">{{handleData.refund_order_num}}单</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-close"></text>已退款</view>
+    </view>
+  </view>
+</van-cell-group>
+<van-cell-group inset title="金额统计">
+  <view class="padding flex text-center text-grey bg-white shadow-warp">
+    <view class="flex flex-sub flex-direction solid-right">
+      <view class="text-xl text-orange text-price">{{handleData.wait_pay_order_amt}}</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-time"></text>待支付</view>
+    </view>
+        <view class="flex flex-sub flex-direction">
+      <view class="text-xl text-yellow text-price">{{handleData.wait_order_amt}}</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-check"></text>待完成</view>
+    </view>
+    <view class="flex flex-sub flex-direction">
+      <view class="text-xl text-green text-price">{{handleData.normal_order_amt}}</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-check"></text>已完成</view>
+    </view>
+        <view class="flex flex-sub flex-direction">
+      <view class="text-xl text-red text-price">{{handleData.refund_order_amt}}</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-close"></text>已退款</view>
+    </view>
+  </view>
+</van-cell-group>
+<view class="margin-bottom" hover-class="none" hover-stop-propagation="false">
+    
+</view>
+
+<van-tabs active="{{ active }}" bind:change="onChange" sticky>
+  <van-tab title="待支付">
+    <block wx:for="{{orderList}}">
+    <view wx:if="{{item.order_status == 'WAIT_BUYER_PAY' || item.order_status == 'WAIT_BUYER_CONFIRM_PAY'|| item.order_status == 'TRADE_CLOSED'}}" class="margin-top" hover-class="none" hover-stop-propagation="false">
+        <van-cell-group inset title="{{item.order_status_text}}">
+            <van-cell title="来源平台" value="淘宝" />
+            <van-cell title="所属店铺" value="欧诗漫旗舰店" />
+            <van-cell title="宝贝" value="{{item.item_num}}件" label="{{item.suborder_item_text}}" />
+            <van-cell title="商品总额" value="{{item.pay_amt}}" />
+            <van-cell title="下单时间" value="{{item.order_time}}" />
+        </van-cell-group>
+    </view>
+</block>
+  </van-tab>
+  <van-tab title="待完成">
+        <block wx:for="{{orderList}}">
+    <view wx:if="{{item.order_status == 'WAIT_SELLER_SEND_GOODS' || item.order_status == 'SELLER_CONSIGNED_PART'|| item.order_status == 'WAIT_BUYER_CONFIRM_GOODS'|| item.order_status == 'PAID_FORBID_CONSIGN'}}" class="margin-top" hover-class="none" hover-stop-propagation="false">
+        <van-cell-group inset title="{{item.order_status_text}}">
+            <van-cell title="来源平台" value="淘宝" />
+            <van-cell title="所属店铺" value="欧诗漫旗舰店" />
+            <van-cell title="宝贝" value="{{item.item_num}}件" label="{{item.suborder_item_text}}" />
+            <van-cell title="商品总额" value="{{item.pay_amt}}" />
+            <van-cell title="下单时间" value="{{item.order_time}}" />
+        </van-cell-group>
+    </view>
+</block>
+  </van-tab>
+  <van-tab title="已完成">
+        <block wx:for="{{orderList}}">
+    <view wx:if="{{item.order_status == 'TRADE_BUYER_SIGNED' || item.order_status == 'TRADE_FINISHED'}}" class="margin-top" hover-class="none" hover-stop-propagation="false">
+        <van-cell-group inset title="{{item.order_status_text}}">
+            <van-cell title="来源平台" value="淘宝" />
+            <van-cell title="所属店铺" value="欧诗漫旗舰店" />
+            <van-cell title="宝贝" value="{{item.item_num}}件" label="{{item.suborder_item_text}}" />
+            <van-cell title="商品总额" value="{{item.pay_amt}}" />
+            <van-cell title="下单时间" value="{{item.order_time}}" />
+        </van-cell-group>
+    </view>
+</block>
+  </van-tab>
+  <van-tab title="已退款">
+        <block wx:for="{{orderList}}">
+    <view wx:if="{{item.order_status == 'TRADE_CLOSED_ALL_REFUND'}}" class="margin-top" hover-class="none" hover-stop-propagation="false">
+        <van-cell-group inset title="{{item.order_status_text}}">
+            <van-cell title="来源平台" value="淘宝" />
+            <van-cell title="所属店铺" value="欧诗漫旗舰店" />
+            <van-cell title="宝贝" value="{{item.item_num}}件" label="{{item.suborder_item_text}}" />
+            <van-cell title="商品总额" value="{{item.pay_amt}}" />
+            <van-cell title="下单时间" value="{{item.order_time}}" />
+        </van-cell-group>
+    </view>
+</block>
+  </van-tab>
+</van-tabs>

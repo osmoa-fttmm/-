@@ -1,0 +1,218 @@
+<wxs src="./exchangeLog.wxs" module="utils" />
+<view class="container ab" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" bind:goScrollTop="goScrollTop" headTitle="{{pageTitle}}" hasBorder="{{true}}"/>
+
+  <!-- ======================== -->
+  <!--  一级 Tab（胶囊式）       -->
+  <!-- ======================== -->
+  <view class="tab-bar">
+    <view class="tab-item {{tabIdx == 'gift' ? 'active' : ''}}" bindtap="changeTab" data-id="gift">小程序礼品券</view>
+    <view class="tab-item {{tabIdx == 'coupon' ? 'active' : ''}}" bindtap="changeTab" data-id="coupon">专柜平板券</view>
+  </view>
+
+  <scroll-view type="list" class="flex-1" scroll-y="true" scroll-top='{{scrollTopNum}}' scroll-with-animation="{{true}}" style="height:{{$.screenHeight - $.topLift - $.bottomLift - 50}}px" lower-threshold="500" bindscrolltolower="getMore">
+
+    <!-- ============================================================ -->
+    <!--  礼品券 Tab（按活动分组）                                      -->
+    <!-- ============================================================ -->
+    <block wx:if="{{tabIdx == 'gift'}}">
+
+      <!-- 统计卡片 -->
+      <view wx:if="{{isLoaded && giftStats.total > 0}}" class="stats-card">
+        <view class="stats-item">
+          <text class="stats-num">{{giftStats.total}}</text>
+          <text class="stats-label">总计</text>
+        </view>
+        <view class="stats-divider"></view>
+        <view class="stats-item">
+          <text class="stats-num stats-num-warning">{{giftStats.pending}}</text>
+          <text class="stats-label">未核销</text>
+        </view>
+        <view class="stats-divider"></view>
+        <view class="stats-item">
+          <text class="stats-num stats-num-success">{{giftStats.done}}</text>
+          <text class="stats-label">已核销</text>
+        </view>
+      </view>
+
+      <!-- 二级 Tab -->
+      <view wx:if="{{isLoaded && giftStats.total > 0}}" class="sub-tab-bar">
+        <view class="sub-tab-item {{giftFilter == 'all' ? 'active' : ''}}" bindtap="changeGiftFilter" data-filter="all">全部</view>
+        <view class="sub-tab-item {{giftFilter == 'pending' ? 'active' : ''}}" bindtap="changeGiftFilter" data-filter="pending">未核销({{giftStats.pending}})</view>
+        <view class="sub-tab-item {{giftFilter == 'done' ? 'active' : ''}}" bindtap="changeGiftFilter" data-filter="done">已核销</view>
+      </view>
+
+      <!-- 骨架屏 -->
+      <view wx:if="{{!isLoaded}}" class="skeleton-wrapper">
+        <view class="skeleton-li" wx:for="{{4}}" wx:key="*this">
+          <view class="skeleton-left shimmer"></view>
+          <view class="skeleton-right">
+            <view class="skeleton-title shimmer"></view>
+            <view class="skeleton-time shimmer"></view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view wx:elif="{{isLoaded && activityGroups.length == 0}}" class="no-data">暂无记录~</view>
+
+      <!-- 列表 -->
+      <view wx:else class="list">
+        <view
+          class="activity-group row-item"
+          wx:for="{{activityGroups}}"
+          wx:key="relationActivity"
+          wx:for-index="aIdx"
+          style="animation-delay:{{aIdx * 0.08}}s"
+        >
+          <!-- 活动头部 -->
+          <view class="activity-header" bindtap="toggleActivity" data-idx="{{aIdx}}">
+            <view class="activity-info">
+              <view class="activity-name">{{item.relationActivity}}</view>
+              <view class="activity-stats">
+                <text>共{{item.totalCount}}件</text>
+                <text class="dot">·</text>
+                <text class="stat-pending">未核销{{item.exchangedCount}}</text>
+                <text class="dot">·</text>
+                <text class="stat-done">已核销{{item.completedCount}}</text>
+              </view>
+            </view>
+            <view class="arrow-icon">
+              <text class="arrow-text">{{item._expanded ? '收起' : '展开'}}</text>
+            </view>
+          </view>
+
+          <!-- 活动下的礼品卡片（带筛选） -->
+          <block wx:if="{{item._expanded}}">
+            <block wx:for="{{item.gifts}}" wx:key="id" wx:for-item="gift" wx:for-index="gIdx">
+              <!-- 筛选条件: all=全部, pending=未核销(!=2), done=已核销(==2) -->
+              <view
+                wx:if="{{giftFilter == 'all' || (giftFilter == 'pending' && gift.exchangeStatus != '2') || (giftFilter == 'done' && gift.exchangeStatus == '2')}}"
+                class="gift-card flex-box row-item"
+                style="animation-delay:{{gIdx * 0.06}}s"
+              >
+                <!-- 商品图片 -->
+                <view class="gift-left">
+                  <image
+                    class="{{gift._loaded ? 'img-loaded' : ''}}"
+                    src="{{gift.coverImage}}"
+                    mode="aspectFill"
+                    lazy-load
+                    bindload="onGiftImgLoad"
+                    data-gidx="{{gIdx}}"
+                    data-aidx="{{aIdx}}"
+                  ></image>
+                </view>
+                <!-- 文字信息 -->
+                <view class="gift-right flex-1">
+                  <view class="gift-title">{{gift.giftName}}</view>
+                  <view wx:if="{{gift.memberCode}}" class="card-level-tag" style="color:{{utils.levelColor(gift.levelName)}};background:{{utils.levelBg(gift.levelName)}}">{{gift.levelName || 'POS会员'}}</view>
+                  <view class="gift-bottom flex-box flex-center">
+                    <view class="gift-time">{{gift.createAt}}</view>
+                    <view class="gift-contact">
+                      <text class="gift-nick">{{gift.nickName}}</text>
+                      <block wx:if="{{gift.phone}}">
+                        <text class="phone-action" catchtap="callPhone" data-phone="{{gift.phone}}">拨号</text>
+                        <text class="phone-action phone-action-copy" catchtap="copyPhone" data-phone="{{gift.phone}}">复制</text>
+                      </block>
+                    </view>
+                  </view>
+                </view>
+                <!-- 状态胶囊 -->
+                <view class="gift-status {{gift.exchangeStatus == '2' ? 'gift-status-done' : ''}}">
+                  {{gift.exchangeStatus == '2' ? '已核销' : '未核销'}}
+                </view>
+              </view>
+            </block>
+          </block>
+        </view>
+      </view>
+    </block>
+
+    <!-- ============================================================ -->
+    <!--  POS专柜券 Tab（分页列表）                                     -->
+    <!-- ============================================================ -->
+    <block wx:else>
+
+      <!-- 二级 Tab（券类型） -->
+      <view class="sub-tab-bar">
+        <view class="sub-tab-item {{couponTypeFilter == 'all' ? 'active' : ''}}" bindtap="changeCouponType" data-type="all">全部</view>
+        <view class="sub-tab-item {{couponTypeFilter == 'CONSUME' ? 'active' : ''}}" bindtap="changeCouponType" data-type="CONSUME">消费券</view>
+        <view class="sub-tab-item {{couponTypeFilter == 'GIFT' ? 'active' : ''}}" bindtap="changeCouponType" data-type="GIFT">礼品券</view>
+        <view class="sub-tab-item {{couponTypeFilter == 'NURSE' ? 'active' : ''}}" bindtap="changeCouponType" data-type="NURSE">护理券</view>
+      </view>
+
+      <!-- 统计卡片 -->
+      <view wx:if="{{isLoaded && couponStats.total > 0}}" class="stats-card">
+        <view class="stats-item">
+          <text class="stats-num">{{couponStats.total}}</text>
+          <text class="stats-label">总计</text>
+        </view>
+        <view wx:if="{{couponStats.expiring > 0}}" class="stats-divider"></view>
+        <view wx:if="{{couponStats.expiring > 0}}" class="stats-item">
+          <text class="stats-num stats-num-warning">{{couponStats.expiring}}</text>
+          <text class="stats-label">即将过期</text>
+        </view>
+        <view wx:if="{{couponStats.expired > 0}}" class="stats-divider"></view>
+        <view wx:if="{{couponStats.expired > 0}}" class="stats-item">
+          <text class="stats-num stats-num-danger">{{couponStats.expired}}</text>
+          <text class="stats-label">已过期</text>
+        </view>
+      </view>
+
+      <!-- 骨架屏 -->
+      <view wx:if="{{!isLoaded && (!couponLists[0] || couponLists[0].length <= 0)}}" class="skeleton-wrapper">
+        <view class="skeleton-li" wx:for="{{4}}" wx:key="*this" style="height:200rpx;flex-direction:column">
+          <view class="skeleton-title shimmer" style="width:70%;margin-bottom:16rpx"></view>
+          <view class="skeleton-time shimmer" style="width:50%;margin-bottom:12rpx"></view>
+          <view class="skeleton-time shimmer" style="width:60%"></view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view wx:elif="{{isLoaded && (!couponLists[0] || couponLists[0].length <= 0)}}" class="no-data">暂无记录~</view>
+
+      <!-- 列表 -->
+      <view wx:else class="list">
+        <block wx:for="{{couponLists}}" wx:key="index" wx:for-item="clist">
+          <view
+            class="coupon-card row-item"
+            wx:for="{{clist}}"
+            wx:key="couponCode"
+            style="animation-delay:{{index * 0.06}}s"
+          >
+            <!-- 过期预警角标 -->
+            <view wx:if="{{item._expiryTag == 'expired'}}" class="expiry-badge expiry-expired">已过期</view>
+            <view wx:elif="{{item._expiryTag == 'expiring'}}" class="expiry-badge expiry-warning">剩{{item._expiryDays}}天</view>
+
+            <view class="coupon-name">{{item.couponName}}</view>
+            <view class="coupon-member-row" wx:if="{{item.memberName || item.levelName}}">
+              <text wx:if="{{item.memberName}}" class="coupon-member-name">{{item.memberName}}</text>
+              <view wx:if="{{item.levelName}}" class="card-level-tag" style="color:{{utils.levelColor(item.levelName)}};background:{{utils.levelBg(item.levelName)}}">{{item.levelName}}</view>
+              <text wx:if="{{item.memberCode}}" class="phone-action coupon-detail-btn" catchtap="goCustomerDetail" data-code="{{item.memberCode}}">详情</text>
+            </view>
+            <view class="coupon-row" wx:if="{{item.mobilePhone}}">
+              <view class="coupon-phone-row">
+                <text class="phone-action" catchtap="callPhone" data-phone="{{item.mobilePhone}}">拨号</text>
+                <text class="phone-action phone-action-copy" catchtap="copyPhone" data-phone="{{item.mobilePhone}}">复制</text>
+              </view>
+            </view>
+            <view class="coupon-row">
+              <text class="coupon-label">有效期</text>
+              <text class="coupon-value {{item._expiryTag == 'expired' ? 'text-danger' : (item._expiryTag == 'expiring' ? 'text-warning' : '')}}">{{item.fromDate}} ~ {{item.thruDate}}</text>
+            </view>
+            <view class="coupon-bottom flex-box flex-center">
+              <view class="coupon-type">{{item.couponType}}</view>
+              <view class="coupon-time">领取: {{item.createAt}}</view>
+            </view>
+          </view>
+        </block>
+      </view>
+
+      <!-- 加载更多 -->
+      <x-more show="{{couponShowMore}}" noMore="{{couponNoMore}}" />
+      <view class="no-more" wx:if="{{isLoaded && couponCurrpage >= couponPages && couponLists[0] && couponLists[0].length > 0}}">- 没有更多了 -</view>
+    </block>
+
+  </scroll-view>
+</view>

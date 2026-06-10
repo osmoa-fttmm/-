@@ -1,0 +1,57 @@
+<block wx:if="{{showPage}}">
+<view class="container ab">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" bind:goScrollTop="goScrollTop"/>
+  <view wx:if="{{isSkeleton}}" class="page-loading">
+    <van-loading size="24px" vertical>加载中...</van-loading>
+  </view>
+  <block wx:else>
+  <block wx:if="{{showDiv}}">
+    <!--顶部信息-->
+    <view class="sticky-header entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.08s">
+      <view class="top-info">
+        <view class="head-img"><image src="{{$.userInfo.headimgurl}}" mode="aspectFill"></image></view>
+        <view class="name flex-1">{{$.userInfo.nickName}}</view>
+        <view class="nums">{{$.userInfo.integral}}</view>
+        <view class="small">可用珍珠币</view>
+        <view class="top-share-trigger" bindtap="toggleShareMenu">分享</view>
+      </view>
+    </view>
+
+    <view wx:if="{{isShow25ExchangeActivity}}" class="exchange-25 entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.24s" catch:tap="go25ExchangeActivity">
+      2025年积分兑换专区,点此前往
+    </view>
+
+    <!--珍珠币礼品列表-->
+    <view class="list-box flex-1">
+      <view wx:if="{{list.length == 0 && isLoaded}}" class="no-list">暂无礼品~</view>
+      <scroll-view wx:else scroll-y scroll-top='{{scrollTopNum}}' scroll-with-animation="{{true}}" lower-threshold="200" bindscrolltolower="getMore" class="list">
+        <view class="list-grid">
+        <view style="height:24rpx;width:100%;"></view>
+        <view class="list-item entrance-scale {{pageReady ? 'entrance-visible' : ''}}" style="--delay:{{0.24 + index * 0.06}}s" wx:for="{{list}}" wx:key="index" hover-class="touch-feedback-hover" hover-stay-time="150">
+          <navigator class="item-cont" hover-class="none" url="giftDetail?id={{item.id}}">
+            <view class="pro-img"><image src="{{item.proImg}}" mode="aspectFit"></image></view>
+            <view class="pro-title">{{item.proTtile}}</view>
+            <view class="flex-box flex-center">
+              <view class="pro-integral"><text class="pro-integral-num">{{item.proIntegral}}</text>珍珠币</view>
+              <view class="pro-integral"><text class="pro-integral-num">{{item.giftNumber}}</text>剩余</view>
+            </view>
+          </navigator>
+        </view>
+        </view>
+        <x-more show="{{showMore}}" noMore="{{noMore}}" />
+      </scroll-view>
+    </view>
+  </block>
+  </block>
+  <!-- 分享菜单 -->
+  <view wx:if="{{showShareMenu}}" class="share-overlay" catchtap="toggleShareMenu"></view>
+  <view class="share-popup {{showShareMenu ? 'share-popup-show' : ''}}" style="top:{{sharePopupTop}}px">
+    <button class="share-popup-item" open-type="share" bindtap="toggleShareMenu">分享给朋友</button>
+    <view class="share-popup-divider"></view>
+    <view class="share-popup-item" bindtap="creatPoster">生成海报</view>
+  </view>
+  <!--生成页面分享海报-->
+  <x-creatSharePoster id="creatSharePoster" shareImage="{{posterShareImage}}" posterTitle="{{posterShareTitle}}"></x-creatSharePoster>
+  <van-toast id="van-toast" />
+</view>
+</block>

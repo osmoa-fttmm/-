@@ -1,0 +1,11 @@
+  .body{
+    height: 2334rpx;
+    width: 750rpx;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/1b027e58-1e7a-49a4-a3a0-b1443c5110c6.jpg) no-repeat;
+    background-size: cover;
+    background-position: center center;
+  }

@@ -1,0 +1,59 @@
+<view wx:if="{{isSkeleton}}" class="page-loading">
+  <van-loading size="24px" vertical>加载中...</van-loading>
+</view>
+
+<!-- 主内容 -->
+<view wx:else class="body page-content-transition">
+    <!-- 分数区域: blur-scale-enter -->
+    <view class="info-box blur-scale-enter">
+        <view class="result">您本次的分数为：
+            <view class="result-number">{{examInfo.score}}</view>
+            <text class="result-unit">分</text>
+        </view>
+        <view class="result">考试内容：
+            <view class="result-import">{{title}}</view>
+        </view>
+    </view>
+    <!-- 查看答题详情入口 -->
+    <view class="detail-btn" bindtap="goPreviewPage">
+        <text>查看答题详情</text>
+        <text class="arrow">></text>
+    </view>
+    <!-- 错题卡片: entrance-item stagger -->
+    <!-- <block wx:for="{{questionList}}" wx:key="index">
+        <block wx:if="{{!item.isAnserRight}}">
+            <view class="question-box question-box-fail entrance-item {{pageReady ? 'entrance-visible' : ''}}"
+                  style="--delay:{{item._delay}}">
+                <view class="question-info-box">
+                    <view class="question-info-type">
+                        {{
+                            item.type == '1' ? '单选题' :
+                            item.type == '2' ? '多选题' :
+                            item.type == '3' ? '判断题' :
+                            '简答题'
+                        }}
+                    </view>
+                    <view class="question-info-score {{!item.isAnserRight ? 'question-info-score-fail' : ''}}">
+                        {{item.isAnserRight ? '+' : '-'}}5分
+                    </view>
+                    <view class="question-info-result">
+                        <view class="{{item.isAnserRight ? 'question-info-result-success' : 'question-info-result-error'}}">
+                            {{item.isAnserRight ? '恭喜您答对了' : '您答错了'}}
+                        </view>
+                            ，答案为：
+                        <view class="question-info-result-success">{{item.rightString}}</view>
+                        <block wx:if="{{!item.isAnserRight}}">
+                            ，您选择：
+                            <view class="question-info-result-error">{{item.chooseString}}</view>
+                        </block>
+                    </view>
+                </view>
+                <view class="question-title">{{item.title}}</view>
+                <block wx:for="{{item.answerList}}" wx:key="index" wx:for-index="subindex" wx:for-item="subitem">
+                    <view class="choose-item-sec {{subitem.isRight == '1' ? 'choose-item-active' : ''}} ">{{subitem.title}}</view>
+                </block>
+            </view>
+        </block>
+    </block> -->
+    <view class="footer"></view>
+</view>

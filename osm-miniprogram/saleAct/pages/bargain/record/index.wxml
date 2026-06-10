@@ -1,0 +1,41 @@
+<view class="container container2 ab ofht" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" header-bg="header-bg" title-style="header-color"/>
+  <view class="main flex-1" wx:if="{{showDiv}}">
+    <view class="tab-btns" bindtap="tabChange">
+      <view class="tab-li {{tabIdx == 0 ? 'on' : ''}}" data-status="0">砍价中</view>
+      <view class="tab-li {{tabIdx == 2 ? 'on' : ''}}" data-status="2">砍价成功</view>
+    </view>
+    <scroll-view type="list" scroll-y class="ab list" scroll-with-animation="{{true}}" lower-threshold="100" bindscrolltolower="getMore">
+      <view wx:if="{{isLoaded && list[0].length <= 0}}" class="no-data">暂无数据~</view>
+      <block wx:for="{{list}}" wx:key="index" wx:for-item="clist">
+        <view class="li" wx:for="{{clist}}" wx:key="index">
+          <navigator hover-class="none" url="/saleAct/pages/bargain/productDetail/index?id={{item.haggleId}}&activityId={{item.activityId}}" class="flex-box flex-center">
+            <view class="prod-img"><image src="{{item.img}}" mode="aspectFit"></image></view>
+            <view class="prod-info flex-1">
+              <view class="title">{{item.title}}</view>
+              <view class="intros">{{item.intros}}</view>
+              <x-countDown endTimes="{{item.endTime}}" bindtimeFinish="actFinish">
+                <text slot="after">后结束</text>
+              </x-countDown>
+              <view class="old-price">专柜特价：{{item.oldPrice}}</view>
+              <view class="cut-price flex-box flex-center"><text>￥</text>{{item.cutPrice}} <text class="prod-disPrice-tag">最低特价</text></view>
+            </view>
+          </navigator>
+          <view class="btns">
+            <view wx:if="{{tabIdx == 2}}" class="bargain-btn long-btn {{item.isVerification == 1 ? 'finish-btn' : 'succuess-btn'}}" catchtap="clickBtn" data-status="{{item.isGet}}" data-recordid="{{item.id}}" data-awardedid="{{item.awardedId}}" data-prodid="{{item.haggleId}}" data-pindex="{{item.currpage}}" data-index="{{index}}" data-address="{{item.isFillInAddress}}"><view class="button"><text>{{item.isFillInAddress ? (item.mailAddress ? '已填写地址' : '待填写地址') : (item.isGet == 0 ? '待选择专柜' : (item.isVerification == 0 ? '待核销' : '已核销'))}}</text></view></view>
+            <block wx:else>
+              <view class="bargain-btn continue-btn" catchtap="clickBtn" data-recordid="{{item.id}}" data-prodid="{{item.haggleId}}"><view class="button"><text>继续砍</text></view></view>
+            </block>
+          </view>
+        </view>
+      </block>
+      <!--加载完毕-->
+      <view class="load-more"><x-more show="{{showMore}}" noMore="{{noMore}}" /></view>
+    </scroll-view>
+  </view>
+  <!--确认门店并保存图片-->
+  <x-creatOrderPoster recordId="{{recordId}}" bindchangeList="changeListStatus"></x-creatOrderPoster>
+  <!--填写地址-->
+  <x-address id="addressForm" activityType="{{3}}" awardedId="{{awardedId}}" bindchangeAddressStatus="changeAddressStatus"></x-address>
+</view>
+

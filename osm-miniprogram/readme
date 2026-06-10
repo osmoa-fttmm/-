@@ -1,0 +1,219 @@
+git remote set-url origin https://git.code.tencent.com/xxxx/osm-miniprogram.git
+git remote -v
+账户名 令牌
+
+---
+
+## 版本更新记录
+
+### v5.6.9 (2026-01-19)
+
+#### 📝 文档更新
+- 更新 `readme`：添加 v5.6.9 版本记录（整理与补充 5.6.x 变更说明）
+- 说明：将 v5.6.8 的文档项上移并补充条目索引
+
+---
+
+### v5.6.8 (2026-01-16)
+
+#### 📝 文档更新
+- 更新 `readme`：添加 v5.6.8 版本记录与笔记详情页 UI 优化说明
+- 规范 NPM 组件修改说明的示例说明文字
+
+---
+
+### v5.6.7 (2026-01-16)
+
+#### 🎨 笔记详情页UI优化 (home/detail)
+- note-header 导航栏固定：
+  - 设置 `position: fixed` 固定在顶部，滚动时不跟随移动
+  - 添加 `z-index: 100` 确保层级正确
+  - 添加轻微阴影增加层次感
+  - main-box 添加 `margin-top` 避免被固定 header 遮挡
+
+---
+
+### v5.6.6 (2026-01-16)
+
+#### 🎨 产品详情页UI优化 (proDetail)
+- 页面结构重构：
+  - 改用原生页面滚动，解决内容被截断的问题
+  - 自定义沉浸式导航栏，透明→白色渐变效果
+  - 内容区域与相关推荐分离为独立卡片，增加层次感
+- banner 组件优化：
+  - 页数指示器 (x/x) 从左上角移至右下角
+- 图片预览浮层优化：
+  - 提高 z-index 确保完全覆盖页面内容
+  - 修复关闭按钮位置计算
+
+---
+
+### v5.6.5 (2026-01-16)
+
+#### 🐛 问题修复
+- 修复2025除夕活动页面滚动时出现多层背景的问题
+  - 使用 `scroll-view` 替代原生页面滚动
+  - 设置 `bounces="{{false}}"` 禁用橡皮筋回弹效果
+  - 页面配置添加 `disableScroll: true`
+
+---
+
+### v5.6.4 (2026-01-16)
+
+#### ✨ 新增功能
+- 新增2025年农历除夕摇一摇抽奖活动页面 (`packagePerson/pages/2025-Spring-Festical`)
+  - 支持摇一摇手势触发抽奖，贝壳摇晃动画效果
+  - 设备不支持加速度传感器时自动跳过摇一摇直接展示结果
+  - 调试模式 `mockShakeEnabled` 支持点击模拟摇一摇
+  - 吸顶导航栏，滚动时背景切换效果
+
+#### 🎨 签到日历样式优化
+- 今日未签到样式优化：
+  - 未选中时：红色文字 `#F24024` + 红色呼吸圆环动画
+  - 选中时：白色文字 + 白色圆环（与红色背景形成对比）
+- 今日已签到：绿色渐变背景 + 白色对勾
+- 历史已签到：绿色渐变背景 + 白色对勾
+- 底部信息文案：今日未签到显示"未签到"，已签到显示"✓"
+
+#### 📦 代码结构调整
+- 移动 `js-base64`、`base64ToPath` 到 packagePerson 子包
+- 删除未使用的 `lottie-miniprogram` 依赖
+
+---
+
+### v5.6.3 (2026-01-15)
+
+#### 🐛 问题修复
+- 修复 custom-tab-bar 目录结构错误导致 tabBar 页面无法跳转的问题
+- 修复签到日历样式问题：
+  - 今日已签但未选中时，文字改为深绿色 `#389e0d`，避免与背景颜色相近难以辨别
+  - 已签日期被选中时，文字和底部信息正确变为白色
+  - 统一所有已签日期的底部信息为"✓"
+
+#### 🔧 代码优化
+- 简化 tabbar 组件的 `goPage` 方法，统一跳转逻辑并添加错误日志
+
+---
+
+### v5.6.2 (2026-01-15)
+
+#### 🎨 活动页面组件化重构
+- 从 `pages/activity/index.wxml` 提取 6 个可复用组件：
+  - `welcomeBanner` - 欢迎横幅组件
+  - `buttonGrid` - 按钮网格组件
+  - `featureCard` - 功能卡片组件
+  - `activityCard` - 活动卡片组件
+  - `successDialog` - 成功弹窗组件
+  - `wecomPopup` - 企微弹窗组件
+- 优化 `pages/activity/index.wxss`，代码量从 532 行精简至 90 行
+- 优化 `pages/activity/index.js`，代码量从 857 行精简至 340 行（减少 60%）
+
+#### ✨ 签到日历 UI 优化
+- 新增签到日历自定义样式支持
+- 今日未签到：红色边框 + 脉冲动画提示
+- 今日已签到：绿色渐变背景 + 白色文字
+- 历史已签到：绿色文字 + 浅绿色背景圆
+- 添加 formatter 函数动态设置日期 className 和 bottomInfo
+
+#### 📝 文档更新
+- 添加 NPM 组件修改说明，方便团队成员在 `npm install` 后手动应用定制样式
+
+---
+
+## NPM 组件修改说明
+
+> ⚠️ 以下修改是直接在 `miniprogram_npm` 目录下进行的，`npm install` 后需要手动应用这些修改。
+
+### @vant/weapp/calendar 签到日历样式定制
+
+**修改原因**：为签到页面的日历组件添加自定义样式（今日未签到、今日已签到、历史已签到的不同视觉效果）
+
+**涉及文件**：
+1. `miniprogram_npm/@vant/weapp/calendar/components/month/index.wxml`
+2. `miniprogram_npm/@vant/weapp/calendar/components/month/index.wxss`
+
+**修改内容**：
+
+#### 1. index.wxml (第22行)
+
+**原代码**：
+```wxml
+<view wx:if="{{ item.type === 'selected' }}" class="van-calendar__selected-day" style="width: {{ rowHeight }}px; height: {{ rowHeight }}px; background: {{ color }}">
+```
+
+**修改后**：
+```wxml
+<view wx:if="{{ item.type === 'selected' }}" class="van-calendar__selected-day {{ item.className }}" style="width: {{ rowHeight }}px; height: {{ rowHeight }}px; background: {{ (item.className === 'today-signed' || item.className === 'day-signed') ? 'linear-gradient(135deg, #52c41a 0%, #73d13d 100%)' : color }}">
+```
+
+#### 2. index.wxss (文件末尾追加)
+
+在文件末尾添加以下样式：
+
+```css
+/* 今日未签到样式 - 醒目的待签到状态 */
+.van-calendar__day.today-unsigned {
+    color: #F24024 !important;
+    font-weight: bold;
+    position: relative;
+}
+.van-calendar__day.today-unsigned::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    border: 2px solid #F24024;
+    border-radius: 50%;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.7; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+.van-calendar__day.today-unsigned .van-calendar__bottom-info {
+    color: #F24024;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+/* 今日已签到样式 - 绿色代表已签到 */
+.van-calendar__day.today-signed {
+    color: #fff !important;
+    font-weight: bold;
+}
+.van-calendar__day.today-signed .van-calendar__bottom-info {
+    color: #fff;
+    font-size: 10px;
+}
+.van-calendar__day.van-calendar__day--selected.today-signed {
+    background-color: transparent !important;
+}
+
+/* 已签到日期样式 - 绿色代表已签到 */
+.van-calendar__day.day-signed {
+    color: #52c41a !important;
+    position: relative;
+}
+.van-calendar__day.day-signed::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 38px;
+    height: 38px;
+    background-color: rgba(82, 196, 26, 0.15);
+    border-radius: 50%;
+    z-index: -1;
+}
+.van-calendar__day.day-signed .van-calendar__bottom-info {
+    color: #52c41a;
+    font-size: 12px;
+}
+```
+
+**相关提交**：`17fa3b2` - feat(signin): 优化签到日历UI样式

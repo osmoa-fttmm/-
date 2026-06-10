@@ -1,0 +1,395 @@
+.container{
+  background: #fafafa;
+  overflow: hidden;
+}
+.forms{
+  width: 100%;
+  box-sizing: border-box;
+  padding-bottom: 2rpx;
+}
+.red{
+  color: #f00;
+  font-size: 32rpx;
+}
+.small{
+  color: #C1C4CB;
+  font-size: 28rpx;
+  margin-left: 30rpx;
+}
+.form-item{
+  position: relative;
+  background: #fff;
+  padding: 0 28rpx 20rpx;
+}
+.upload-item .item-top{
+  padding: 36rpx 0;
+  margin-top: 30rpx;
+}
+.upload-item .van-uploader__upload{
+  width: 220rpx !important;
+  height: 220rpx !important;
+  background-color: transparent;
+  border: 2rpx solid #eee;
+  border-radius: 8rpx;
+  margin-right: 0;
+}
+.upload-item .van-uploader__preview-image{
+  width: 220rpx !important;
+  height: 220rpx !important;
+  border-radius: 8rpx;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.upload-item .van-uploader__preview:nth-child(3n){
+  margin-right: 0;
+}
+.input-item{
+  position: relative;
+  padding: 20rpx 28rpx 30rpx 44rpx;
+  margin-bottom: 4rpx;
+}
+.input-item input{
+  color: #333;
+  font-size: 32rpx;
+}
+.input-item.on::after{
+  position: absolute;
+  top: 50%;
+  left: 28rpx;
+  content: "*";
+  display: block;
+  color: #f00;
+  -webkit-transform: translateY(-50%);
+  transform: translateY(-50%);
+  margin-top: -8rpx;
+}
+.input{
+  padding: 0 15rpx;
+  background: #fff;
+}
+.textarea{
+  width: 100%;
+  min-height: 240rpx;
+  color: #666;
+  font-size: 32rpx;
+  line-height: 1.6;
+  padding: 0 15rpx;
+  margin-bottom: 4rpx;
+}
+.select-item{
+  margin-top: 4rpx;
+  margin-bottom: 4rpx;
+}
+.select-item .item-top{
+  position: relative;
+  padding: 40rpx 0;
+}
+.arrow-icon{
+  position: absolute;
+  top: 50%;
+  right: 0;
+  -webkit-transform: translateY(-50%);
+  transform: translateY(-50%);
+  color: #D8D8D8;
+}
+.tags-item{
+  margin-top: 40rpx;
+}
+.tags{
+  padding-bottom: 20rpx;
+}
+.tag{
+  display: inline-block;
+  vertical-align: middle;
+  background: rgba(138,113,61,0.1);
+  border-radius: 100rpx;
+  color: #8A713D;
+  font-size: 32rpx;
+  font-weight: 500;
+  padding: 5rpx 30rpx;
+  margin: 0 10rpx 20rpx;
+}
+.sub-btn{
+  width: calc(100% - 60rpx);
+  height: 96rpx;
+  background: linear-gradient(135deg, #C4A08A, #9B8577);
+  color: #FFFFFF;
+  border-radius: 100rpx;
+  line-height: 96rpx;
+  text-align: center;
+  font-size: 32rpx;
+  letter-spacing: 2rpx;
+  margin: 60rpx auto;
+  box-shadow: 0 4rpx 16rpx rgba(155, 133, 119, 0.25);
+}
+.no-btn{
+  background: #ccc;
+}
+.imgs-box image, .videos-box video{
+  width: 220rpx;
+  height: 220rpx;
+  margin: 0 16rpx 16rpx 0;
+}
+.imgs-box image:nth-child(3n){
+  margin-right: 0;
+}
+.btns{
+  font-size: 32rpx;
+  text-align: center;
+  padding: 0 30rpx;
+  box-sizing: border-box;
+}
+.btns .stg-btn{
+  width: 232rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  background-color: #fff;
+  border: 2rpx solid #8A713D;
+  border-radius: 100rpx;
+  box-sizing: border-box;
+  color: #000;
+  margin-right: 20rpx;
+}
+
+/* ISSUE-104：话题图片要求提示条（UX §2.2） */
+.topic-image-tip{
+  display: flex;
+  align-items: flex-start;
+  background: #f0f7ff;
+  border-left: 6rpx solid #5a8dc0;
+  border-radius: 8rpx;
+  padding: 16rpx 24rpx;
+  margin-bottom: 20rpx;
+}
+.topic-image-tip-icon{
+  flex-shrink: 0;
+  width: 32rpx;
+  height: 32rpx;
+  line-height: 32rpx;
+  text-align: center;
+  background: #5a8dc0;
+  color: #fff;
+  font-size: 24rpx;
+  font-style: italic;
+  font-weight: 600;
+  border-radius: 50%;
+  margin-right: 16rpx;
+  margin-top: 4rpx;
+}
+.topic-image-tip-text{
+  flex: 1;
+  color: #5a7a9e;
+  font-size: 26rpx;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+/* ISSUE-104：文案字数计数（UX §2.3） */
+.textarea-wrap{
+  position: relative;
+}
+.content-counter{
+  position: absolute;
+  right: 15rpx;
+  bottom: 10rpx;
+  color: #999999;
+  font-size: 24rpx;
+  pointer-events: none;
+}
+.content-counter-ok{
+  color: #52c41a;
+}
+
+
+/* ==================================================================
+   ISSUE-104 v1.5：发稿页 UX 增强（话题上下文 + 要求提示可见性）
+   ================================================================== */
+
+/* v1.6 §1：顶部话题提示（替代 v1.5 紫粉渐变 banner）
+   用户反馈 banner 太重 → 改为一行黑色纯文字提示，无背景色渐变、无图标、无圆角卡片感
+   仅在话题入口且 topicTitle 非空时显示 */
+.topic-current-hint{
+  padding: 20rpx 30rpx 0;
+  font-size: 26rpx;
+  color: #333;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* v1.5 §2：图片要求状态条（pending/done 双态） */
+.image-req-bar{
+  display: flex;
+  flex-direction: column;
+  padding: 16rpx 24rpx;
+  margin-bottom: 16rpx;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  border: 2rpx solid transparent;
+}
+.image-req-bar-pending{
+  background: #f5f7fa;
+  color: #555;
+  border-color: #e4e7ed;
+}
+.image-req-bar-done{
+  background: #f0fdf4;
+  color: #16a34a;
+  border-color: #86efac;
+}
+.image-req-status{
+  display: flex;
+  align-items: center;
+}
+.image-req-icon{
+  display: inline-block;
+  flex-shrink: 0;
+  width: 34rpx;
+  height: 34rpx;
+  line-height: 34rpx;
+  text-align: center;
+  font-size: 24rpx;
+  font-weight: bold;
+  border-radius: 50%;
+  margin-right: 14rpx;
+}
+.image-req-bar-pending .image-req-icon{
+  background: #5a8dc0;
+  color: #fff;
+}
+.image-req-bar-done .image-req-icon{
+  background: #16a34a;
+  color: #fff;
+}
+.image-req-text{
+  flex: 1;
+  line-height: 1.4;
+}
+
+/* v1.5 §3：文案字数状态条（pending/done 双态，与 content-counter 并存） */
+.content-req-bar{
+  display: flex;
+  align-items: center;
+  padding: 14rpx 24rpx;
+  margin-top: 12rpx;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  border: 2rpx solid transparent;
+}
+.content-req-bar-pending{
+  background: #f5f7fa;
+  color: #555;
+  border-color: #e4e7ed;
+}
+.content-req-bar-done{
+  background: #f0fdf4;
+  color: #16a34a;
+  border-color: #86efac;
+}
+.content-req-icon{
+  display: inline-block;
+  flex-shrink: 0;
+  width: 34rpx;
+  height: 34rpx;
+  line-height: 34rpx;
+  text-align: center;
+  font-size: 24rpx;
+  font-weight: bold;
+  border-radius: 50%;
+  margin-right: 14rpx;
+}
+.content-req-bar-pending .content-req-icon{
+  background: #5a8dc0;
+  color: #fff;
+}
+.content-req-bar-done .content-req-icon{
+  background: #16a34a;
+  color: #fff;
+}
+.content-req-text{
+  flex: 1;
+  line-height: 1.4;
+}
+
+/* ==================================================================
+   ISSUE-104 v1.7：选择标签 / 分享产品底部抽屉弹窗
+   3 件套 skill：van-popup + scroll-view + page-meta
+   容器链必须 flex + min-height:0，否则 scroll-view 高度塌陷（wechat-scrollview-flex-height-chain）
+   ================================================================== */
+.popup-container{
+  height: 60vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  box-sizing: border-box;
+}
+.popup-header{
+  display: flex;
+  align-items: center;
+  padding: 32rpx 40rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+  flex-shrink: 0;
+}
+.popup-title{
+  flex: 1;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+.popup-close{
+  font-size: 44rpx;
+  color: #999;
+  line-height: 1;
+  padding: 0 10rpx;
+}
+.popup-body{
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.popup-chip-wrap{
+  padding: 24rpx 28rpx 12rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.popup-empty{
+  padding: 120rpx 40rpx;
+  text-align: center;
+  color: #999;
+  font-size: 28rpx;
+}
+.tag-item{
+  margin: 0;
+  padding: 14rpx 30rpx;
+  border-radius: 100rpx;
+  background: #f5f7fa;
+  color: #555;
+  font-size: 28rpx;
+  border: 2rpx solid transparent;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.tag-item-on{
+  background: linear-gradient(135deg, #C4A08A, #9B8577) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 2rpx 8rpx rgba(155, 133, 119, 0.25);
+}
+.popup-footer{
+  padding: 24rpx 40rpx calc(24rpx + env(safe-area-inset-bottom));
+  border-top: 2rpx solid #f0f0f0;
+  flex-shrink: 0;
+}
+.popup-btn-confirm{
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 100rpx;
+  background: linear-gradient(135deg, #C4A08A, #9B8577);
+  color: #fff;
+  font-size: 32rpx;
+  letter-spacing: 2rpx;
+  box-shadow: 0 4rpx 16rpx rgba(155, 133, 119, 0.25);
+}

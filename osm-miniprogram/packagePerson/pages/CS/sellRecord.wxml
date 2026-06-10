@@ -1,0 +1,17 @@
+<view class="radius shadow bg-white order-box" wx:for="{{orderList}}" wx:key="orderno">
+    <van-cell-group>
+        <van-cell title="{{item.storeName}}" value="{{item.createtimeFormat}}" />
+        <van-cell title="消费总额" value="￥{{item.actualtotalprice}}" label="折扣-{{item.totalprice - item.actualtotalprice}}" />
+        <block wx:for="{{item.productList}}" wx:for-item="subitem" wx:key="index">
+            <van-cell>
+                <van-card num="{{subitem.num}}" price="{{subitem.productprice}}" desc="销售类型：{{subitem.typeText}}" title="{{subitem.itemname}}" thumb="{{ subitem.image }}" />
+            </van-cell>
+        </block>
+    </van-cell-group>
+</view>
+<van-divider contentPosition="center">
+        {{ isLastPages == true ? '暂无更多订单记录' : '上滑加载更多'}}
+</van-divider>
+<view class="footer" hover-class="none" hover-stop-propagation="false">
+    
+</view>

@@ -1,0 +1,30 @@
+<view class="oc" bindtap="onTap" hover-class="oc-hover" hover-stay-time="50">
+  <view class="oc-header">
+    <view class="oc-merchant">
+      <view class="oc-merchant-dot"></view>
+      <text class="oc-merchant-name">{{order.merchant_name || '商户'}}</text>
+    </view>
+    <text class="oc-status oc-status-{{order.status}}">{{statusText}}</text>
+  </view>
+
+  <view class="oc-body">
+    <image class="oc-cover" src="{{order.cover_image}}" mode="aspectFill" lazy-load="true"></image>
+    <view class="oc-summary">
+      <view class="oc-title">{{summary}}</view>
+      <view class="oc-meta">
+        <text class="oc-order-no">订单号：{{order.order_no}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="oc-footer">
+    <view class="oc-amount">
+      <text class="oc-amount-label">合计</text>
+      <text class="oc-amount-sign">¥</text>
+      <text class="oc-amount-num">{{amountStr}}</text>
+    </view>
+    <view wx:if="{{action}}" class="oc-action oc-action-{{action.variant}}" catchtap="onAction">
+      {{action.label}}
+    </view>
+  </view>
+</view>

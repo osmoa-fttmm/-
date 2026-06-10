@@ -1,0 +1,50 @@
+<view class="container" style="background: url({{bgUrl}}) no-repeat;background-size: cover;">
+    <!-- 未开始 -->
+    <block wx:if="{{mode == 0}}">
+        <view class="top-box">
+            <view catch:tap="goBackHome" class="return-box2" style="background: url({{returnUrl}}) no-repeat;background-size: cover;"></view>
+            <view class="flex-full"></view>
+            <view class="top-label">卡路里值</view>
+            <view class="top-value">{{kaluli}}</view>
+        </view>
+        <view class="activityBase" style="background: url({{activityBaseUrl}}) no-repeat;background-size: cover;">
+            <view class="activityHead-box">
+                <view class="activityHead" style="background: url({{activiyHeadUrl}}) no-repeat;background-size: cover;"></view>
+                <view class="flex-full"></view>
+                <view class="activityHeadText">{{currentNeedKaluli}}/本次</view>
+            </view>
+            <view class="oneBox">
+                <block wx:for="{{oneBox}}" wx:key="index" wx:for-item="item">
+                    <view data-id="1" data-index="{{index}}" catch:tap="clickGiftBox" class="{{item.isClick ? 'ungift-box' : 'gift-box'}}" style="background: url({{item.url}}) no-repeat;background-size: cover;"></view>
+                </block>
+            </view>
+            <view class="twoBox">
+                <block wx:for="{{twoBox}}" wx:key="index" wx:for-item="item">
+                    <view data-id="2" data-index="{{index}}" catch:tap="clickGiftBox" class="{{item.isClick ? 'ungift-box2' : 'gift-box2'}}" style="background: url({{item.url}}) no-repeat;background-size: cover;"></view>
+                </block>
+            </view>
+            <view class="threeBox">
+                <block wx:for="{{threeBox}}" wx:key="index" wx:for-item="item">
+                    <view data-id="2" data-index="{{index}}" catch:tap="clickGiftBox" class="{{item.isClick ? 'ungift-box' : 'gift-box'}}" style="background: url({{item.url}}) no-repeat;background-size: cover;"></view>
+                </block>
+            </view>
+        </view>
+    </block>
+    <block wx:if="{{mode == 1}}">
+        <view catch:tap="goBackHome" class="return-box3" style="background: url({{returnUrl}}) no-repeat;background-size: cover;"></view>
+        <view class="result-base" style="background: url({{whiteBaseUrl}}) no-repeat;background-size: cover;">
+            <view class="result-head" style="background: url({{redHeadUrl}}) no-repeat;background-size: cover;">
+                <view class="result-head-box">
+                    <view class="result-head-label">恭喜你！获得礼品</view>
+                    <view class="flex-full"></view>
+                    <view catch:tap="closePrize" class="close-box" style="background: url({{closeUrl}}) no-repeat;background-size: cover;"></view>
+                </view>
+            </view>
+            <view class="prize-info-box" style="background: url({{prizeInfo.url}}) no-repeat;background-size: cover;"></view>
+            <view class="prize-info-label">{{prizeInfo.prize_name}}</view>
+            <view class="prize-info-value">{{prizeInfo.prize_num}}</view>
+            <view class="prize-info-info"> 核销截至11月30日</view>
+        </view>
+        <view catch:tap="goExchange" class="writeOff" style="background: url({{writeOffUrl}}) no-repeat;background-size: cover;"></view>
+    </block>
+</view>

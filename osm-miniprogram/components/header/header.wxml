@@ -1,0 +1,14 @@
+<view class="my-header {{hasBorder ? 'border' : ''}} header-bg">
+  <view class="header-box" style="margin-top:{{(title || customLogo) ? top : 0}}rpx;margin-bottom:{{title ? '20' : 0}}rpx;min-height:{{oheight}}px;{{customLogo && !title ? 'display:flex;align-items:center;justify-content:center;' : ''}}">
+    <view wx:if="{{isArrow}}" class="left-icon" style="position:{{title ? 'initial' : 'absolute'}};width:{{owidth}}px;height:{{oheight}}px;line-height:{{oheight}}px;margin-top:{{(isArrow && !title) ? top : 0}}rpx">
+      <van-icon class="arrow-left" name="arrow-left" catchtap="goBack"/>
+      <van-icon class="home-icon" name="wap-home" catchtap="goHome"/>
+    </view>
+    <!-- headSearch 是全局 store 状态，由首页吸顶逻辑置位；只有首页路由允许显示，防止跨页残留污染非首页 header -->
+    <navigator wx:if="{{headSearch && isHomePage}}" hover-class="none" url="/pages/home/search/index" class="search-img" style="height:{{oheight}}px;top:{{top}}rpx"><image class="image" src="/images/search_icon.png"></image></navigator>
+    <view wx:if="{{title}}" class="title title-style" style="width:{{twidth}}px;height:{{oheight}}px;line-height:{{oheight}}px;margin-left:{{tmargin}}px" catchtap="goTop">{{title}}</view>
+    <image wx:elif="{{customLogo}}" class="logo-compact" src="{{customLogo}}" mode="heightFix" catchtap="goTop"></image>
+    <image wx:else class="logo" src="{{logoimg}}" mode="widthFix" catchtap="goTop"></image>
+  </view>
+</view>
+<view class="proup-up header-bg" style="height:{{(title || customLogo) ? headHeight+'px': '176rpx'}};"></view>

@@ -1,0 +1,19 @@
+<block wx:if="{{isfromSend && bgReady}}">
+    <view class="bhftsignin-acmain-main" style="background-image: url({{bgUrl}}); background-repeat: no-repeat; background-size: 100% 100%; background-position: center center;">
+        <view wx:if="{{!acDetail.bg_image}}" class="logo-box" style="background: url({{logoUrl}}) no-repeat;background-size: cover;"></view>
+        <!-- 后台下发 bg_image 时整张背景已是定制图，title/chahua 装饰位让位 -->
+        <view wx:if="{{!acDetail.bg_image}}" class="title-box" style="background: url({{titleUrl}}) no-repeat;background-size: cover;"></view>
+        <view wx:if="{{!acDetail.bg_image}}" class="chahua-box" style="background: url({{chahuaUrl}}) no-repeat;background-size: cover;"></view>
+        <!-- 按钮 -->
+        <!-- btn_bg 留空 → 走 wxss .operation-button 默认渐变；非空（纯色 #xxx 或 linear-gradient(...)）→ 用 background 覆盖 background-image -->
+        <view catch:tap="sendSigninGift" class="operation-button" style="{{acDetail.btn_bg ? 'background:' + acDetail.btn_bg + ';' : ''}}">{{orderInfo.status == 'init' ? (acDetail.btn_text || '领取签到礼') :  orderInfo.status == 'fail' ? '领取失败' : orderInfo.status == 'send' ? '已领取，去查看' : '初始化中...'}}</view>
+        <!-- 返回 -->
+        <view class="navi-box" catch:tap="backPage" style="background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/db/back.png) no-repeat;background-size: cover;"></view>
+    </view>
+</block>
+<block wx:elif="{{!isfromSend}}">
+    <view class="error-box">
+        <view class="navi-box" catch:tap="backPage" style="background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/db/back.png) no-repeat;background-size: cover;"></view>
+        <van-empty description="请扫签到码进入" />
+    </view>
+</block>

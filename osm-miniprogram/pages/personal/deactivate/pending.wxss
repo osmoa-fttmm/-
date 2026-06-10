@@ -1,0 +1,60 @@
+.container {
+  min-height: 100vh;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 200rpx;
+}
+.status-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 60rpx;
+}
+.status-icon {
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 40rpx;
+}
+.status-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+.status-desc {
+  font-size: 28rpx;
+  color: #999;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+.apply-time {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 30rpx;
+}
+.tip-text {
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 40rpx;
+}
+.reject-reason {
+  background: #fff7f0;
+  border-radius: 12rpx;
+  padding: 24rpx 30rpx;
+  margin: 30rpx 0 40rpx;
+  width: 100%;
+}
+.reason-label {
+  font-size: 26rpx;
+  color: #999;
+}
+.reason-text {
+  font-size: 28rpx;
+  color: #333;
+}
+.btn-group {
+  width: 100%;
+  margin-top: 60rpx;
+}

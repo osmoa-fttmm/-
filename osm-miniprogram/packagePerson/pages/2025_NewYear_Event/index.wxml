@@ -1,0 +1,237 @@
+<view class="index-container">
+    <view class="top-box">
+        <view class="leave-box" catch:tap="goBack">
+            <image class="image-full" src="{{indexConfig.leaveUrl}}" mode="aspectFit"></image>
+        </view>
+        <view class="logo-box">
+            <image class="image-full" src="{{indexConfig.logoUrl}}" mode="aspectFit"></image>
+        </view>
+    </view>
+    <view class="title-box">
+        <image class="image-full" src="{{indexConfig.headUrl}}" mode="widthFix"></image>
+    </view>
+    <view class="gold-1">
+        <image class="image-full" src="{{indexConfig.goal1Url}}" mode="aspectFit"></image>
+    </view>
+    <view class="gold-2">
+        <image class="image-full" src="{{indexConfig.goal2Url}}" mode="aspectFit"></image>
+    </view>
+    <view class="gold-3">
+        <image class="image-full" src="{{indexConfig.goal3Url}}" mode="aspectFit"></image>
+    </view>
+    <view class="gold-4">
+        <image class="image-full" src="{{indexConfig.goal4Url}}" mode="aspectFit"></image>
+    </view>
+    <view class="dim-prize-1">
+        <image class="image-full" src="{{indexConfig.dimpirze1Url}}" mode="aspectFit"></image>
+    </view>
+    <view class="{{mode == 1 ? 'dim-prize-2' : 'dim-prize-2-timeline'}}">
+        <image class="image-full" src="{{indexConfig.dimpirze2Url}}" mode="aspectFit"></image>
+    </view>
+    <view class="count-down-time-box">
+        活动剩余时间：
+        <text class="text-bold">{{countDownObj.days || '00'}}</text>
+        天
+        <text class="text-bold">{{countDownObj.hours || '00'}}</text>
+        时
+        <text class="text-bold">{{countDownObj.minutes || '00'}}</text>
+        分
+    </view>
+    <view class="punch-card-box" wx:if="{{mode == 1}}">
+        <view class="punch-card-top-box">
+            <view class="punch-card-top-text">
+                已打卡
+                <text style="color: #602E75;">{{countTotalPunchDays.total_days}}</text>
+                天，目标 {{countTotalPunchDays.need_days_for_big_prize}} 天
+            </view>
+            <view style="flex:1;"></view>
+            <view class="punch-card-record-icon" catch:tap="goRecord">
+                <image class="image-full" src="{{indexConfig.recordUrl}}" mode="aspectFit"></image>
+            </view>
+            <view class="punch-card-record-text" catch:tap="goRecord">打卡记录</view>
+        </view>
+        <block wx:if="{{countTotalPunchDays.progress_percent > 0}}">
+            <view class="process-bar">
+                <view class="process-fill" style="width: {{countTotalPunchDays.progress_percent}}%;">{{countTotalPunchDays.progress_percent}}%</view>
+            </view>    
+        </block>
+        <block wx:if="{{countTotalPunchDays.progress_percent == 0}}">
+            <view class="process-bar">
+                <view class="process-fill" style="width: {{countTotalPunchDays.progress_percent}}%;"></view>
+            </view>    
+        </block>
+        <!-- 未满15天 -->
+        <block wx:if="{{!isCanGetFinalPrize}}">
+            <view class="punch-card-notice">✨ 再坚持{{countTotalPunchDays.remaining_days}}天即可参与领取新春大礼包！</view>
+        </block>
+        <block wx:else>
+            <view class="punch-card-notice">✨ 活动内继续打卡仍可获得奖励！</view>
+        </block>
+        <view class="punch-card-button {{isTodayPunched.is_punched ? 'disabled' : ''}}" catch:tap="punchCard">
+            {{isTodayPunched.is_punched ? '今日已打卡' : '点击打卡，开启今日好运'}}
+        </view>
+    </view>
+    <view class="daily-gift-box">
+        <view class="daily-gift-title">每日小礼品</view>
+        <view class="daily-gift-list-box">
+            <view class="daily-gift-item-box">
+                <view class="daily-gift-item-image-box">
+                    <view class="daily-gift-item-image">
+                        <image class="image-full" src="{{indexConfig.prizeThumbnail.wallpaper}}" mode="aspectFit"></image>
+                    </view>
+                </view>
+                <view class="daily-gift-item-image-text">新年愿望壁纸</view>
+            </view>
+            <view class="daily-gift-item-box">
+                <view class="daily-gift-item-image-box">
+                    <view class="daily-gift-item-image">
+                        <image class="image-full" src="{{indexConfig.prizeThumbnail.points}}" mode="aspectFit"></image>
+                    </view>
+                </view>
+                <view class="daily-gift-item-image-text">珍珠币x100</view>
+            </view>
+            <view class="daily-gift-item-box">
+                <view class="daily-gift-item-image-box">
+                    <view class="daily-gift-item-image">
+                        <image class="image-full" src="{{indexConfig.prizeThumbnail.sample}}" mode="aspectFit"></image>
+                    </view>
+                </view>
+                <view class="daily-gift-item-image-text">珍源随机中样x1</view>
+            </view>
+            <view class="daily-gift-item-box">
+                <view class="daily-gift-item-image-box">
+                    <view class="daily-gift-item-image">
+                        <image class="image-full" src="{{indexConfig.prizeThumbnail.mask}}" mode="aspectFit"></image>
+                    </view>
+                </view>
+                <view class="daily-gift-item-image-text">多巴胺面膜x1盒</view>
+            </view>
+            <view class="daily-gift-item-box">
+                <view class="daily-gift-item-image-box">
+                    <view class="daily-gift-item-image">
+                        <image class="image-full" src="{{indexConfig.prizeThumbnail.coupon}}" mode="aspectFit"></image>
+                    </view>
+                </view>
+                <view class="daily-gift-item-image-text">10元无门槛券</view>
+            </view>
+        </view>
+    </view>
+    <view class="final-gift-box">
+        <view class="final-gift-title">
+            新春大礼包
+            <text style="color:#E27D39;font-size:28rpx;">（限量300套）</text>
+        </view>
+        <view class="final-prize-box">
+            <view class="final-image-box">
+                <image class="image-full" src="{{indexConfig.finalPrizeBoxUrl}}" mode="aspectFit"></image>
+            </view>
+            <view class="final-content-box">
+                <view class="final-content-box-title">品牌定制新春神秘礼盒</view>
+                <view class="final-content-box-subtitle">累计打卡15天即可参与兑换。礼盒限量300套。</view>
+                <view class="final-content-box-notice">品牌定制尊享好礼，等你来开启！</view>
+                <block wx:if="{{mode == 1}}">
+                    <view class="punch-card-button {{isGetFinalPrizeDone || !isCanGetFinalPrize || isEmptyFinalPrize ? 'disabled' : ''}}" catch:tap="sendGiftPack">
+                        {{isGetFinalPrizeDone ? '已领取' : (!isCanGetFinalPrize ? '继续打卡解锁' : (isEmptyFinalPrize ? '已领完' : '点此领取新春大礼包'))}}
+                    </view>   
+                </block>
+
+            </view>
+
+        </view>
+    </view>
+    <view class="rule-box" catch:tap="goRule">
+        <view class="rule-title">活动规则</view>
+        <view class="next-image">
+            <image class="image-full" src="{{indexConfig.nextUrl}}" mode="aspectFit"></image>
+        </view>
+    </view>
+    <view class="bottom-share-box" wx:if="{{mode == 1}}">
+        <view class="bottom-share-button" catch:tap="onShareClick">
+            <view class="bottom-share-image">
+                <image class="image-full" src="{{indexConfig.shareUrl}}" mode="aspectFit"></image>
+            </view>
+            <view class="bottom-share-text">分享给好友一起打卡</view>
+        </view>
+    </view>
+    <block wx:if="{{mode == 1}}">
+       <view class="bottom-bg-box">
+        <image class="image-full" src="{{indexConfig.bottomUrl}}" mode="aspectFit"></image>
+    </view>     
+    </block>
+    <block wx:else>
+          <view class="bottom-bg-box mode-2">
+        <image class="image-full" src="{{indexConfig.bottomUrl}}" mode="aspectFill"></image>
+    </view>  
+    </block>
+
+    <!-- 分享弹窗 -->
+    <van-action-sheet show="{{ showShareSheet }}" bind:close="onCloseShareSheet" bind:cancel="onCloseShareSheet">
+        <view class="share-sheet-content">
+            <view class="share-sheet-title">分享</view>
+            <view class="share-options">
+                <button class="share-option" open-type="share">
+                    <view class="share-option-icon">
+                        <image class="share-option-icon-image image-full" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/2025_NewYear_Event/index/wechat_icon.png" mode="aspectFit"></image>
+                    </view>
+                    <view class="share-option-text">分享微信好友</view>
+                </button>
+                <view class="share-option" catch:tap="onShareToTimeline">
+                    <view class="share-option-icon">
+                        <image class="share-option-icon-image image-full" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/2025_NewYear_Event/index/timeline_icon.png" mode="aspectFit"></image>
+                    </view>
+                    <view class="share-option-text">分享微信朋友圈</view>
+                </view>
+            </view>
+            <view class="share-cancel" catch:tap="onCloseShareSheet">取消</view>
+        </view>
+    </van-action-sheet>
+
+
+    <!-- 打卡成功弹窗 -->
+    <van-popup show="{{ showPunchSuccessDialog }}" bind:close="onClosePunchSuccessDialog" custom-style="background-color: transparent; overflow: visible;">
+        <view class="punch-success-dialog">
+            <view class="close-icon" catch:tap="onClosePunchSuccessDialog">
+                <van-icon name="cross" color="#999" size="40rpx" />
+            </view>
+            <view class="success-icon">
+                <van-icon name="checked" color="#07c160" size="80rpx" />
+            </view>
+            <view class="success-title">打卡成功</view>
+            <view class="success-desc">
+                获得 <text style="color: #E27D39;">{{punchPrizeName}}</text>
+            </view>
+            <block wx:if="{{prizeType == '3'}}">
+                <view class="download-btn" catch:tap="downloadWallpaper" data-url="{{punchPrizeUrl}}">
+                    下载壁纸
+                </view>
+            </block>
+             <block wx:if="{{prizeType == '2' || prizeType == '4' || prizeType == '5'}}">
+                <view class="download-btn" catch:tap="goExchange" data-url="{{punchPrizeUrl}}">
+                    查看
+                </view>
+            </block>
+            <block wx:if="{{prizeType == '1'}}">
+                <view class="download-btn" catch:tap="goIntegral" data-url="{{punchPrizeUrl}}">
+                    查看
+                </view>
+            </block>
+        </view>
+    </van-popup>
+
+    <!-- 新春大礼包领取成功弹窗 -->
+    <van-popup show="{{ showFinalSuccessDialog }}" bind:close="onCloseFinalSuccessDialog" custom-style="background-color: transparent; overflow: visible;">
+        <view class="final-success-dialog">
+            <view class="close-icon" catch:tap="onCloseFinalSuccessDialog">
+                <van-icon name="cross" color="#999" size="40rpx" />
+            </view>
+            <view class="final-prize-image">
+                <image class="image-full" src="{{finalPrizeImg}}" mode="aspectFit"></image>
+            </view>
+            <view class="success-desc">已领取新春大礼包！</view>
+            <view class="success-desc-sub">核销时间：2026年1月16日 - 2026年2月16日</view>
+            <view class="download-btn" catch:tap="goExchange">
+                查看
+            </view>
+        </view>
+    </van-popup>
+</view>

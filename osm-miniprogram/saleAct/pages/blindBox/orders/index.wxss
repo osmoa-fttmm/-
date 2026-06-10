@@ -1,0 +1,32 @@
+@import '../../collage/orders/index.wxss';
+
+.order-tag{
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 104rpx;
+  height: 104rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/blindBox/doing_tag.png') no-repeat;
+  background-size: contain;
+}
+.order-tag.finish{
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/blindBox/finish_tag.png') no-repeat;
+  background-size: contain;
+}
+.prod-bot{
+  width: 100%;
+  justify-content: space-between;
+}
+.bargain-btn{
+  width: 181rpx;
+  margin: 0;
+}
+.bargain-btn .button{
+  font-size: 25rpx;
+}
+.li-coin{
+  padding: 0 32rpx;
+}
+.li-coin .prod-info{
+  height: auto;
+}

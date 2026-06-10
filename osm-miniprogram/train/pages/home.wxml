@@ -1,0 +1,17 @@
+<!-- xx -->
+<!-- xx -->
+<view class="container">
+    <view class="image-box">
+        <image class="image-content" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/bf85eaef-384b-483e-9e46-9ffa146a7ae7.jpg" mode="aspectFill" lazy-load="false" binderror="" bindload=""></image>
+    </view>
+    <view class='margin-xl bg-white padding-xl radius shadow-lg text-box'>
+        <view class='text-left  text-lg text-grey text-content-title'>欧诗漫</view>
+        <view class='text-left margin-bottom text-lg text-grey text-content-title'>领航商学院</view>
+        <view class='text-content'>
+            <view class="text-content-subtitle">Hi！欢迎来到欧诗漫领航商学院！</view>
+            <view class='margin-top-sm'>
+                欧诗漫领航商学院，是以企业文化为根基，以企业战略、人才开发和市场赋能为核心，运用多种培训模式，整合多种培训资源，创建企业学习基地，形成企业知识管理、人才再造、市场竞争的智力平台，最终成为企业实现战略发展的有力武器。
+            </view>
+        </view>
+    </view>
+</view>

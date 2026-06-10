@@ -1,0 +1,56 @@
+.suc-layer-box {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.8);
+  z-index: 999;
+}
+
+.suc-layer-cont {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 750rpx;
+  height: 782rpx;
+  margin-top: -391rpx;
+}
+
+.layer-bg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.layer-text {
+  position: absolute;
+  top: 430rpx;
+  left: -6rpx;
+  width: 100%;
+  color: #ffe2c4;
+  font-size: 70rpx;
+  text-align: center;
+}
+
+.layer-text text {
+  display: block;
+  font-size: 30rpx;
+  margin-top: 6rpx;
+}
+
+.layer-btn {
+  position: absolute;
+  bottom: 80rpx;
+  left: 50%;
+  margin-left: -190.5rpx;
+  width: 381rpx;
+  height: 77rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/layerBtn.png') no-repeat;
+  background-size: cover;
+  background-position: center;
+  color: #c41713;
+  font-size: 40rpx;
+  text-align: center;
+  line-height: 77rpx;
+}

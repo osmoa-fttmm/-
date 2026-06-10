@@ -1,0 +1,152 @@
+.container {
+    width: 100vw;
+    min-height: 100vh;
+    color: #1A191E;
+    background-position: center center;
+    display: flex;
+    flex-direction: column;
+}
+.titleBox {
+    width: 456rpx;
+    height: 184rpx;
+    background-position: center center;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 320rpx;
+}
+
+.ruleBox {
+    width: 606rpx;
+    height: 381rpx;
+    background-position: center center;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 50rpx;
+}
+
+.startTheGame {
+    width: 380rpx;
+    height: 106rpx;
+    background-position: center center;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 62rpx;
+}
+
+.canJoinNumText {
+    font-size: 32rpx;
+    color: #000000;
+    letter-spacing: -2rpx;
+    text-align: center;
+    font-weight: 600;
+    margin-top: 46rpx;
+}
+.return-box2{
+    width: 300rpx;
+    height: 128rpx;
+    background-position: center center;
+    position: absolute;
+    left: 20rpx;
+    top: 100rpx;
+}
+.infoBox {
+    display: flex;
+    flex-direction: row;
+    width: 668rpx;
+    justify-content: space-between;
+    margin-top: 200rpx;
+}
+
+.infoBox-left {
+    background: #FFFFFF;
+    box-shadow: 2rpx 4rpx 8rpx 0 #2562B4;
+    border-radius: 10rpx;
+    width: 228rpx;
+    height: 112rpx;
+    text-align: center;
+}
+
+.infoBox-right {
+    background: #FFFFFF;
+    box-shadow: 2rpx 4rpx 8rpx 0 #2562B4;
+    border-radius: 10rpx;
+    width: 228rpx;
+    height: 112rpx;
+    text-align: center;
+}
+.boxTitle {
+    margin-top: 6rpx;
+    font-size: 40rpx;
+    color: #000000;
+    letter-spacing: -2.5px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.boxValue {
+    font-size: 32rpx;
+    color: #000000;
+    letter-spacing: -2rpx;
+    text-align: center;
+    margin-top: 4rpx;
+}
+.result-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    flex-direction: column;
+}
+
+.timeOut {
+    width: 437rpx;
+    height: 124rpx;
+    background-position: center center;
+    margin-left: auto;
+    margin-right: auto;
+    z-index: 10;
+}
+
+.info-main {
+    background: #FFFFFF;
+    box-shadow: 0 4rpx 8rpx 0 #2562B4;
+    border-radius: 10rpx;
+    width: 600rpx;
+    height: 448rpx;
+    margin-top: -40rpx;
+}
+
+.info-main-label{
+    font-size: 60rpx;
+    color: #000000;
+    letter-spacing: -3.9rpx;
+    text-align: center;
+    margin-top: 66rpx;
+    font-weight: 600;
+}
+
+.info-main-value{
+    font-size: 48rpx;
+color: #000000;
+letter-spacing: -3rpx;
+text-align: center;
+font-weight: 600;
+margin-top: 40rpx;
+}
+.info-main-info{
+    font-size: 36rpx;
+    color: #6D7278;
+    letter-spacing: 2rpx;
+    text-align: center;  
+    font-weight: 600;
+    margin-top: 28rpx;
+}
+.return-box{
+    width: 300rpx;
+    height: 128rpx;
+    background-position: center center;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: -50rpx;
+    z-index: 10;
+}

@@ -1,0 +1,4 @@
+<!--packagePerson/pages/shop/top.wxml-->
+<view class="body" style="height: 2334rpx;width: 750rpx;padding: 0;margin: 0;display: flex;flex-direction: column;background: url({{baseImage}}) no-repeat;background-size: cover;background-position: center center;">
+    
+</view>

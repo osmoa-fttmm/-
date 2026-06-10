@@ -1,0 +1,60 @@
+<import src="../../../../wxParse/wxParse.wxml"/>
+
+<view class="container container2 ab ofht" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" header-bg="header-bg" title-style="header-color"/>
+  <view class="main flex-1" wx:if="{{showDiv}}">
+    <scroll-view type="list" scroll-y class="ab">
+      <view class="panel-box">
+        <van-count-down use-slot time="{{ proInfos.time }}" bind:change="cutTime" bind:finish="actFinish">
+          剩余
+          <text class="cut-time-item">{{ timeData.days < 10 ? '0'+timeData.days : timeData.days }}</text>天
+          <text class="cut-time-item">{{ timeData.hours < 10 ? '0'+timeData.hours : timeData.hours }}</text>时
+          <text class="cut-time-item">{{ timeData.minutes < 10 ? '0'+timeData.minutes : timeData.minutes }}</text>分
+          <text class="cut-time-item">{{ timeData.seconds < 10 ? '0'+timeData.seconds : timeData.seconds }}</text>秒
+          后结束
+        </van-count-down>
+      </view>
+      <view class="panel-box prod-info-box">
+        <view class="panel-bg"><image src="{{proInfos.productBgPic}}" mode="aspectFill"></image></view>
+        <view class="panel-title">拼团领奖</view>
+        <view class="prod-infos prod-box">
+          <view class="prod-price">最低拼团价 ￥<text>{{proInfos.disPrice}}</text><text class="gray">￥{{proInfos.price}}</text></view>
+          <view class="prod-img"><image src="{{proInfos.img}}" mode="aspectFit"></image></view>
+          <view class="prod-title flex-box flex-center"><text>拼</text> <text>{{proInfos.title}}</text></view>
+        </view>
+        <view class="bargain-btn {{proInfos.nowStockNum <= 0 ? 'not-num' : ''}}" data-num="{{proInfos.nowStockNum}}" bindtap="goCollage"><view class="button"><text>{{proInfos.nowStockNum <= 0 ? '拼光了' : '去开团'}}</text></view></view>
+      </view>
+      <view wx:if="{{groupsList.length > 0}}" class="panel-box flex-box flex-column">
+        <view class="panel-title">{{groupsList.length}}人拼团中，赶快参加！</view>
+        <view class="flex-1 groups-list ofhty">
+          <view class="groups-li flex-box flex-center" wx:for="{{groupsList}}" wx:key="index">
+            <view class="head-img"><image src="{{item.headImg}}" mode="aspectFill"></image></view>
+            <view class="head-name">{{item.nickName}}</view>
+            <view class="group-li-text flex-1">
+              还差<text>{{item.disNum}}</text>人成功拼团
+              <x-countDown endTimes="{{item.endTime}}" font-style="cut-times" item-style="time-item">
+                <text slot="before">剩余</text>
+              </x-countDown>
+            </view>
+            <view class="bargain-btn group-li-btn" data-openid="{{item.openid}}" data-storeid="{{item.storeId}}" data-id="{{item.parentId}}" bindtap="goJoin"><view class="button"><text>参加</text></view></view>
+          </view>
+        </view>
+      </view>
+      <view class="panel-box rule-box">
+        <view class="panel-title">规则说明</view>
+        <view class="steps-img"></view>
+        <view class="groups-grade flex-box flex-center">
+          <view class="grade-item flex-box flex-center" wx:for="{{ruleList}}" wx:key="index">
+            <text>{{item.number}}人拼团</text>拼团价￥{{item.collagePrice}}
+          </view>
+        </view>
+        <view class="warn-box" wx:if="{{notice}}">
+          <view class="wran-tit">注意事项：</view>
+          <scroll-view type="list" scroll-y class="wran-li"><template is="wxParse" data="{{wxParseData:content.nodes}}"></template></scroll-view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+  <van-toast id="van-toast" />
+  <van-dialog id="van-dialog" />
+</view>

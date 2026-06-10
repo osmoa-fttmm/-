@@ -1,0 +1,13 @@
+{
+  "navigationBarTitleText": "珍选商城",
+  "navigationBarBackgroundColor": "#FAFAF9",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#FAFAF9",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 200,
+  "usingComponents": {
+    "product-card": "../../components/product-card/index",
+    "sort-tabs": "../../components/sort-tabs/index",
+    "empty-state": "../../components/empty-state/index"
+  }
+}

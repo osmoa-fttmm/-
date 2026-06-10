@@ -1,0 +1,72 @@
+<import src="../../wxParse/wxParse.wxml"/>
+
+<view class="page-container" hidden="{{!showDiv}}">
+  <!-- 吸顶导航栏 -->
+  <view class="sticky-header {{isScrolled ? 'scrolled' : 'transparent'}}">
+    <view class="status-bar-placeholder"></view>
+    <view class="custom-top-bar">
+      <view class="left-icon" bindtap="goBack">
+        <van-icon name="arrow-left" color="{{isScrolled ? '#333' : '#fff'}}" size="20px" />
+      </view>
+      <view class="header-title" wx:if="{{isScrolled}}">{{pageTitle}}</view>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <view class="main-box">
+    <view class="banner"><x-banner id="myBanner" autoplay="{{false}}" dotsmall="{{true}}" showInfo="{{true}}" infos="{{authorInfos}}" imgs="{{bannerList}}" bind:bannerCurrent="getBannerIndex" bind:showCancelFollow="showFollowPicker" bind:bannerLayer="showBannerLayer"/></view>
+    <view class="title">{{title}}</view>
+    <view class="content">
+      <template is="wxParse" data="{{wxParseData:content.nodes}}"></template>
+    </view>
+  </view>
+  
+  <!--相关推荐-->
+  <view wx:if="{{recomms.length>0}}" class="recomms">
+    <view class="h2">相关推荐</view>
+    <view class="list flex-box flex-top">
+      <navigator wx:for="{{recomms}}" wx:key="index" class="dl" hover-class="dl-hover" hover-stay-time="100" url="/pages/prod/proDetail?id={{item.id}}">
+        <view class="dt">
+          <image src="{{item.img}}" lazy-load="{{true}}" mode="aspectFit"></image>
+        </view>
+        <view class="dd">{{item.title}}</view>
+      </navigator>
+    </view>
+  </view>
+  <view wx:else class="bottom-fill"></view>
+
+  <!--跳转有赞-->
+  <view class="sub-btn" hover-class="sub-btn-hover" bindtap="goYzLink" hidden="{{!showPayDiv}}">点我购买</view>
+</view>
+
+<!--取消关注-->
+<van-popup
+  show="{{ followPicker }}"
+  round
+  position="bottom"
+  bind:close="hideFollowPicker"
+>
+  <view class="mypicker-title">确定取消关注吗？</view>
+  <view class="mypicker-li no-border" catchtap="cancelFollow">确定</view>
+  <view class="mypicker-li mypicker-btn" catchtap="hideFollowPicker">取消</view>
+</van-popup>
+<!--banner浏览浮层-->
+<view hidden="{{!bannerShow}}" class="bannerlayer-box {{bannerShow ? 'banner-layer-enter' : ''}}">
+  <swiper duration="500" current="{{bannerIndex}}" class="banner-layer" bindchange="changeBanner">
+    <block wx:for="{{bannerList}}" wx:key="index">
+      <swiper-item>
+        <view class="swiper-item">
+          <video wx:if="{{item.video}}" id="myvideo" src="{{item.video}}" object-fit="contain" play-btn-position="center" bindloadedmetadata="videoLoaded" style="height:{{videoHight}}rpx"></video>
+          <image wx:else src="{{item.img}}" mode="aspectFit" data-imgsrc="{{item.img}}" bindlongpress="saveImgs" lazy-load="{{true}}"></image>
+        </view>
+      </swiper-item>
+    </block>
+  </swiper>
+  <view class="banner-close-btn" catchtap="hideBannerLayer">
+    <van-icon name="cross" color="white" size="18px" />
+  </view>
+  <view class="banner-counter">{{bannerIndex + 1}} / {{bannerList.length}}</view>
+</view>
+<!--提醒注册会员浮层-->
+<van-dialog id="van-dialog" />
+<van-toast id="van-toast" />

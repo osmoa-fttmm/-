@@ -1,0 +1,78 @@
+.container{
+  background: #fafafa;
+}
+.container.ab{
+  height: auto;
+  min-height: 100%;
+}
+.list{
+  width: 100%;
+  margin-top: 30rpx;
+}
+.list.no{
+  margin-top: 0;
+}
+.no-list{
+  color: #666;
+  font-size: 28rpx;
+  text-align: center;
+  line-height: 1.8;
+  padding-top: 200rpx;
+}
+.li{
+  width: 100%;
+  background: #fff;
+  padding: 40rpx 30rpx;
+  box-sizing: border-box;
+  margin-bottom: 4rpx;
+}
+.left{
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+  overflow: hidden;
+  margin-right: 40rpx;
+}
+.left image{
+  position: absolute;
+  left: 50%;
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+  height: 100%;
+  display: block;
+}
+.li.gray .left{
+  background: #e5e9ef;
+}
+.li.gray .left image{
+  display: none;
+}
+.li.gray .left::after{
+  position: absolute;
+  content: "稿件已失效";
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%,-50%);
+  transform: translate(-50%,-50%);
+  font-size: 28rpx;
+  color: #9ca4ac;
+  white-space: nowrap;
+}
+.right{
+  position: relative;
+  height: 160rpx;
+}
+.title{
+  color: #333;
+  font-size: 28rpx;
+}
+.author{
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  color: #C1C4CB;
+  font-size: 24rpx;
+}
+.more-bgcolor{
+  background: #fafafa;
+}

@@ -1,0 +1,46 @@
+<view class="waterfall {{dataType == 'prod' ? 'prod' : ''}} my-class" style="min-height:{{hasTab ? oheight : 0}}px">
+  <view class="conts">
+    <van-row gutter="12">
+      <van-col span="12" style="text-align:justify">
+        <view id="left">
+          <block wx:for="{{leftList}}" wx:key="index" wx:for-index="pindex" wx:for-item="childs">
+            <view wx:for="{{childs}}" wx:key="index" class="dl" data-link="{{link}}" data-id="{{item.id}}" data-pidx="{{pindex}}" data-idx="{{index}}" data-col="left" data-title="{{item.title}}" bindtap="goDetial">
+            <!-- <navigator wx:for="{{childs}}" wx:key="index" class="dl" hover-class="none" url="/{{link}}?id={{item.id}}&pidx={{pindex}}&idx={{index}}&col=left"> -->
+              <view wx:if="{{item.img}}" class="dt {{item._loaded ? 'dt-show' : ''}}" style="{{item._imgHeight ? 'max-height:' + item._imgHeight + 'rpx' : ''}}">
+                <image class="image" src="{{item.img}}" lazy-load="{{true}}" mode="{{dataType == 'prod' ? 'aspectFit' : 'widthFix'}}" bindload="onImgLoad" data-col="left" data-pidx="{{pindex}}" data-idx="{{index}}" />
+              </view>
+              <view class="dd">
+                <view wx:if="{{item.title}}" class="title">{{item.title}}</view>
+                <view class="user flex-box flex-center">
+                  <view class="head-img"><image class="image2" src="{{item.headimg || 'https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/9e2ba227-8513-495e-b1d1-c9a89cd87408.png'}}" mode="aspectFill" lazy-load="{{true}}"></image></view>
+                  <text class="text flex-1"><text class="text" wx:if="{{item.name}}">{{item.name}}</text></text>
+                </view>
+              </view>
+            <!-- </navigator> -->
+            </view>
+          </block>
+        </view>
+      </van-col>
+      <van-col span="12" style="text-align:justify">
+        <view id="right">
+          <block wx:for="{{rightList}}" wx:key="index" wx:for-index="pindex" wx:for-item="childs">
+            <view wx:for="{{childs}}" wx:key="index" class="dl" data-link="{{link}}" data-id="{{item.id}}" data-pidx="{{pindex}}" data-idx="{{index}}" data-col="right" data-title="{{item.title}}" bindtap="goDetial">
+            <!-- <navigator wx:for="{{childs}}" wx:key="index" class="dl" hover-class="none" url="/{{link}}?id={{item.id}}&pidx={{pindex}}&idx={{index}}&col=right"> -->
+              <view wx:if="{{item.img}}" class="dt {{item._loaded ? 'dt-show' : ''}}" style="{{item._imgHeight ? 'max-height:' + item._imgHeight + 'rpx' : ''}}">
+                <image class="image" src="{{item.img}}" lazy-load="{{true}}" mode="{{dataType == 'prod' ? 'aspectFit' : 'widthFix'}}" bindload="onImgLoad" data-col="right" data-pidx="{{pindex}}" data-idx="{{index}}" />
+              </view>
+              <view class="dd">
+                <view wx:if="{{item.title}}" class="title">{{item.title}}</view>
+                <view class="user flex-box flex-center">
+                  <view class="head-img"><image class="image2" src="{{item.headimg || 'https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/9e2ba227-8513-495e-b1d1-c9a89cd87408.png'}}" mode="aspectFill" lazy-load="{{true}}"></image></view>
+                  <text class="text flex-1"><text class="text" wx:if="{{item.name}}">{{item.name}}</text></text>
+                </view>
+              </view>
+            <!-- </navigator> -->
+            </view>
+          </block>
+        </view>
+      </van-col>
+    </van-row>
+  </view>
+</view>

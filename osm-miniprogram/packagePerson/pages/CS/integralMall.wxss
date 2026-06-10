@@ -1,0 +1,150 @@
+.container{
+  background-color: #fafafa;
+  overflow: hidden;
+}
+.top{
+  position: relative;
+  width: 750rpx;
+  height: 300rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/integral_bg.jpg?v=1.0') no-repeat;
+  background-size: cover;
+  margin-bottom: 100rpx;
+}
+.top-info{
+  position: absolute;
+  left: 50%;
+  bottom: -60rpx;
+  width: 690rpx;
+  height: 120rpx;
+  background-color: #fff;
+  border-radius: 12rpx;
+  box-shadow: 0 -10px 20px 0 rgba(0,0,0,0.05), 0 10px 20px 0 rgba(0,0,0,0.05);
+  margin-left: -345rpx;
+}
+.head-img{
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-left: 20rpx;
+  margin-right: 30rpx;
+  overflow: hidden;
+}
+.head-img image{
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.name{
+  color: #333333;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+.nums{
+  color: #8A713D;
+  font-size: 36rpx;
+  margin-right: 10rpx;
+}
+.small{
+  color: #333333;
+  font-size: 24rpx;
+  margin-right: 20rpx;
+}
+.list-tit{
+  width: 100%;
+  color: #333333;
+  font-size: 32rpx;
+  font-weight: 500;
+  padding: 0 30rpx;
+  box-sizing: border-box;
+  margin-bottom: 40rpx;
+}
+.list-tit navigator{
+  color: #8A713D;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 400;
+  font-weight:bold;
+  text-decoration:underline;
+}
+.list-box{
+  width: 100%;
+  overflow: hidden;
+}
+.list{
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+  padding: 0 30rpx;
+  box-sizing: border-box;
+}
+.list-item{
+  width: 344rpx;
+  height: auto;
+  box-sizing: border-box;
+  border-bottom: 2rpx solid #f5f5f5;
+  border-right: 2rpx solid #f5f5f5;
+  padding-top: 30rpx;
+  padding-right: 56rpx;
+  padding-bottom: 30rpx;
+  display: inline-block;
+  vertical-align: top;
+}
+.list-item:nth-child(2n){
+  border-right: 0 none;
+  padding-right: 0;
+  padding-left: 56rpx;
+}
+.item-cont{
+  width: 288rpx;
+  text-align: center;
+  overflow: hidden;
+}
+.pro-img{
+  width: 288rpx;
+  height: 288rpx;
+  margin-bottom: 15rpx;
+}
+.pro-img image{
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pro-title{
+  color: #333333;
+  font-size: 28rpx;
+  font-weight: 500;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.item-cont .flex-box{
+  justify-content: space-between
+}
+.pro-integral{
+  color: #C1C4CB;
+  text-align: center;
+  font-size: 20rpx;
+  font-weight: 500;
+  margin-top: 10rpx;
+}
+.pro-integral text{
+  color: #8A713D;
+  font-size: 32rpx;
+}
+.no-list{
+  color: #C1C4CB;
+  font-size: 28rpx;
+  text-align: center;
+  margin-top: 100rpx;
+}
+.time-item {
+  display: inline-block;
+  width: 30px;
+  margin-right: 5px;
+  color: #fff;
+  font-size: 12px;
+  text-align: center;
+  background-color: #f80b0b;
+  border-radius: 2px;
+}

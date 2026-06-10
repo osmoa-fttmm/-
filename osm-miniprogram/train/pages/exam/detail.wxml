@@ -1,0 +1,37 @@
+<!-- 内容 -->
+<view class="container">
+    <!-- 考试 -->
+    <view class="exam-info">
+        <view class="title">{{title}}</view>
+        <view class="subtitle">{{activityRule}}</view>
+    </view>
+    <!-- 描述 -->
+    <view class="info-box">
+        <view class="item-text-box">
+            <view class="item-left-text">答题限制时间：</view>
+            <view class="item-right-text">{{totalTime+'分钟'}}</view>
+        </view>
+        <view class="item-text-box">
+            <view class="item-left-text">题目：</view>
+            <view class="item-right-text">{{totalQuestionCount}}道</view>
+        </view>
+        <view class="item-text-box">
+            <view class="item-left-text">总分：</view>
+            <view class="item-right-text">{{totalScore}}分</view>
+        </view>
+        <view class="item-text-box">
+            <view class="item-left-text">可考试时间：</view>
+            <view class="item-right-text">{{startTime}} ~ {{endTime}}</view>
+        </view>
+        <view class="item-text-box">
+            <view class="item-left-text">可考试次数：</view>
+            <view class="item-right-text">{{submitNumberLimit == '1' ? '不限' : '限制('+maxSubmitNumber+')次'}}</view>
+        </view>
+        <view class="item-text-box">
+            <view class="item-left-text">通过要求：</view>
+            <view class="item-right-text">满分（大于等于{{totalScore}}分）</view>
+        </view>
+    </view>
+    <!-- button -->
+    <view class="botton-box" bindtap="goTestPage">开始考试</view>
+</view>

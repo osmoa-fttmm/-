@@ -1,0 +1,13 @@
+.container{
+  background-color: #f8f8f8;
+}
+.flex-box{
+  width: 100%;
+  background-color: #fff;
+  margin-top: 25rpx;
+  margin-bottom: 2rpx;
+  padding: 30rpx 25rpx;
+  box-sizing: border-box;
+  color: #333;
+  font-size: 28rpx;
+}

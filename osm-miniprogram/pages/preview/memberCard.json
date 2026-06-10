@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "会员卡 & 等级预览",
+  "usingComponents": {
+    "member-card": "/components/member-card/member-card"
+  }
+}

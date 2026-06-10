@@ -1,0 +1,94 @@
+.bhembj-acmian-main {
+    width: 100vw;
+    height:2838rpx;
+    color: #1A191E;
+    background-position: center center;
+    display: flex;
+    flex-direction: column;
+}
+.eng-1{
+    width: 332rpx;
+    height: 295rpx;
+    position: absolute;
+    top: 160rpx;
+    left: 16rpx;
+    z-index: 1;
+}
+.logo{
+    width: 102rpx;
+    height: 56.6rpx;
+    position: absolute;
+    top: 190rpx;
+    right: 20rpx;
+    z-index: 1;
+}
+.ch-1{
+    width: 750rpx;
+    height: 210rpx;
+    position: absolute;
+    top: 284rpx;
+    left: 0;
+    z-index: 2;
+}
+.ch-2{
+    width: 492rpx;
+    height: 73.8rpx;
+    position: absolute;
+    top: 446rpx;
+    left: 138rpx;
+    z-index: 2;
+}
+.mf{
+    width: 714rpx;
+    height: 673rpx;
+    position: absolute;
+    top: 528rpx;
+    left: 18rpx;
+    z-index: 2;
+}
+.zjl{
+    width: 232rpx;
+    height: 28rpx;
+    position: absolute;
+    top: 1202rpx;
+    left: 260rpx;
+    z-index: 2; 
+}
+.ch-3{
+    width: 567rpx;
+    height: 134rpx;
+    position: absolute;
+    top: 1268rpx;
+    left: 91rpx;
+    z-index: 2;
+}
+.bg-2{
+    width: 750rpx;
+    height: 636rpx;
+    position: absolute;
+    top: 1078rpx;
+    left: 0rpx;
+    z-index: 1;
+}
+.lijicanyu{
+    width: 264rpx;
+    height: 73rpx;
+    position: absolute;
+    top: 1436rpx;
+    left: 235rpx;
+    z-index: 2;
+}
+.content-text{
+    width: 721rpx;
+    height: 1264rpx;
+    position: absolute;
+    top: 1546rpx;
+    left: 14rpx;
+    z-index: 2;
+}
+
+.left-box {
+    position: absolute;
+    top: 125rpx;
+    left: 30rpx;
+}

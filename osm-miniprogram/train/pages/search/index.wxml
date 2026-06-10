@@ -1,0 +1,24 @@
+<view class="container">
+    <van-search custom-class="search-box" value="{{ searchValue }}" placeholder="请输入课程名称" bind:search="search" />
+    <!-- 历史搜索记录 -->
+    <view class="history" hover-class="none" hover-stop-propagation="false">
+        <view class="history-title">
+            历史搜索
+            <view class="history-clear" catchtap="deleteSearchHistory">清除</view>
+
+        </view>
+        <view class="divider" hover-class="none" hover-stop-propagation="false">
+            <van-divider />
+        </view>
+        <view class="history-item-box">
+            <block wx:for="{{historyList}}" wx:key="index">
+                <view class="history-item {{colorList[index]}}" catchtap="historySearch" data-value="{{item.content}}" hover-class="none" hover-stop-propagation="false">
+                    {{item.content}}
+                </view>
+            </block>
+        </view>
+        <view class="clear" hover-class="none" hover-stop-propagation="false">
+            
+        </view>
+    </view>
+</view>

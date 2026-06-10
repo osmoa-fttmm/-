@@ -1,0 +1,94 @@
+/* packagePerson/pages/CS/giftDetail.wxss */
+@import "../../../wxParse/wxParse.wxss";
+.back-icon{
+    position: absolute;
+    width: 56rpx;
+    height: 56rpx;
+    top: 115rpx;
+    left: 30rpx;
+    /* background-color: #ec008c; */
+    z-index: 2;
+}
+.back-icon-image{
+    width: 56rpx;
+    height: 56rpx; 
+}
+.info{
+    width: 686rpx;
+    /* height: 260rpx; */
+    border-radius: 10rpx;
+    background-color: #fff;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 15rpx;
+    display: flex;
+    flex-direction: column;
+}
+.gift-price{
+    font-size: 42rpx;
+    color: #ee0a24;
+    font-weight: 900;
+    margin-left: 30rpx;
+    margin-top: 15rpx;
+}
+.gift-title{
+    font-size: 32rpx;
+    width: 626rpx;
+    color: black;
+    font-weight: 600;
+    margin-left: 30rpx;
+    position: relative;
+    margin-top: 20rpx;
+    /* 文字过长自动加... */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+.gift-number{
+    color: #c0bdbd;
+    font-size: 28rpx;
+    margin-left: 30rpx;
+    position: relative;
+    margin-top: 10rpx;
+    margin-bottom: 15rpx;
+}
+.detail{
+    width: 686rpx;
+    /* height: 260rpx; */
+    border-radius: 10rpx;
+    background-color: #fff;
+    margin-left: auto;
+    margin-right: auto;
+    /* margin-top: 15rpx; */
+    display: flex;
+    flex-direction: column; 
+}
+.detail-title{
+    height: 80rxp;
+    width: 686rpx;
+    display: flex;
+    flex-direction: row;
+    line-height: 80rpx;
+}
+.detail-icon{
+    width: 10rpx;
+    height: 40rxp;
+    background-image: linear-gradient(45deg, #f43f3b, #ec008c);
+    margin-left: 30rpx;
+    margin-top: 15rpx;
+    margin-right: 15rpx;
+    border-radius: 10rpx;
+    margin-bottom: 15rpx;
+}
+.detail-list{
+    width: 656rpx;
+    margin-top: 10rpx;   
+    margin-bottom: 186rpx;
+    margin-left: auto;
+    margin-right: auto;
+}
+.clear{
+    clear: both;
+}

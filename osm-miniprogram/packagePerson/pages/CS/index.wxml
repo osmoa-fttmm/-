@@ -1,0 +1,62 @@
+<van-cell-group
+    title = '顾客个人信息'
+    inset = "{{ true }}"
+    border = "{{ true }}"
+>
+
+    <van-field 
+        value="{{ username }}" 
+        required 
+        clearable 
+        label="姓名" 
+        placeholder="请输入顾客姓名" 
+    />
+    <van-field
+        value="{{ sms }}"
+        required
+        center
+        clearable
+        label="手机号"
+        placeholder="手机号"
+        border="{{ false }}"
+        use-button-slot
+    >
+        <van-button slot="button" size="small" type="primary">
+        发送验证码
+        </van-button>
+    </van-field>
+    <van-field 
+        value="{{ sms }}"
+        type="number"  
+        center 
+        clearable 
+        label="短信验证码" 
+        placeholder="请输入短信验证码" 
+        required 
+        border="{{ false }}" 
+    />
+    <van-field 
+        value="{{ username }}" 
+        clearable 
+        label="生日" 
+        placeholder="请输入顾客生日" 
+        bind:focus="onClickBirthday" 
+    />
+    <van-field 
+        value="{{ username }}" 
+        clearable 
+        label="性别" 
+        placeholder="请输入顾客性别" 
+        bind:focus="onClickGender" 
+    />
+    <van-field 
+        value="{{ username }}" 
+        clearable 
+        label="预估年龄" 
+        placeholder="请输入预估年龄" 
+        bind:focus="onClickEstimatedAge" 
+    />
+
+</van-cell-group>
+<van-divider contentPosition="center">尽可能补充完整</van-divider>
+<van-button type="primary" block>保存</van-button>

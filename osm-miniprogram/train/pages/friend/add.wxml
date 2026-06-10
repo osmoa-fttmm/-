@@ -1,0 +1,36 @@
+<view class="container ab" style="padding-bottom:{{$.bottomLift}}px">
+  <!-- <x-header isArrow="{{true}}" backPageUrl="/pages/personal/myContribute" headTitle="{{pageTitle}}" hasBorder="{{true}}" /> -->
+  <view class="forms ofhty">
+    <view class="form-item upload-item">
+      <view class="item-top">上传你想分享的图片<text class="small">不能超过9张</text></view>
+      <view wx:if="{{isNoBtn}}" class="imgs-box">
+        <image wx:for="{{imgsList}}" wx:key="index" src="{{item.url}}"></image>
+      </view>
+      <van-uploader
+        wx:else
+        file-list="{{ imgsList }}"
+        multiple
+        max-count="9"
+        upload-icon="plus"
+        data-type="img"
+        status="uploading"
+        image-fit="aspectFit"
+        accept="image"
+        bind:after-read="uploadFiles"
+        bind:delete="deleteFiles"
+        use-before-read
+        bind:before-read="beforeReadImage"
+      />
+    </view>
+    <view class="form-item upload-item">
+      <view class="item-top">说点什么吧</view>
+      <textarea class="textarea" auto-height disabled="{{isNoBtn}}" value="{{content}}" bindinput="inputContent" placeholder="最多可写1000字~" placeholder-style="color:#c1c4cb;font-size:28rpx" maxlength="1000" />
+    </view>
+    <view hidden="{{isNoBtn}}" class="btns flex-box flex-center">
+      <view class="sub-btn flex-1" bindtap="clickSubmit">提交</view>
+    </view>
+  </view>
+
+  <!-- vant弹窗 -->
+  <van-dialog id="van-dialog" />
+</view>

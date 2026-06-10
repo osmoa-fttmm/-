@@ -1,0 +1,13 @@
+<view class="container ab" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" hasBorder="{{true}}" />
+  <view class="infos">
+    <view class="title">{{title}}</view>
+    <view class="content"><text>{{content}}</text></view>
+    <view class="author-box flex-box flex-center">
+      <view class="flex-1 flex-box flex-center">
+        <view wx:if="{{author}}" class="author">{{author}}</view>
+      </view>
+      <view class="time">{{time}}</view>
+    </view>
+  </view>
+</view>

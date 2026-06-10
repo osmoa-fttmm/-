@@ -1,0 +1,15 @@
+.body{
+  width: 100%;
+  height: 100rpx;
+  display: flex;
+  flex-direction: column;
+}
+.info-card{
+    margin-top: 40rpx;
+    width: 90%;
+    background-color: white;
+    border-radius: 20rpx;
+    box-shadow: 0 0 10rpx rgba(0, 0, 0, 0.3);  
+    margin-left: auto;
+    margin-right: auto;
+}

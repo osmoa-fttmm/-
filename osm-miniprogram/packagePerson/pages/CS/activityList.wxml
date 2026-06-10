@@ -1,0 +1,39 @@
+<van-tabs active="{{ active }}" bind:change="onChange">
+    <van-tab title="门店活动">
+        <block wx:if="{{currentHaveData}}">
+            <view wx:for="{{currentActivityList}}">
+               <van-cell-group>
+                <van-cell title="单元格" value="内容" />
+                <van-cell title="单元格" value="内容" label="描述信息" border="{{ false }}" />
+                </van-cell-group> 
+            </view>
+        </block>
+        <block wx:else>
+            <view class="empty-box">
+                <van-empty class="custom-image" image="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0d6ad662-0c6d-4a18-8a2a-2bb775327c93.png" description="无活动" />
+            </view>
+        </block>
+        <view class="bottom"></view>
+    </van-tab>
+    <van-tab title="品牌活动">
+        <block wx:if="{{currentHaveData}}">
+            <view wx:for="{{currentActivityList}}">
+                <view class="margin-top" hover-class="none" hover-stop-propagation="false">
+                <van-cell-group inset>
+                    <van-cell title="活动名称" value="{{item.name}}" />
+                    <van-cell title="活动类型" value="等额赠送" label="{{item.info}}" border="{{ false }}" />
+                    <van-cell title="发起人" value="{{item.initiate == '1' ? '品牌' : '门店'}}"  />
+                    <van-cell title="当前活动状态" value="{{item.statusText}}"  label="{{item.starttime+'-'+item.endtime}}"/>
+                    
+                    </van-cell-group>
+                    </view>
+            </view>
+        </block>
+        <block wx:else>
+            <view class="empty-box">
+                <van-empty class="custom-image" image="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0d6ad662-0c6d-4a18-8a2a-2bb775327c93.png" description="无活动" />
+            </view>
+        </block>
+        <view class="bottom"></view>
+    </van-tab>
+</van-tabs>

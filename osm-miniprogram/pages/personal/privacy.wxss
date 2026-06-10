@@ -1,0 +1,17 @@
+.container{
+  background-color: #f8f8f8;
+  padding-top: 25rpx;
+}
+.main{
+  width: 100%;
+  background-color: #fff;
+  padding: 10rpx 40rpx;
+  box-sizing: border-box;
+  color: #333;
+  font-size: 32rpx;
+  line-height: 1.6;
+  text-align: justify;
+}
+.main .p-txt{
+  margin: 30rpx 0;
+}

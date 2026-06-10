@@ -1,0 +1,70 @@
+<view class="fb-page ab">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}"/>
+
+  <scroll-view class="fb-scroll" scroll-y enhanced show-scrollbar="false">
+  <view class="fb-body">
+    <!-- 问题类型 -->
+    <view class="fb-section entrance-anim" style="--delay:0s">
+      <view class="fb-section-title">问题类型</view>
+      <view class="fb-tags">
+        <view
+          wx:for="{{types}}"
+          wx:key="index"
+          class="fb-tag {{index == selectedIdx ? 'fb-tag-active' : ''}}"
+          data-idx="{{index}}"
+          bindtap="onTagTap"
+        >{{item}}</view>
+      </view>
+    </view>
+
+    <!-- 问题描述 -->
+    <view class="fb-section entrance-anim" style="--delay:0.08s">
+      <view class="fb-section-title">问题描述</view>
+      <view class="fb-desc-hint">请详细描述您遇到的问题，至少10个字</view>
+      <view class="fb-textarea-wrap">
+        <textarea
+          class="fb-textarea"
+          maxlength="300"
+          placeholder=""
+          placeholder-class="fb-placeholder"
+          value="{{texts}}"
+          bindinput="inputTexts"
+          auto-height
+        ></textarea>
+        <view class="fb-char-count">
+          <text class="{{texts.length >= 10 ? 'fb-count-ok' : ''}}">{{texts.length}}</text>/300
+        </view>
+      </view>
+    </view>
+
+    <!-- 图片上传 -->
+    <view class="fb-section entrance-anim" style="--delay:0.12s">
+      <view class="fb-section-title">上传图片 <text class="fb-section-hint">（选填，最多5张）</text></view>
+      <view class="fb-images">
+        <view wx:for="{{imageList}}" wx:key="index" class="fb-img-item">
+          <image src="{{item}}" mode="aspectFill" class="fb-img" catchtap="onPreviewImage" data-url="{{item}}" />
+          <view class="fb-img-del" catchtap="onDelImage" data-index="{{index}}">×</view>
+        </view>
+        <view wx:if="{{imageList.length < 5}}" class="fb-img-add" catchtap="onChooseImage">
+          <view class="fb-add-plus">+</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="fb-submit-wrap entrance-anim" style="--delay:0.2s">
+      <view
+        class="fb-submit {{canSubmit ? '' : 'fb-submit-disabled'}}"
+        hover-class="fb-submit-hover"
+        hover-stay-time="100"
+        bindtap="submit"
+      >提交反馈</view>
+    </view>
+
+    <!-- 底部提示 -->
+    <view class="fb-footer entrance-anim" style="--delay:0.24s">
+      <text>我们会尽快处理您的反馈</text>
+    </view>
+  </view>
+  </scroll-view>
+</view>

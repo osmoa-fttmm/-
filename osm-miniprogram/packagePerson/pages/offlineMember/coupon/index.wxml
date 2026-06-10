@@ -1,0 +1,90 @@
+<view class="wrapper">
+  <!-- 顶部信息 -->
+  <view class="sticky-header">
+    <view class="member-info">
+      <view class="info-row">
+        <text class="info-label">会员卡号</text>
+        <text class="info-value">{{memberCode}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">核销方式</text>
+        <text class="info-value">门店使用平板核销</text>
+      </view>
+    </view>
+    <!-- Tab导航 -->
+    <view class="tab-bar">
+      <view class="tab-item {{idx == 1 ? 'active' : ''}}" bindtap="changeTab" data-id="1">
+        未核销({{totalNum}})
+      </view>
+      <view class="tab-item {{idx == 2 ? 'active' : ''}}" bindtap="changeTab" data-id="2">
+        已核销({{totalNum2}})
+      </view>
+      <view class="tab-item {{idx == 3 ? 'active' : ''}}" bindtap="changeTab" data-id="3">
+        已过期({{totalNum3}})
+      </view>
+    </view>
+  </view>
+
+  <view class="content-body">
+    <!-- Loading -->
+    <view class="state-wrap" wx:if="{{loading}}">
+      <view class="loading-dot-box">
+        <view class="loading-dot"></view>
+        <view class="loading-dot"></view>
+        <view class="loading-dot"></view>
+      </view>
+      <text class="state-text">加载中...</text>
+    </view>
+
+    <!-- 错误 -->
+    <view class="state-wrap" wx:if="{{loadError && !loading}}">
+      <image class="state-icon" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0d6ad662-0c6d-4a18-8a2a-2bb775327c93.png" mode="aspectFit"></image>
+      <text class="state-text">{{errorMsg}}</text>
+      <view class="retry-btn" bindtap="retryLoad">点击重试</view>
+    </view>
+
+    <!-- 优惠券列表 -->
+    <block wx:if="{{!loading && !loadError}}">
+      <view wx:if="{{isHaveCoupons}}" wx:for="{{currentArray}}" wx:key="couponCode" class="coupon-card {{idx != 1 ? 'disabled' : ''}}" bindtap="clickCoupon" data-couponCode="{{item.couponCode}}" data-qrCode="{{item.qrCode}}" wx:for-item="item">
+        <view class="coupon-badge {{idx == 1 ? 'badge-pending' : (idx == 2 ? 'badge-done' : 'badge-expired')}}">
+          <text wx:if="{{idx == 1}}">未核销</text>
+          <text wx:elif="{{idx == 2}}">已核销</text>
+          <text wx:else>已过期</text>
+        </view>
+        <view class="coupon-body">
+          <view class="coupon-main">
+            <view class="coupon-name">{{item.couponName}}</view>
+            <view class="coupon-date">{{item.fromDate}} ~ {{item.thruDate}}</view>
+            <view class="coupon-code-row">
+              <text class="code-label">券码</text>
+              <text class="code-value">{{item.couponCode}}</text>
+            </view>
+          </view>
+          <view class="coupon-qr-wrap">
+            <image class="coupon-qr" src="{{item.qrCode}}" mode="aspectFit"></image>
+          </view>
+        </view>
+      </view>
+
+      <view class="no-more" wx:if="{{isHaveCoupons}}">- 没有更多了 -</view>
+
+      <view class="state-wrap" wx:if="{{!isHaveCoupons}}">
+        <van-empty class="custom-image" image="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0d6ad662-0c6d-4a18-8a2a-2bb775327c93.png" description="无优惠券" />
+      </view>
+    </block>
+  </view>
+</view>
+
+<!-- 二维码弹窗 -->
+<van-dialog use-slot title="优惠券二维码" show="{{ show }}" confirm-button-text="关闭" bind:close="onClose" bind:confirm="onClose">
+  <view class="dialog-body">
+    <view class="dialog-qr-box">
+      <image src="{{currentTargetQrCode}}" mode="aspectFit" class="dialog-qr-img"/>
+    </view>
+    <view class="dialog-code-box">
+      <text class="dialog-code-label">券码：</text>
+      <text class="dialog-code-value">{{currentTargetCouponCode}}</text>
+    </view>
+    <view class="dialog-hint">请在门店出示此二维码进行核销</view>
+  </view>
+</van-dialog>

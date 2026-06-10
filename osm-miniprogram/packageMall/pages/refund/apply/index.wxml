@@ -1,0 +1,60 @@
+<view class="page">
+  <view class="scroll-wrap">
+    <scroll-view scroll-y class="scroller">
+      <!-- Order snapshot (read-only; no amount input field) -->
+      <view wx:if="{{order}}" class="card">
+        <view class="row">
+          <text class="label">订单号</text>
+          <text class="value">{{order.order_no}}</text>
+        </view>
+        <view class="row">
+          <text class="label">订单金额</text>
+          <text class="value value-accent">¥{{amountStr}}</text>
+        </view>
+        <view class="row row-note">
+          <text class="note">全额退款 · 原路返回原支付账户</text>
+        </view>
+      </view>
+
+      <!-- Reason picker -->
+      <view class="card">
+        <view class="card-title">退款原因</view>
+        <view
+          wx:for="{{reasonOptions}}"
+          wx:key="key"
+          class="reason-row"
+          data-key="{{item.key}}"
+          bindtap="onPickReason"
+          hover-class="reason-row-hover"
+        >
+          <text class="reason-label">{{item.label}}</text>
+          <view class="reason-radio {{reason === item.key ? 'reason-radio-on' : ''}}">
+            <view wx:if="{{reason === item.key}}" class="reason-radio-dot"></view>
+          </view>
+        </view>
+      </view>
+
+      <!-- Description -->
+      <view class="card">
+        <view class="card-title">补充说明（选填）</view>
+        <textarea
+          class="desc-input"
+          value="{{description}}"
+          placeholder="详细描述问题有助于更快处理（最多 500 字）"
+          placeholder-class="desc-ph"
+          maxlength="500"
+          bindinput="onDescInput"
+          auto-height
+        />
+      </view>
+
+      <view class="bottom-spacer"></view>
+    </scroll-view>
+  </view>
+
+  <view class="bottombar">
+    <view class="submit-btn {{submitting ? 'submit-btn-disabled' : ''}}" bindtap="onSubmit">
+      {{submitting ? '提交中…' : '提交退款申请'}}
+    </view>
+  </view>
+</view>

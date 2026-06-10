@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "van-icon": "@vant/weapp/icon/index",
+    "x-floatmenu": "/components/floatmenu/index",
+    "x-creatSharePoster": "/components/creatSharePoster/index"
+  },
+  "navigationBarTitleText": "肌肤测试"
+
+}

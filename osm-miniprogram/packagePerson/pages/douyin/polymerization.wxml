@@ -1,0 +1,7 @@
+{{statusText}}
+<view class="" hover-class="none" hover-stop-propagation="false">
+    
+</view>
+<van-switch checked="{{ checked }}" bind:change="onChange" />
+
+<view bindtap="chooseAddress">拉起手机通讯录，选择联系人。</view>

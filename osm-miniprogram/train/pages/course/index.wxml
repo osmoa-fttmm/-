@@ -1,0 +1,149 @@
+<view class="container">
+    <view class="course-teach-box">
+        <image class="course-teach-box-image" src="{{coverImage}}" mode="aspectFill" lazy-load="false" binderror="" bindload=""></image>
+    </view>
+    <!-- 分类 -->
+    <view class="subtitle-box">
+        <view class="subtitle-box-icon"></view>
+        <view class="subtitle-box-text">{{title}}</view>
+    </view>
+    <view class="tag-box">
+        <!--  -->
+        <block wx:for="{{tagList}}" wx:key="index">
+            <view class="{{item.type}}">{{item.tag}}</view>
+        </block>
+        <view class="tag-type-three" wx:if="{{isShowIncentiveNumber}}">
+            <image class="tag-type-three-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/472809e7-7d96-4db5-872a-a24f6d01e9b6.png" mode="aspectFill" lazy-load="false" binderror="" bindload=""></image>
+            <view class="tag-type-three-text">完课可获得{{incentiveNumber}}积分</view>
+        </view>
+        <view class="tag-type-four" wx:if="{{isHaveCertificate}}">
+            <image class="tag-type-four-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/bd0e1e6b-c3c9-4fc2-a3b8-7ce2cfc7d4e9.png" mode="aspectFill" lazy-load="false" binderror="" bindload=""></image>
+            <view class="tag-type-four-text">完课证书</view>
+        </view>
+    </view>
+    <view class="incentivebox shadow bg-blue" wx:if="{{studyStatus == '2'}}">
+        <!-- xx -->
+        <view class="incentivebox-text-name">完成本课程奖励</view>
+        <block wx:for="{{trainIncentiveTemplates}}" wx:key="index">
+            <!-- xx -->
+            <view class="incentive-item-box">
+                <!-- xx -->
+                <view class="incentive-item">{{item.title}}</view>
+                <view bindtap="updateRewardRecordStatus" data-isreceive="{{item.isReceive}}" data-recordid="{{item.recordId}}" data-id="{{item.id}}" class="incentive-button radius shadow-warp bg-white {{item.isReceive == '0' ? '' : 'incentive-button-done'}}">
+                    {{item.isReceive == '0' ? '未领取' : '已领取'}}
+                </view>
+            </view>
+        </block>
+    </view>
+    <view class="incentivebox shadow bg-blue" wx:if="{{studyStatus == '2'}}">
+        <!-- xx -->
+        <view class="incentivebox-text-name">完课考试</view>
+        <block wx:if="{{!haveExam}}">
+            <view class="incentive-item">本课程暂无考试</view>
+        </block>
+        <block wx:if="{{haveExam}}">
+            <view class="incentive-item-box">
+                <!-- xx -->
+                <view class="incentive-item">{{title}}</view>
+                <view bindtap="goExam" class="incentive-button radius shadow-warp bg-white {{examPass == 0 ? '' : 'incentive-button-done'}}">
+                    {{examPass == 0 ? '开始考试' : '已完成'}}
+                </view>
+            </view>
+            <!-- xx -->
+            <view bindtap="goExamRecordHistoryPage" wx:if="{{examCount > 0}}" class="exam-his">
+                查看考试记录共{{examCount}}次
+            </view>
+        </block>
+    </view>
+    <view class="lecturer  shadow bg-blue" bindtap="goLecture" data-id="{{lecturerId}}">
+        <view class="lecturer-image-box">
+            <image class="lecturer-image" src="{{lecturerAvatar}}" mode="aspectFit" lazy-load="false" binderror="" bindload=""></image>
+        </view>
+        <view class="lecturer-text">
+            <view class="lecturer-text-name">{{lecturerName}}</view>
+            <view class="lecturer-text-title">{{lecturerAcademicTitle}}</view>
+            <block wx:for="{{lecturerIntroduction}}">
+                <view class="lecturer-text-intro">{{item}}</view>
+            </block>
+            <view class="clear"></view>
+        </view>
+        <!-- xx -->
+    </view>
+    <view class="subtitle-box">
+        <view class="subtitle-box-icon"></view>
+        <view class="subtitle-box-text">课程介绍</view>
+    </view>
+    <view class="info shadow bg-blue">
+        <view class="info-text" hover-class="none" hover-stop-propagation="false">{{info}}</view>
+        <view class="clear"></view>
+    </view>
+    <view class="subtitle-box">
+        <view class="subtitle-box-icon"></view>
+        <view class="subtitle-box-text">课程安排</view>
+    </view>
+    <view class="course-time">{{startTime}} - {{endTime}}</view>
+    <view class="subtitle-box">
+        <view class="subtitle-box-icon"></view>
+        <view class="subtitle-box-text">课程章节</view>
+    </view>
+    <view class="course-detail">
+        <!-- <block wx:if="{{isOnlyOneSection}}">
+            <block wx:for="{{trainCourseSections}}" wx:key="index">
+                <view class="course-section-one-box shadow bg-blue">
+
+                    <view class="course-section-box-title">第{{index+1}}章 {{item.title}}</view>
+                    <block wx:for="{{item.children}}" wx:for-item="subitem" wx:for-index="subindex">
+                        <view class="course-section-box-subtitle radius shadow bg-white" bindtap="goDetail" data-id="{{subitem.id}}">
+                            ·
+                            <view class="text-inline">第{{subindex+1}}节 {{subitem.title}}</view>
+                            <view class="text-inline section-status section-status-done">
+                                {{subitem.studyHistory.studyStatus == '1' ? '学习中' : subitem.studyHistory.studyStatus == '2' ? '已学习' : '未学'}}
+                            </view>
+                        </view>
+                    </block>
+                    <view class="clear"></view>
+                </view>
+            </block>
+        </block>
+        <block wx:else> -->
+            <block wx:for="{{trainCourseSections}}" wx:key="index">
+                <view class="course-section-one-box shadow bg-blue">
+                    <!-- <view class="course-box-image"></view> -->
+                    <view class="course-section-box-title">第{{index+1}}章 {{item.title}}</view>
+                    <block wx:for="{{item.children}}" wx:for-item="subitem" wx:for-index="subindex">
+                        <view class="course-section-box-subtitle radius shadow bg-white" bindtap="goDetail" data-id="{{subitem.id}}">
+                            ·
+                            <view class="text-inline">第{{subindex+1}}节 {{subitem.title}}</view>
+                            <view class="text-inline section-status section-status-done">
+                                {{subitem.studyHistory.studyStatus == '1' ? '学习中' : subitem.studyHistory.studyStatus == '2' ? '已学习' : '未学'}}
+                            </view>
+                        </view>
+                    </block>
+                    <view class="clear"></view>
+                </view>
+            </block>
+        <!-- </block> -->
+        <view class="clear"></view>
+    </view>
+    <!-- 完课证书 -->
+    <view class="certificate shadow bg-blue" wx:if="{{isHaveCertificate && examPass > 0}}" bindtap="saveCertificateRecord">
+        <view class="certificate-ip"></view>
+        <view class="certificate-icon"></view>
+        <view class="certificate-text">
+            <view class="certificate-text-item">
+                <view class="pentagram"></view>
+                <view class="certificate-text-item-text">完课并通过课程考试</view>
+            </view>
+            <view class="certificate-text-item">
+                <view class="pentagram"></view>
+                <view class="certificate-text-item-text">证书可在线下载</view>
+            </view>
+        </view>
+    </view>
+    <!-- 安全距离 -->
+    <view class="footer"></view>
+    <!-- 参与课程 -->
+    <block wx:if="{{isShowStudyButton}}">
+        <van-submit-bar button-text="开始学习" bind:submit="onSubmit" />
+    </block>
+</view>

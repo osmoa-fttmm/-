@@ -1,0 +1,83 @@
+.body{
+    width: 100%;
+    height: 100%;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/fe771bd8-6295-48be-88e9-1539a5434e1f.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    z-index: 100;
+    /* position: fixed; */
+    display: flex;
+    flex-direction: column;
+}
+.transparent-layer-top{
+    height: 924rpx;
+    /* background-color: aqua; */
+}
+.transparent-layer-bottom{
+    height: 700rpx;
+    display: flex;
+    flex-direction: column;
+}
+.button-card{
+    height: 80rpx;
+    width: 260rpx;
+    /* background-color: aqua; */
+    margin-top: 130rpx;
+    margin-left: 490rpx;
+}
+.button-image{
+    width: 100%;
+    height: 100%;
+}
+.choose-card{
+    width: 600rpx;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 30rpx;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.cell{
+    margin-top: 20rpx;
+}
+.submit-button{
+    margin-top: 40rpx;
+    width: 96%;
+    margin-left: auto;
+    margin-right: auto;
+
+}
+.van-button{
+    box-shadow: 0 0 10rpx rgba(0, 0, 0, 0.3);    
+}
+.clear{
+    clear: both;
+}
+.storeQr-card{
+    width: 400rpx;
+    height: 400rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 380rpx;
+  }
+  .Qr-image{
+    width: 100%;
+    height: 100%;
+  }
+  .storeQr-title{
+    /* background-color: #333333; */
+    text-align: center;
+    display: block;
+    margin-top: 70rpx;
+  }
+  .storeQr-bg{
+    width: 600rpx;
+    height: 800rpx;
+    /* background-color: #fff; */
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/837e4304-94a1-4eab-8b3f-de8922fca477.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    display: flex;
+    flex-direction: column;
+  }

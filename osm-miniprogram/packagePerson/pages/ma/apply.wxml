@@ -1,0 +1,43 @@
+<van-notice-bar left-icon="volume-o" text="特殊申请请联系督导或客服进行说明并" />
+<view class="margin-top">
+    <van-cell-group inset title="新增流程">
+        <van-cell wx:if="{{isShowStoreAdd}}" icon="shop-o" title="门店/部门新增" is-link bind:click="storeJoin" />
+        <van-cell wx:if="{{isShowUserAdd}}" icon="manager-o" title="人员新增" is-link bind:click="userJoin" />
+    </van-cell-group>
+    <!-- <van-cell-group wx:if="{{isHaveUnbindUserManager}}" inset title="解绑人员流程">
+        <van-cell icon="close" is-link bind:click="userJoin">
+            <view slot="title">
+                <view class="van-cell-text">门店人员解绑</view>
+                <van-tag type="primary">高权限</van-tag>
+            </view>
+        </van-cell>
+    </van-cell-group>
+    <van-cell-group wx:if="{{isHaveUnbindManager}}" inset title="解绑组织架构流程">
+        <van-cell icon="delete-o" is-link bind:click="userJoin">
+            <view slot="title">
+                <view class="van-cell-text">门店/分店/专柜解绑</view>
+                <van-tag type="warning">解绑后该层级所有人员自动解绑</van-tag>
+            </view>
+        </van-cell>
+        <van-cell icon="delete-o" is-link bind:click="userJoin">
+            <view slot="title">
+                <view class="van-cell-text">分店组解绑</view>
+                <van-tag type="warning">解绑后该层级所有人员自动解绑</van-tag>
+            </view>
+        </van-cell>
+
+    </van-cell-group>
+    <van-cell-group wx:if="{{isShowWriteOffStore}}" inset title="关店">
+        <van-cell icon="delete-o" is-link bind:click="userJoin">
+            <view slot="title">
+                <view class="van-cell-text">总店注销</view>
+                <van-tag type="danger">注销无法恢复，总店及总店下所有人员自动解绑</van-tag>
+            </view>
+        </van-cell>
+    </van-cell-group> -->
+</view>
+<view class="margin-top">
+    <van-cell-group inset title="已申请记录">
+        <van-cell icon="records" title="申请记录" is-link bind:click="applyLog" />
+    </van-cell-group>
+</view>

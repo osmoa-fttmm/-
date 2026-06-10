@@ -1,0 +1,20 @@
+<view hidden="{{!showPosterLayer}}" class="poster-box">
+    <view class="poster-cont {{imgMaxH ? 'maxH' : ''}}">
+        <view class="poster-close">
+            <text class="text" catchtap="closePoster"></text>
+        </view>
+        <view class="poster-main draw" style="height:{{posterHeight}}rpx">
+            <view class="poster-img draw">
+                <image class="image0 draw" src="{{shareImg ? shareImg : siteResources.shareImg}}" mode="widthFix"></image>
+            </view>
+            <view wx:if="{{isDecorate}}" class="decorate-img">
+                <image class="image0 draw" src="{{decorateImage}}" mode="widthFix"></image>
+            </view>
+            <image class="last-poster ab" src="{{sharePath}}" mode="widthFix"></image>
+        </view>
+        <view class="poster-btn" bindtap="savePoster">保存照片</view>
+        <button bindtap="openSetting" hidden="{{!settingBtnshow}}" class="poster-btn poster-btn-mask"></button>
+    </view>
+</view>
+<!-- 合成海报 -->
+<painter style="position: absolute; top: -9999rpx;" palette="{{imgDraw}}" bind:imgOK="onImgOK" widthPixels="896" />

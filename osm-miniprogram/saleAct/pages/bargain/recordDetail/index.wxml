@@ -1,0 +1,72 @@
+<view class="container container2 ab ofht" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" header-bg="header-bg" title-style="header-color"/>
+  <view class="main flex-1" wx:if="{{showDiv}}">
+    <scroll-view type="list" scroll-y class="ab">
+      <view class="bargain-btn {{status == '2' ? 'finish-btn' : 'success-btn'}}"><view class="button"><text>{{status == '2' ? '砍价已核销' : '砍价待核销'}}</text></view></view>
+      <view class="panel-box">
+        <view class="prod-info-box flex-box flex-center">
+          <view class="prod-img"><image src="{{prodInfos.img}}" mode="aspectFit"></image></view>
+          <view class="prod-info">
+            <view class="prod-title">{{prodInfos.title}}</view>
+            <view class="prod-intro">{{prodInfos.intros}}</view>
+            <view class="prod-bot">
+              <view class="prod-price">专柜特价：￥{{prodInfos.oldPrice}}</view>
+              <view class="cut-price flex-box flex-center"><text>￥</text>{{prodInfos.price}} <text class="prod-disPrice-tag">最低特价</text></view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="panel-box">
+        <view class="panel-title">特价预约兑换信息</view>
+        <block wx:if="{{status == '2' && expressCompany && expressOrder}}">
+          <view class="panel-item">
+            快递公司
+            <view class="text">{{expressCompany}}</view>
+          </view>
+          <view class="panel-item">
+            快递单号
+            <view class="text flex-box flex-center">{{expressOrder}}<text class="copy-btn" data-id="{{expressOrder}}" catchtap="copyText">点击复制</text></view>
+          </view>
+        </block>
+        <block wx:if="{{isFillInAddress && receivingMessage}}">
+          <view class="panel-item">
+            收件人姓名
+            <view class="text">{{receivingMessage.consigneeName}}</view>
+          </view>
+          <view class="panel-item">
+            收件人电话
+            <view class="text">{{receivingMessage.consigneePhone}}</view>
+          </view>
+          <view class="panel-item">
+            省市区
+            <view class="text">{{receivingMessage.consigneeProvince == receivingMessage.consigneeCity ? receivingMessage.consigneeCity + receivingMessage.consigneeArea : receivingMessage.consigneeProvince + receivingMessage.consigneeCity + receivingMessage.consigneeArea}}</view>
+          </view>
+          <view class="panel-item">
+            详细地址
+            <view class="text">{{receivingMessage.consigneeAddress}}</view>
+          </view>
+        </block>
+        <block wx:else>
+          <view class="panel-item">
+            预约专柜
+            <view class="text">{{storeInfos.orderStore}}</view>
+          </view>
+          <view class="panel-item">
+            专柜地址
+            <view class="text">{{storeInfos.storeAddress}}</view>
+          </view>
+          <view class="panel-item">
+            特价核销二维码
+            <view class="text">凭此码到店享受当前特价</view>
+          </view>
+          <view wx:if="{{storeInfos.qrCode}}" class="panel-qrcode {{status == 2 ? 'finish' : ''}}">
+            <image src="{{storeInfos.qrCode}}"></image>
+          </view>
+          <view class="qrcode-tip">到店请展示该二维码</view>
+        </block>
+      </view>
+    </scroll-view>
+  </view>
+</view>
+
+

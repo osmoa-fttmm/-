@@ -1,0 +1,65 @@
+<view class="bg">
+    <view class="cu-bar bg-white margin-top" bindtap="synthesis">
+        <view class="action" >
+            <text class="cuIcon-title" style="color:#fe3a2a;"></text>
+            点此合成大福卡
+        </view>
+    </view>
+    <swiper style="height:630rpx !important;" class="card-swiper square-dot" indicator-dots="false" circular="false" autoplay="true" interval="20000" duration="500" bindchange="cardSwiper" indicator-color="#8799a3" indicator-active-color="#fe3a2a">
+        <swiper-item wx:for="{{swiperList}}" wx:for-index="index" wx:key="index" class="{{cardCur==index?'cur':''}}">
+            <view class="swiper-item" style="width:610rpx;height:609rpx;">
+                <image src="{{item.url}}" mode="aspectFill"></image>
+            </view>
+        </swiper-item>
+    </swiper>
+    <!-- xx -->
+    <!-- <view class="rect rect3">找朋友要一张</view> -->
+    <button open-type="share" bindtap="sendCard" data-img="{{swiperList[cardCur].share_picture}}" data-name="{{swiperList[cardCur].name}}" data-number="{{swiperList[cardCur].number}}" data-cardnumber="{{swiperList[cardCur].card_number}}" class="rect rect4">送朋友一张({{number}})</button>
+        <!-- xx -->
+        <view bindtap="goSendLog" class="send-log">赠送、领取记录</view>
+    <!-- xx -->
+    <view class="card-pre-box">
+        <block wx:for="{{preImageList}}" wx:for-index="index" wx:key="index">
+            <!-- xx -->
+            <view class="card-pre-box-item" data-cardnumber = "{{item.card_number}}">
+                <!-- xx -->
+                <view class="card-pre-box-item-box">
+                    <image class="card-pre-box-item-image" src="{{item.src}}" mode="aspectFit" lazy-load="false" binderror="" bindload=""></image>
+                    <!-- xx -->
+                    <view class="card-pre-box-item-text">{{item.name}}</view>
+                    <view class="card-pre-box-item-icon">{{item.number}}</view>
+                </view>
+            </view>
+        </block>
+    </view>
+</view>
+<!-- xx -->
+<view class="give-box" wx:if="{{showGiveCard}}">
+    <!-- xx -->
+    <view class="give-box-title">
+        {{fansInfo.nick_name}}送你一张{{cardInfo.name}}
+    </view>
+    <view class="give-box-image">
+        <image class="" src="{{cardInfo.picture}}" mode="aspectFit" lazy-load="false" binderror="" bindload="">
+            
+        </image>
+    </view>
+    <view class="give-box-bottun" bindtap="saveCard">
+        点此收下
+    </view>
+</view>
+<view class="bigcard-box" wx:if="{{showBigCard}}">
+    <!-- xx -->
+    <view class="give-box-title">
+        合成大福卡，获得{{merge_rewards_number}}珍珠币
+    </view>
+    <view class="bigcard-box-image">
+        <image class="" src="{{bigCardUrl}}" mode="aspectFit" lazy-load="false" binderror="" bindload="">
+            
+        </image>
+    </view>
+    <view class="bigcard-box-bottun" bindtap="closeBigCard">
+        确定
+    </view>
+</view>
+<view class="mussel-icon" bindtap="goMuyu"></view>

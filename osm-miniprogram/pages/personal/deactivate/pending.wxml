@@ -1,0 +1,26 @@
+<view class="container">
+  <van-toast id="van-toast" />
+
+  <!-- 待审核状态 -->
+  <view wx:if="{{status === 'pending'}}" class="status-section">
+    <van-icon name="clock-o" size="120rpx" color="#ff976a" />
+    <view class="status-title">您的失效申请已提交</view>
+    <view class="status-desc">我们将尽快处理您的申请，请耐心等待</view>
+    <view class="apply-time" wx:if="{{applyTime}}">申请时间：{{applyTime}}</view>
+    <view class="tip-text">如有疑问，请联系您的导购</view>
+  </view>
+
+  <!-- 被拒绝状态 -->
+  <view wx:if="{{status === 'rejected'}}" class="status-section">
+    <van-icon name="clear" size="120rpx" color="#ee0a24" />
+    <view class="status-title">您的失效申请已被拒绝</view>
+    <view class="reject-reason" wx:if="{{rejectReason}}">
+      <text class="reason-label">拒绝原因：</text>
+      <text class="reason-text">{{rejectReason}}</text>
+    </view>
+    <view class="btn-group">
+      <van-button type="danger" block round bindtap="reApply">重新申请</van-button>
+      <van-button plain block round custom-style="margin-top: 20rpx;" bindtap="goBack">返回</van-button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,889 @@
+@import "./index.skeleton.wxss";
+/* ==========================================================
+   个人中心 — 全新视觉系统
+   设计令牌:
+     页面背景: #FAFAF9
+     文本主色: #1D1D1F
+     文本次色: #86868B
+     文本三级: #AEAEB2 / #C7C7CC
+     品牌金色: #D4AF37
+     玫瑰金: #C4A08A
+   ========================================================== */
+
+/* ========== 页面容器 ========== */
+page{
+  background-color: #FAFAF9;
+}
+.container{
+  overflow: hidden;
+  background-color: #FAFAF9;
+}
+.header-bg{
+  background: #FAFAF9 !important;
+}
+.main-box{
+  position: relative;
+}
+.main-cont{
+  min-height: 100vh;
+  padding: 0 40rpx;
+  box-sizing: border-box;
+}
+.page-loading{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: #FAFAF9;
+}
+
+/* ========== 通用箭头 ========== */
+.chevron-right{
+  width: 14rpx;
+  height: 14rpx;
+  border-top: 3rpx solid #C7C7CC;
+  border-right: 3rpx solid #C7C7CC;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ==========================================================
+   GUEST MODE (未登录)
+   ========================================================== */
+
+/* ==========================================================
+   骨架屏 — 用户信息行 + 会员卡区域（ISSUE-078 第三轮）
+   尺寸与真实元素一致，避免骨架屏→最终态切换时高度跳动
+   ========================================================== */
+.personal-sk-avatar {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #EEEEEE 25%, #E0E0E0 37%, #EEEEEE 63%);
+  background-size: 800rpx 100%;
+  animation: skShimmer 1.4s ease infinite;
+}
+.personal-sk-line {
+  background: linear-gradient(90deg, #EEEEEE 25%, #E0E0E0 37%, #EEEEEE 63%);
+  background-size: 800rpx 100%;
+  animation: skShimmer 1.4s ease infinite;
+  border-radius: 8rpx;
+}
+.personal-sk-line--name {
+  width: 200rpx;
+  height: 36rpx;
+}
+.personal-sk-line--subtitle {
+  width: 280rpx;
+  height: 26rpx;
+  margin-top: 12rpx;
+}
+.personal-sk-settings-btn {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, #EEEEEE 25%, #E0E0E0 37%, #EEEEEE 63%);
+  background-size: 800rpx 100%;
+  animation: skShimmer 1.4s ease infinite;
+}
+/* 会员卡骨架 — 匹配 dark-card 尺寸 */
+.personal-sk-card {
+  width: 100%;
+  height: 400rpx;
+  border-radius: 32rpx;
+  background: linear-gradient(90deg, #E8E8E8 25%, #DEDEDE 37%, #E8E8E8 63%);
+  background-size: 800rpx 100%;
+  animation: skShimmer 1.4s ease infinite;
+  margin-bottom: 40rpx;
+  padding: 48rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.personal-sk-card-line {
+  background: rgba(255,255,255,0.25);
+  border-radius: 8rpx;
+}
+.personal-sk-card-line--title {
+  width: 180rpx;
+  height: 36rpx;
+  margin-bottom: 16rpx;
+}
+.personal-sk-card-line--subtitle {
+  width: 300rpx;
+  height: 28rpx;
+  margin-bottom: 12rpx;
+}
+.personal-sk-card-line--desc {
+  width: 240rpx;
+  height: 24rpx;
+}
+
+/* --- 登录提示行 --- */
+.guest-login-row{
+  display: flex;
+  align-items: center;
+  padding: 8rpx 4rpx 0;
+  margin-bottom: 32rpx;
+}
+.guest-avatar-placeholder{
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background: #EEECEA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 32rpx;
+  flex-shrink: 0;
+}
+.guest-avatar-icon{
+  width: 56rpx;
+  height: 56rpx;
+  opacity: 0.5;
+}
+.guest-login-text{
+  flex: 1;
+  min-width: 0;
+}
+.guest-login-title{
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+  line-height: 1.3;
+}
+.guest-login-subtitle{
+  font-size: 26rpx;
+  color: #86868B;
+  margin-top: 4rpx;
+}
+
+/* --- 门店查询行 --- */
+.store-query-row{
+  display: flex;
+  align-items: center;
+  padding: 40rpx 48rpx;
+  background: linear-gradient(to bottom right, #FFFFFF, #FFFFFF, #F9F6F5);
+  border-radius: 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+  margin-bottom: 40rpx;
+}
+.store-query-icon{
+  width: 30rpx;
+  height: 30rpx;
+  margin-right: 20rpx;
+}
+.store-query-text{
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #1D1D1F;
+}
+
+/* ==========================================================
+   DARK CARD (暗色卡片 — guest邀请/user注册/member高端)
+   ========================================================== */
+.dark-card{
+  position: relative;
+  width: 100%;
+  height: 400rpx;
+  border-radius: 32rpx;
+  overflow: hidden;
+  background: #1D1D1F;
+  box-shadow:
+    0 4rpx 12rpx rgba(0,0,0,0.08),
+    0 16rpx 40rpx rgba(0,0,0,0.12),
+    0 32rpx 80rpx rgba(0,0,0,0.16);
+  margin-bottom: 40rpx;
+}
+
+/* 品牌视觉图 */
+.dark-card-bg-img{
+  position: absolute;
+  right: -20%;
+  top: -10%;
+  width: 130%;
+  height: 130%;
+  opacity: 0.5;
+  mix-blend-mode: luminosity;
+}
+
+/* 左渐变遮罩 */
+.dark-card-mask-left{
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to right, #1D1D1F, rgba(29,29,31,0.75), transparent);
+}
+
+/* 上渐变遮罩 */
+.dark-card-mask-top{
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to top, rgba(29,29,31,0.7), transparent);
+}
+
+/* 皮革纹理 */
+.dark-card-texture{
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  opacity: 0.03;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent, transparent 2rpx,
+    rgba(255,255,255,0.1) 2rpx, rgba(255,255,255,0.1) 4rpx
+  );
+}
+
+/* 缎面光泽 */
+.dark-card-satin{
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0px,
+    transparent 4px,
+    rgba(196,160,138,0.015) 4px,
+    rgba(196,160,138,0.015) 5px
+  );
+}
+
+/* 闪光扫过动画 */
+@keyframes shimmer-sweep{
+  0%{left:-30%}
+  100%{left:120%}
+}
+.shimmer-bar{
+  position: absolute;
+  top: 0;
+  left: -30%;
+  height: 200%;
+  width: 30%;
+  transform: translateY(-25%) rotate(20deg);
+  background: linear-gradient(90deg, transparent, rgba(196,160,138,0.12), rgba(255,255,255,0.06), transparent);
+  animation: shimmer-sweep 3.5s cubic-bezier(0.25,0.1,0.25,1) infinite;
+  animation-delay: 4s;
+  z-index: 5;
+  pointer-events: none;
+}
+/* 卡片内容 */
+.dark-card-content{
+  position: relative;
+  z-index: 6;
+  padding: 48rpx;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.dark-card-eng{
+  font-size: 22rpx;
+  font-weight: 500;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 6rpx;
+  text-transform: uppercase;
+}
+.dark-card-cn{
+  font-size: 44rpx;
+  font-weight: 300;
+  color: rgba(255,255,255,0.9);
+  margin-top: 8rpx;
+  letter-spacing: 2rpx;
+}
+.dark-card-desc{
+  font-size: 26rpx;
+  color: rgba(255,255,255,0.45);
+  margin-top: 12rpx;
+}
+.dark-card-tags{
+  display: flex;
+  align-items: center;
+  margin-top: 32rpx;
+}
+.dark-card-tag{
+  font-size: 22rpx;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 2rpx;
+}
+/* 竖线分隔符 */
+.dark-card-tag-divider{
+  display: inline-block;
+  width: 2rpx;
+  height: 24rpx;
+  background: rgba(255,255,255,0.15);
+  vertical-align: middle;
+  margin: 0 10rpx;
+}
+
+/* --- 注册会员按钮行 --- */
+.register-btn-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12rpx;
+  gap: 16rpx;
+}
+.register-btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 32rpx;
+  background: rgba(255,255,255,0.1);
+  border: 2rpx solid rgba(255,255,255,0.15);
+  border-radius: 100rpx;
+  color: rgba(255,255,255,0.8);
+  font-size: 24rpx;
+  font-weight: 500;
+  letter-spacing: 2rpx;
+  backdrop-filter: blur(8rpx);
+}
+.register-btn-sub{
+  font-size: 20rpx;
+  color: rgba(255,255,255,0.45);
+}
+
+/* --- 注册卡文案样式 --- */
+.register-card .dark-card-eng{
+  font-size: 24rpx;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 6rpx;
+  margin-bottom: 16rpx;
+}
+.register-card .dark-card-cn{
+  font-size: 36rpx;
+  color: rgba(255,255,255,0.9);
+  font-weight: 500;
+}
+.register-card .dark-card-desc{
+  font-size: 26rpx;
+  color: rgba(255,255,255,0.45);
+  margin-top: 12rpx;
+}
+
+/* --- 会员卡组件投影 (组件 overflow:hidden 裁剪内部阴影，需从外部施加) --- */
+member-card{
+  display: block;
+  border-radius: 32rpx;
+  box-shadow:
+    0 4rpx 12rpx rgba(0,0,0,0.06),
+    0 16rpx 48rpx rgba(0,0,0,0.10),
+    0 32rpx 96rpx rgba(0,0,0,0.14);
+}
+
+/* ==========================================================
+   USER/MEMBER MODE (已登录)
+   ========================================================== */
+
+/* --- 用户信息行 --- */
+.user-header-row{
+  display: flex;
+  align-items: center;
+  padding: 8rpx 4rpx 40rpx;
+  position: relative;
+}
+.user-avatar-wrap{
+  position: relative;
+  width: 112rpx;
+  height: 112rpx;
+  margin-right: 32rpx;
+  flex-shrink: 0;
+}
+.user-avatar-img{
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.1);
+}
+.user-avatar-member{
+  border: 3rpx solid rgba(196,160,138,0.4);
+}
+
+/* 头像旋转金环 */
+@keyframes avatar-ring-rotate{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+.avatar-ring{
+  position: absolute;
+  top: -6rpx;
+  left: -6rpx;
+  right: -6rpx;
+  bottom: -6rpx;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #D4AF37, #E8C97A, #C9A96E, transparent, #B8926A, #D4AF37);
+  opacity: 0.55;
+  animation: avatar-ring-rotate 8s linear infinite;
+}
+
+.user-info-text{
+  flex: 1;
+  min-width: 0;
+}
+.user-name-row{
+  display: flex;
+  align-items: center;
+}
+.user-nickname{
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 360rpx;
+}
+.user-subtitle-row{
+  margin-top: 8rpx;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.user-subtitle{
+  font-size: 26rpx;
+  color: #86868B;
+}
+.user-subtitle-dot{
+  color: #D4D4D4;
+  font-size: 26rpx;
+  margin-left: 8rpx;
+  margin-right: 8rpx;
+}
+.user-subtitle-companion{
+  font-size: 24rpx;
+  color: rgba(196,160,138,0.7);
+  letter-spacing: 1rpx;
+}
+
+/* --- 设置菜单展开时提升 z-index --- */
+.settings-active{
+  z-index: 101;
+}
+
+/* --- 设置按钮 --- */
+.settings-btn{
+  position: relative;
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #F5F5F7;
+  border-radius: 50%;
+}
+.settings-icon{
+  width: 42rpx;
+  height: 42rpx;
+}
+.settings-dot{
+  position: absolute;
+  top: 6rpx;
+  right: 12rpx;
+  width: 16rpx;
+  height: 16rpx;
+  background: #C4A08A;
+  border-radius: 50%;
+  box-shadow: 0 0 0 8rpx #FAFAF9;
+}
+
+/* --- 设置按钮容器 --- */
+.settings-wrap{
+  position: relative;
+  flex-shrink: 0;
+}
+/* --- 设置下拉菜单 --- */
+.settings-overlay{
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 99;
+}
+.settings-dropdown{
+  position: absolute;
+  right: 0;
+  top: 88rpx;
+  width: 320rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  box-shadow: 0 12rpx 48rpx rgba(0,0,0,0.12);
+  z-index: 100;
+  padding: 12rpx 0;
+  opacity: 0;
+  transform: translateY(-16rpx) scale(0.95);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.settings-dropdown-show{
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.settings-menu-item{
+  display: flex;
+  align-items: center;
+  padding: 24rpx 28rpx;
+  position: relative;
+}
+.settings-menu-item--hover{
+  background: #F5F5F7;
+}
+.settings-menu-icon{
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+.settings-menu-text{
+  font-size: 28rpx;
+  color: #1D1D1F;
+  flex: 1;
+}
+.settings-menu-dot{
+  width: 14rpx;
+  height: 14rpx;
+  background: #C4A08A;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* --- 门店信息行 (member) --- */
+.store-info-row{
+  display: flex;
+  align-items: center;
+  padding: 40rpx 48rpx;
+  background: linear-gradient(to bottom right, #FFFFFF, #FFFFFF, #F9F6F5);
+  border-radius: 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+  margin-bottom: 40rpx;
+}
+.store-info-icon{
+  width: 30rpx;
+  height: 30rpx;
+  margin-right: 20rpx;
+}
+.store-info-name{
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #1D1D1F;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* --- 信息补全提示条 --- */
+.profile-incomplete-bar{
+  display: flex;
+  align-items: center;
+  padding: 32rpx 48rpx;
+  background: linear-gradient(to right, #FFF9F0, #FFFFFF);
+  border-radius: 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+  margin-bottom: 40rpx;
+  border: 1rpx solid rgba(212,175,55,0.15);
+}
+.profile-incomplete-dot{
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background-color: #D4AF37;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+.profile-incomplete-text{
+  flex: 1;
+  font-size: 26rpx;
+  font-weight: 400;
+  color: #86868B;
+  line-height: 1.5;
+}
+
+/* ==========================================================
+   FUNCTION CARDS (功能卡片)
+   ========================================================== */
+.func-card{
+  width: 100%;
+  background: linear-gradient(to bottom right, #FFFFFF, #FFFFFF, #F7F7F9);
+  border-radius: 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+  padding: 48rpx;
+  box-sizing: border-box;
+  margin-bottom: 40rpx;
+}
+.func-card-title{
+  position: relative;
+  display: inline-block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+  margin-bottom: 48rpx;
+  padding-left: 0;
+  padding-bottom: 4rpx;
+}
+/* 异形高贵感装饰下划线 — 钻石切割锥形 + 香槟金渐变 */
+.func-card-title::after{
+  content: '';
+  position: absolute;
+  bottom: 6rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 12rpx;
+  opacity: 0.45;
+  background: linear-gradient(90deg, transparent, #D4AF37 12%, #E8C97A 35%, #C9A96E 50%, #B8926A 65%, #D4AF37 88%, transparent);
+  clip-path: polygon(
+    8% 0%,
+    92% 0%,
+    100% 50%,
+    92% 100%,
+    8% 100%,
+    0% 50%
+  );
+  border-radius: 1rpx;
+}
+/* 上层光泽扫过 */
+.func-card-title::before{
+  content: '';
+  position: absolute;
+  bottom: 7rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 6rpx;
+  background: linear-gradient(90deg, transparent, rgba(255,235,190,0.7) 30%, rgba(255,248,230,0.85) 50%, rgba(255,235,190,0.7) 70%, transparent);
+  clip-path: polygon(
+    15% 0%,
+    85% 0%,
+    100% 50%,
+    85% 100%,
+    15% 100%,
+    0% 50%
+  );
+  z-index: 1;
+}
+
+/* 4列网格 */
+.func-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 56rpx 24rpx;
+}
+.func-grid-item{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.func-item-hover{
+  opacity: 0.6;
+}
+
+/* 图标背景 */
+.func-icon-wrap{
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20rpx;
+}
+.func-icon-img{
+  width: 42rpx;
+  height: 42rpx;
+}
+.func-icon-label{
+  font-size: 24rpx;
+  color: #1D1D1F;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* 图标色调 — 琥珀/金色 (会员中心) */
+.func-icon-amber{
+  background: #F5F5F7;
+}
+
+/* 图标色调 — 蓝色 (我的服务) */
+.func-icon-blue{
+  background: #F5F5F7;
+}
+
+/* 图标色调 — 绿色 (门店中心) */
+.func-icon-green{
+  background: #F3F6F4;
+}
+
+/* 图标色调 — 紫色 (功能管理) */
+.func-icon-purple{
+  background: #F3F1F6;
+}
+
+/* 门店中心卡片渐变 */
+.func-card-green{
+  background: linear-gradient(to bottom right, #FFFFFF, #FFFFFF, rgba(245,248,246,0.6));
+}
+/* 功能管理卡片渐变 */
+.func-card-purple{
+  background: linear-gradient(to bottom right, #FFFFFF, #FFFFFF, rgba(245,243,248,0.6));
+}
+
+/* 底部间距 */
+.footer{
+  width: 100%;
+  padding-bottom: calc(var(--tabbar-height, 140rpx) + env(safe-area-inset-bottom));
+}
+
+/* van-popup 关闭图标可点击区域扩大 */
+.popup-close-icon-lg{
+  min-width: 44rpx !important;
+  min-height: 44rpx !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 8rpx !important;
+}
+
+/* ==========================================================
+   弹窗样式 (保留)
+   ========================================================== */
+.popup-card{
+  width: 560rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx 36rpx 36rpx;
+  box-sizing: border-box;
+}
+.popup-title{
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1D1D1F;
+  text-align: center;
+  margin-bottom: 28rpx;
+}
+.popup-qr-wrap{
+  width: 400rpx;
+  height: 400rpx;
+  margin: 0 auto;
+  background: #F5F5F7;
+  border-radius: 20rpx;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.popup-qr-img{
+  width: 360rpx;
+  height: 360rpx;
+  display: block;
+}
+.popup-hint{
+  text-align: center;
+  font-size: 22rpx;
+  color: #AEAEB2;
+  margin-top: 20rpx;
+}
+
+/* ==========================================================
+   公众号解绑弹窗 (保留)
+   ========================================================== */
+.unbind-card{
+  width: 600rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 44rpx 36rpx 40rpx;
+  box-sizing: border-box;
+}
+.unbind-header{
+  text-align: center;
+  margin-bottom: 32rpx;
+}
+.unbind-title{
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1D1D1F;
+}
+.unbind-subtitle{
+  font-size: 24rpx;
+  color: #AEAEB2;
+  margin-top: 8rpx;
+}
+.unbind-profile{
+  display: flex;
+  align-items: center;
+  background: #F5F5F7;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+}
+.unbind-avatar{
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2rpx solid #E5E5EA;
+}
+.unbind-info{
+  margin-left: 20rpx;
+  flex: 1;
+  min-width: 0;
+}
+.unbind-name{
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+  margin-bottom: 6rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.unbind-phone{
+  font-size: 24rpx;
+  color: #AEAEB2;
+}
+.unbind-detail-list{
+  margin-bottom: 32rpx;
+}
+.unbind-detail-item{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #F5F5F7;
+}
+.unbind-detail-item:last-child{
+  border-bottom: none;
+}
+.unbind-label{
+  font-size: 24rpx;
+  color: #AEAEB2;
+}
+.unbind-value{
+  font-size: 24rpx;
+  color: #1D1D1F;
+  font-weight: 500;
+}
+.unbind-btn{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 80rpx;
+  background: #FF3B30;
+  border-radius: 16rpx;
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  transition: opacity 0.2s ease;
+}
+.unbind-btn--hover{
+  opacity: 0.85;
+}
+.unbind-btn-icon{
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 10rpx;
+}
+

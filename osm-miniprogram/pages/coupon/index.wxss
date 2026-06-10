@@ -1,0 +1,597 @@
+/* ======================== */
+/*  页面容器                 */
+/* ======================== */
+page {
+  background-color: var(--bg-page, #f8fafc);
+}
+
+.page-wrapper {
+  width: 750rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding-bottom: 120rpx;
+}
+
+/* ======================== */
+/*  吸顶头部                 */
+/* ======================== */
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  background: var(--bg-page, #f8fafc);
+  padding: 20rpx 0 16rpx;
+}
+
+/* ======================== */
+/*  一级 Tab（胶囊式）       */
+/* ======================== */
+.primary-tab-bar {
+  display: flex;
+  width: 686rpx;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 6rpx;
+  box-sizing: border-box;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.primary-tab-item {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--text-tertiary, #94a3b8);
+  border-radius: 12rpx;
+  transition: all 0.25s ease;
+}
+
+.primary-tab-item.active {
+  background: var(--text-primary, #1e293b);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ======================== */
+/*  Tab 内容区               */
+/* ======================== */
+.tab-content {
+  padding: 0 32rpx;
+}
+
+/* ======================== */
+/*  会员信息行（POS券）      */
+/* ======================== */
+.member-info {
+  background: #fff;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 0;
+}
+
+.info-label {
+  font-size: 24rpx;
+  color: var(--text-tertiary, #94a3b8);
+  width: 130rpx;
+  flex-shrink: 0;
+}
+
+.info-value {
+  font-size: 24rpx;
+  color: var(--text-primary, #1e293b);
+  font-weight: 500;
+}
+
+/* ======================== */
+/*  二级 Tab（子筛选）       */
+/* ======================== */
+.sub-tab-bar {
+  display: flex;
+  width: 100%;
+  margin: 16rpx 0;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 6rpx;
+  box-sizing: border-box;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.sub-tab-item {
+  flex: 1;
+  height: 68rpx;
+  line-height: 68rpx;
+  text-align: center;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: var(--text-tertiary, #94a3b8);
+  border-radius: 12rpx;
+  transition: all 0.25s ease;
+}
+
+.sub-tab-item.active {
+  background: var(--text-primary, #1e293b);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ======================== */
+/*  POS 优惠券卡片           */
+/* ======================== */
+.pos-list {
+  padding-top: 4rpx;
+}
+
+.coupon-card {
+  position: relative;
+  background: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease;
+}
+
+.coupon-card-hover {
+  transform: scale(0.98);
+}
+
+/* 状态角标 */
+.coupon-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 6rpx 20rpx;
+  font-size: 20rpx;
+  font-weight: 500;
+  color: #fff;
+  border-radius: 0 16rpx 0 12rpx;
+  z-index: 1;
+}
+
+.badge-pending {
+  background: #3b82f6;
+}
+
+.badge-done {
+  background: #16a34a;
+}
+
+.badge-expired {
+  background: var(--text-tertiary, #94a3b8);
+}
+
+/* 卡片主体 */
+.coupon-body {
+  display: flex;
+  align-items: center;
+  padding: 28rpx;
+}
+
+.coupon-main {
+  flex: 1;
+  min-width: 0;
+  margin-right: 24rpx;
+}
+
+.coupon-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-primary, #1e293b);
+  margin-bottom: 10rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.coupon-date {
+  font-size: 22rpx;
+  color: var(--text-tertiary, #94a3b8);
+  margin-bottom: 14rpx;
+}
+
+.coupon-code-row {
+  display: inline-flex;
+  align-items: center;
+  background: #f1f5f9;
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.code-label {
+  font-size: 22rpx;
+  color: var(--text-tertiary, #94a3b8);
+  margin-right: 8rpx;
+}
+
+.code-value {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #334155;
+  font-family: monospace;
+}
+
+/* 二维码缩略图 */
+.coupon-qr-wrap {
+  width: 100rpx;
+  height: 100rpx;
+  flex-shrink: 0;
+  background: var(--bg-page, #f8fafc);
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coupon-qr {
+  width: 80rpx;
+  height: 80rpx;
+}
+
+/* 已核销/已过期灰度 */
+.coupon-card.disabled {
+  opacity: 0.6;
+}
+
+.coupon-card.disabled .coupon-qr {
+  filter: grayscale(1);
+}
+
+/* ======================== */
+/*  礼品券列表               */
+/* ======================== */
+.gift-list {
+  padding-top: 4rpx;
+  overflow-x: hidden;
+}
+
+.gift-card {
+  position: relative;
+  width: 100%;
+  background-color: #fff;
+  padding: 24rpx;
+  box-sizing: border-box;
+  margin-bottom: 16rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gift-card-hover {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+}
+
+/* 商品图片 */
+.gift-left {
+  width: 140rpx;
+  height: 140rpx;
+  margin-right: 24rpx;
+  overflow: hidden;
+  border-radius: 16rpx;
+  background: #f1f5f9;
+  flex-shrink: 0;
+}
+
+.gift-left image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.gift-left image.img-loaded {
+  opacity: 1;
+}
+
+/* 文字信息 */
+.gift-right {
+  position: relative;
+  height: 140rpx;
+}
+
+.gift-title {
+  color: var(--text-primary, #1e293b);
+  font-size: 28rpx;
+  font-weight: 600;
+  padding-right: 100rpx;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* 来源标签（抽奖） */
+.gift-source-tag {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--brand-gold, #8A713D) 0%, var(--brand-gold-light, #C4A76C) 100%);
+  color: #fff;
+  font-size: 20rpx;
+  font-weight: 500;
+  line-height: 1;
+  padding: 4rpx 10rpx;
+  border-radius: 6rpx;
+  margin-right: 8rpx;
+  vertical-align: 2rpx;
+}
+
+.gift-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.gift-time {
+  color: var(--text-tertiary, #94a3b8);
+  letter-spacing: 0.42rpx;
+  font-size: 22rpx;
+  font-weight: 400;
+}
+
+.gift-integral {
+  color: var(--brand-gold, #8A713D);
+  font-size: 28rpx;
+  text-align: center;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.gift-integral text {
+  color: var(--text-tertiary, #94a3b8);
+  font-size: 20rpx;
+  padding-left: 4rpx;
+  font-weight: 400;
+}
+
+/* 状态胶囊 */
+.gift-status {
+  position: absolute;
+  top: 24rpx;
+  right: 24rpx;
+  background: linear-gradient(135deg, var(--brand-gold, #8A713D) 0%, var(--brand-gold-light, #C4A76C) 100%);
+  color: #fff;
+  min-width: 96rpx;
+  height: 44rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  line-height: 44rpx;
+  text-align: center;
+  border-radius: 100rpx;
+  padding: 0 16rpx;
+}
+
+.gift-status-done {
+  background: var(--border-light, #e2e8f0) !important;
+  color: var(--text-secondary, #64748b);
+}
+
+/* 已过期胶囊（refs ISSUE-173） */
+.gift-status-expired {
+  background: linear-gradient(135deg, #9CA3AF 0%, #6B7280 100%) !important;
+  color: #fff;
+}
+
+/* ======================== */
+/*  状态页面（Loading/Error/Empty） */
+/* ======================== */
+.state-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 160rpx 60rpx;
+}
+
+.state-icon {
+  width: 180rpx;
+  height: 180rpx;
+  margin-bottom: 28rpx;
+  opacity: 0.5;
+}
+
+.state-text {
+  font-size: 26rpx;
+  color: var(--text-tertiary, #94a3b8);
+  margin-bottom: 32rpx;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Loading 三点动画 */
+.loading-dot-box {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 24rpx;
+}
+
+.loading-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: var(--text-tertiary, #94a3b8);
+  animation: dotPulse 1.2s ease-in-out infinite;
+}
+
+.loading-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.loading-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes dotPulse {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* 重试按钮 */
+.retry-btn {
+  padding: 18rpx 56rpx;
+  background: var(--text-primary, #1e293b);
+  color: #fff;
+  border-radius: 100rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.retry-btn-hover {
+  opacity: 0.85;
+}
+
+/* 没有更多 */
+.no-more {
+  text-align: center;
+  padding: 48rpx 0 32rpx;
+  font-size: 22rpx;
+  color: #cbd5e1;
+}
+
+.no-data {
+  text-align: center;
+  padding: 80rpx 0;
+  color: #cbd5e1;
+  font-size: 28rpx;
+}
+
+/* ======================== */
+/*  骨架屏                   */
+/* ======================== */
+.skeleton-wrapper {
+  padding: 24rpx 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.skeleton-li {
+  display: flex;
+  background: #fff;
+  padding: 24rpx;
+  border-radius: 20rpx;
+  margin-bottom: 16rpx;
+  height: 160rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.skeleton-left {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 16rpx;
+  margin-right: 28rpx;
+  flex-shrink: 0;
+}
+
+.skeleton-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.skeleton-title {
+  height: 36rpx;
+  width: 60%;
+  border-radius: 8rpx;
+  margin-top: 10rpx;
+}
+
+.skeleton-time {
+  height: 28rpx;
+  width: 40%;
+  border-radius: 8rpx;
+}
+
+.shimmer {
+  background: #f1f5f9;
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+
+/* ======================== */
+/*  入场动画                 */
+/* ======================== */
+.row-item {
+  opacity: 0;
+  transform: translateY(24rpx);
+  animation: fadeUpIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeUpIn {
+  0% { opacity: 0; transform: translateY(24rpx); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ======================== */
+/*  QR 弹窗                  */
+/* ======================== */
+.dialog-body {
+  padding: 24rpx 36rpx 36rpx;
+}
+
+.dialog-qr-box {
+  width: 400rpx;
+  height: 400rpx;
+  margin: 0 auto 24rpx;
+  background: var(--bg-page, #f8fafc);
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog-qr-img {
+  width: 340rpx;
+  height: 340rpx;
+}
+
+.dialog-code-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  padding: 16rpx 24rpx;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.dialog-code-label {
+  font-size: 24rpx;
+  color: var(--text-tertiary, #94a3b8);
+}
+
+.dialog-code-value {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--text-primary, #1e293b);
+  font-family: monospace;
+  letter-spacing: 1rpx;
+}
+
+.dialog-hint {
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--text-tertiary, #94a3b8);
+  line-height: 1.6;
+}

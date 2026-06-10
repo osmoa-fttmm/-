@@ -1,0 +1,1618 @@
+/* ================================================================
+ *  Page base
+ * ================================================================ */
+
+page {
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+}
+
+.page-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    background-color: #FEEFF7;
+}
+
+.page-container {
+    width: 100vw;
+    height: 100vh;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+}
+
+.page-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ================================================================
+ *  Skeleton Screen (骨架屏流光)
+ * ================================================================ */
+
+.skeleton-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 200;
+    background: #FEEFF7;
+    padding: 0 32rpx;
+    box-sizing: border-box;
+}
+
+.skeleton-header {
+    height: 88rpx;
+    display: flex;
+    align-items: center;
+    padding-left: 80rpx;
+}
+
+.skeleton-banner {
+    width: 100%;
+    height: 460rpx;
+    border-radius: 24rpx;
+    margin-top: 16rpx;
+}
+
+.skeleton-body {
+    margin-top: 32rpx;
+}
+
+.skeleton-line {
+    height: 28rpx;
+    border-radius: 14rpx;
+}
+
+.skeleton-card {
+    width: 100%;
+}
+
+.skeleton-prize-row {
+    display: flex;
+    align-items: center;
+    margin-top: 24rpx;
+    background: rgba(255,255,255,0.5);
+    border-radius: 32rpx;
+    padding: 32rpx;
+}
+
+.skeleton-prize-img {
+    width: 120rpx;
+    height: 120rpx;
+    border-radius: 12rpx;
+    flex-shrink: 0;
+}
+
+.skeleton-prize-info {
+    flex: 1;
+    margin-left: 24rpx;
+    margin-right: 24rpx;
+}
+
+.skeleton-block {
+    flex-shrink: 0;
+}
+
+/* Shimmer animation */
+.skeleton-shimmer {
+    background: linear-gradient(
+        90deg,
+        rgba(190, 160, 170, 0.15) 25%,
+        rgba(190, 160, 170, 0.35) 37%,
+        rgba(190, 160, 170, 0.15) 63%
+    );
+    background-size: 400% 100%;
+    animation: shimmer 1.4s ease infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ================================================================
+ *  Staggered Entrance (分步入场动画)
+ * ================================================================ */
+/* .entrance-item / .entrance-visible 已迁移至全局 animation.wxss */
+
+/* ================================================================
+ *  Push-back Transition (后推过渡)
+ * ================================================================ */
+
+.anim-push-back-in {
+    animation: pushBackIn 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes pushBackIn {
+    0% {
+        opacity: 0;
+        transform: scale(1.08) translateY(-20rpx);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* 弹窗打开时主容器后推 */
+.container-push-back {
+    transition: transform .35s cubic-bezier(.22, 1, .36, 1), filter .35s ease;
+    transform: scale(0.96);
+    filter: brightness(0.92);
+    border-radius: 24rpx;
+    overflow: hidden;
+}
+
+/* ================================================================
+ *  Fade Slide Down (标题淡入)
+ * ================================================================ */
+
+.anim-fade-slide-down {
+    animation: fadeSlideDown 0.3s ease forwards;
+}
+
+@keyframes fadeSlideDown {
+    0% { opacity: 0; transform: translateY(-10rpx); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ================================================================
+ *  Button State Morphing (按钮加载态切换)
+ * ================================================================ */
+
+.btn-morph {
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform: scale(1);
+}
+
+.btn-morph:active {
+    transform: scale(0.92);
+}
+
+.btn-loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* ================================================================
+ *  Progress bar animation
+ * ================================================================ */
+
+.progress-animate {
+    transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.6s !important;
+}
+
+/* ================================================================
+ *  Sticky Header
+ * ================================================================ */
+
+.sticky-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    z-index: 100;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sticky-header.scrolled {
+    background-color: #fff;
+    box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.sticky-header-subtitle {
+    font-size: 28rpx;
+    color: #8D1F22;
+    font-weight: 600;
+}
+
+.status-bar-placeholder {
+    width: 100%;
+    height: 88rpx;
+}
+
+.custom-top-bar {
+    width: 100vw;
+    height: 88rpx;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.left-icon {
+    position: absolute;
+    left: 32rpx;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.logo-box {
+    width: 62rpx;
+    height: 34rpx;
+    position: absolute;
+    left: 80rpx;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* ================================================================
+ *  Top banner / Main content
+ * ================================================================ */
+
+.top-box {
+    width: 100%;
+    height: 532rpx;
+}
+
+.ac-main-box {
+    padding: 0rpx 32rpx;
+    z-index: 2;
+}
+
+.ac-title-box {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: -20rpx;
+}
+
+.ac-title-brand {
+    font-size: 22rpx;
+    color: #FFFFFF;
+    letter-spacing: 0;
+    background: #8D1F22;
+    border: 2rpx solid #FFFFFF;
+    border-radius: 22rpx;
+    padding: 4rpx 16rpx 6rpx 16rpx;
+    font-weight: 600;
+}
+
+.ac-title-time {
+    font-size: 24rpx;
+    color: #8D1F22;
+    letter-spacing: 0;
+    margin-left: 16rpx;
+    font-weight: 600;
+}
+
+.ac-subtitle {
+    font-weight: 600;
+    font-size: 56rpx;
+    color: #8D1F22;
+    letter-spacing: 0;
+    margin-top: 24rpx;
+}
+
+.ac-description {
+    font-weight: 600;
+    font-size: 24rpx;
+    color: #8D1F22;
+    letter-spacing: 0;
+    margin-top: 8rpx;
+}
+
+/* ================================================================
+ *  Score Box
+ * ================================================================ */
+
+.score-box {
+    background: #FFFFFF;
+    box-shadow: 0 2rpx 6rpx 0 rgba(0, 0, 0, 0.25);
+    border-radius: 32rpx;
+    padding: 48rpx 32rpx;
+    margin-top: 32rpx;
+}
+
+.score-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.score-text {
+    font-size: 24rpx;
+    color: rgba(0, 0, 0, 0.50);
+    letter-spacing: 0;
+}
+
+.score-value {
+    margin-top: 4rpx;
+}
+
+.score-value-text {
+    font-size: 32px;
+    color: #000000;
+    letter-spacing: 0.53px;
+}
+
+.rule-info {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-left: auto;
+    padding: 10rpx 36rpx;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 24rpx;
+}
+
+.rule-info-text {
+    font-size: 20rpx;
+    color: #000000;
+    letter-spacing: 0;
+}
+
+.rule-info-icon {
+    display: flex;
+    align-items: center;
+    margin-left: 4rpx;
+}
+
+/* ================================================================
+ *  Stats Box
+ * ================================================================ */
+
+.stats-box {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 56rpx;
+    align-items: center;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    background: #FEEFF7;
+    border-radius: 32rpx;
+    padding: 24rpx 32rpx;
+    width: 48%;
+}
+
+.stat-title {
+    display: flex;
+    align-items: center;
+}
+
+.stat-icon {
+    width: 32rpx;
+    height: 32rpx;
+}
+
+.stat-label {
+    font-size: 20rpx;
+    color: #E02020;
+    letter-spacing: 0;
+    margin-left: 16rpx;
+}
+
+.stat-value {
+    display: flex;
+    align-items: baseline;
+    margin-top: 16rpx;
+}
+
+.stat-num {
+    font-size: 32px;
+    color: #8D1F22;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.stat-unit {
+    font-size: 20rpx;
+    color: #8D1F22;
+    margin-left: 12rpx;
+    font-weight: 300;
+}
+
+.stat-item:first-child {
+    border-right: 1rpx solid rgba(0, 0, 0, 0.1);
+}
+
+/* ================================================================
+ *  Progress Bar
+ * ================================================================ */
+
+.progress-section {
+    margin-top: 64rpx;
+    margin-bottom: 8rpx;
+}
+
+.progress-track {
+    width: 100%;
+    height: 24rpx;
+    background: #E8E8E8;
+    border-radius: 12rpx;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #E1212B 0%, #8D1F22 100%);
+    border-radius: 12rpx;
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.progress-labels {
+    position: relative;
+    width: 100%;
+    height: 36rpx;
+    margin-top: 24rpx;
+}
+
+.progress-label {
+    position: absolute;
+    font-weight: 400;
+    line-height: 1;
+    font-size: 16rpx;
+    color: rgba(0, 0, 0, 0.50);
+    letter-spacing: 0;
+}
+
+/* ================================================================
+ *  Exchange Section
+ * ================================================================ */
+
+.exchange-subtitle {
+    font-size: 36rpx;
+    color: #8D1F22;
+    letter-spacing: 0;
+    margin-top: 48rpx;
+}
+
+.exchange-description {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.exchange-description-text {
+    font-weight: 600;
+    font-size: 24rpx;
+    color: #8D1F22;
+    letter-spacing: 0;
+    margin-top: 8rpx;
+    width: max-content;
+}
+
+.exchange-info {
+    display: flex;
+    align-items: center;
+    padding: 10rpx 36rpx;
+    border-radius: 24rpx;
+    background-color: white;
+    margin-left: auto;
+}
+
+.exchange-info-text {
+    font-size: 20rpx;
+    color: #000000;
+}
+
+.exchange-info-icon {
+    display: flex;
+    align-items: center;
+    margin-left: 4rpx;
+}
+
+/* ================================================================
+ *  Prize List
+ * ================================================================ */
+
+.prize-list-box {
+    margin-top: 32rpx;
+    padding-bottom: 40rpx;
+}
+
+.prize-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background: #FFFFFF;
+    box-shadow: 0 2rpx 6rpx 0 rgba(0, 0, 0, 0.25);
+    border-radius: 32rpx;
+    padding: 32rpx;
+    margin-bottom: 24rpx;
+}
+
+.prize-image {
+    width: 120rpx;
+    height: 120rpx;
+    background-color: #F7F7F7;
+    border-radius: 12rpx;
+    margin-right: 24rpx;
+    flex-shrink: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.prize-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.prize-description {
+    font-size: 24rpx;
+    color: #8D1F22;
+    font-weight: 600;
+    margin-bottom: 8rpx;
+}
+
+.prize-title {
+    font-size: 28rpx;
+    color: #333333;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.prize-action {
+    width: 64rpx;
+    height: 64rpx;
+    background: #8D1F22;
+    border-radius: 32rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 28rpx;
+    font-weight: 600;
+    margin-left: 24rpx;
+    flex-shrink: 0;
+}
+
+.prize-action.disabled {
+    background: #E8E8E8;
+    color: rgba(0, 0, 0, 0.3);
+}
+
+.prize-action.exchanged {
+    background: #52c41a;
+    color: #FFFFFF;
+}
+
+/* 蒙层与锁 */
+.prize-image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    border-radius: 12rpx;
+}
+
+/* ================================================================
+ *  Bonus Box (活动加码)
+ * ================================================================ */
+
+.bonus-box {
+    margin-top: 24rpx;
+    margin-bottom: 40rpx;
+    background: #FFF8F8;
+    border-radius: 32rpx;
+    border: 2rpx solid #E1212B;
+    padding: 32rpx;
+    position: relative;
+    overflow: hidden;
+}
+
+.bonus-header {
+    display: flex;
+    align-items: center;
+    color: #E1212B;
+    font-size: 32rpx;
+    font-weight: bold;
+    margin-bottom: 24rpx;
+}
+
+.bonus-header-icon {
+    width: 32rpx;
+    height: 32rpx;
+    margin-right: 12rpx;
+}
+
+.bonus-title {
+    font-size: 36rpx;
+    color: #8D1F22;
+    font-weight: bold;
+    line-height: 1.4;
+    margin-bottom: 8rpx;
+}
+
+.bonus-subtitle {
+    font-size: 32rpx;
+    color: #8D1F22;
+    font-weight: bold;
+    margin-bottom: 24rpx;
+}
+
+.bonus-image-wrapper {
+    position: absolute;
+    top: 32rpx;
+    right: 0rpx;
+    width: 240rpx;
+    height: 180rpx;
+    border-radius: 20rpx;
+    overflow: hidden;
+    transform: rotate(14deg);
+}
+
+.bonus-rules {
+    font-size: 20rpx;
+    color: #000000;
+    line-height: 1.6;
+    margin-bottom: 32rpx;
+}
+
+.bonus-rule-title {
+    margin-bottom: 4rpx;
+    font-weight: bold;
+}
+
+.bonus-rule-item {
+    margin-bottom: 4rpx;
+}
+
+.bonus-btn {
+    width: 100%;
+    height: 80rpx;
+    border-radius: 40rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 32rpx;
+    font-weight: bold;
+    background: #8D1F22;
+}
+
+.bonus-btn.disabled {
+    background: #B3AEAE;
+}
+
+.bonus-btn.exchanged {
+    background: #52c41a;
+}
+
+/* ================================================================
+ *  Bottom decorative image
+ * ================================================================ */
+
+.bottom-box {
+    width: 582rpx;
+    height: 382rpx;
+    position: fixed;
+    bottom: 150rpx;
+    right: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ================================================================
+ *  Fixed Bottom Bar
+ * ================================================================ */
+
+.fixed-bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    z-index: 99;
+    background: #FFFFFF;
+    padding: 16rpx 32rpx;
+    padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ── 底部栏会员状态标签 ── */
+.member-status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16rpx;
+    gap: 0;
+}
+
+.member-badge {
+    display: flex;
+    align-items: center;
+    gap: 6rpx;
+    padding: 6rpx 16rpx;
+    background: #F5F5F5;
+    border-radius: 20rpx;
+}
+
+.member-badge-done {
+    background: #F0FFF0;
+}
+
+.member-badge-text {
+    font-size: 22rpx;
+    color: #999;
+}
+
+.member-badge-done .member-badge-text {
+    color: #52c41a;
+}
+
+.member-badge-divider {
+    width: 1rpx;
+    height: 20rpx;
+    background: #ddd;
+    margin: 0 16rpx;
+}
+
+.invite-btn {
+    width: 100%;
+    height: 96rpx;
+    background: linear-gradient(135deg, #FF4068 0%, #FF2D55 100%);
+    border-radius: 48rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8rpx 24rpx rgba(255, 45, 85, 0.4);
+    border: none;
+    padding: 0;
+    margin: 0;
+    line-height: normal;
+}
+
+/* 去除 button 默认样式 */
+.invite-btn::after {
+    border: none;
+}
+
+.invite-btn-text {
+    color: #FFFFFF;
+    font-size: 34rpx;
+    font-weight: bold;
+    margin-left: 16rpx;
+}
+
+.invite-slogan {
+    font-size: 22rpx;
+    color: rgba(0, 0, 0, 0.4);
+    margin-top: 16rpx;
+}
+
+/* ================================================================
+ *  Dialog Overlay (通用弹窗底层)
+ * ================================================================ */
+
+.dialog-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 500;
+    background: rgba(0, 0, 0, 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.35s ease;
+}
+
+.dialog-overlay-show {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+/* ================================================================
+ *  Blur + Scale Transition (模糊+缩放转场)
+ * ================================================================ */
+
+.dialog-content {
+    width: 620rpx;
+    background: #FFFFFF;
+    border-radius: 32rpx;
+    padding: 48rpx 40rpx;
+    position: relative;
+    box-shadow: 0 24rpx 80rpx rgba(0, 0, 0, 0.2);
+}
+
+.dialog-blur-scale {
+    opacity: 0;
+    transform: scale(0.85);
+    transition: opacity 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.dialog-content-show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.dialog-close {
+    position: absolute;
+    top: 24rpx;
+    right: 24rpx;
+    width: 48rpx;
+    height: 48rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dialog-title {
+    font-size: 36rpx;
+    font-weight: bold;
+    color: #8D1F22;
+    text-align: center;
+    margin-bottom: 32rpx;
+}
+
+.dialog-body {
+    max-height: 600rpx;
+    overflow-y: auto;
+}
+
+.dialog-footer {
+    margin-top: 40rpx;
+    display: flex;
+    justify-content: center;
+}
+
+.dialog-footer-dual {
+    gap: 24rpx;
+}
+
+.dialog-btn-primary {
+    flex: 1;
+    height: 80rpx;
+    background: linear-gradient(135deg, #E1212B 0%, #8D1F22 100%);
+    border-radius: 40rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 30rpx;
+    font-weight: 600;
+}
+
+.dialog-btn-cancel {
+    flex: 1;
+    height: 80rpx;
+    background: #F5F5F5;
+    border-radius: 40rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-size: 30rpx;
+    font-weight: 500;
+}
+
+/* ================================================================
+ *  Rule Dialog
+ * ================================================================ */
+
+.rule-item {
+    display: flex;
+    margin-bottom: 20rpx;
+    line-height: 1.6;
+}
+
+.rule-num {
+    font-size: 24rpx;
+    color: #8D1F22;
+    font-weight: 600;
+    margin-right: 12rpx;
+    flex-shrink: 0;
+}
+
+.rule-text {
+    font-size: 24rpx;
+    color: #333;
+}
+
+/* ================================================================
+ *  Exchange Confirm Dialog
+ * ================================================================ */
+
+.exchange-preview {
+    display: flex;
+    align-items: center;
+    background: #FEEFF7;
+    border-radius: 24rpx;
+    padding: 24rpx;
+    margin-bottom: 24rpx;
+}
+
+.exchange-preview-img {
+    width: 100rpx;
+    height: 100rpx;
+    border-radius: 12rpx;
+    overflow: hidden;
+    flex-shrink: 0;
+    margin-right: 24rpx;
+}
+
+.exchange-preview-info {
+    flex: 1;
+}
+
+.exchange-preview-score {
+    font-size: 22rpx;
+    color: #8D1F22;
+    font-weight: 600;
+    margin-bottom: 8rpx;
+}
+
+.exchange-preview-title {
+    font-size: 28rpx;
+    color: #333;
+    line-height: 1.4;
+}
+
+.exchange-confirm-text {
+    font-size: 26rpx;
+    color: #666;
+    text-align: center;
+}
+
+/* ================================================================
+ *  Outcome Feedback Animation (操作结果反馈动画)
+ * ================================================================ */
+
+.result-dialog {
+    width: 560rpx;
+    background: #FFFFFF;
+    border-radius: 32rpx;
+    padding: 64rpx 48rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 24rpx 80rpx rgba(0, 0, 0, 0.2);
+}
+
+.result-anim {
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.result-dialog-show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.result-icon {
+    margin-bottom: 32rpx;
+    animation: resultIconPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+}
+
+@keyframes resultIconPop {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.result-success-icon {
+    width: 100rpx;
+    height: 100rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.result-fail-icon {
+    width: 100rpx;
+    height: 100rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.result-title {
+    font-size: 36rpx;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 16rpx;
+}
+
+.result-desc {
+    font-size: 28rpx;
+    color: #666;
+    margin-bottom: 8rpx;
+}
+
+.result-prize {
+    font-size: 30rpx;
+    color: #8D1F22;
+    font-weight: 600;
+    margin-bottom: 40rpx;
+}
+
+.result-btn {
+    width: 80%;
+    height: 80rpx;
+    background: linear-gradient(135deg, #E1212B 0%, #8D1F22 100%);
+    border-radius: 40rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 30rpx;
+    font-weight: 600;
+    margin-top: 16rpx;
+}
+
+/* ================================================================
+ *  Invited Friends List Dialog (邀约闺蜜列表)
+ * ================================================================ */
+
+.invited-empty {
+    text-align: center;
+    color: #999;
+    font-size: 28rpx;
+    padding: 48rpx 0;
+}
+
+.invited-list {
+    width: 100%;
+}
+
+.invited-row {
+    display: flex;
+    align-items: center;
+    padding: 20rpx 0;
+    border-bottom: 1rpx solid rgba(0, 0, 0, 0.06);
+}
+
+.invited-row:last-child {
+    border-bottom: none;
+}
+
+.invited-row-header {
+    color: #999;
+    font-size: 22rpx;
+    font-weight: 600;
+    border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
+}
+
+.invited-col-index {
+    width: 60rpx;
+    text-align: center;
+    font-size: 24rpx;
+    color: #999;
+    flex-shrink: 0;
+}
+
+.invited-col-phone {
+    flex: 1;
+    font-size: 28rpx;
+    color: #333;
+    letter-spacing: 1rpx;
+}
+
+.invited-col-time {
+    font-size: 22rpx;
+    color: #999;
+    flex-shrink: 0;
+    text-align: right;
+}
+
+/* ================================================================
+ *  POS Register Dialog (会员注册表单)
+ * ================================================================ */
+
+.dialog-subtitle {
+    font-size: 24rpx;
+    color: #999;
+    text-align: center;
+    margin-bottom: 32rpx;
+    margin-top: -16rpx;
+}
+
+.reg-form {
+    width: 100%;
+}
+
+.reg-field-row {
+    display: flex;
+    gap: 20rpx;
+    margin-bottom: 20rpx;
+}
+
+.reg-field-half {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.reg-field {
+    margin-bottom: 20rpx;
+}
+
+.reg-label {
+    font-size: 24rpx;
+    color: #666;
+    margin-bottom: 8rpx;
+    font-weight: 500;
+}
+
+.reg-required {
+    color: #E1212B;
+    margin-left: 4rpx;
+}
+
+.reg-input {
+    width: 100%;
+    height: 80rpx;
+    background: #F7F7F7;
+    border-radius: 16rpx;
+    padding: 0 24rpx;
+    font-size: 28rpx;
+    color: #333;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+}
+
+.reg-input-disabled {
+    color: #999;
+    background: #F0F0F0;
+}
+
+.reg-picker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* ── 统一注册弹窗扩展 ── */
+.reg-dialog {
+    max-height: 70vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.reg-scroll-body {
+    max-height: 45vh;
+    overflow-y: auto;
+}
+
+/* 头像 */
+.reg-avatar-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.reg-avatar-btn {
+    position: relative;
+    width: 100rpx;
+    height: 100rpx;
+    border-radius: 50%;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    overflow: visible;
+    line-height: normal;
+}
+
+.reg-avatar-btn::after {
+    display: none;
+}
+
+.reg-avatar-img {
+    width: 100rpx;
+    height: 100rpx;
+    border-radius: 50%;
+    border: 2rpx solid #eee;
+}
+
+.reg-avatar-edit {
+    position: absolute;
+    right: -4rpx;
+    bottom: -4rpx;
+    width: 36rpx;
+    height: 36rpx;
+    background: #8D1F22;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 手机号按钮 */
+.reg-phone-btn {
+    width: 100%;
+    height: 80rpx;
+    background: #FFF5F5;
+    border: 2rpx dashed #E1212B;
+    border-radius: 16rpx;
+    font-size: 28rpx;
+    color: #E1212B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    line-height: 80rpx;
+}
+
+.reg-phone-btn::after {
+    display: none;
+}
+
+.reg-phone-btn-done {
+    background: #F7F7F7;
+    border: 2rpx solid #eee;
+    color: #333;
+}
+
+.reg-phone-placeholder {
+    color: #E1212B;
+}
+
+/* 分割线 */
+.reg-divider {
+    display: flex;
+    align-items: center;
+    margin: 32rpx 0 24rpx;
+}
+
+.reg-divider-line {
+    flex: 1;
+    height: 1rpx;
+    background: #eee;
+}
+
+.reg-divider-text {
+    font-size: 22rpx;
+    color: #999;
+    padding: 0 20rpx;
+}
+
+/* ── 注册状态指示器 ── */
+.reg-status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 24rpx 32rpx 8rpx;
+    gap: 0;
+}
+
+.reg-status-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8rpx;
+}
+
+.reg-status-icon {
+    width: 44rpx;
+    height: 44rpx;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F0F0F0;
+    transition: background 0.3s;
+}
+
+.reg-status-todo .reg-status-icon {
+    background: #FFF0F0;
+    border: 2rpx solid #E1212B;
+}
+
+.reg-status-done .reg-status-icon {
+    background: #F0FFF0;
+    border: 2rpx solid #52c41a;
+}
+
+.reg-status-num {
+    font-size: 22rpx;
+    font-weight: bold;
+    color: #E1212B;
+}
+
+.reg-status-label {
+    font-size: 20rpx;
+    color: #999;
+}
+
+.reg-status-todo .reg-status-label {
+    color: #E1212B;
+    font-weight: 500;
+}
+
+.reg-status-done .reg-status-label {
+    color: #52c41a;
+}
+
+.reg-status-line {
+    width: 80rpx;
+    height: 2rpx;
+    background: #E8E8E8;
+    margin: 0 16rpx;
+    margin-bottom: 28rpx;
+    transition: background 0.3s;
+}
+
+.reg-status-line-done {
+    background: #52c41a;
+}
+
+/* ── 注册表单分区标题 ── */
+.reg-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10rpx;
+    margin-bottom: 20rpx;
+    margin-top: 8rpx;
+    font-size: 26rpx;
+    font-weight: 600;
+    color: #333;
+}
+
+.reg-section-dot {
+    width: 10rpx;
+    height: 10rpx;
+    border-radius: 50%;
+    background: #E1212B;
+}
+
+.reg-section-dot-brand {
+    background: #8D1F22;
+}
+
+/* ── 已注册提示 ── */
+.reg-done-hint {
+    display: flex;
+    align-items: center;
+    gap: 10rpx;
+    padding: 20rpx 24rpx;
+    background: #F6FFED;
+    border: 1rpx solid #B7EB8F;
+    border-radius: 16rpx;
+    margin: 16rpx 0;
+}
+
+.reg-done-hint-text {
+    font-size: 24rpx;
+    color: #52c41a;
+}
+
+/* ── 信息预填提示 ── */
+.reg-prefill-hint {
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
+    padding: 16rpx 20rpx;
+    background: #E6F7FF;
+    border: 1rpx solid #91D5FF;
+    border-radius: 12rpx;
+    margin: 12rpx 0 20rpx;
+    font-size: 22rpx;
+    color: #1890ff;
+}
+
+/* ================================================================\n *  分享选择面板\n * ================================================================ */
+
+.share-panel {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-radius: 32rpx 32rpx 0 0;
+    padding: 40rpx 40rpx calc(40rpx + env(safe-area-inset-bottom));
+    z-index: 1001;
+    transform: translateY(100%);
+    transition: transform .3s cubic-bezier(.4, 0, .2, 1);
+}
+.share-panel-show {
+    transform: translateY(0);
+}
+.share-panel-title {
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #333;
+    text-align: center;
+    margin-bottom: 40rpx;
+}
+.share-panel-btns {
+    display: flex;
+    justify-content: center;
+    gap: 80rpx;
+    margin-bottom: 40rpx;
+}
+.share-panel-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16rpx;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    line-height: 1;
+    font-size: inherit;
+}
+.share-panel-item::after {
+    display: none;
+}
+.share-panel-icon {
+    width: 96rpx;
+    height: 96rpx;
+    border-radius: 24rpx;
+}
+.share-panel-label {
+    font-size: 24rpx;
+    color: #666;
+}
+.share-panel-cancel {
+    text-align: center;
+    font-size: 28rpx;
+    color: #999;
+    padding: 20rpx 0 0;
+    border-top: 1rpx solid #f0f0f0;
+}
+
+/* ================================================================
+ *  Mock 调试悬浮面板
+ * ================================================================ */
+
+.mock-fab {
+    position: fixed;
+    right: 24rpx;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 80rpx;
+    height: 80rpx;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36rpx;
+    z-index: 9999;
+    box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, .3);
+    transition: all .25s ease;
+    backdrop-filter: blur(8px);
+}
+.mock-fab-active {
+    background: rgba(0, 0, 0, .85);
+    transform: translateY(-50%) rotate(90deg);
+}
+.mock-panel {
+    position: fixed;
+    right: 24rpx;
+    top: 50%;
+    transform: translateY(-50%) translateX(100%) scale(.9);
+    width: 420rpx;
+    background: rgba(30, 30, 30, .92);
+    border-radius: 24rpx;
+    padding: 28rpx 24rpx;
+    z-index: 9998;
+    box-shadow: 0 8rpx 40rpx rgba(0, 0, 0, .4);
+    backdrop-filter: blur(20px);
+    opacity: 0;
+    transition: all .3s cubic-bezier(.4, 0, .2, 1);
+}
+.mock-panel-show {
+    transform: translateY(-50%) translateX(0) scale(1);
+    opacity: 1;
+    right: 116rpx;
+}
+.mock-panel-title {
+    font-size: 26rpx;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 16rpx;
+    text-align: center;
+    letter-spacing: 2rpx;
+}
+.mock-panel-status {
+    display: flex;
+    justify-content: center;
+    gap: 16rpx;
+    margin-bottom: 20rpx;
+}
+.mock-tag {
+    font-size: 22rpx;
+    padding: 4rpx 16rpx;
+    border-radius: 16rpx;
+    font-weight: 500;
+}
+.mock-tag-on {
+    background: rgba(82, 196, 26, .2);
+    color: #95de64;
+    border: 1rpx solid rgba(82, 196, 26, .4);
+}
+.mock-tag-off {
+    background: rgba(255, 77, 79, .2);
+    color: #ff7875;
+    border: 1rpx solid rgba(255, 77, 79, .4);
+}
+.mock-panel-section {
+    font-size: 20rpx;
+    color: #999;
+    margin: 16rpx 0 8rpx;
+    padding-left: 4rpx;
+}
+.mock-btn-row {
+    display: flex;
+    gap: 12rpx;
+    margin-bottom: 12rpx;
+}
+.mock-btn {
+    flex: 1;
+    font-size: 22rpx;
+    color: #fff;
+    background: rgba(255, 255, 255, .12);
+    border-radius: 12rpx;
+    text-align: center;
+    padding: 14rpx 0;
+    transition: background .2s;
+}
+.mock-btn:active {
+    background: rgba(255, 255, 255, .25);
+}
+.mock-btn-green { background: rgba(82, 196, 26, .25); }
+.mock-btn-green:active { background: rgba(82, 196, 26, .45); }
+.mock-btn-red { background: rgba(255, 77, 79, .25); }
+.mock-btn-red:active { background: rgba(255, 77, 79, .45); }
+.mock-btn-blue { background: rgba(24, 144, 255, .25); }
+.mock-btn-blue:active { background: rgba(24, 144, 255, .45); }
+.mock-btn-orange { background: rgba(250, 173, 20, .25); }
+.mock-btn-orange:active { background: rgba(250, 173, 20, .45); }
+.mock-hint {
+    font-size: 20rpx;
+    color: #777;
+    text-align: center;
+    margin-top: 8rpx;
+}
+
+/* ── 朋友圈右上角提示 ── */
+.timeline-notice-arrow {
+    position: fixed;
+    z-index: 10001;
+    top: 100rpx;
+}
+.timeline-notice-box {
+    position: fixed;
+    z-index: 10001;
+    background-color: #fff;
+    border-radius: 36rpx;
+    padding: 20rpx 32rpx;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.15);
+}
+.timeline-notice-text {
+    font-size: 28rpx;
+    color: #333;
+    line-height: 50rpx;
+}
+.timeline-notice-dot {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #333;
+    margin: 0 8rpx;
+    letter-spacing: 2rpx;
+}

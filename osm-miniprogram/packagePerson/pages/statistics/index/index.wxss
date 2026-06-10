@@ -1,0 +1,141 @@
+.container, .container .header-bg{
+  background-color: #f5f5f5;
+  overflow: hidden;
+}
+.tab-btns-box{
+  width: 100%;
+  text-align: center;
+  padding: 0 14rpx;
+  box-sizing: border-box;
+}
+.tab-btn{
+  max-width: 33%;
+  padding: 14rpx 0;
+  box-sizing: border-box;
+  color: #000;
+  font-size: 28rpx;
+}
+.tab-btn.on{
+  border-bottom: 2rpx solid #000;
+}
+.main{
+  position: relative;
+  width: 100%;
+}
+.scroll-box{
+  padding-top: 50rpx;
+  padding-bottom: 30rpx;
+  box-sizing: border-box;
+}
+.panel{
+  width: 686rpx;
+  height: auto;
+  background-color: #fff;
+  border-radius: 28rpx;
+  margin: 0 auto 50rpx;
+  padding: 40rpx 32rpx;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.panel:last-child{
+  margin-bottom: 0;
+}
+.panel-title{
+  color: #000;
+  font-size: 32rpx;
+  font-weight: bolder;
+  margin-bottom: 30rpx;
+}
+.panel-top{
+  margin-bottom: 30rpx;
+}
+.panel-top.no-margin{
+  margin-bottom: 0;
+}
+.panel-top .flex-1 > view, .panel-top .flex-1 > picker{
+  display: inline-block;
+  vertical-align: top;
+  width: auto;
+  min-width: 122rpx;
+  height: 54rpx;
+  background-color: rgba(173,180,199,0.17);
+  border-radius: 6rpx;
+  color: #000;
+  font-size: 24rpx;
+  text-align: center;
+  line-height: 54rpx;
+  margin-right: 12rpx;
+  padding: 0 15rpx;
+}
+.panel-top .flex-1 > view.on{
+  max-width: 200rpx;
+  background-color: rgba(22,119,255,0.17);
+  color: #1F54AE;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.panel-top .flex-1 > view.date-range{
+  background-color: transparent;
+  padding: 0;
+  margin-right: 0;
+}
+.panel-top view.date-range > picker{
+  display: inline-block;
+  vertical-align: top;
+  background-color: rgba(173,180,199,0.17);
+  border-radius: 6rpx;
+  width: 150rpx;
+  text-align: center;
+}
+.panel-top view.date-range > view{
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 6rpx;
+}
+.panel-top .flex-1 > .date-range.on{
+  max-width: initial;
+}
+.panel-top .flex-1 .nobg{
+  background-color: transparent;
+  color: #6D7278;
+  padding: 0;
+  text-align: left;
+}
+.panel-label{
+  min-width: 164rpx;
+  color: #6D7278;
+  font-size: 28rpx;
+  margin-right: 40rpx;
+}
+.back{
+  width: 150rpx;
+  color: #000;
+  font-size: 28rpx;
+  margin-left: 66rpx;
+  margin-top: 38rpx;
+  margin-bottom: 44rpx;
+  padding: 10rpx 0;
+  box-sizing: border-box;
+}
+.back > van-icon{
+  font-size: 32rpx;
+  margin-right: 20rpx;
+}
+.panel.daily-sale .panel-label{
+  min-width: 150rpx;
+}
+.panel-top .flex-1 > view.now-date{
+  min-width: initial;
+}
+.panel.daily-sale .now-date{
+  margin-right: 20rpx;
+  padding: 0 18rpx;
+}
+.role-info .panel-label{
+  margin-bottom: 20rpx;
+}
+.role-info .panel-label text{
+  margin-right: 15rpx;
+  white-space: nowrap;
+}

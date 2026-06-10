@@ -1,0 +1,76 @@
+.top-img{
+  width: 100%;
+  height: 242rpx;
+  display: block;
+}
+.top-img image{
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.title{
+  width: 602rpx;
+  height: 110rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #979797;
+  border-radius: 40rpx;
+  margin: 120rpx auto 0;
+  font-size: 36rpx;
+  padding: 0 30rpx;
+  box-sizing: border-box;
+}
+.title .flex-1{
+  color: rgba(0,0,0,0.85);
+  text-align: center;
+  padding-left: 36rpx;
+  box-sizing: border-box;
+}
+.title van-icon{
+  color: #6D7278;
+}
+.btn{
+  width: 256rpx;
+  height: 68rpx;
+  box-shadow: 0 4rpx 8rpx 0 #EFB736;
+  border-radius: 16rpx;
+  box-sizing: border-box;
+  font-size: 28rpx;
+  text-align: center;
+  line-height: 68rpx;
+  margin-top: 216rpx;
+}
+.start-btn{
+  background: #298FFD;
+  color: #fff;
+}
+.end-btn{
+  background:#FFFFFF;
+  border: 2rpx solid #000000;
+  color: #000000;
+}
+.tip{
+  color: #0091FF;
+  font-size: 28rpx;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: underline;
+  margin-top: 30rpx;
+}
+.bot-btn{
+  position: absolute;
+  left: 0;
+  bottom: 100rpx;
+  width: 750rpx;
+  height: 112rpx;
+  background-color: #fff;
+  color: #000;
+  font-size: 28rpx;
+  margin: 40rpx auto 0;
+  padding: 0 30rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 2px 16px 0 rgba(0,0,0,0.05);
+  box-sizing: border-box;
+}
+.bot-btn .gray{
+  color: #6D7278;
+}

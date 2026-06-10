@@ -1,0 +1,131 @@
+<import src="../../wxParse/wxParse.wxml"/>
+<view class="container {{isLoaded ? 'show' : ''}}" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}"/>
+  <x-banner dotsmall="{{true}}" autoplay="{{false}}" imgs="{{bannerList}}" class="banner"/>
+  <view class="main">
+    <view class="title">
+      {{title}}
+      <van-tag wx:if="{{isMultiCoupon}}" type="warning" round custom-class="multi-coupon-tag">组合券包</van-tag>
+    </view>
+    <view class="integral">{{integral}}<text>{{isPOS ? '积分' : '珍珠币'}}</text></view>
+    <view wx:if="{{isMultiCoupon}}" class="multi-coupon-tip">
+      <image class="tip-icon" src="{{iconTicket}}" mode="aspectFit"></image> 本礼品包含 {{couponCodeCount}} 张卡券
+    </view>
+    <block wx:if="{{ isShowSubGift }}">
+      <van-cell-group inset title="包含以下礼品（{{subGiftTotal}}件）">
+        <block wx:for="{{ subGiftList }}">
+          <van-cell title="{{ item.subgift_name }}" value="1张" label="{{ item.remark }}"/>
+        </block>
+      </van-cell-group>
+    </block>
+    <van-cell-group title="预约提醒" wx:if="{{isShowSubscribe && !isPOS}}">
+      <van-cell title="可兑换提醒" value="点此预约" is-link label="开始兑换前10分钟发送预约提醒" bindtap="goSubscribe"/>
+    </van-cell-group>
+    <view class="h3">{{isPOS ? '积分兑换说明' : '珍珠币兑换说明'}}</view>
+    <block wx:if="{{isPOS}}">
+      <view class="p">积分是欧诗漫线下专柜会员的消费积分，可通过线下专柜消费获得。</view>
+      <view class="p">积分可在此专区兑换电子优惠券，兑换成功后可在【我的】-【我的卡券】中查看。</view>
+      <view class="p last-p">兑换后积分将自动扣除，不可退还。兑换失败将会返还。</view>
+    </block>
+    <block wx:else>
+      <view class="p">珍珠币是欧诗漫珍粉造福社注册用户的行为积分，可通过评论、签到以及各类型活动获得。</view>
+      <view class="p last-p">可在【互动】-【明细】查看自己的珍珠币。</view>
+    </block>
+    <view class="h3">图文详情</view>
+    <view class="content">
+      <template is="wxParse" data="{{wxParseData:details.nodes}}"></template>
+    </view>
+  </view>
+  <view class="sub-btn {{!subKey ? 'finish' : ''}}" bindtap="clickBtn">{{btnText}}</view>
+  <!--未绑定门店（POS 模式不显示）-->
+  <van-popup
+    wx:if="{{!isPOS}}"
+    show="{{ showPopup }}"
+    round
+    position="bottom"
+    bind:close="clickCancel"
+  >
+    <view class="mypicker-title">你还未绑定门店<text>绑定门店后，继续完成兑换</text></view>
+    <navigator class="mypicker-li no-border" hover-class="none" url="/pages/fans/stores?fromType=2">去绑定</navigator>
+    <view class="mypicker-li mypicker-btn" catchtap="clickCancel">取消</view>
+  </van-popup>
+  <!--确认门店浮层-->
+  <van-dialog id="van-dialog" />
+  <!--预约成功浮层（POS 模式不显示）-->
+  <view wx:if="{{reserveSuc && !isPOS}}" class="suclayer-box" bindtap="closeSucLayer">
+    <view class="suclayer-cont">
+      <view class="suclayer-main draw">
+        <image class="draw layer-bg" src="{{$.siteResources.reserveBg}}"></image>
+        <view class="suclayer-tit draw">兑换成功</view>
+        <view class="suclayer-p draw">领取门店<text class="draw">{{receiveStore}}</text></view>
+        <view class="suclayer-p draw">门店地址<text class="draw">{{storeAddress}}</text></view>
+        <view class="suclayer-p draw">领取二维码<text class="draw">凭此码到店领取</text></view>
+        <image class="draw qr-code" src="{{qrCode}}"></image>
+      </view>
+      <image wx:if="{{lastImg}}" class="last-img" src="{{lastImg}}" mode="widthFix"></image>
+      <view class="suclayer-btn" catchtap="saveImg">保存图片</view>
+      <button bindtap="openSetting" hidden="{{settingBtnshow}}" class="suclayer-btn"></button>
+    </view>
+  </view>
+  <!--合成图片-->
+  <painter style="position: absolute; top: -9999rpx;" palette="{{imgDraw}}" bind:imgOK="onImgOK" widthPixels="1120" />
+  <!--填写地址（POS 模式不显示）-->
+  <block wx:if="{{!isPOS}}">
+    <x-address
+      id="addressForm"
+      show="{{showAddress}}"
+      activityType="0"
+      goodsId="{{giftId}}"
+      name="{{defaultAddress.name}}"
+      mobile="{{defaultAddress.phone}}"
+      address="{{defaultAddress.address}}"
+      userAddressDetail="{{defaultAddress.pcd}}"
+    >
+    </x-address>
+  </block>
+  <!--多券兑换结果弹窗-->
+  <van-popup
+    show="{{ showExchangeResult }}"
+    round
+    position="bottom"
+    custom-style="max-height: 80vh;"
+    bind:close="closeExchangeResult"
+    closeable
+  >
+    <view class="exchange-result-wrap">
+      <view class="exchange-result-header">
+        <block wx:if="{{exchangeResult.failCount === 0}}">
+          <view class="result-status result-status--success">兑换成功</view>
+          <view class="result-summary result-summary--success">{{exchangeResult.totalCount}} 张卡券已全部发放成功</view>
+        </block>
+        <block wx:else>
+          <view class="result-status result-status--partial">兑换部分成功</view>
+          <view class="result-summary result-summary--partial">{{exchangeResult.successCount}}/{{exchangeResult.totalCount}} 张券发放成功，{{exchangeResult.failCount}} 张待补发</view>
+        </block>
+        <view class="result-points">剩余积分：{{exchangeResult.remainPoints}}</view>
+      </view>
+      <view class="exchange-result-list">
+        <view class="result-item" wx:for="{{exchangeResult.couponDetails}}" wx:key="exchangeId">
+          <view class="result-item-left">
+            <view class="result-coupon-code">{{exchangeResult.totalCount > 1 ? '优惠券' + (index + 1) : '优惠券'}}</view>
+          </view>
+          <van-tag wx:if="{{item.issueStatus === 1}}" type="success" round>{{item.posCouponInstance || item.issueStatusText}}</van-tag>
+          <van-tag wx:else type="danger" round>{{item.issueStatusText}}</van-tag>
+        </view>
+      </view>
+      <view class="exchange-result-btn" bindtap="closeExchangeResult">查看我的卡券</view>
+    </view>
+  </van-popup>
+  <van-toast id="van-toast" />
+  <van-overlay show="{{ showQWCode }}" bind:click="onClickHide" >
+    <view class="qrcode-box">
+      <view class="qrcode-title">长按扫码进群抽小熊面包机等好礼</view>
+      <image
+        class="qrcode-img"
+        show-menu-by-longpress
+        src="{{qrcodeImg}}"
+        >
+        </image>
+      </view>
+    </van-overlay>
+</view>

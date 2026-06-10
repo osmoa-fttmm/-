@@ -1,0 +1,52 @@
+<block wx:if="{{showPage}}">
+    <view wx:if="{{isSkeleton}}" class="page-loading">
+      <van-loading size="24px" vertical>加载中...</van-loading>
+    </view>
+    <!-- 录入地址信息 -->
+    <view class="container">
+        <van-popup z-index="{{101}}" show="{{ showTypePicker }}" closeable close-icon-position="top-right" position="bottom" custom-style="width: 100%;height: 40%;" bind:close="onClosePopup2">
+            <van-picker columns="{{ columns2 }}" bind:change="onChangeType" default-index="{{ 0 }}" />
+        </van-popup>
+        <!-- 商品信息区 -->
+        <view class="product-card">
+            <van-cell-group title="消费者留资：收件地址（{{storeInfo.contentStore.name}}）">
+                <van-field 
+                    required 
+                    label="收件人姓名" 
+                    model:value="{{ name }}" 
+                    placeholder="请输入收件人姓名" 
+                >
+                    <van-button 
+                        slot="button" 
+                        size="small" 
+                        type="primary" 
+                        bind:click="chooseAddress"
+                    >
+                        获取微信地址
+                    </van-button>
+                </van-field>
+                <van-field required label="收件人手机号" model:value="{{ phone }}" placeholder="请输入收件人手机号" />
+                <van-field required label="省份" model:value="{{ province }}" placeholder="请输入省份" />
+                <van-field required label="城市" model:value="{{ city }}" placeholder="请输入城市" />
+                <van-field required label="区县" model:value="{{ district }}" placeholder="请输入区县" />
+                <van-field required label="详细地址" model:value="{{ address }}" placeholder="请输入详细地址" />
+                <!-- <van-field bind:click-input="clickShowTypePicker" required readonly label="是否默认地址" model:value="{{ type }}" placeholder="请选择是否默认地址" /> -->
+                <van-field label="备注" model:value="{{ remark }}" border="{{ false }}" placeholder="请输入备注" />
+            </van-cell-group>
+            <view class="clean"></view>
+        </view>
+    </view>
+    <view class="button-card" hover-class="none" hover-stop-propagation="false">
+        <view class="button-card-item" hover-class="none" hover-stop-propagation="false">
+            <van-button bind:click="saveProductInfo" type="primary" size="large" block>
+                保存地址信息
+            </van-button>
+        </view>
+        <!-- <view class="button-card-item" hover-class="none" hover-stop-propagation="false">
+            <van-button bind:click="cancelManualInput" type="default" size="large" block>
+                取消并返回
+            </van-button>
+        </view> -->
+    </view>
+
+</block>

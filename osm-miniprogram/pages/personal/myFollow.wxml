@@ -1,0 +1,26 @@
+<view class="container" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" hasBorder="{{true}}" />
+  <view class="list {{lists.length == 0 ? 'no' : ''}}">
+    <view wx:if="{{isLoaded && lists.length == 0}}" class="no-list">暂无关注……</view>
+    <block wx:if="{{lists.length > 0}}">
+      <navigator class="li flex-box flex-center" hover-class="none" wx:for="{{lists}}" wx:key="index" url="/pages/fans/index?id={{item.fid}}">
+        <view class="head-img"><image class="ab" src="{{item.headimg}}" mode="aspectFill"></image></view>
+        <view class="name flex-1">{{item.name}}</view>
+        <view class="btn" data-attentionid="{{item.attentionid}}" data-followedid="{{item.followedid}}" catchtap="showFollowPicker">已关注</view>
+      </navigator>
+    </block>
+  </view>
+  <!--加载完毕-->
+  <x-more show="{{showMore}}" noMore="{{noMore}}" custom-class="more-bgcolor" />
+  <!--取消关注-->
+  <van-popup
+    show="{{ followPicker }}"
+    round
+    position="bottom"
+    bind:close="hideFollowPicker"
+  >
+    <view class="mypicker-title">确定取消关注吗？</view>
+    <view class="mypicker-li no-border" catchtap="removeFollow">确定</view>
+    <view class="mypicker-li mypicker-btn" catchtap="hideFollowPicker">取消</view>
+  </van-popup>
+</view>

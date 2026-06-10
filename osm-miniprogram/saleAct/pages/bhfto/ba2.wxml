@@ -1,0 +1,69 @@
+<view class="bhfto-infoput-main" style="background: url({{bgUrl}}) no-repeat;background-size: cover;">
+    <block wx:if="{{checkResult}}">
+        <view class="areabox">
+            <view class="areabox-title">钥匙扣赠送二维码生成</view>
+            <view class="areabox-subtitle">
+                当前用户：
+                <text style="font-weight: 600;">{{store_info.name}}/{{phone}}</text>
+            </view>
+            <view class="areabox-main">
+                <view class="POrCSelect-subtitle2">赠送抽奖次数(默认只赠送1次)</view>
+                <view class="select-show">
+                    <block wx:if="{{!isSetNums}}">
+                        <view class="select-show-text">
+                            <text style="color:#E02020;">*</text>
+                            请输入抽奖满足次数
+                        </view>
+                    </block>
+                    <block wx:else>
+                        <view class="select-show-text">
+                            {{inputNums}}次
+                        </view>
+                    </block>
+                    <view class="flex-1"></view>
+                </view>
+                <view class="areabox-subtitle">当前剩余赠送抽奖次数：{{storeLimit}}（超过无法生成）</view>
+                <view class="areabox-subtitle">消费者领取将消耗库存</view>
+                <view class="operation-button" catch:tap="createSend">生成二维码</view>
+            </view>
+        </view>
+        <view class="areabox">
+            <view class="areabox-title">城市政策</view>
+            <view class="areabox-subtitle">
+                周边物料同城内调剂调配共享库存
+                <text style="font-weight: 600;">（{{city_info.name}}）</text>
+            </view>
+            <view class="areabox-main">
+                <view class="gift-select-box">
+                    <view class="gift-select-title">钥匙扣</view>
+                    <view class="gift-row">
+                        <view class="gift-box">
+                            <view class="gift-image" style="background: url({{keyUrl}}) no-repeat;background-size: cover;"></view>
+                            <view class="gift-num  {{ gift6Nums >0 ? 'giftup' : ''}}">
+                                {{gift6Nums >0 ? "有库存" : '无库存'}}
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </block>
+    <block wx:else>
+        <view class="areabox">
+            <view class="areabox-main">
+                <view class="POrCSelect-subtitle2">无权限</view>
+            </view>
+        </view>
+    </block>
+    <!-- 底部 -->
+    <view class="footer-box"></view>
+</view>
+<van-popup show="{{ showQrCode }}" bind:close="closeQrCode" round closeable custom-style="width: 90%;min-height:600rpx;padding-bottom:24rpx;">
+    
+    <view class="qrcode-image-box" hover-class="none" hover-stop-propagation="false">
+        <image class="qrcode-image" src="{{ currentQrcode }}" mode="aspectFit"></image>
+    </view>
+    <view class="operation-button" catch:tap="saveQrCode" >
+        保存二维码
+    </view>
+</van-popup>

@@ -1,0 +1,17 @@
+@import '../../bargain/recordDetail/index.wxss';
+
+.bargain-btn{
+  background-image: linear-gradient(0deg,rgba(0,0,0,0.48),rgba(255,255,255,0.48));
+  box-shadow: 2rpx 2rpx 7rpx rgba(1,30,48,0.3);
+  padding: 2rpx;
+  margin: 0 auto 20rpx;
+}
+.prod-bot{
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+.main scroll-view{
+  padding-top: 30rpx;
+  box-sizing: border-box;
+}

@@ -1,0 +1,142 @@
+<import src="../../../wxParse/wxParse.wxml" />
+<view class="container">
+    <!-- xx -->
+    <view class="tabs-box">
+        <!-- xx -->
+        <view class="tabs-item {{active == 0 ? 'tabs-item-active' : ''}}">综合报告</view>
+        <view class="tabs-item {{active == 1 ? 'tabs-item-active' : ''}}">报告详情</view>
+        <view class="tabs-item {{active == 2 ? 'tabs-item-active' : ''}}">推荐商品</view>
+    </view>
+    <scroll-view bindscroll="VerticalMain" scroll-top="{{VerticalNavTop}}" style="height:calc(100vh - 100rpx)" class="scroll-box" scroll-y="true" scroll-into-view="" scroll-with-animation="false" enable-back-to-top="false" bindscrolltoupper="" bindscrolltolower="">
+        <!-- xx -->
+        <view id="main-1">
+            <view class="charts" wx:if="{{isFirst == false || isFirst == 'false'}}">
+                <canvas canvas-id="ujbApsIwNoUsoyLMcXvYMQvillQLkACp" id="ujbApsIwNoUsoyLMcXvYMQvillQLkACp" class="charts" bindtouchend="tap" />
+            </view>
+            <view class="score">您的总得分为：{{lastScore}}/100</view>
+            <!-- info -->
+            <view class="info">
+                <view class="notice">这是您的肌肤状态~</view>
+                <view class="number-box">
+                    <view class="number-item-one">
+                        <view class="number-value">{{skinAge}}</view>
+                        <view class="number-label">肤龄</view>
+                    </view>
+                    <view class="number-item-two">
+                        <view class="number-value">{{skinColor}}</view>
+                        <view class="number-label">肤色</view>
+                    </view>
+                    <view class="number-item-three">
+                        <view class="number-value">{{skinType}}</view>
+                        <view class="number-label">肤质</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view id="main-2">
+            <block wx:for="{{skinTestAnalyseResultList}}" wx:key="index">
+                <view class="report-box shadow">
+                    <view class="report-head">
+                        <view class="report-head-text">{{item.cleanTopTitleName}}</view>
+                    </view>
+                    <view class="report-content">
+                        <view class="label">
+                            <view class="label-icon"></view>
+                            <view class="label-text">{{item.topTitleName}}</view>
+                        </view>
+                        <view class="tag" wx:if="{{item.titleName != '色斑成因'}}">
+                            {{item.titleName}}
+                        </view>
+                        <view class="analyze-text">
+                            <block wx:for="{{contentArr1}}" wx:for-index="subindex" wx:key="subindex">
+                                <block wx:if="{{subindex == index}}">
+                                    <template is="wxParse" data="{{wxParseData:item}}" />
+                                </block>
+                            </block>
+                            <!-- <template is="wxParse" data="{{'wxParseData:content'+item.index+'_1.nodes'}}"></template> -->
+                            <!-- {{item.problemAnalyse}} -->
+                        </view>
+                        <block wx:if="{{item.nursingAdvice}}">
+                            <view class="label">
+                                <view class="label-icon"></view>
+                                <view class="label-text">护理建议</view>
+                            </view>
+                            <view class="analyze-text">
+                                <block wx:for="{{contentArr2}}" wx:for-index="subindex" wx:key="subindex">
+                                    <block wx:if="{{subindex == index}}">
+                                        <template is="wxParse" data="{{wxParseData:item}}" />
+                                    </block>
+                                </block>
+                                <!-- <template is="wxParse" data="{{'wxParseData:content'+item.index+'_2.nodes'}}"></template> -->
+                                <!-- {{item.nursingAdvice}} -->
+                            </view>
+                        </block>
+                        <!-- <view class="zhanwei"></view> -->
+                        <view class="clear"></view>
+                    </view>
+                    <view class="report-footer"></view>
+                </view>
+            </block>
+        </view>
+        <view id="main-3">
+            <!-- <view class="zhanwei2"></view> -->
+            <block wx:for="{{skinTestProductResultList}}" wx:key="index">
+                <block wx:if="{{item.productLink}}">
+                    <view class="product-box">
+                        <view class="product-info">
+                            <view class="product-info-title">{{item.productName}}</view>
+                            <view class="product-info-subtitle">{{item.productSubName}}</view>
+                            <view class="options-button">
+                                <view class="button-info">
+                                    <!-- button-text -->
+                                    <view class="button-text">了解详情</view>
+                                    <!-- button-icon -->
+                                    <view class="button-icon"></view>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="product-image-box">
+                            <image class="product-image" src="{{item.productPicture}}" mode="aspectFit" lazy-load="false" binderror="" bindload=""></image>
+                        </view>
+                    </view>
+                </block>
+                <block wx:else>
+                    <view class="product-box">
+                        <view class="product-info">
+                            <block>
+                                <view class="product-info-title-2">{{item.productName}}</view>
+                                <view class="product-info-subtitle">{{item.productSubName}}</view>
+                            </block>
+                        </view>
+                        <view class="product-image-box">
+                            <image class="product-image" src="{{item.productPicture}}" mode="aspectFit" lazy-load="false" binderror="" bindload=""></image>
+                        </view>
+                    </view>
+                </block>
+            </block>
+            <view class="zhanwei"></view>
+            <van-divider contentPosition="center">没有更多了~</van-divider>
+        </view>
+    </scroll-view>
+</view>
+<!-- xx -->
+<view wx:if="{{isFirst == true || isFirst == 'true'}}" class="mongolian-layer">
+    <!-- xx -->
+    <view wx:if="{{priceInfo.status == '1'}}" class="applying-farming-friend-box">
+        <!-- xx -->
+        <view class="layer-title">恭喜你获得</view>
+        <!-- xx -->
+        <view wx:if="{{priceInfo.is_integral == '1'}}" class="layer-prize-box">
+            {{priceInfo.quantity}}珍珠币 x 1
+        </view>
+        <block wx:if="{{priceInfo.is_gift == '1'}}">
+            <block wx:for="{{priceInfo.gift_range_get}}">
+                <view wx:if="{{priceInfo.is_integral == '1'}}" class="layer-prize-box">
+                    {{item}}
+                </view>
+            </block>
+        </block>
+        <!-- xx -->
+        <view class="layer-button" bindtap="closeLayer">确认</view>
+    </view>
+</view>

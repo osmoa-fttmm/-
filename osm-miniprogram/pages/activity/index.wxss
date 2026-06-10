@@ -1,0 +1,1156 @@
+@import "./index.skeleton.wxss";
+/* ==========================================================
+   活动首页 — 全新视觉系统 (复刻 Figma 设计稿)
+   设计令牌:
+     页面背景: #FAFAF9
+     文本主色: #1D1D1F
+     文本次色: #6E6E73
+     文本三级: #7C7C82 / #9D9DA3
+     玫瑰金: #C4A08A
+     暖色: #9B8577
+     深色背景: #1A1714
+     权益图标背景: #FBF5F3
+   ========================================================== */
+
+/* ========== 页面容器 ========== */
+page {
+  background-color: #FAFAF9;
+}
+.container {
+  overflow: hidden;
+  background-color: #FAFAF9;
+}
+.header-bg-transparent {
+  background: transparent !important;
+}
+.main-box {
+  position: relative;
+}
+.main-scroll {
+  width: 100%;
+  box-sizing: border-box;
+}
+.page-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: #FAFAF9;
+}
+
+/* ========== 通用箭头 ========== */
+.chevron-right {
+  width: 14rpx;
+  height: 14rpx;
+  border-top: 3rpx solid #C7C7CC;
+  border-right: 3rpx solid #C7C7CC;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+.chevron-small {
+  width: 10rpx;
+  height: 10rpx;
+  border-width: 2rpx;
+  border-color: #9D9DA3;
+}
+
+/* ==========================================================
+   1. HERO 大图区域（沉浸式）
+   ========================================================== */
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 640rpx;
+  overflow: hidden;
+}
+.hero-bg-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+/* 底部渐变遮罩 */
+.hero-gradient-bottom {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to top, #FAFAF9, rgba(26,23,20,0.3) 50%, rgba(26,23,20,0.1));
+}
+/* 对角渐变遮罩 */
+.hero-gradient-diagonal {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to bottom right, rgba(26,23,20,0.5), transparent 60%, rgba(196,160,138,0.1));
+}
+
+/* 左上角品牌 Logo */
+.hero-logo-wrap {
+  position: absolute;
+  top: 144rpx;
+  left: 32rpx;
+  z-index: 12;
+}
+.hero-logo {
+  height: 56rpx;
+  margin-top: 20rpx;
+  opacity: 0.9;
+}
+
+/* 浮动粒子 */
+.hero-particle {
+  position: absolute;
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  pointer-events: none;
+}
+.hero-particle-1 {
+  left: 15%;
+  top: 20%;
+  animation: particleFloat 3s ease-in-out infinite;
+}
+.hero-particle-2 {
+  left: 33%;
+  top: 45%;
+  animation: particleFloat 3.5s ease-in-out infinite;
+  animation-delay: 0.6s;
+}
+.hero-particle-3 {
+  left: 51%;
+  top: 20%;
+  animation: particleFloat 4s ease-in-out infinite;
+  animation-delay: 1.2s;
+}
+.hero-particle-4 {
+  left: 69%;
+  top: 70%;
+  animation: particleFloat 3.2s ease-in-out infinite;
+  animation-delay: 1.8s;
+}
+.hero-particle-5 {
+  left: 87%;
+  top: 45%;
+  animation: particleFloat 4.5s ease-in-out infinite;
+  animation-delay: 2.4s;
+}
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateY(-40rpx);
+    opacity: 0.4;
+  }
+}
+
+/* 闪光扫过 */
+.hero-shimmer-bar {
+  position: absolute;
+  top: 0;
+  left: -30%;
+  height: 200%;
+  width: 30%;
+  transform: translateY(-25%) rotate(20deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), rgba(196,160,138,0.06), transparent);
+  animation: heroShimmerSweep 3.5s cubic-bezier(0.25,0.1,0.25,1) infinite;
+  animation-delay: 4s;
+  z-index: 5;
+  pointer-events: none;
+}
+@keyframes heroShimmerSweep {
+  0% { left: -30%; }
+  100% { left: 120%; }
+}
+
+/* 品牌内容 */
+.hero-content {
+  position: absolute;
+  left: 48rpx;
+  bottom: 200rpx;
+  z-index: 10;
+}
+.hero-accent-line {
+  width: 64rpx;
+  height: 2rpx;
+  background: linear-gradient(to right, #C4A08A, transparent);
+  margin-bottom: 24rpx;
+}
+.hero-brand-title {
+  font-size: 52rpx;
+  font-weight: 300;
+  color: rgba(255,255,255,0.95);
+  letter-spacing: 4rpx;
+  line-height: 1.3;
+  margin-bottom: 12rpx;
+  font-family: serif;
+}
+.hero-brand-subtitle {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: rgba(255,255,255,0.72);
+  letter-spacing: 6rpx;
+}
+
+/* 底部渐变过渡到页面背景色 */
+.hero-bottom-fade {
+  position: absolute;
+  bottom: -2rpx;
+  left: 0;
+  right: 0;
+  height: 120rpx;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  mask-image: linear-gradient(to top, black 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, black 0%, transparent 100%);
+  background: linear-gradient(to top, #FAFAF9, transparent);
+  z-index: 6;
+}
+
+/* ==========================================================
+   内容区域
+   ========================================================== */
+.content-area {
+  padding: 0 40rpx;
+  margin-top: -32rpx;
+  position: relative;
+  z-index: 7;
+}
+
+/* ==========================================================
+   2. 每日问候
+   ========================================================== */
+.greeting-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+.greeting-emoji {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+  display: inline-block;
+}
+/* 问候 emoji 周期性摇摆 */
+.emoji-wobble {
+  animation: emojiWobble 1.5s ease-in-out 1s infinite;
+  animation-delay: 1s;
+}
+@keyframes emojiWobble {
+  0%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(14deg); }
+  35% { transform: rotate(-8deg); }
+  55% { transform: rotate(14deg); }
+  75% { transform: rotate(0deg); }
+}
+.greeting-text {
+  font-size: 26rpx;
+  color: #6E6E73;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+/* ==========================================================
+   3. 用户信息卡片（三种状态）
+   ========================================================== */
+.user-card {
+  display: flex;
+  align-items: center;
+  padding: 40rpx;
+  border-radius: 24rpx 24rpx 28rpx 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+  margin-bottom: -48rpx;
+  position: relative;
+  z-index: 2;
+}
+.user-card-guest {
+  background: linear-gradient(to bottom right, #FFFFFF, #FFFFFF, #F9F7F6);
+  margin-bottom: 24rpx;
+}
+.user-card-user {
+  background: linear-gradient(to bottom right, #FFFFFF, #FFFFFF, #FBF8F7);
+}
+.user-card-member {
+  background: linear-gradient(to bottom right, #FFFFFF, #FFFFFF, #FBF8F7);
+}
+
+/* 骨架屏态：尺寸与其他 user-card 完全一致，避免切换时高度跳动 */
+.user-card-skeleton {
+  background: linear-gradient(to bottom right, #FFFFFF, #FFFFFF, #FBF8F7);
+}
+.user-card-skeleton-avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  margin-right: 28rpx;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, #EEEEEE 25%, #E0E0E0 37%, #EEEEEE 63%);
+  background-size: 800rpx 100%;
+  animation: skShimmer 1.4s ease infinite;
+}
+.user-card-skeleton-info {
+  flex: 1;
+  min-width: 0;
+}
+.user-card-skeleton-line {
+  background: linear-gradient(90deg, #EEEEEE 25%, #E0E0E0 37%, #EEEEEE 63%);
+  background-size: 800rpx 100%;
+  animation: skShimmer 1.4s ease infinite;
+  border-radius: 8rpx;
+}
+.user-card-skeleton-line--name {
+  width: 200rpx;
+  height: 32rpx;
+}
+.user-card-skeleton-line--desc {
+  width: 280rpx;
+  height: 24rpx;
+  margin-top: 16rpx;
+}
+
+/* Guest 圆形占位 */
+.user-card-avatar-placeholder {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: #EEECEA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 28rpx;
+  flex-shrink: 0;
+}
+.user-card-avatar-icon {
+  width: 48rpx;
+  height: 48rpx;
+  opacity: 0.5;
+}
+
+/* 头像 */
+.user-card-avatar-wrap {
+  position: relative;
+  width: 96rpx;
+  height: 96rpx;
+  margin-right: 28rpx;
+  flex-shrink: 0;
+}
+.user-card-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.08);
+}
+/* 会员金环 */
+.user-card-avatar-ring {
+  border-radius: 50%;
+  padding: 4rpx;
+  background: conic-gradient(from 0deg, rgba(212,175,55,0.35), rgba(232,201,122,0.3), rgba(201,169,110,0.35), transparent, rgba(184,146,106,0.3), rgba(212,175,55,0.35));
+}
+.user-card-avatar-ring .user-card-avatar {
+  border: 2rpx solid rgba(212,175,55,0.2);
+}
+
+/* 文本区 */
+.user-card-info {
+  flex: 1;
+  min-width: 0;
+}
+.user-card-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+.user-card-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 280rpx;
+}
+.user-card-desc {
+  font-size: 24rpx;
+  color: #6E6E73;
+  margin-top: 6rpx;
+  letter-spacing: 1rpx;
+}
+
+/* 会员等级铭牌 */
+.level-nameplate {
+  position: relative;
+  width: 140rpx;
+  height: 50rpx;
+  border-radius: 25rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.level-nameplate-text {
+  position: relative;
+  z-index: 3;
+  font-size: 20rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+@keyframes nameplate-shine-sweep {
+  0% { left: -50%; }
+  100% { left: 150%; }
+}
+.level-nameplate-shine {
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 40%;
+  height: 100%;
+  transform: skewX(-18deg);
+  pointer-events: none;
+  z-index: 2;
+  animation: nameplate-shine-sweep 3.5s cubic-bezier(0.25,0.1,0.25,1) infinite;
+}
+
+/* 蚌壳 — 浅灰 */
+.level-nameplate--shell {
+  background: linear-gradient(135deg, #F0F0F2 0%, #E4E4E8 35%, #EDEDF0 60%, #E0E0E4 100%);
+  box-shadow: 0 1rpx 4rpx rgba(0,0,0,0.05), 0 4rpx 12rpx rgba(140,140,160,0.08), inset 0 1rpx 0 rgba(255,255,255,0.8), inset 0 -1rpx 0 rgba(0,0,0,0.03);
+  border: 1rpx solid rgba(210,210,218,0.4);
+}
+.level-nameplate--shell .level-nameplate-shine { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent); }
+.level-nameplate--shell .level-nameplate-text { color: #8A8A92; text-shadow: 0 1rpx 0 rgba(255,255,255,0.7); }
+
+/* 珍珠 — 淡紫→淡蓝 */
+.level-nameplate--pearl {
+  background: linear-gradient(96deg, #EAE0F1 0%, #DDE2F8 46%, #DAEFFB 100%);
+  box-shadow: 0 1rpx 4rpx rgba(0,0,0,0.06), 0 6rpx 16rpx rgba(160,150,185,0.12), inset 0 1rpx 0 rgba(255,255,255,0.8), inset 0 -1rpx 0 rgba(0,0,0,0.03);
+  border: 1rpx solid rgba(210,210,230,0.45);
+}
+.level-nameplate--pearl .level-nameplate-shine { background: linear-gradient(90deg, transparent, rgba(240,245,255,0.5), rgba(235,230,250,0.3), transparent); animation-delay: 0.8s; }
+.level-nameplate--pearl .level-nameplate-text { color: #7A7090; text-shadow: 0 1rpx 0 rgba(255,255,255,0.6); }
+
+/* 金珍珠 — 香槟金 */
+.level-nameplate--gold-pearl {
+  background: linear-gradient(135deg, #F0E0C0 0%, #E0C898 25%, #EEDCB8 50%, #D4B880 75%, #E8D0A4 100%);
+  box-shadow: 0 1rpx 6rpx rgba(180,150,80,0.12), 0 6rpx 18rpx rgba(180,150,80,0.16), inset 0 1rpx 0 rgba(255,245,220,0.7), inset 0 -1rpx 0 rgba(160,130,60,0.08);
+  border: 1rpx solid rgba(210,180,110,0.35);
+}
+.level-nameplate--gold-pearl .level-nameplate-shine { background: linear-gradient(90deg, transparent, rgba(255,248,220,0.5), rgba(255,235,180,0.3), transparent); animation-delay: 1.6s; }
+.level-nameplate--gold-pearl .level-nameplate-text { color: #7A6430; text-shadow: 0 1rpx 0 rgba(255,245,210,0.6); }
+
+/* 黑珍珠 — 深邃暗紫 */
+.level-nameplate--black-pearl {
+  background: linear-gradient(135deg, #1C1A24 0%, #28243A 30%, #201E30 55%, #2E2A44 80%, #1E1C2A 100%);
+  box-shadow: 0 1rpx 6rpx rgba(0,0,0,0.2), 0 8rpx 20rpx rgba(30,26,40,0.3), inset 0 1rpx 0 rgba(160,150,200,0.12), inset 0 -1rpx 0 rgba(0,0,0,0.15);
+  border: 1rpx solid rgba(120,110,160,0.2);
+}
+.level-nameplate--black-pearl .level-nameplate-shine { background: linear-gradient(90deg, transparent, rgba(170,160,220,0.2), rgba(140,170,240,0.12), transparent); animation-delay: 2.4s; }
+.level-nameplate--black-pearl .level-nameplate-text { color: #D0CCE0; text-shadow: 0 1rpx 3rpx rgba(0,0,0,0.4); letter-spacing: 3rpx; }
+
+/* 注册会员按钮 */
+.register-member-btn {
+  display: flex;
+  align-items: center;
+  background: #1D1D1F;
+  padding: 16rpx 24rpx;
+  border-radius: 100rpx;
+  flex-shrink: 0;
+  gap: 8rpx;
+}
+.register-member-icon {
+  width: 24rpx;
+  height: 24rpx;
+  opacity: 0.7;
+}
+.register-member-text {
+  font-size: 22rpx;
+  color: rgba(255,255,255,0.9);
+  font-weight: 500;
+  letter-spacing: 2rpx;
+}
+
+/* --- 信息补全提示条 --- */
+.profile-incomplete-bar{
+  display: flex;
+  align-items: center;
+  padding: 32rpx 48rpx;
+  background: linear-gradient(to right, #FFF9F0, #FFFFFF);
+  border-radius: 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+  margin-bottom: 40rpx;
+  border: 1rpx solid rgba(212,175,55,0.15);
+}
+.profile-incomplete-dot{
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background-color: #D4AF37;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+.profile-incomplete-text{
+  flex: 1;
+  font-size: 26rpx;
+  font-weight: 400;
+  color: #86868B;
+  line-height: 1.5;
+}
+
+/* ==========================================================
+   4. 会员权益卡片（横向滑动）
+   ========================================================== */
+.benefits-card {
+  background-image: linear-gradient(127deg, #FFFFFF 13%, #0E0E0D 100%);
+  border-radius: 12px;
+  padding: 48rpx 48rpx 0rpx;
+  padding-top: 80rpx;
+  margin-bottom: 20rpx;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+.benefits-header {
+  display: flex;
+  /* 从 baseline 改为 center：
+     左侧 benefits-title 是 32rpx 纯文字 + padding-bottom 4rpx（留给 ::after 装饰线），
+     右侧 benefits-more 是 22rpx 文字 + padding 6rpx 14rpx 的胶囊按钮。
+     baseline 会让各自按文字基线对齐，按钮因 padding+字号差被下推；
+     center 对齐几何中心，视觉上左右在同一水平线。 */
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32rpx;
+}
+.benefits-title {
+  position: relative;
+  display: inline-block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+  padding-bottom: 4rpx;
+}
+/* 异形高贵感装饰下划线 — 半叠文字底部 + 钻石切割锥形 + 香槟金渐变 */
+.benefits-title::after {
+  content: '';
+  position: absolute;
+  bottom: 6rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 12rpx;
+  opacity: 0.45;
+  background: linear-gradient(90deg, transparent, #D4AF37 12%, #E8C97A 35%, #C9A96E 50%, #B8926A 65%, #D4AF37 88%, transparent);
+  clip-path: polygon(
+    8% 0%,
+    92% 0%,
+    100% 50%,
+    92% 100%,
+    8% 100%,
+    0% 50%
+  );
+  border-radius: 1rpx;
+}
+/* 上层光泽扫过 */
+.benefits-title::before {
+  content: '';
+  position: absolute;
+  bottom: 7rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 6rpx;
+  background: linear-gradient(90deg, transparent, rgba(255,235,190,0.7) 30%, rgba(255,248,230,0.85) 50%, rgba(255,235,190,0.7) 70%, transparent);
+  clip-path: polygon(
+    15% 0%,
+    85% 0%,
+    100% 50%,
+    85% 100%,
+    15% 100%,
+    0% 50%
+  );
+  z-index: 1;
+}
+/* 方案 C · 按钮化显性型（Solid Secondary Button）
+   - 实心玫瑰金胶囊 + 白字反色 + 白 chevron + 轻微投影
+   - 解决"用户没意识到这是按钮"的问题；强次 CTA
+   - 清除 B 方案：::after 下划线 / 文字渐变 clip / text-fill-color 透明 */
+.benefits-more {
+  padding: 6rpx 14rpx;
+  /* 降饱和：#C4A08A → 85% 不透明度，吸一点下方卡片的冷淡白底做色温中和，降低视觉权重避免抢"会员权益"标题的金色焦点 */
+  background: rgba(196, 160, 138, 0.85);
+  border-radius: 22rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  /* 阴影同步压低：模糊 4rpx→3rpx、浓度 0.25→0.18，进一步削弱按钮向前突出感 */
+  box-shadow: 0 1rpx 3rpx rgba(196, 160, 138, 0.18);
+  /* 视觉基线微补：title 的 padding-bottom 4rpx + 按钮 box-shadow 向下投影
+     让几何中心对齐后按钮仍"视觉偏低"，上提 1rpx 对冲。
+     hover 态通过 hover-class 覆盖 transform 为 scale(0.96)，不受影响。 */
+  transform: translateY(-1rpx);
+  transition: all 0.2s ease;
+}
+.benefits-more-text {
+  font-size: 22rpx;
+  color: #FFFFFF;
+  font-weight: 500;
+  /* 显式清除 B 方案的渐变 clip，否则白字会被透明化 */
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  -webkit-text-fill-color: #FFFFFF;
+}
+/* 显式清除 B 方案的金色下划线伪元素，避免在实心底色上叠一条金线 */
+.benefits-more::after {
+  content: none;
+}
+/* 作用域化：仅影响 benefits-more 内的 chevron-small，避免波及页面/骨架屏其他复用点 */
+.benefits-more .chevron-small {
+  border-color: #FFFFFF;
+  width: 10rpx;
+  height: 10rpx;
+}
+.benefits-more-hover {
+  /* 按下态同步降饱和：#9B8577 → 90% 不透明度，保持与默认态的反差辨识度 */
+  background: rgba(155, 133, 119, 0.9);
+  transform: scale(0.96);
+  box-shadow: 0 1rpx 2rpx rgba(196, 160, 138, 0.25);
+}
+/* ==========================================================
+   4. 会员权益轮播
+   ========================================================== */
+
+/* swiper 容器 — 出血撑满 box 内宽 */
+.benefits-swiper {
+  width: calc(100% + 96rpx);
+  margin-left: -48rpx;
+  height: 420rpx;
+  padding-bottom: 60rpx;
+}
+.benefits-carousel {
+  position: relative;
+  overflow: hidden;
+}
+.benefits-carousel-placeholder {
+  position: absolute;
+  left: 100rpx;
+  top: 0;
+  width: calc(100% - 200rpx);
+  height: calc(100% - 60rpx);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+.benefits-carousel-placeholder--visible {
+  opacity: 1;
+}
+.benefits-carousel-placeholder-card {
+  width: 100%;
+  height: 100%;
+  border-radius: 20rpx;
+  background: linear-gradient(90deg, rgba(255,255,255,0.18) 25%, rgba(255,255,255,0.34) 37%, rgba(255,255,255,0.18) 63%);
+  background-size: 800rpx 100%;
+  animation: skShimmer 1.4s ease infinite;
+}
+.benefits-carousel-track {
+  position: absolute;
+  left: 100rpx;
+  top: 0;
+  width: calc(100% - 200rpx);
+  height: calc(100% - 60rpx);
+  opacity: 0;
+  will-change: transform;
+}
+.benefits-carousel--ready .benefits-carousel-track {
+  animation: benefitsCarouselContentIn 0.42s ease both;
+}
+@keyframes benefitsCarouselContentIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.benefits-carousel--single .benefits-carousel-track {
+  left: 0;
+  width: 100%;
+}
+.benefits-swiper-item {
+  padding: 0 10rpx;
+  box-sizing: border-box;
+}
+.benefits-carousel-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+/* ---------- 单张卡片 ---------- */
+.benefit-slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20rpx;
+  box-sizing: border-box;
+  padding: 32rpx 24rpx;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: transparent;
+  transform: scale(0.92);
+  opacity: 0.7;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+.benefit-slide--active {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* 背景图 */
+.benefit-slide-bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+/* 遮罩层 — 左侧渐变 + 底部渐变 */
+.benefit-slide-mask {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.35), transparent 50%);
+  z-index: 1;
+}
+/* 金色闪光扫过 */
+.benefit-slide-shimmer {
+  position: absolute;
+  top: 0;
+  left: -30%;
+  height: 200%;
+  width: 30%;
+  transform: translateY(-25%) rotate(20deg);
+  background: linear-gradient(90deg, transparent, rgba(196,160,138,0.12), rgba(255,255,255,0.06), transparent);
+  animation: benefitShimmer 3.5s cubic-bezier(0.25,0.1,0.25,1) infinite;
+  animation-delay: 4s;
+  z-index: 2;
+  pointer-events: none;
+}
+@keyframes benefitShimmer {
+  0% { left: -30%; }
+  100% { left: 120%; }
+}
+
+/* 四种色调遮罩微调 */
+.benefit-slide--birthday .benefit-slide-mask {
+  background:
+    linear-gradient(to right, rgba(29,29,31,0.8), rgba(29,29,31,0.3), transparent),
+    linear-gradient(to top, rgba(60,40,30,0.5), transparent 60%);
+}
+.benefit-slide--newbie .benefit-slide-mask {
+  background:
+    linear-gradient(to right, rgba(29,29,31,0.8), rgba(29,29,31,0.3), transparent),
+    linear-gradient(to top, rgba(50,45,25,0.5), transparent 60%);
+}
+.benefit-slide--discount .benefit-slide-mask {
+  background:
+    linear-gradient(to right, rgba(29,29,31,0.8), rgba(29,29,31,0.3), transparent),
+    linear-gradient(to top, rgba(40,30,55,0.5), transparent 60%);
+}
+.benefit-slide--upgrade .benefit-slide-mask {
+  background:
+    linear-gradient(to right, rgba(29,29,31,0.8), rgba(29,29,31,0.3), transparent),
+    linear-gradient(to top, rgba(25,45,30,0.5), transparent 60%);
+}
+
+/* ---------- 卡片内容 ---------- */
+.benefit-slide-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  position: relative;
+  z-index: 2;
+}
+.benefit-slide-icon-wrap {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  border: 1rpx solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20rpx;
+}
+.benefit-slide-icon-img {
+  width: 44rpx;
+  height: 44rpx;
+  /* 图标反白 */
+  filter: brightness(0) invert(1);
+  opacity: 0.8;
+}
+.benefit-slide-num {
+  position: absolute;
+  top: 10rpx;
+  right: -8rpx;
+  font-size: 200rpx;
+  font-weight: 900;
+  color: rgba(255,255,255,0.12);
+  line-height: 1;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-style: italic;
+  z-index: 2;
+  pointer-events: none;
+}
+.benefit-slide-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: rgba(255,255,255,0.92);
+  letter-spacing: 2rpx;
+  margin-bottom: 6rpx;
+}
+.benefit-slide-desc {
+  font-size: 22rpx;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 1rpx;
+}
+
+/* ==========================================================
+   5. 大 Banner 推广区
+   ========================================================== */
+.promo-banner {
+  display: block;
+  width: 100%;
+  height: 420rpx;
+  border-radius: 24rpx;
+  overflow: hidden;
+  margin-bottom: 32rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0,0,0,0.1);
+}
+.promo-banner-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.promo-banner-hover {
+  transform: scale(0.98);
+  opacity: 0.92;
+}
+
+/* ==========================================================
+   6. 精选活动列表
+   ========================================================== */
+.act-section {
+  margin-bottom: 24rpx;
+}
+.act-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32rpx;
+}
+.act-section-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.act-section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+}
+.act-fire-emoji {
+  font-size: 28rpx;
+  display: inline-block;
+}
+/* 🔥 持续弹跳 */
+.emoji-bounce {
+  animation: emojiBounce 2s ease-in-out infinite;
+}
+@keyframes emojiBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6rpx); }
+}
+
+/* --- 新活动卡片 (左图右文) --- */
+.act-card-new {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+  margin-bottom: 24rpx;
+  transition: transform 0.2s ease;
+}
+.act-card-new--hover {
+  transform: scale(0.98);
+}
+
+/* 左侧图片区 */
+.act-card-img-wrap {
+  width: 224rpx;
+  height: 190rpx;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+}
+.act-card-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.5s ease;
+}
+/* 活动卡片点击时图片缩放 */
+.act-card-new--hover .act-card-img {
+  transform: scale(1.1);
+}
+.act-card-img-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #FBF5F3, #F5EDED);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.act-card-placeholder-icon {
+  width: 48rpx;
+  height: 48rpx;
+  opacity: 0.4;
+}
+
+/* 右侧内容区 */
+.act-card-content {
+  flex: 1;
+  padding: 28rpx 0 28rpx 28rpx;
+  min-width: 0;
+}
+.act-card-tag-row {
+  margin-bottom: 10rpx;
+}
+.act-card-tag {
+  display: inline-block;
+  font-size: 18rpx;
+  font-weight: 700;
+  padding: 4rpx 14rpx;
+  border-radius: 6rpx;
+  letter-spacing: 2rpx;
+}
+.act-card-tag-exclusive {
+  background: #C4A08A;
+  color: #FFFFFF;
+}
+.act-card-tag-hot {
+  background: rgba(196,160,138,0.12);
+  color: #C4A08A;
+}
+.act-card-tag-upcoming {
+  background: rgba(255,255,255,0.15);
+  color: #6E6E73;
+  border: 1rpx solid #E5E5EA;
+}
+.act-card-tag-sign {
+  background: #FBF5F3;
+  color: #9B8577;
+}
+.act-card-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-bottom: 6rpx;
+  letter-spacing: 1rpx;
+}
+.act-card-subtitle {
+  font-size: 22rpx;
+  color: #6E6E73;
+  letter-spacing: 1rpx;
+}
+.act-card-arrow {
+  padding: 0 32rpx 0 16rpx;
+  flex-shrink: 0;
+}
+
+/* 倒计时 */
+.act-card-countdown {
+  margin-top: 8rpx;
+}
+.cut-times-new {
+  height: 36rpx;
+  line-height: 36rpx;
+  background: linear-gradient(90deg, rgba(196,160,138,0.15), rgba(196,160,138,0.08));
+  border-radius: 12rpx;
+  padding: 0 16rpx;
+  color: #C4A08A;
+  font-size: 18rpx;
+  display: inline-flex;
+  align-items: center;
+}
+.time-item-new {
+  background-color: transparent;
+  padding: 0;
+  margin: 0 2rpx;
+}
+
+/* 加载更多 */
+.load-more-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 0;
+}
+.load-more-text {
+  font-size: 24rpx;
+  color: #7C7C82;
+}
+
+/* ==========================================================
+   底部安全区
+   ========================================================== */
+/* ==========================================================
+   4.5 会员首页 Banner 竖排
+   ========================================================== */
+.member-home-banners {
+  /* padding: 0 32rpx; */
+  margin-top: 20rpx;
+  margin-bottom: 32rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+.member-home-banner-item {
+  display: block;
+  width: 100%;
+  margin-bottom: 20rpx;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.member-home-banner-item:last-child {
+  margin-bottom: 0;
+}
+.member-home-banner-hover {
+  transform: scale(0.98);
+  opacity: 0.92;
+}
+.member-home-banner-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================
+   底部安全区
+   ========================================================== */
+.safe-footer {
+  width: 100%;
+  padding-bottom: calc(var(--tabbar-height, 140rpx) + env(safe-area-inset-bottom));
+}
+
+/* ==========================================================
+   页面进场动效增强
+   ========================================================== */
+
+/* --- Hero 区域淡入 + 缩放 --- */
+.hero-section {
+  animation: heroFadeIn 0.8s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@keyframes heroFadeIn {
+  0% { opacity: 0; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* --- Hero Logo 从左滑入 --- */
+.hero-logo-wrap {
+  animation: heroLogoIn 0.6s cubic-bezier(0.23, 1, 0.32, 1) 0.3s both;
+}
+@keyframes heroLogoIn {
+  0% { opacity: 0; transform: translateX(-30rpx); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* --- Hero 品牌文案逐行入场 --- */
+.hero-accent-line {
+  animation: heroAccentGrow 0.5s cubic-bezier(0.23, 1, 0.32, 1) 0.5s both;
+}
+@keyframes heroAccentGrow {
+  0% { width: 0; opacity: 0; }
+  100% { width: 64rpx; opacity: 1; }
+}
+.hero-brand-title {
+  animation: heroTextIn 0.6s cubic-bezier(0.23, 1, 0.32, 1) 0.65s both;
+}
+.hero-brand-subtitle {
+  animation: heroTextIn 0.6s cubic-bezier(0.23, 1, 0.32, 1) 0.8s both;
+}
+@keyframes heroTextIn {
+  0% { opacity: 0; transform: translateY(24rpx); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 用户卡片：从右侧滑入 + 淡入 --- */
+.user-card {
+  animation: cardSlideIn 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation-delay: var(--delay, 0.12s);
+}
+/* 会员信息异步返回后，分支从 user-card-user 切到 user-card-member 时，
+   新挂载节点不再重新播入场动画（否则视觉上像同一个容器播了两次）。*/
+.user-card.user-card--no-anim {
+  animation: none;
+}
+/* 骨架屏不播 cardSlideIn，直接可见，只显示 shimmer 呼吸 */
+.user-card.user-card-skeleton {
+  animation: none;
+  opacity: 1;
+}
+@keyframes cardSlideIn {
+  0% { opacity: 0; transform: translateX(60rpx); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* --- 权益卡片区域：缩放入场 --- */
+.benefits-card {
+  animation: benefitsZoomIn 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation-delay: var(--delay, 0.18s);
+}
+@keyframes benefitsZoomIn {
+  0% { opacity: 0; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* --- Banner 推广区：上浮入场 + 渐显 --- */
+.promo-banner {
+  animation: promoSlideUp 0.55s cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation-delay: var(--delay, 0.24s);
+}
+@keyframes promoSlideUp {
+  0% { opacity: 0; transform: translateY(48rpx); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 会员Banner竖排：依次入场 --- */
+.member-home-banner-item {
+  animation: bannerItemIn 0.45s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.member-home-banner-item:nth-child(1) { animation-delay: 0.2s; }
+.member-home-banner-item:nth-child(2) { animation-delay: 0.32s; }
+.member-home-banner-item:nth-child(3) { animation-delay: 0.44s; }
+@keyframes bannerItemIn {
+  0% { opacity: 0; transform: translateY(32rpx) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* --- 信息补全提示条：从左滑入 --- */
+.profile-incomplete-bar {
+  animation: incompleteSlide 0.5s cubic-bezier(0.23, 1, 0.32, 1) 0.15s both;
+}
+@keyframes incompleteSlide {
+  0% { opacity: 0; transform: translateX(-40rpx); }
+  100% { opacity: 1; transform: translateX(0); }
+}

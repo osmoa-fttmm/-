@@ -1,0 +1,79 @@
+<!--
+此文件为开发者工具生成，生成时间: 2026/4/10下午5:55:39
+使用方法：
+在 /Users/zhangzhiwei/Desktop/code/miniprogram/osm-miniprogram/pages/activity/index.wxml 引入模板
+
+```
+<import src="index.skeleton.wxml"/>
+<template is="skeleton" wx:if="{{loading}}" />
+```
+
+在 /Users/zhangzhiwei/Desktop/code/miniprogram/osm-miniprogram/pages/activity/index.wxss 中引入样式
+```
+@import "./index.skeleton.wxss";
+```
+
+更多详细信息可以参考文档：https://developers.weixin.qq.com/miniprogram/dev/devtools/skeleton.html
+-->
+<template name="skeleton">
+  <view class="sk-container">
+    <view class="container">
+      <view class="main-box">
+        <scroll-view enhanced="true" class="main-scroll" scroll-y="true" style="height:812px;" type="list" enable-back-to-top="true">
+          <view class="hero-section" style="--delay:0s; scroll-snap-align: none;">
+            <view class="hero-logo-wrap">
+              <image class="hero-logo sk-image" mode="heightFix" style="width: 89.5163px;"></image>
+            </view>
+            <image lazy-load="true" class="hero-bg-img sk-image" mode="aspectFill"></image>
+            <view class="hero-gradient-bottom sk-image"></view>
+            <view class="hero-gradient-diagonal sk-image"></view>
+            <view class="hero-particle hero-particle-1"></view>
+            <view class="hero-particle hero-particle-2"></view>
+            <view class="hero-particle hero-particle-3"></view>
+            <view class="hero-particle hero-particle-4"></view>
+            <view class="hero-particle hero-particle-5"></view>
+            <view class="hero-shimmer-bar sk-image"></view>
+            <view class="hero-content">
+              <view class="hero-accent-line sk-image"></view>
+              <view class="hero-brand-title sk-transparent sk-text-11-5385-964 sk-text">欧诗漫美如珍珠</view>
+              <view class="hero-brand-subtitle sk-transparent sk-text-14-2857-92 sk-text">匠心凝练 臻宠焕颜</view>
+            </view>
+            <view class="hero-bottom-fade sk-image"></view>
+          </view>
+          <view class="content-area" style="scroll-snap-align: none;">
+            <view class="greeting-row entrance-item entrance-visible" style="--delay:0.08s">
+              <view class="sk-block sk-image" style="width:32rpx;height:32rpx;border-radius:8rpx;"></view>
+              <view class="sk-block sk-image" style="width:280rpx;height:28rpx;border-radius:8rpx;margin-left:12rpx;"></view>
+            </view>
+            <view class="user-card user-card-member entrance-item entrance-visible sk-image" style="--delay:0.12s">
+              <view class="user-card-avatar-wrap">
+                <view class="sk-avatar-placeholder sk-image"></view>
+              </view>
+              <view class="user-card-info">
+                <view class="user-card-name-row">
+                  <view class="sk-block sk-block-name sk-image"></view>
+                  <view class="sk-block sk-block-badge sk-image"></view>
+                </view>
+                <view class="sk-block sk-block-desc sk-image"></view>
+              </view>
+              <view class="chevron-right"></view>
+            </view>
+            <view class="benefits-card entrance-item entrance-visible" style="--delay:0.18s">
+              <view class="benefits-header">
+                <view class="sk-block" style="width:140rpx;height:36rpx;border-radius:6rpx;"></view>
+              </view>
+              <view class="benefits-swiper" style="position:relative;height:280rpx;margin-top:24rpx;">
+                <view class="sk-image" style="width:440rpx;height:240rpx;border-radius:24rpx;margin:0 auto;"></view>
+              </view>
+            </view>
+            <view class="member-home-banners entrance-item entrance-visible" style="--delay:0.21s">
+              <view class="member-home-banner-item" data-item="[object Object]" hover-class="member-home-banner-hover" hover-stay-time="150">
+                <image lazy-load="true" class="member-home-banner-img sk-image" mode="widthFix" style="height: 223.5px;"></image>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+  </view>
+</template>

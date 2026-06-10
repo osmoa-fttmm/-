@@ -1,0 +1,392 @@
+.container, .container .header-bg{
+  background-color: transparent;
+}
+.container .header-color{
+  color: #000;
+  font-size: 32rpx;
+}
+.main{
+  position: relative;
+  width: 100%;
+}
+.page-title{
+  color: #140f4b;
+  text-align: center;
+  font-size: 64rpx;
+  font-weight: 600;
+  padding: 0 30rpx;
+}
+.page-tips{
+  position: relative;
+  width: 504rpx;
+  height: 59rpx;
+  background-image: linear-gradient(0deg,#a8abe9 0,#ffffff 80%);
+  border-radius: 100rpx;
+  color: #140f4b;
+  text-align: center;
+  font-size: 24rpx;
+  line-height: 59rpx;
+  margin: 20rpx auto 60rpx;
+}
+.page-tips::after{
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -15rpx;
+  width: 0;
+  height: 0;
+  border-width: 15rpx 12rpx 0 12rpx;
+  border-style: solid;
+  border-color: #a8abe9 transparent;
+  margin-left: -12rpx;
+}
+.banner-img{
+  width: 686rpx;
+  height: auto;
+  display: block;
+  margin: 0 auto 50rpx;
+}
+.receive-panel{
+  width: 686rpx;
+  height: 420rpx;
+  background-color: rgba(255,255,255,0.3);
+  border-radius: 30rpx;
+  margin: 0 auto 32rpx;
+  box-shadow: 0 0 9rpx rgba(54,61,132,0.19);
+  overflow: hidden;
+}
+.receive-panel .flex-box{
+  height: 330rpx;
+}
+.receive-title{
+  width: 100%;
+  height: 76rpx;
+  background-image: linear-gradient(0deg,rgba(168,171,233,0.3),rgba(255,255,255,0.3));
+  color: #140f4b;
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+  line-height: 76rpx;
+}
+.receive-img{
+  position: relative;
+  width: 260rpx;
+  height: 250rpx;
+  border-radius: 10rpx;
+  overflow: hidden;
+  margin: 0 42rpx 0 33rpx;
+}
+.receive-img image, .pro-img image{
+  width: 100%;
+  height: 100%;
+}
+.receive-info{
+  text-align: left;
+}
+.more-receive{
+  color: #140f4b;
+  font-size: 28rpx;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+.cut-price{
+  color: #140f4b;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+.cut-price text{
+  color: #be48a5;
+  font-size: 28rpx;
+}
+.cut-progress{
+  position: relative;
+  width: 324rpx;
+  height: 26rpx;
+  border: 2rpx solid #9294da;
+  background-color: #e1e2f5;
+  border-radius: 12rpx;
+  box-sizing: border-box;
+  margin: 24rpx 0;
+  overflow: hidden;
+}
+.cut-progress text{
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: auto;
+  height: 100%;
+  background: #7e83d8;
+  border-radius: 0 12rpx 12rpx 0;
+}
+.bargain-btn{
+  width: 324rpx;
+  height: 82rpx;
+  border-radius: 24rpx;
+  background-image: linear-gradient(0deg,#708bb0,#d0dcec);
+  padding: 4rpx;
+  box-sizing: border-box;
+  line-height: 74rpx;
+  overflow: hidden;
+  margin: 35rpx 0 0;
+  animation: aniShake 1s linear infinite both;
+}
+.bargain-btn.no-ani{
+  animation: none;
+}
+.button{
+  width: 100%;
+  height: 100%;
+  border-radius: 24rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/button_bg.jpg?v=1.2') no-repeat;
+  background-size: 100% 100%;
+  border: 2rpx solid #fff;
+  box-sizing: border-box;
+  color: #fff;
+  font-size: 36rpx;
+  text-align: center;
+}
+.bargain-goods-list{
+  width: 100%;
+  min-height: 300rpx;
+  padding: 0 32rpx;
+  box-sizing: border-box;
+}
+.li{
+  position: relative;
+  width: 335rpx;
+  height: 500rpx;
+  background-color: #fff;
+  border-radius: 30rpx;
+  display: inline-block;
+  vertical-align: top;
+  margin-right: 16rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 0 2rpx rgba(0,0,0,0.1);
+}
+.li:nth-child(2n){
+  margin-right: 0;
+}
+.li .pro-img-box{
+  position: relative;
+  width: 100%;
+  height: 329rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/pro_bg.jpg') no-repeat;
+  background-size: 100% 100%;
+  border-radius: 30rpx 30rpx 0 0;
+  overflow: hidden;
+}
+.li .pro-img{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 100%;
+  height: 85%;
+}
+.pro-title{
+  color: #3c3c3c;
+  font-size: 24rpx;
+  font-weight: 500;
+  text-align: center;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+  margin: 15rpx auto 10rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pro-intro{
+  color: #9294da;
+  font-size: 16rpx;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pro-button{
+  position: absolute;
+  bottom: 30rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  min-width: 253rpx;
+  max-width: 95%;
+  height: 48rpx;
+  background: #cecfef url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/pro_btn_bg.png') no-repeat;
+  background-size: auto 100%;
+  background-position: right top;
+  border-radius: 100rpx;
+  color: #140f4b;
+  font-size: 18rpx;
+  text-align: left;
+  line-height: 48rpx;
+  padding-left: 10rpx;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+.int-price{
+  font-size: 26rpx;
+}
+.dec-price{
+  font-size: 16rpx;
+  margin-right: 10rpx;
+}
+.right-txt{
+  width: 120rpx;
+  height: 100%;
+  color: #fff;
+  font-size: 24rpx;
+  text-align: center;
+  margin-left: 15rpx;
+}
+.bottom-btn{
+  position: absolute;
+  left: 50%;
+  bottom: 69rpx;
+  width: 601rpx;
+  height: 96rpx;
+  border-radius: 20rpx;
+  font-size: 36rpx;
+  line-height: 88rpx;
+  margin: 0 0 0 -300.5rpx;
+}
+.bottom-btn .button{
+  border-radius: 20rpx;
+}
+.load-more{
+  padding-bottom: 160rpx;
+}
+.pop-box{
+  position: relative;
+  width: 100%;
+  height: auto;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/pop_bg.jpg') no-repeat;
+  background-size: 100% auto;
+  background-position: left bottom;
+  padding-bottom: 78rpx;
+  box-sizing: border-box;
+}
+.pop-title{
+  position: relative;
+  height: 100rpx;
+  line-height: 100rpx;
+  background-color: rgba(255,255,255,0.5);
+  color: #140f4b;
+  text-align: center;
+  margin-bottom: 12rpx;
+}
+.pop-title text{
+  position: absolute;
+  top: 50%;
+  right: 39rpx;
+  transform: translateY(-50%);
+  padding: 0 30rpx;
+  font-size: 50rpx;
+  line-height: 0;
+}
+.pop-info{
+  padding: 32rpx;
+  box-sizing: border-box;
+  background-color: rgba(255,255,255,0.5);
+  margin-bottom: 10rpx;
+}
+.pop-pro-img{
+  width: 260rpx;
+  height: 250rpx;
+  background: url(https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/pro_bg.jpg) no-repeat;
+  background-size: 100% 100%;
+  border-radius: 10rpx;
+  margin-right: 30rpx;
+  overflow: hidden;
+}
+.pop-pro-img image{
+  width: 100%;
+  height: 100%;
+}
+.pop-pro-info{
+  width: 395rpx;
+}
+.pop-pro-title{
+  color: #140f4b;
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 6rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pop-pro-intro{
+  color: #9294da;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+.pop-pro-intro{
+  height: 110rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+.pop-pro-price{
+  color: #bbbbbb;
+  font-size: 24rpx;
+  text-decoration: line-through;
+  margin-top: 20rpx;
+}
+.pop-cut-price{
+  position: relative;
+  color: #be48a5;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+.pop-cut-price text{
+  font-size: 24rpx;
+}
+.cut-steps{
+  width: 100%;
+  height: auto;
+  background-color: rgba(255,255,255,0.5);
+  padding: 30rpx 0 20rpx;
+  box-sizing: border-box;
+}
+.cut-steps image{
+  width: 635rpx;
+  height: 157rpx;
+  display: block;
+  margin: 0 auto 34rpx;
+}
+.cut-steps .warn-box{
+  width: 100%;
+  padding: 0 58rpx 0 66rpx;
+  box-sizing: border-box;
+  color: #6d9de0;
+  font-size: 24rpx;
+}
+.warn-box .wran-tit{
+  font-size: 26rpx;
+}
+.bargain-btn.pop-button{
+  width: 601rpx;
+  height: 96rpx;
+  border-radius: 20rpx;
+  background-color: #fff;
+  box-shadow: 2rpx 2rpx 7rpx rgba(1,30,48,0.3);
+  margin: 18rpx auto 0;
+  font-size: 36rpx;
+  line-height: 88rpx;
+}
+.bargain-btn.pop-button .button{
+  border-radius: 20rpx;
+}
+.wran-li{
+  max-height: 228rpx;
+  overflow: hidden;
+}
+.wran-li .wxParse-p{
+  color: #6d9de0;
+}
+@keyframes aniShake{
+  0%,100%{transform: scale(1);}
+  50%{transform: scale(1.05);}
+}

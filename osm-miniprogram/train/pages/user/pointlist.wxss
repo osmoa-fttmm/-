@@ -1,0 +1,126 @@
+.bg{
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+}
+
+.top-box{
+    width: 750rpx;
+    height: 590rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/assets/%E8%B7%AF%E5%BE%84%202.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.my-point{
+    position: relative;
+    top: 100rpx;
+    text-align: center;
+    font-size: 60rpx;
+    font-weight: 600;
+    color: white;
+}
+
+.my-point-title{
+    position: relative;
+    top: 120rpx;
+    text-align: center;
+    font-size: 28rpx;
+    font-weight: 300;
+    color: white; 
+}
+
+.list-box{
+    display: flex;
+    flex-direction: column;
+    margin-left: auto;
+    margin-right: auto;
+    width: 686rpx;
+
+    border-radius: 24rpx;
+    background-color: white;
+    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    margin-top: -270rpx;
+}
+
+.list-title-box{
+    display: flex;
+    flex-direction: row;
+    margin-left: auto;
+    margin-right: auto;
+    width: max-content;
+    height: 36rpx;
+    justify-content: space-between;
+    line-height: 36rpx;
+    margin-top: 24rpx;
+}
+
+.title-icon{
+    width: 18rpx;
+    height: 18rpx;
+}
+
+.title-icon-image{
+    width: 18rpx;
+    height: 18rpx;
+    
+}
+
+.list-title{
+   padding-left: 10rpx;
+   padding-right: 10rpx; 
+}
+
+.list-item-box{
+    display: flex;
+    flex-direction: row;
+    margin-left: auto;
+    margin-right: auto;
+    width: 638rpx;
+    min-height: 150rpx;
+    /* border-bottom: 1rpx solid #8d8b8b; */
+}
+
+.list-item-main{
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+    margin-bottom: auto;
+    width: 540rpx;
+    height: 86rpx;
+    justify-content: space-between;
+}
+
+.list-item-main-title{
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #000000;
+}
+
+.list-item-main-subtitle{
+    font-size: 24rpx;
+    font-weight: 300;
+    color: #999999;
+
+}
+
+.list-item-number{
+    width: 98rpx;
+    margin-top: auto;
+    margin-bottom: auto;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #F7C52E;
+    text-align: center;
+}
+
+.safe-height{
+    height: 54rpx;
+}
+
+.clear{
+    clear: both;
+}

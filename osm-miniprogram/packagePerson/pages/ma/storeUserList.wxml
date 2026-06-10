@@ -1,0 +1,37 @@
+<view class="container">
+    <!-- 头部 -->
+    <view class="head-box">
+        <!-- 通讯录icon -->
+        <view class="head-icon">
+            <image class="head-icon-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/22c4106b-27b0-4a64-91df-22d1d0448781.png" mode="aspectFill"></image>
+        </view>
+        <view class="head-text">门店通讯录（{{totalNum}}人）</view>
+    </view>
+    <!-- 人员清单 -->
+    <view class="userlist-box">
+        <block wx:for="{{userList}}" wx:key="index">
+            <view class="user-box">
+                <view class="user-box-left">
+                    <image class="user-box-left-image" src="{{item.headImage}}" mode="aspectFill"></image>
+                </view>
+                <view class="user-box-right">
+                    <view class="user-box-right-sort">
+                        <van-tag color="{{item.roleColor}}" plain round>{{item.roleType}}</van-tag>
+                    </view>
+                    <view class="user-box-right-name">
+                        {{item.name}}
+                        <van-tag wx:if="{{!item.isInMiniProgram}}" type="danger">未注册小程序，请提醒注册</van-tag>
+                        <van-tag wx:if="{{item.isMine}}" type="success">我</van-tag>
+                    </view>
+                    <view class="user-box-right-phone">{{item.phone}}</view>
+                </view>
+                <!-- 拨打电话按钮 -->
+                <view class="user-box-phone" bindtap="callPhone" data-phone="{{item.phone}}">
+                    <image class="user-box-phone-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/5fcebc15-a87c-4d11-924b-3c9c74c2419d.png" mode="aspectFill"></image>
+                </view>
+            </view>
+        </block>
+        <view class="footer"></view>
+        <view class="clear"></view>
+    </view>
+</view>

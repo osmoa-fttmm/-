@@ -1,0 +1,92 @@
+<block wx:if="{{showPage}}">
+    <view wx:if="{{isSkeleton}}" class="page-loading">
+      <van-loading size="24px" vertical>加载中...</van-loading>
+    </view>
+    <view wx:else style="width: 100%;height: 100%;background: url({{pageConfig.imgUrl.backgroudImgUrl}}) no-repeat;background-size: cover;background-position: center top;z-index: -1;overflow-x:hidden;">
+        <!-- placeholder -->
+        <view class="placeholder"></view>
+        <!-- info card -->
+        <view class="info-card" style="background: url({{pageConfig.imgUrl.infoBackgroudImgUrl}}) no-repeat;background-size: cover;">
+            <!-- 福利 -->
+            <view class="info-card-box">
+                <!-- 福利清单 -->
+                <view class="info-card-box-left">
+                    <!-- 福利1 -->
+                    <view class="rule-info-title">
+                        <text>福利1</text>
+                        <view style="margin-top: -12rpx;height: 10rpx;background-color:{{pageConfig.pageProperty.kv}};"></view>
+                    </view>
+                    <view class="rule-info-text">
+                        <text class="">
+                            前往线下专柜参与活动，\n即可<text style="font-weight:600;">领取周边盲盒一份</text>
+                        </text>
+                    </view>
+                    <!-- 占位 -->
+                    <view class="zhanwei1"></view>
+                    <!-- 福利2 -->
+                    <view class="rule-info-title">
+                        <text>福利2</text>
+                        <view style="margin-top: -12rpx;height: 10rpx;background-color:{{pageConfig.pageProperty.kv}};"></view>
+                    </view>
+                    <view class="rule-info-text">
+                        <text class="">
+                            到店即可享受<text style="font-weight:600;">价值88元的面部SPA1次</text>
+                        </text>
+                    </view>
+                    <!-- 占位 -->
+                    <view class="zhanwei1"></view>
+                    <!-- 福利2 -->
+                    <view class="rule-info-title">
+                        <text>福利3</text>
+                        <view style="margin-top: -12rpx;height: 10rpx;background-color:{{pageConfig.pageProperty.kv}};"></view>
+                    </view>
+                    <view class="rule-info-text">
+                        <text class="" style="font-weight:600;">
+                            超低特价好礼<text style="font-weight:400;">等你来拿</text>
+                        </text>
+                    </view>
+                    <view bindtap="onSubmit" class="oper-button" style="width: 290rpx;height: 70rpx;margin-top: 20rpx;background: url({{pageConfig.imgUrl.buttonImgUrl}}) no-repeat;background-size: cover;background-position: center center;">回店专享 ></view>
+                </view>
+                <!-- 福利图 -->
+                <view class="info-card-box-right">
+                    <view style="width: 292rpx;height: 394rpx;background: url({{pageConfig.imgUrl.productImgUrl}}) no-repeat;background-size: cover;background-position: center center;"></view>
+                </view>
+            </view>
+            <!-- 领取地点 -->
+            <view class="address-info-box">
+                <view class="address-info-title">
+                    <text>领取地点：</text>
+                    <view style="margin-top: -12rpx;height: 10rpx;background-color:{{pageConfig.pageProperty.kv}};"></view>
+                </view>
+                  <view class="zhanwei1"></view>
+                <view class="address-info-text" style=" text-decoration: underline {{pageConfig.pageProperty.kv}} 10rpx;">
+                    {{pageConfig.location.storeName}}
+                </view>
+                  <view class="zhanwei1"></view>
+                <view class="address-info-text" style=" text-decoration: underline {{pageConfig.pageProperty.kv}} 10rpx;">
+                     {{pageConfig.location.relation}}
+                </view>
+                 <view class="clear"></view>
+            </view>
+            <!-- 注意事项 -->
+            <view class="address-info-box">
+                <view class="address-info-title">
+                    <text>注意事项：</text>
+                    <view style="margin-top: -12rpx;height: 10rpx;background-color:{{pageConfig.pageProperty.kv}};"></view>
+                </view>
+                <view class="zhanwei1"></view>
+                <block wx:for="{{pageConfig.notice}}">
+                    <view class="address-info-text" hover-class="none" hover-stop-propagation="false">
+                        {{item.content}}
+                    </view>
+                </block>
+                 <view class="clear"></view>
+            </view>
+         <view class="footer"></view>
+            <!-- 清除 -->
+            <view class="clear"></view>
+        </view>
+        <!-- footer -->
+        <view class="footer"></view>
+    </view>
+</block>

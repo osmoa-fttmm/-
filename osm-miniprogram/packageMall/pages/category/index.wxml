@@ -1,0 +1,33 @@
+<!-- Category page: left rail tabs (level-1 only per §17) + right 2-col product grid. -->
+<view class="page">
+  <view class="root">
+    <!-- Left: level-1 category rail -->
+    <scroll-view scroll-y class="rail">
+      <view
+        wx:for="{{categories}}"
+        wx:key="id"
+        class="rail-item {{item.id === activeId ? 'rail-item-on' : ''}}"
+        data-id="{{item.id}}"
+        data-name="{{item.name}}"
+        bindtap="onSelectCategory"
+      >
+        <view wx:if="{{item.id === activeId}}" class="rail-bar"></view>
+        <text class="rail-label">{{item.name}}</text>
+      </view>
+    </scroll-view>
+
+    <!-- Right: products in selected category -->
+    <scroll-view scroll-y class="body">
+      <view class="body-title">{{activeName}}</view>
+      <view class="grid">
+        <view class="grid-item" wx:for="{{products}}" wx:key="id">
+          <product-card mode="waterfall" product="{{item}}" bind:tap="onTapProduct"></product-card>
+        </view>
+      </view>
+      <view wx:if="{{loading && products.length === 0}}" class="hint">加载中…</view>
+      <view wx:elif="{{!hasMore && products.length > 0}}" class="hint">已经到底了</view>
+      <view wx:elif="{{loading}}" class="hint">正在加载…</view>
+      <empty-state wx:if="{{showEmpty}}" title="暂无商品" subtitle="该分类下还没有商品"></empty-state>
+    </scroll-view>
+  </view>
+</view>

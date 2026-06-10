@@ -1,0 +1,180 @@
+function formatAmount(amount) {
+  if (!amount && amount !== 0) return '0'
+  var num = parseFloat(amount)
+  if (isNaN(num)) return '0'
+  if (num >= 10000) {
+    return (num / 10000).toFixed(1) + 'w'
+  }
+  if (num >= 1000) {
+    return (num / 1000).toFixed(1) + 'k'
+  }
+  return num.toFixed(0)
+}
+
+function formatAmountFull(amount) {
+  if (!amount && amount !== 0) return '0.00'
+  var num = parseFloat(amount)
+  if (isNaN(num)) return '0.00'
+  if (num >= 10000) {
+    return (num / 10000).toFixed(1) + 'w'
+  }
+  return num.toFixed(2)
+}
+
+function formatCount(count) {
+  if (!count && count !== 0) return '0'
+  var num = parseInt(count)
+  if (isNaN(num)) return '0'
+  if (num >= 10000) {
+    return (num / 10000).toFixed(1) + 'w'
+  }
+  return num.toString()
+}
+
+function formatPercent(val) {
+  if (!val && val !== 0) return '0'
+  var num = parseFloat(val)
+  if (isNaN(num)) return '0'
+  return num.toFixed(1)
+}
+
+function trendPercent(cur, prev) {
+  cur = parseFloat(cur) || 0
+  prev = parseFloat(prev) || 0
+  if (prev == 0) return cur > 0 ? '+100%' : '--'
+  var pct = Math.round((cur - prev) / prev * 100)
+  return (pct >= 0 ? '+' : '') + pct + '%'
+}
+
+function trendDiff(cur, prev) {
+  cur = parseFloat(cur) || 0
+  prev = parseFloat(prev) || 0
+  var diff = cur - prev
+  if (diff > 0) return '+' + diff
+  if (diff < 0) return '' + diff
+  return '0'
+}
+
+function trendClass(cur, prev) {
+  cur = parseFloat(cur) || 0
+  prev = parseFloat(prev) || 0
+  if (cur > prev) return 'trend-up'
+  if (cur < prev) return 'trend-down'
+  return ''
+}
+
+function scoreColor(score) {
+  score = parseInt(score) || 0
+  if (score >= 85) return '#10b981'
+  if (score >= 70) return '#3b82f6'
+  if (score >= 55) return '#f59e0b'
+  if (score >= 40) return '#f97316'
+  return '#ef4444'
+}
+
+function dimBarColor(score) {
+  score = parseInt(score) || 0
+  if (score >= 60) return '#10b981'
+  if (score >= 40) return '#f59e0b'
+  return '#ef4444'
+}
+
+function changeClass(val) {
+  val = parseInt(val) || 0
+  if (val > 0) return 'change-up'
+  if (val < 0) return 'change-down'
+  return ''
+}
+
+function changeText(val) {
+  val = parseInt(val) || 0
+  if (val > 0) return '+' + val
+  if (val < 0) return '' + val
+  return '0'
+}
+
+function priorityClass(priority) {
+  if (priority === '立即执行') return 'ai-priority-now'
+  if (priority === '本周完成') return 'ai-priority-week'
+  return 'ai-priority-month'
+}
+
+// 环比/同比百分比计算 (current, base) => "+8.2%"
+function compPercent(current, base) {
+  current = parseFloat(current) || 0
+  base = parseFloat(base) || 0
+  if (base === 0) return '--'
+  var pct = ((current - base) / base * 100)
+  var sign = pct >= 0 ? '+' : ''
+  // 手动实现 toFixed(1) 以兼容 WXS
+  var rounded = Math.round(pct * 10) / 10
+  var str = '' + rounded
+  // 确保有一位小数
+  if (str.indexOf('.') === -1) str = str + '.0'
+  return sign + str + '%'
+}
+
+// 复购率环比/同比: 以百分点(pp)表示差值
+function compPercentPP(current, base) {
+  current = parseFloat(current) || 0
+  base = parseFloat(base) || 0
+  if (base === 0 && current === 0) return '--'
+  var diff = current - base
+  var sign = diff >= 0 ? '+' : ''
+  var rounded = Math.round(diff * 10) / 10
+  var str = '' + rounded
+  if (str.indexOf('.') === -1) str = str + '.0'
+  return sign + str + 'pp'
+}
+
+// 环比/同比趋势箭头
+function compArrow(current, base) {
+  current = parseFloat(current) || 0
+  base = parseFloat(base) || 0
+  if (base === 0) return ''
+  if (current > base) return ' ▲'
+  if (current < base) return ' ▼'
+  return ''
+}
+
+// 环比/同比颜色 class
+function compColorClass(current, base) {
+  current = parseFloat(current) || 0
+  base = parseFloat(base) || 0
+  if (base === 0) return 'comp-neutral'
+  if (current > base) return 'comp-up'
+  if (current < base) return 'comp-down'
+  return 'comp-neutral'
+}
+
+// 获取 picker 显示文本
+function yearLabel(yearOptions, idx) {
+  if (!yearOptions || idx < 0 || idx >= yearOptions.length) return ''
+  return yearOptions[idx] + ''
+}
+
+function monthLabel(monthOptions, idx) {
+  if (!monthOptions || idx < 0 || idx >= monthOptions.length) return ''
+  return monthOptions[idx].label || ''
+}
+
+module.exports = {
+  formatAmount: formatAmount,
+  formatAmountFull: formatAmountFull,
+  formatCount: formatCount,
+  formatPercent: formatPercent,
+  trendPercent: trendPercent,
+  trendDiff: trendDiff,
+  trendClass: trendClass,
+  scoreColor: scoreColor,
+  dimBarColor: dimBarColor,
+  changeClass: changeClass,
+  changeText: changeText,
+  priorityClass: priorityClass,
+  compPercent: compPercent,
+  compPercentPP: compPercentPP,
+  compArrow: compArrow,
+  compColorClass: compColorClass,
+  yearLabel: yearLabel,
+  monthLabel: monthLabel
+}

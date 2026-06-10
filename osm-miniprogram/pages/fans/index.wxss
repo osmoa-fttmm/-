@@ -1,0 +1,240 @@
+.container{
+  position: absolute;
+  min-height: 100%;
+}
+.head-box{
+  position: relative;
+  width: 100%;
+  height: 360rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/author_bg.png');
+  background-size: cover;
+  margin-bottom: 60rpx;
+}
+.info-box{
+  margin-top: 80rpx;
+}
+.info-box .headimg{
+  position: relative;
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 50%;
+  margin: 0 30rpx;
+  overflow: hidden;
+}
+.info-box .headimg image{
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%,-50%);
+  transform: translate(-50%,-50%);
+}
+.info-box .name{
+  max-width: 300rpx;
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-right: 15rpx;
+}
+.info-box .name .sex{
+  font-size: 22rpx;
+  margin-left: 40rpx;
+}
+.info-box .tag{
+  height: 34rpx;
+  display: inline-block;
+  background: #FFD275;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 22rpx;
+  line-height: 34rpx;
+  padding: 0 10rpx;
+  margin: 10rpx 0;
+}
+.info-box .tag.talent{
+  background: #32c5ff;
+}
+.info-box .tag.win{
+  background: #E02020;
+}
+.info-box .tag:last-child{
+  margin-right: 0;
+}
+.info-box .sex{
+  width: 28rpx;
+  height: 28rpx;
+}
+.info-box .sex.man{
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/man_icon.png') no-repeat;
+  background-size: 100% 100%;
+}
+.info-box .sex.woman{
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/woman_icon.png') no-repeat;
+  background-size: 100% 100%;
+}
+.info-box .sign{
+  font-size: 24rpx;
+  color: #fff;
+  display: block;
+}
+.info-box .follow-btn{
+  width: 128rpx;
+  height: 48rpx;
+  border: 2rpx solid #fff;
+  border-radius: 100rpx;
+  color: #fff;
+  text-align: center;
+  line-height: 48rpx;
+  font-size: 26rpx;
+  margin-right: 30rpx;
+  margin-left: 20rpx;
+}
+.panel{
+  position: absolute;
+  left: 30rpx;
+  right: 30rpx;
+  bottom: -60rpx;
+  width: calc(100% - 60rpx);
+  height: 120rpx;
+  background: #FFFFFF;
+  box-shadow: 0 -10px 20px 0 rgba(0,0,0,0.05), 0 10px 20px 0 rgba(0,0,0,0.05);
+  border-radius: 6px;
+}
+.panel .num-item{
+  position: relative;
+  color: #C1C4CB;
+  font-size: 24rpx;
+  text-align: center;
+  line-height: 34rpx;
+  font-weight: 500;
+}
+.panel .num-item::after{
+  position: absolute;
+  top: 50%;
+  right: 0;
+  content: "";
+  display: block;
+  width: 2rpx;
+  height: 72rpx;
+  background: #F3F4F6;
+  margin-top: -36rpx;
+}
+.panel .num-item:last-child:after{
+  display: none
+}
+.panel .num-item text{
+  display: block;
+  color: #000000;
+  font-size: 32rpx;
+  text-align: center;
+  line-height: 44rpx;
+  font-weight: 500;
+}
+.lists{
+  width: 670rpx;
+  margin: 0 auto;
+}
+.tabs{
+  width: 100%;
+  text-align: center;
+  padding: 0 50rpx;
+  box-sizing: border-box;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 30rpx;
+}
+.tab-li{
+  position: relative;
+  padding: 20rpx 0 10rpx;
+}
+.tab-li.on{
+  color: #000;
+  font-weight: bolder;
+}
+.tab-li.on::after{
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 100rpx;
+  height: 4rpx;
+  background-color: #000;
+  margin-left: -50rpx;
+}
+.icon{
+  width: 100%;
+  padding-left: 20rpx;
+  font-size: 24rpx;
+  margin-bottom: 15rpx;
+  box-sizing: border-box;
+}
+.icon van-icon{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44rpx;
+  min-height: 44rpx;
+  vertical-align: middle;
+}
+.icon.op0{
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* 骨架屏占位 */
+.skel-avatar {
+  width: 132rpx;
+  height: 132rpx;
+  margin: 0 30rpx;
+  flex-shrink: 0;
+}
+.skel-name {
+  width: 180rpx;
+  height: 32rpx;
+  border-radius: 8rpx;
+  margin-bottom: 12rpx;
+}
+.skel-tag {
+  width: 100rpx;
+  height: 28rpx;
+  border-radius: 8rpx;
+  margin-bottom: 10rpx;
+}
+.skel-sign {
+  width: 240rpx;
+  height: 24rpx;
+  border-radius: 8rpx;
+}
+.skel-follow-btn {
+  width: 128rpx;
+  height: 48rpx;
+  border-radius: 100rpx;
+  margin-right: 30rpx;
+  margin-left: 20rpx;
+  flex-shrink: 0;
+}
+.skel-stat-num {
+  width: 60rpx;
+  height: 32rpx;
+  border-radius: 8rpx;
+  margin: 0 auto 8rpx;
+}
+.skel-stat-label {
+  width: 48rpx;
+  height: 24rpx;
+  border-radius: 8rpx;
+  margin: 0 auto;
+}
+.skel-tab {
+  width: 80rpx;
+  height: 32rpx;
+  border-radius: 8rpx;
+  margin: 20rpx 0 10rpx;
+}
+.skel-list-card {
+  width: 100%;
+  height: 280rpx;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+}

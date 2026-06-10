@@ -1,0 +1,22 @@
+<view class="display-flex" hover-class="none" hover-stop-propagation="false">
+    <view class="left-nav" hover-class="none" hover-stop-propagation="false">
+        
+        <van-sidebar active-key="{{ activeKey }}" >
+            <block wx:for="{{seriesList}}" wx:key="key">
+                <van-sidebar-item  title="{{item.name}}" data-key="{{item.key}}" data-name="{{item.name}}" bindtap="changeSidebar">
+                    
+                </van-sidebar-item>
+            </block>
+        </van-sidebar>
+    </view>
+    <view class="content" hover-class="none" hover-stop-propagation="false">
+        <block wx:for="{{currentSeriesList}}" wx:for-item="subitem" wx:key="code_69">
+            <view class="margin-top " hover-class="none" hover-stop-propagation="false">
+                <van-cell-group inset>
+                    <van-cell title="{{subitem.brand_name}}" value="{{subitem.item_name}}" label="{{subitem.code_69}}" />
+                    <van-cell title="每{{subitem.item_specification}}" value="￥{{subitem.price ?subitem.price : '未定价'}}" />
+                </van-cell-group>
+            </view>
+        </block>
+    </view>
+</view>

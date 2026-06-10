@@ -1,0 +1,42 @@
+<van-tabs active="{{ active }}" bind:change="onChangeTabs">
+    <van-tab title="活动考试">
+        <!-- placeholder -->
+        <view class="placeholder"></view>
+        <block wx:for="{{examRecordList}}" wx:key="index">
+            <van-cell-group inset>
+                <van-cell title="考试" value="{{item.title}}" />
+                <van-cell title="参与考试时间" value="{{item.joinExamTime}}" />
+                <van-cell title="得分" value="{{item.userScore}}" />
+                <van-cell is-link data-id="{{item.id}}" bind:click="goExamResultPage" value="答题详情" label="通过分数{{item.qualifyScore}}分">
+                    <view slot="title">
+                        <view class="van-cell-text">考试结果</view>
+                        <van-tag type="{{item.stateClass}}">{{item.stateText}}</van-tag>
+                    </view>
+                </van-cell>
+            </van-cell-group>
+        </block>
+        <van-divider contentPosition="center">{{dividerText}}</van-divider>
+    </van-tab>
+    <van-tab title="课程考试">
+        <view class="placeholder"></view>
+        <block wx:for="{{examRecordList}}" wx:key="index">
+            <!-- xx -->
+            <view class="margin-top">
+                <van-cell-group inset>
+                    <van-cell title="课程名称" value="{{item.title}}" />
+                    <van-cell title="参与考试时间" value="{{item.joinExamTime}}" />
+                    <van-cell title="提交试卷时间" value="{{item.endExamTime}}" />
+                    <van-cell title="用时（分钟）" value="{{item.userTime == null ? '1' : item.userTime + 1}}" />
+                    <van-cell title="得分" value="{{item.userScore == null ? '0' : item.userScore}}" />
+                    <van-cell is-link data-id="{{item.id}}" bind:click="goExamResultPage" value="答题详情" label="通过分数{{item.qualifyScore}}分">
+                        <view slot="title">
+                            <view class="van-cell-text">考试结果</view>
+                            <van-tag type="{{item.stateClass}}">{{item.stateText}}</van-tag>
+                        </view>
+                    </van-cell>
+                </van-cell-group>
+            </view>
+        </block>
+        <van-divider contentPosition="center">{{dividerText}}</van-divider>
+    </van-tab>
+</van-tabs>

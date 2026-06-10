@@ -1,0 +1,61 @@
+<view class="margin-top button-box">
+    <van-button type="info" block bind:click="addGroup">新增商品</van-button>
+</view>
+<view class="display-flex">
+    <view class="left-nav">
+        <van-sidebar active-key="{{ activeKey }}">
+            <block wx:for="{{seriesList}}" wx:key="key">
+                <van-sidebar-item title="{{item.name}}" data-key="{{item.key}}" data-name="{{item.name}}" bindtap="changeSidebar"></van-sidebar-item>
+            </block>
+        </van-sidebar>
+    </view>
+    <view class="content">
+        <block wx:for="{{currentSeriesList}}" wx:for-item="subitem" wx:key="code_69">
+            <view class="margin-top ">
+                <van-cell-group inset>
+                    <van-cell title="{{subitem.brand_name}}" value="{{subitem.item_name}}" label="{{subitem.code_69}}" />
+                    <van-cell title="每{{subitem.item_specification}}" value="￥{{subitem.price ?subitem.price : '未定价'}}" />
+                </van-cell-group>
+            </view>
+        </block>
+    </view>
+</view>
+<van-popup show="{{ showAddGroup }}" closeable position="bottom" custom-style="height: 80%;" bind:close="onCloseAddGroup">
+    <van-cell-group title="商品新增">
+        <!-- <view class="placeholder"> -->
+            <van-field model:value="{{ code_69 }}" error-message="{{code_69_error}}" label="69码" placeholder="请输入69码" />
+            <van-field model:value="{{ brandName }}" error-message="{{brandNameError}}" label="品牌名称" placeholder="请输入品牌名称" />
+            <van-radio-group value="{{ seriesRadio }}">
+                <van-cell-group title="是否在现有系列中新增">
+                    <van-cell title="当前系列" clickable data-name="1" bind:click="onClickRadio">
+                        <van-radio slot="right-icon" name="1" />
+                    </van-cell>
+                    <van-cell title="新增新的系列" clickable data-name="2" bind:click="onClickRadio">
+                        <van-radio slot="right-icon" name="2" />
+                    </van-cell>
+                </van-cell-group>
+            </van-radio-group>
+            <block wx:if="{{seriesRadio == '1'}}">
+                <van-cell title="请选择系列" value="{{seriesName ? seriesName : '点此选择'}}"  bindtap="showSeriesPicker"/>
+            </block>
+            <block wx:else>
+                <van-field model:value="{{ seriesName }}" error-message="{{seriesNameError}}" label="系列名称" placeholder="请输入系列名称" />  
+            </block>
+            <van-field model:value="{{ itemCode }}" error-message="{{itemCodeError}}" label="产品编码" placeholder="请输入产品编码" />
+            <van-field model:value="{{ itemName }}" error-message="{{itemNameError}}" label="产品名称" placeholder="请输入产品名称" />
+            <van-field model:value="{{ itemSpecification }}" error-message="{{itemSpecificationError}}" label="产品规格" placeholder="请输入产品规格" border="{{ false }}" />
+            <van-cell title="请输入零售价" >
+            <van-stepper  value="{{ price }}" bind:change="onChangePirce" input-width="80px" step="10" decimal-length="{{ 2 }}" min="0"/>
+            </van-cell>
+        <!-- </view> -->
+        <view class="margin-top button-box">
+            <van-button type="primary" plain block bind:click="saveGroup">保存</van-button>
+        </view>
+    </van-cell-group>
+</van-popup>
+<van-popup show="{{ showSeriesPicker }}" closeable position="bottom" custom-style="height: 60%;" bind:close="onCloseSeriesPicker">
+    <van-picker columns="{{ columns }}" bind:change="onChangeSeriesPicker" />
+    <view class="margin-top button-box">
+        <van-button type="info" block bind:click="addSeriesName">确认选择</van-button>
+    </view>
+</van-popup>

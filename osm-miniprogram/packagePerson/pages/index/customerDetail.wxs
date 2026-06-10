@@ -1,0 +1,255 @@
+/* customerDetail.wxs — 详情页数据格式化工具 */
+
+function maskPhone(phone) {
+  if (!phone || phone.length < 7) return phone || ''
+  return phone.substring(0, 3) + '****' + phone.substring(phone.length - 4)
+}
+
+function formatAmount(amount) {
+  if (!amount && amount !== 0) return '0.00'
+  var num = parseFloat(amount)
+  if (isNaN(num)) return '0.00'
+  var negative = num < 0
+  if (negative) num = -num
+  var fixed = num.toFixed(2)
+  var parts = fixed.split('.')
+  var intPart = parts[0]
+  var decPart = parts[1]
+  var result = ''
+  var count = 0
+  for (var i = intPart.length - 1; i >= 0; i--) {
+    count++
+    result = intPart[i] + result
+    if (count % 3 === 0 && i > 0) {
+      result = ',' + result
+    }
+  }
+  return (negative ? '-' : '') + result + '.' + decPart
+}
+
+function formatPoint(point) {
+  if (!point && point !== 0) return '0'
+  var num = parseInt(point)
+  if (isNaN(num)) return '0'
+  var s = num.toString()
+  var result = ''
+  var count = 0
+  for (var i = s.length - 1; i >= 0; i--) {
+    count++
+    result = s[i] + result
+    if (count % 3 === 0 && i > 0 && s[i - 1] !== '-') {
+      result = ',' + result
+    }
+  }
+  return result
+}
+
+function levelColor(code) {
+  if (code === 'CT0002') return '#3b82f6'
+  if (code === 'CT0003') return '#f59e0b'
+  if (code === 'CT1026') return '#8b5cf6'
+  return '#64748b'
+}
+
+function levelBg(code) {
+  if (code === 'CT0002') return 'rgba(59,130,246,0.1)'
+  if (code === 'CT0003') return 'rgba(245,158,11,0.1)'
+  if (code === 'CT1026') return 'rgba(139,92,246,0.1)'
+  return 'rgba(100,116,139,0.1)'
+}
+
+function daysAgo(dateStr) {
+  if (!dateStr) return '--'
+  var now = getDate()
+  var nowYear = now.getFullYear()
+  var nowMonth = now.getMonth()
+  var nowDay = now.getDate()
+  var todayTs = getDate(nowYear + '/' + (nowMonth + 1) + '/' + nowDay).getTime()
+  var dateFixed = dateStr.replace(getRegExp('-', 'g'), '/')
+  var parts = dateFixed.split('/')
+  if (parts.length < 3) return dateStr
+  var targetTs = getDate(parts[0] + '/' + parts[1] + '/' + parts[2].substring(0, 2)).getTime()
+  if (isNaN(targetTs)) return dateStr
+  var diffDays = Math.floor((todayTs - targetTs) / (24 * 60 * 60 * 1000))
+  if (diffDays === 0) return '今天'
+  if (diffDays === 1) return '昨天'
+  if (diffDays < 0) return dateStr
+  if (diffDays <= 365) return diffDays + '天前'
+  return dateStr
+}
+
+function shortDate(dateStr) {
+  if (!dateStr) return '--'
+  var dateFixed = dateStr.replace(getRegExp('-', 'g'), '/')
+  var parts = dateFixed.split('/')
+  if (parts.length < 3) return dateStr
+  var m = parseInt(parts[1])
+  var d = parseInt(parts[2].substring(0, 2))
+  if (isNaN(m) || isNaN(d)) return dateStr
+  var mm = m < 10 ? '0' + m : '' + m
+  var dd = d < 10 ? '0' + d : '' + d
+  return parts[0] + '-' + mm + '-' + dd
+}
+
+function docTypeLabel(type) {
+  if (type === 'NS') return '销售'
+  if (type === 'SR') return '退货'
+  if (type === 'PX') return '积分兑换'
+  if (type === 'PR') return '兑换退货'
+  return type || '--'
+}
+
+function docTypeClass(type) {
+  if (type === 'NS') return 'type-ns'
+  if (type === 'SR') return 'type-sr'
+  if (type === 'PX') return 'type-px'
+  if (type === 'PR') return 'type-pr'
+  return 'type-ns'
+}
+
+function formatCouponDate(dateStr) {
+  if (!dateStr) return ''
+  var s = '' + dateStr
+  // Handle timestamp number
+  if (s.length === 8 && parseInt(s) > 20000000) {
+    return s.substring(0, 4) + '-' + s.substring(4, 6) + '-' + s.substring(6, 8)
+  }
+  var dateFixed = s.replace(getRegExp('-', 'g'), '/')
+  var parts = dateFixed.split('/')
+  if (parts.length < 3) return s
+  return parts[0] + '-' + parts[1] + '-' + parts[2].substring(0, 2)
+}
+
+function formatDateTime(dateStr) {
+  if (!dateStr) return ''
+  var s = '' + dateStr
+  var dateFixed = s.replace(getRegExp('-', 'g'), '/')
+  // Try to extract time part
+  var spaceParts = dateFixed.split(' ')
+  var datePart = spaceParts[0]
+  var timePart = spaceParts.length > 1 ? spaceParts[1] : ''
+  var parts = datePart.split('/')
+  if (parts.length < 3) return s
+  var result = parts[0] + '-' + parts[1] + '-' + parts[2].substring(0, 2)
+  if (timePart) {
+    // Only show HH:mm
+    var tParts = timePart.split(':')
+    if (tParts.length >= 2) {
+      result = result + ' ' + tParts[0] + ':' + tParts[1]
+    }
+  }
+  return result
+}
+
+function pointSign(val) {
+  if (!val && val !== 0) return '0'
+  var n = parseFloat(val)
+  if (isNaN(n)) return '0'
+  if (n > 0) return '+' + val
+  return '' + val
+}
+
+function pointClass(val) {
+  if (!val) return ''
+  var num = parseFloat(val)
+  if (num > 0) return 'point-plus'
+  if (num < 0) return 'point-minus'
+  return ''
+}
+
+function genderLabel(val) {
+  if (val == '1' || val == 1) return '男'
+  if (val == '2' || val == 2) return '女'
+  return ''
+}
+
+function birthMonth(birthDay) {
+  if (!birthDay || birthDay.length < 2) return ''
+  var m = parseInt(birthDay.substring(0, 2), 10)
+  return (m > 0 && m <= 12) ? m + '月' : ''
+}
+
+function ageRange(birthYear, birthDay) {
+  if (!birthYear || birthYear == '0') return ''
+  var year = parseInt(birthYear, 10)
+  var curYear = getDate().getFullYear()
+  if (year < 1920 || year > curYear) return ''
+  var now = getDate()
+  var age = now.getFullYear() - year
+  if (birthDay && birthDay.length >= 4) {
+    var bm = parseInt(birthDay.substring(0, 2), 10)
+    var bd = parseInt(birthDay.substring(2, 4), 10)
+    if (now.getMonth() + 1 < bm || (now.getMonth() + 1 == bm && now.getDate() < bd)) {
+      age = age - 1
+    }
+  }
+  if (age < 0) age = 0
+  var low = Math.floor(age / 5) * 5
+  return low + '-' + (low + 4) + '岁'
+}
+
+function trendPercent(cur, prev) {
+  cur = parseFloat(cur) || 0
+  prev = parseFloat(prev) || 0
+  if (prev == 0) return cur > 0 ? '新增' : '--'
+  var pct = Math.round((cur - prev) / prev * 100)
+  return (pct >= 0 ? '+' : '') + pct + '%'
+}
+
+function trendClass(cur, prev) {
+  cur = parseFloat(cur) || 0
+  prev = parseFloat(prev) || 0
+  if (cur > prev) return 'trend-up'
+  if (cur < prev) return 'trend-down'
+  return ''
+}
+
+function hasText(v) {
+  if (!v) return false
+  var s = '' + v
+  // WXS 不支持 String.prototype.trim，用正则去头尾空白替代
+  var trimmed = s.replace(getRegExp('^\\s+|\\s+$', 'g'), '')
+  return trimmed.length > 0
+}
+
+function monthAvg(yearAmount, firstShopTime) {
+  var amt = parseFloat(yearAmount) || 0
+  if (amt <= 0) return '0'
+  var months = 12
+  if (firstShopTime) {
+    var dateFixed = firstShopTime.replace(getRegExp('-', 'g'), '/')
+    var parts = dateFixed.split('/')
+    if (parts.length >= 2) {
+      var now = getDate()
+      var fy = parseInt(parts[0], 10)
+      var fm = parseInt(parts[1], 10)
+      var diff = (now.getFullYear() - fy) * 12 + (now.getMonth() + 1 - fm)
+      if (diff >= 1 && diff < 12) months = diff
+    }
+  }
+  var avg = Math.round(amt / months)
+  return avg >= 1000 ? (avg / 1000).toFixed(1) + 'k' : '' + avg
+}
+
+module.exports = {
+  maskPhone: maskPhone,
+  formatAmount: formatAmount,
+  formatPoint: formatPoint,
+  levelColor: levelColor,
+  levelBg: levelBg,
+  daysAgo: daysAgo,
+  shortDate: shortDate,
+  docTypeLabel: docTypeLabel,
+  docTypeClass: docTypeClass,
+  formatCouponDate: formatCouponDate,
+  formatDateTime: formatDateTime,
+  pointSign: pointSign,
+  pointClass: pointClass,
+  genderLabel: genderLabel,
+  birthMonth: birthMonth,
+  ageRange: ageRange,
+  trendPercent: trendPercent,
+  trendClass: trendClass,
+  monthAvg: monthAvg,
+  hasText: hasText
+}

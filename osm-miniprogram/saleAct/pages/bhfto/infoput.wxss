@@ -1,0 +1,314 @@
+.bhfto-infoput-main{
+    width: 100vw;
+    min-height: 100vh;
+    color: #1A191E;
+    background-position: center center;
+    display: flex;
+    flex-direction: column;
+}
+.areabox{
+    width: 100vw;
+    padding-left: 42rpx;
+    padding-right: 42rpx;
+    margin-top: 34rpx;
+}
+.areabox-title{
+    font-size: 38rpx;
+    color: #000000;
+    font-weight: 600;
+}
+
+.areabox-main{
+    margin-top: 34rpx;
+    background: #FFFFFF;
+    box-shadow: 0 8rpx 46rpx 0 rgba(0,0,0,0.11);
+    border-radius: 10rpx;
+    padding-top: 56rpx;
+    padding-bottom: 56rpx;
+    padding-left: 36rpx;
+    padding-right: 36rpx;
+}
+.select-show{
+    border: 2rpx solid #D9D9D9;
+    border-radius: 8rpx;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    padding-left: 24rpx;
+    padding-right: 24rpx;
+    padding-top: 10rpx;
+    padding-bottom: 10rpx;
+    margin-top: 12rpx;
+}
+.select-show-text{
+    font-size: 28rpx;
+    color: rgba(0,0,0,0.25);
+    line-height: 44rpx;
+    
+    max-width: 500rpx;
+    /* 超过变成省略号 */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    
+}
+.select-show-clear{
+    width: 32rpx;
+    height: 32rpx;
+    background-position: center center;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+.operation-button{
+    padding-left: 96rpx;
+    padding-right: 96rpx;
+    padding-top: 14rpx;
+    padding-bottom: 14rpx;
+    text-align: center;
+    background: #0091FF;
+    border-radius: 36rpx;
+    font-size: 32rpx;
+    color: #FFFFFF;
+    letter-spacing: 1.8rpx;
+    width: max-content;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 48rpx;
+}
+.POrCSelect-main{
+    width: 100vw;
+    height: 300rpx;
+    /* background-color: #0091FF; */
+    margin-top: 100rpx;
+    padding-left: 42rpx;
+    padding-right: 42rpx;
+}
+.POrCSelect-subtitle{
+    font-size: 28rpx;
+    color: #000;
+    letter-spacing: 0;
+    margin-top: 32rpx;
+}
+.POrCSelect-subtitle2{
+    font-size: 28rpx;
+    color: #000;
+    letter-spacing: 0;
+    width: max-content;
+}
+.question-icon{
+    margin-left: 12rpx;
+}
+.select-pc-show{
+    border: 2rpx solid #D9D9D9;
+    border-radius: 8rpx;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    padding-left: 24rpx;
+    padding-right: 24rpx;
+    padding-top: 10rpx;
+    padding-bottom: 10rpx;
+    margin-top: 12rpx;
+}
+.is-set{
+    color: #000000 !important;
+    font-weight: 600;
+}
+.select-two{
+    display: flex;
+    flex-direction: row;
+    margin-top: 32rpx;
+
+}
+.gift-select-box{
+    margin-top: 24rpx;
+    
+}
+.gift-select-title{
+    font-size: 28rpx;
+    color: #4D0099;
+    letter-spacing: 0; 
+    font-weight: 600;
+}
+.gift-row{
+    display: flex;
+    flex-direction: row;
+    /* 靠左 */
+    justify-content: flex-start;
+    margin-top: 18rpx;
+    gap: 60rpx; /* 设置子元素之间的间隔 */
+}
+
+
+.gift-box{
+   display: flex;
+   flex-direction: column;
+   background-color: transparent;
+}
+.gift-image{
+    border-radius: 8rpx; 
+    width: 80rpx;
+    height: 120rpx;
+    /* 背景透明 */
+}
+.footer-box{
+    width: 100vw;
+    height: 100rpx;
+}
+.gift-num{
+    width: 100%;
+    height: 26rpx;
+    background: #DDE9F0;
+    border-radius: 0 0 8rpx 8rpx;
+    font-size: 16rpx;
+    color: rgba(0,0,0,0.50);
+    text-align: center;
+    line-height: 26rpx;
+    font-weight: 600;
+}
+.giftup{
+    color: #6DD400 !important;
+ 
+}
+.gift-select{
+    background: #FFFFFF;
+    border: 1px solid #D9D9D9;
+    border-radius: 50%; 
+    width: 32rpx;
+    height: 32rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 10rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* 激活状态 */
+.gift-select-active {
+    border: 2rpx solid #4791FF;
+}
+
+/* 内部小圆 */
+.gift-select-inner {
+    width: 24rpx; /* 小圆的大小 */
+    height: 24rpx;
+    background-color: #4791FF; /* 小圆的颜色 */
+    border-radius: 50%;
+
+}
+
+.sp-image {
+    position: relative;
+    width: 80rpx;
+    height: 120rpx;
+    border-radius: 8rpx; /* 如果需要圆角效果 */
+    overflow: hidden; /* 防止遮罩层超出边界 */
+}
+
+/* 遮罩层 */
+.sp-image::after {
+    content: "限定";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3); /* 半透明黑色背景 */
+    color: #ffd153; /* 文字颜色 */
+    font-size: 24rpx; /* 文字大小 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold; /* 文字加粗 */
+}
+.areabox-subtitle{
+font-size: 26rpx;
+color: #000000;
+margin-top: 28rpx;
+font-weight: 600;
+}
+.areabox-subtitle1{
+    font-size: 26rpx;
+    color: #000000;
+    margin-top: 28rpx;
+}
+.areabox-subtitle-blue{
+    font-size: 26rpx;
+    color: #0091FF;
+    margin-top: 28rpx;
+    font-weight: 600;
+}
+
+
+.loading-main{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateY(-50%);
+    transform: translateX(-50%);
+}
+.store-info{
+    display: flex;
+    flex-direction: row;
+    font-size: 24rpx;
+    color: #000000;
+    letter-spacing: 0.69px;
+    margin-top: 8rpx;
+}
+.areabox-main2{
+    margin-top: 34rpx;
+    background: #FFFFFF;
+    box-shadow: 0 8rpx 46rpx 0 rgba(0,0,0,0.11);
+    border-radius: 10rpx;
+    padding-top: 22rpx;
+    padding-bottom: 22rpx;
+    padding-left: 36rpx;
+    padding-right: 36rpx;
+}
+.store-title{
+    width: 140rpx;
+    text-align: left;
+}
+.store-value{
+    width: 500rpx;
+    text-align: left;
+    gap: 20rpx;
+    font-weight: 600;
+}
+.store-value-item{
+    display: flex;
+    flex-direction: row;
+    gap: 12rpx;
+}
+.store-value-item-icon{
+    width: 26rpx;
+    height: 26rpx;
+    background-position: center center;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+.store-value-item-subtitle{
+    font-size: 16rpx;
+    color: #6DD400;
+    letter-spacing: 1rpx;
+    line-height: 34rpx;
+}
+.share-chatway-box{
+    width: 146rpx;
+    height: 46rpx;
+    position: absolute;
+    top: 34rpx;
+    right: 34rpx;
+    background-color: rgba(255, 255, 255, 0.4);
+    text-align: center;
+    font-size: 24rpx;
+    line-height: 46rpx;
+    color: #0091FF;
+}
+.shareicon-box{
+    width: 100%;
+    height: 100%;
+}

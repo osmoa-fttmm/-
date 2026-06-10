@@ -1,0 +1,93 @@
+<view class="head-image">
+    <image class="inside-chart" src="{{acInfo.insideChart}}" mode="aspectFit"></image>
+</view>
+<view class="content">
+    <block wx:if="{{total == 0}}">
+            <view class="empty-box">
+        <van-empty class="custom-image" image="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0d6ad662-0c6d-4a18-8a2a-2bb775327c93.png" description="暂无名单" />
+    </view>
+    </block>
+    <block wx:else>
+        
+    
+    <!-- top -->
+    <view class="top-box">
+        <view class="title">
+            <view class="title-info">本月忠实小珍珠互动榜</view>
+            <view class="rule" bindtap="showRule">榜单规则></view>
+        </view>
+        <view class="subtitle">
+            <view class="subtitle-info">最新更新时间：{{endAt}}</view>
+        </view>
+        <view class="top-user">
+            <view class="top-two">
+                <block wx:if="{{isHaveTwo}}">
+                    <view class="crown-two">
+                    <image class="crown-two-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles/20230928-132712.png" mode="aspectFit"></image>
+
+                    </view>
+                    <image class="inside-chart-two" src="{{topTwo.headimgurl}}" mode="aspectFill"></image>
+                    <view class="top-name-two-box">
+                        <view class="top-name">{{topTwo.nickName}}</view>
+                        <view class="top-num">{{topTwo.count}}</view>
+                    </view>
+                    <view class="clear"></view>
+                </block>
+            </view>
+            <view wx:if="{{isHaveOne}}" class="top-one">
+                <view class="crown-one">
+                    <image class="crown-one-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles/1.png" mode="aspectFit"></image>
+                </view>
+                <image class="inside-chart-one" src="{{topOne.headimgurl}}" mode="aspectFill"></image>
+                <view class="top-name-one-box">
+                    <view class="top-name">{{topOne.nickName}}</view>
+                    <view class="top-num">{{topOne.count}}</view>
+                </view>
+                <view class="clear"></view>
+            </view>
+            <view wx:if="{{isHaveThree}}" class="top-three">
+                <view class="crown-three">
+                    <image class="crown-three-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles/3.png" mode="aspectFit"></image>
+                </view>
+                <image class="inside-chart-three" src="{{topThree.headimgurl}}" mode="aspectFill"></image>
+                <view class="top-name-three-box">
+                    <view class="top-name">{{topThree.nickName}}</view>
+                    <view class="top-num">{{topThree.count}}</view>
+                </view>
+                <view class="clear"></view>
+            </view>
+        </view>
+    </view>
+    <scroll-view class="top-item-box" scroll-x="false" scroll-y="true" upper-threshold="50" lower-threshold="50" scroll-top="0" scroll-left="0" scroll-into-view="" scroll-with-animation="false" enable-back-to-top="false" bindscrolltoupper="" bindscrolltolower="addHeight" bindscroll="checkHeight">
+        <block wx:for="{{colums}}">
+            <view class="top-item">
+                <view class="top-item-order">{{item.index}}</view>
+                <view class="item-user-head">
+                    <image class="inside-chart-item" src="{{item.headimgurl}}" mode="aspectFill"></image>
+                </view>
+                <view class="item-user-name">{{item.nickName}}</view>
+                <view class="item-user-num">{{item.count}}</view>
+            </view>
+        </block>
+    </scroll-view>
+    <view class="footer" wx:if="{{isShowFooter}}">
+        <view class="top-item-box">
+        <view class="top-self">
+            <!-- <view wx:if="{{selfInfo.index!=-1}}" class="top-self-order">{{selfInfo.index}}</view> -->
+            <view class="self-user-head">
+                <image class="inside-chart-item" src="{{$.userInfo.headimgurl}}" mode="aspectFill"></image>
+            </view>
+            <view class="self-user-name">{{$.userInfo.nickName}}</view>
+            <block wx:if="{{selfInfo.index!=-1}}">
+                <view class="self-user-num">第{{selfInfo.rank}}位</view>
+            </block>
+            <block wx:else>
+                <view class="self-user-num">未上榜</view>
+            </block>
+        </view>
+        </view>
+    </view>
+    <view class="clear"></view>
+    </block>
+</view>
+<x-rule isShow="{{isLayer}}" ruleTitle="活跃排行榜榜单规则" ruleTexts="{{ruleTexts}}"></x-rule>

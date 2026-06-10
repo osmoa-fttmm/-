@@ -1,0 +1,87 @@
+<block wx:if="{{showPage}}">
+    <view wx:if="{{isSkeleton}}" class="page-loading">
+      <van-loading size="24px" vertical>加载中...</van-loading>
+    </view>
+    <van-tabs active="{{ active }}" bind:change="onChangeTab">
+        <van-tab title="潍坊站"></van-tab>
+        <van-tab title="连云港站"></van-tab>
+    </van-tabs>
+    <block wx:if="{{cartSkuList.length>0}}">
+        <view>
+            <view class="footer" hover-class="none" hover-stop-propagation="false"></view>
+            <block wx:for="{{cartSkuList}}">
+                <van-card custom-class="footer-box" data-id="{{item.id}}" num="{{item.nums}}" tag="库存：{{item.goods_sku_info.surplus_stock}}" price="{{item.nums*item.goods_sku_info.price}}" desc="{{'站点：'+item.goods_sku_info.specification_name}}" title="{{item.goods_info.goods_name}}" thumb="{{ item.goods_info.cover_image }}">
+                    <view slot="footer">
+                        <van-button size="mini" round type="info" bindtap="showGifts" data-goodsskuid="{{item.goods_sku_id}}">查看赠品</van-button>
+                        <van-button data-id="{{item.id}}" bindtap="addShopCarItemNums" wx:if="{{item.nums < item.goods_sku_info.surplus_stock}}" size="mini" round type="primary">
+                            +1件
+                        </van-button>
+                        <van-button data-id="{{item.id}}" bindtap="reduceShopCarItemNums" wx:if="{{item.nums > 1}}" size="mini" round type="warning">
+                            -1件
+                        </van-button>
+                        <van-button data-id="{{item.id}}" bindtap="deleteOne" size="mini" round type="danger">
+                            删除
+                        </van-button>
+                        <!-- <van-button size="mini" round type="danger"{{some_comms.isPicker(item.id,cartSkuList)}}</van-button> -->
+                    </view>
+                </van-card>
+            </block>
+            <van-popup z-index="{{101}}" show="{{ showGenderPicker }}" closeable close-icon-position="top-right" position="bottom" custom-style="width: 100%;height: 40%;" bind:close="onClosePopup1">
+                <van-picker columns="{{ columns }}" bind:change="onChangeCity" default-index="{{ 0 }}" />
+            </van-popup>
+            <van-popup z-index="{{101}}" show="{{ showDistributionModePicker }}" closeable close-icon-position="top-right" position="bottom" custom-style="width: 100%;height: 40%;" bind:close="onClosePopup2">
+                <van-picker columns="{{ columns2 }}" bind:change="onChangeDistributionMode" default-index="{{ 0 }}" />
+            </van-popup>
+            <view class="footer"></view>
+        </view>
+    </block>
+    <block wx:else>
+        <van-empty description="暂无商品">
+            <van-button round type="danger" class="bottom-button" bindtap="goList">去看看</van-button>
+        </van-empty>
+    </block>
+    <van-submit-bar tip="选择配送方式后若显示库存不足，请删除0库存的商品再提交，系统不自动移除，若有新库存可直接下单！" price="{{ shopCarTotalPrice*100 }}" button-text="立即下单" bind:submit="showSendType" disabled="{{shopCarTotalPrice == 0 || isHavingZore == true ? true : false}}"/>
+    <van-popup show="{{ isShowSendType }}" closeable bind:close="onCloseSendType" round custom-style="width:90%;height:90%;">
+        <view class="footer" hover-class="none" hover-stop-propagation="false"></view>
+        <van-cell-group inset title="请选择配送方式">
+            <van-cell title="{{sendTypeText}}">
+                <van-switch checked="{{ checked }}" bind:change="onChangeSwitche" inactive-color="#39b54a" />
+            </van-cell>
+            <block wx:if="{{checked}}">
+                <van-cell-group title="门店自提">
+                    <van-cell title="如何确认自提门店？" value="当前活动仅限如下两家门店自提" label="请根据加购商品的站点到店领取" border="{{ false }}" />
+                    <van-cell title="如何前往？" value="订单详情页面或当前页面截图" label="订单详情页面提供门店导航及地址拷贝" border="{{ false }}" />
+                    <van-cell title="潍坊站" value="潍坊银座财富广场" label="山东省潍坊市奎文区胜利东街4000号潍坊银座商城一楼欧诗漫专柜" border="{{ false }}" />
+                    <van-cell title="连云港站" value="连云港中央百货" label="江苏省连云港市海州区解放路56号中央商场一楼欧诗漫专柜" />
+                </van-cell-group>
+            </block>
+            <block wx:else>
+                <van-cell-group title='收件地址信息'>
+                    <van-field model:value="{{ receiver }}" required clearable label="姓名" placeholder="请输入收件人姓名" bind:click-icon="onClickIcon" />
+                    <van-field model:value="{{ mobile }}" required clearable label="电话" placeholder="请输入收件人电话" bind:click-icon="onClickIcon" />
+                    <van-field model:value="{{ province }}" required clearable label="省份" placeholder="请输入xx省" bind:click-icon="onClickIcon" />
+                    <van-field model:value="{{ city }}" required clearable label="城市" placeholder="请输入xx市" bind:click-icon="onClickIcon" />
+                    <van-field model:value="{{ area }}" required clearable label="区县" placeholder="请输入xx区" bind:click-icon="onClickIcon" />
+                    <van-field model:value="{{ address }}" type="textarea" autosize border="{{ false }}" required clearable label="具体地址" placeholder="请输入具体收件地址" bind:click-icon="onClickIcon" />
+                </van-cell-group>
+            </block>
+            <van-submit-bar price="{{ shopCarTotalPrice*100 }}" button-text="确认支付" bind:submit="onSubmit" />
+            <view class="footer" hover-class="none" hover-stop-propagation="false"></view>
+        </van-cell-group>
+    </van-popup>
+
+    <van-popup show="{{ isShowGifts }}" closeable bind:close="onCloseGifts" round custom-style="width:90%;">
+        <view class="footer" hover-class="none" hover-stop-propagation="false"></view>
+        <van-cell-group inset title="礼盒周边赠品目录:{{showGiftsTotal}}件">
+                <block wx:for="{{showGiftsList}}" wx:for-item="p">
+                    <van-cell title="{{p.gift_name}}" value="{{p.shelf_availability}}件" label="{{p.gift_type_text}}" border="{{ false }}" />
+                </block>
+                <van-cell>
+                            <van-button type="primary" bindtap="onCloseGifts" block>关闭</van-button>
+                </van-cell>
+                <!--  -->
+            <view class="footer" hover-class="none" hover-stop-propagation="false"></view>
+        </van-cell-group>
+
+    </van-popup>
+</block>

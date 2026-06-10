@@ -1,0 +1,454 @@
+import create from '../../../utils/create'
+import store from '../../../store/index'
+import mrzzapi from '../../../apimrzz/mrzzapi'
+const fansApi = require('../../../apimrzz/modules/fans')
+const exchangeGiftsApi = require('../../../apimrzz/modules/exchangeGifts')
+const app = getApp()
+
+create.Page(store, {
+  use: [
+    'isVip',          //是否会员
+    'isLogin',        //成功获取个人信息
+    'userInfo',       //个人信息
+    'openid',
+    'isTapShare',
+
+  ],
+
+  /**
+   * 页面的初始数据
+   */
+  data: {
+    time: 0,
+    timeData: {},
+
+    mode: "1", // 1正常 2朋友圈
+
+    isCheckInventory: false,
+    isHaveInventory: false, // 是否有库存
+    showInventory: false, // 显示库存弹窗
+    isPrizeSend: false, // 是否已领取奖品
+
+    operationText: "抢",
+    showPrize: false, // 显示奖品弹窗
+    prizeInfo: {}, // 奖品信息
+    tiemLineObj: {}, // 朋友圈分享对象
+    mpAuthorization: '', // 门店授权码
+    subKey: false, // 防抖
+
+    cssStyle: "1",
+
+    lotteryActivityInfo: {
+      relation_prize_list: {
+        list: [
+          {
+
+            prize_info: {
+              cover_img: "https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhsl/313561789c5d4d708724404a22c7145c.png",
+              abbreviation: "水65折券",
+            }
+          },
+          {
+            prize_info: {
+              cover_img: "https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhsl/1bfdf2c8248841afb93a62875407191c.png",
+              abbreviation: "珍颜面膜",
+            }
+          },
+          {
+            prize_info: {
+              cover_img: "https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhsl/e1fd35b8e5374380aa442af6125478ff.png",
+              abbreviation: "精华65折券",
+            }
+          },
+          {
+            prize_info: {
+              cover_img: "https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhsl/1bfdf2c8248841afb93a62875407191c.png",
+              abbreviation: "珍颜面膜",
+            }
+          },
+          {},
+          {
+            prize_info: {
+              cover_img: "https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhsl/48ab2afec8e945b6977f5c201858cfc1.jpg",
+              abbreviation: "100元券",
+            }
+          },
+          {
+            prize_info: {
+              cover_img: "https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhsl/86f1c8cebd6145f0a04e5f1e5e529cc1.png",
+              abbreviation: "6折券",
+            }
+          },
+          {
+            prize_info: {
+              cover_img: "https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhsl/1bfdf2c8248841afb93a62875407191c.png",
+              abbreviation: "珍颜面膜",
+            }
+          },
+          {
+
+            prize_info: {
+              cover_img: "https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhsl/313561789c5d4d708724404a22c7145c.png",
+              abbreviation: "水65折券",
+            }
+          },
+        ]
+      }
+    },
+    currentPrize: 9,
+    animationDuration: 150, // 动画间隔时间（毫秒） 
+    rounds: 2, // 转动的圈数  
+  },
+
+  changeCssStyle(){
+    let that = this
+    if (that.data.mode == "2") {
+      wx.showToast({
+        title: '请点击右下角前往小程序参与',
+        icon: 'none',
+        duration: 2000
+      })
+      return;
+    }
+    that.setData({
+      cssStyle:"2"
+    })
+  },
+  onChange(e) {
+    this.setData({
+      timeData: e.detail,
+    });
+  },
+
+  onShow() {
+    let that = this;
+    // 获得场景值 
+    let scene = wx.getLaunchOptionsSync().scene
+    if (scene == 1154) {
+      // 朋友圈分享查看页
+      that.setData({
+        mode: "2",
+        tiemLineObj: app.globalData.tiemLineObj
+      })
+    } else if (scene == 1155) {
+      // 朋友圈分享进入页
+      that.setData({
+        tiemLineObj: app.globalData.tiemLineObj
+      })
+      app.checkLogin(function () {
+        if (app.showDialog('百货2025年6月618单品券')) { return };
+        // 检查是否有门店
+        if (!that.store.data.userInfo.storeId) {
+          that.setFanStore(app.globalData.tiemLineObj.storeId);
+        }
+        that.isExistRecord()
+        wx.showShareMenu({
+          withShareTicket: true,
+          menus: ['shareAppMessage', 'shareTimeline']
+        })
+      });
+    } else {
+      app.checkLogin(function () {
+        if (app.showDialog('百货2025年6月618单品券')) { return };
+        that.isExistRecord()
+        wx.showShareMenu({
+          withShareTicket: true,
+          menus: ['shareAppMessage', 'shareTimeline']
+        })
+      });
+    }
+
+  },
+
+  isExistRecord() {
+    let that = this
+    let odata = {
+      openid: that.store.data.openid
+    }
+    mrzzapi.bhsl.isExistRecord(odata).then(res => {
+      if (res.code == 200) {
+        let isPrizeSend = false
+        if (res.data == false) {
+
+        } else {
+          isPrizeSend = true
+        }
+        that.setData({
+          isPrizeSend: isPrizeSend,
+          showPrize: isPrizeSend,
+          operationText: isPrizeSend ? "核销618单品福利" : "抢",
+          prizeInfo: isPrizeSend ? res.data : {},
+        })
+      }
+    })
+  },
+  sendGifts() {
+    let that = this
+    if (that.data.mode == "2") {
+      wx.showToast({
+        title: '请点击右下角前往小程序参与',
+        icon: 'none',
+        duration: 2000
+      })
+      return;
+    }
+
+    if (that.data.isPrizeSend) {
+      that.toVerification()
+      return
+    }
+    if (that.data.subKey) {
+      return
+    }
+    that.setData({
+      subKey: true
+    })
+    mrzzapi.bhsl.getLotteryResult({}).then(res => {
+      if (res.code == 200) {
+        if (res.data == false) {
+          that.setData({
+            isCheckInventory: true,
+            isHaveInventory: false,
+            showInventory: true,
+            subKey: false,
+            operationText: "就差一点，已经被抢光了"
+          })
+        } else {
+          that.setData({
+            isCheckInventory: true,
+            isHaveInventory: true,
+            prizeInfo: res.data,
+            showInventory: true,
+            subKey: false
+          })
+          that.sendGift1(res.data.id)
+        }
+      } else {
+        that.setData({
+          isCheckInventory: true,
+          isHaveInventory: false,
+          showInventory: true,
+          subKey: false,
+          operationText: "就差一点，已经被抢光了"
+        })
+      }
+    })
+  },
+  sendGift1(giftId) {
+    let that = this;
+    exchangeGiftsApi.addExchangeGifts(that.store.data.openid, giftId).then(res => {
+      if (res.code === 1) {
+        that.setData({
+          isPrizeSend: true,
+          showPrize: true,
+        })
+      } else {
+        app.myShowToast(res.msg || '领取失败，请重试')
+      }
+    }).catch(() => {
+      app.myShowToast('网络异常，请稍后再试')
+    })
+  },
+  sendGift2(giftId) {
+    let that = this;
+    exchangeGiftsApi.addExchangeGifts(that.store.data.openid, giftId).then(res => {
+      if (res.code === 1) {
+        that.startLottery(that.data._finalPrize);
+      } else {
+        app.myShowToast(res.msg || '领取失败，请重试')
+      }
+    }).catch(() => {
+      app.myShowToast('网络异常，请稍后再试')
+    })
+  },
+  toVerification() {
+    wx.navigateTo({
+      url: '/pages/coupon/index?tab=gift',
+    })
+  },
+  closeFinal(e) {
+    this.setData({
+      showPrize: false
+    })
+  },
+  // 绑定门店
+  setFanStore(store_id) {
+    let that = this;
+    fansApi.updateStore(that.store.data.openid, store_id).then(res => {
+      if (res.code === 1) {
+        that.store.data.userInfo.storeId = store_id
+      }
+    })
+  },
+
+  closeFinalInventory() {
+    this.setData({
+      showInventory: false
+    })
+  },
+
+  /**
+ * 用户点击右上角分享
+ */
+  onShareAppMessage() {
+    let that = this;
+    let _path = '/pages/home/index?redirectUrl=' + encodeURIComponent("/saleAct/pages/bhsl/index") + '&inviteOpenid=' + that.store.data.openid + (that.store.data.userInfo.storeId ? '&storeId=' + that.store.data.userInfo.storeId : '');
+    let _title = '开！抢！啦！1000份超低价单品抢先购！';
+    let _imageUrl = 'https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhsl/sharechat.png';
+    return {
+      title: _title,
+      path: _path,
+      imageUrl: _imageUrl
+    }
+  },
+
+
+  /**
+   * 分享到朋友圈
+   */
+  onShareTimeline() {
+    let that = this;
+    let _title = '开！抢！啦！1000份超低价单品抢先购！';
+    let _imageUrl = 'https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhsl/shareline.png';
+    return {
+      title: _title,
+      query: "inviteOpenid=" + that.store.data.openid + (that.store.data.userInfo.storeId ? '&storeId=' + that.store.data.userInfo.storeId : ''),
+      imageUrl: _imageUrl
+    }
+  },
+
+  goBack() {
+    wx.navigateBack({
+      delta: 1,
+      fail: () => {
+        wx.switchTab({
+          url: '/pages/home/index',
+        });
+      }
+    });
+  },
+
+  getLotteryResult() {
+    let that = this
+    if (that.data.mode == "2") {
+      wx.showToast({
+        title: '请点击右下角前往小程序参与',
+        icon: 'none',
+        duration: 2000
+      })
+      return;
+    }
+        // 检查开始结束实际
+    // 2025-05-17 10:00:00 开始
+    // 2025-05-31 23:59:59 结束
+    let startTime = new Date('2025-05-17 10:00:00').getTime()
+    let endTime = new Date('2025-05-31 23:59:59').getTime()
+    let nowTime = new Date().getTime()
+    if (nowTime < startTime) {
+      wx.showToast({
+        title: '活动未开始',
+        icon: 'none',
+        duration: 2000
+      })
+      return;
+    } else if (nowTime > endTime) {
+      wx.showToast({
+        title: '活动已结束',
+        icon: 'none',
+        duration: 2000
+      })
+      return;
+    }
+    if (that.data.isPrizeSend) {
+      that.toVerification()
+      return
+    }
+    if (that.data.subKey) {
+      return
+    }
+    that.setData({
+      subKey: true
+    })
+    mrzzapi.bhsl.getLotteryResult({}).then(res => {
+      if (res.code == 200) {
+        if (res.data == false) {
+          that.setData({
+            isCheckInventory: true,
+            isHaveInventory: false,
+            showInventory: true,
+            subKey: false,
+            operationText: "就差一点，已经被抢光了"
+          })
+        } else {
+          that.setData({
+            isCheckInventory: true,
+            isHaveInventory: true,
+            prizeInfo: res.data,
+            showInventory: true,
+            subKey: false,
+            _finalPrize: res.data.lotteryindex
+          })
+          that.sendGift2(res.data.id)
+        }
+      } else {
+        that.setData({
+          isCheckInventory: true,
+          isHaveInventory: false,
+          showInventory: true,
+          subKey: false,
+          operationText: "就差一点，已经被抢光了"
+        })
+      }
+    })
+
+ 
+  },
+
+  startLottery(finalPrize) {
+
+    if (finalPrize == 9) {
+      return;
+    }
+    const prizeOrder = [0, 1, 2, 5, 8, 7, 6, 3]; // 指定的旋转顺序  
+    let currentIndex = 0; // 初始奖品索引  
+    // 计算finalPrize 距离初始奖品索引 currentIndex 的距离
+    // 计算finalPrize在prizeOrder的index
+    const finalIndex = prizeOrder.indexOf(finalPrize);
+
+    // 计算需要旋转的次数
+    let totalRotations = this.data.rounds * prizeOrder.length + finalIndex; // 总共需要旋转的次数  
+    const animate = () => {
+      if (totalRotations > 0) {
+        currentIndex = (currentIndex + 1) % prizeOrder.length; // 更新当前索引  
+        this.setData({
+          currentPrize: prizeOrder[currentIndex]
+        });
+        totalRotations--; // 旋转次数减一  
+        // 如果还未旋转到finalPrize或者还未完成指定的旋转次数，则继续旋转  
+        if (this.data.currentPrize !== finalPrize || totalRotations > 0) {
+          setTimeout(animate, this.data.animationDuration);
+        }
+      }
+    }
+    // 开始旋转  
+    animate();
+
+    // 旋转结束后的处理
+    // 提示用户中奖信息
+    setTimeout(() => {
+      let _finalPrize = this.data.finalPrize
+      // _finalPrize = 0
+      this.setData({
+        subKey: false,
+        currentPrize: _finalPrize,
+        finalPrize: 0,
+        showPrize: true,
+        isPrizeSend: true,
+      })
+      // // finalPrizeInfo: this.data.lotteryActivityInfo.relation_prize_list.list[_finalPrize],
+      // this.getScore();
+      // this.getFreeNum()
+
+    }, this.data.animationDuration * prizeOrder.length * this.data.rounds + 1000);
+  },
+})

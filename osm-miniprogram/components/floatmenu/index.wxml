@@ -1,0 +1,27 @@
+<!-- floatType:  1 自定义图标按钮   2 单个分享按钮  3 筛选  4 分享/生成海报选择按钮 -->
+
+<view wx:if="{{floatType == '1'}}" class="float-icon share-icon dialog-icon topSe" id="float-icon" style="top:{{floatTop}}px;left:{{floatLeft}}px" bindtouchstart="moveStart" catchtouchmove="moveIng" bindtouchend="moveEnd">
+  <view class="menu-icon icon-shadow"><slot></slot></view>
+</view>
+
+<view wx:elif="{{floatType == '2'}}" class="float-icon share-icon" id="float-icon" style="top:{{floatTop}}px;left:{{floatLeft}}px" bindtouchstart="moveStart" catchtouchmove="moveIng" bindtouchend="moveEnd">
+  <view class="menu-icon icon-shadow"><slot></slot></view>
+</view>
+
+<view wx:elif="{{floatType == '3'}}" class="float-icon select-icon" id="float-icon" style="top:{{floatTop}}px;left:{{floatLeft}}px" bindtouchstart="moveStart" catchtouchmove="moveIng" bindtouchend="moveEnd">
+  <view class="menu-icon" catchtap="clickSelect"><image src="/images/select_icon.png" class="image"></image> 筛选</view>
+</view>
+
+<view wx:elif="{{floatType == '4'}}" class="float-icon share-icon" id="float-icon" style="top:{{floatTop}}px;left:{{floatLeft}}px" bindtouchstart="moveStart" catchtouchmove="moveIng" bindtouchend="moveEnd">
+  <view class="menu-icon share-icons" bindtap="clickFloat">{{menuIconText}}</view>
+  <view class="float-menu share2-icon {{isClick ? 'on' : ''}} {{isDown ? 'down' : ''}}"><slot name="item1"></slot></view>
+  <view class="float-menu creat-post-icon {{isClick ? 'on' : ''}} {{isRight ? 'right' : ''}}"><slot name="item2"></slot></view>
+  <slot name="mask"></slot>
+</view>
+
+<view wx:else class="float-icon shadow-warp bg-white margin-top"  id="float-icon" style="top:{{floatTop}}px;left:{{floatLeft}}px" bindtouchstart="moveStart" catchtouchmove="moveIng" bindtouchend="moveEnd">
+  <view class="menu-icon" catchtap="clickFloat"></view> 
+  <!-- {{menuIconText}} -->
+  <view wx:if="{{showSign}}" class="float-menu sign-icon {{isClick ? 'on' : ''}} {{isRight ? 'right' : ''}}" data-link="/pages/integral/signin?pageSource=SY" catchtap="goLink">签到</view>
+  <view class="float-menu publish-icon {{isClick ? 'on' : ''}} {{isDown ? 'down' : ''}}" data-link="/pages/personal/newContribute" catchtap="goLink">发稿</view>
+</view>

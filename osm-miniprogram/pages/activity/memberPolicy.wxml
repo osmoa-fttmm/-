@@ -1,0 +1,323 @@
+<!--pages/activity/memberPolicy.wxml-->
+<view class="policy-page">
+
+  <!-- ========== Hero ========== -->
+  <view class="policy-hero">
+    <view class="policy-hero-en">MEMBERSHIP POLICY</view>
+    <view class="policy-hero-title">欧诗漫百货渠道会员政策</view>
+    <view class="policy-hero-year">2026 版</view>
+    <view class="policy-hero-divider"></view>
+  </view>
+
+  <!-- ========== 一、会员等级 ========== -->
+  <view class="policy-section" wx:if="{{vis.section_level}}">
+    <view class="policy-section-num">{{nums.section_level}}</view>
+    <view class="policy-section-title">会员等级</view>
+    <view class="policy-section-divider"></view>
+
+    <view class="policy-level-list">
+      <!-- 蚌壳会员 -->
+      <view class="policy-member-card mc-shell" wx:if="{{vis.level_shell}}">
+        <view class="mc-texture"></view>
+        <view class="mc-satin"></view>
+        <view class="mc-body">
+          <view class="mc-eng">SHELL</view>
+          <view class="mc-name">蚌壳会员</view>
+          <view class="mc-divider"></view>
+          <view class="mc-desc">关注小程序或专柜登记即可</view>
+        </view>
+      </view>
+      <!-- 珍珠会员 -->
+      <view class="policy-member-card mc-pearl" wx:if="{{vis.level_pearl}}">
+        <view class="mc-texture"></view>
+        <view class="mc-satin"></view>
+        <view class="mc-body">
+          <view class="mc-eng">PEARL</view>
+          <view class="mc-name">珍珠会员</view>
+          <view class="mc-divider"></view>
+          <view class="mc-desc">累计实付满1元</view>
+        </view>
+      </view>
+      <!-- 金珍珠会员 -->
+      <view class="policy-member-card mc-gold" wx:if="{{vis.level_gold}}">
+        <view class="mc-texture"></view>
+        <view class="mc-satin"></view>
+        <view class="mc-body">
+          <view class="mc-eng">GOLD PEARL</view>
+          <view class="mc-name">金珍珠会员</view>
+          <view class="mc-divider"></view>
+          <view class="mc-desc">累计实付满1,200元</view>
+        </view>
+      </view>
+      <!-- 黑珍珠会员 -->
+      <view class="policy-member-card mc-black" wx:if="{{vis.level_black}}">
+        <view class="mc-texture"></view>
+        <view class="mc-satin"></view>
+        <view class="mc-shimmer"></view>
+        <view class="mc-body">
+          <view class="mc-eng">BLACK PEARL</view>
+          <view class="mc-name">黑珍珠会员</view>
+          <view class="mc-divider"></view>
+          <view class="mc-desc">累计实付满3,000元</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="policy-note" wx:if="{{vis.level_downgrade_note}}">
+      <view class="policy-note-text">降级说明：如在升级后的12个月内，未满足所需等级要求的实付金额，则会自动降级。如2025年1月升级黑珍珠会员，有效期至2025年12月，若2026年12月31日实付未满3,000元，则2027年1月1日降级；如实付满1,200元则降为金珍珠会员。</view>
+    </view>
+  </view>
+
+  <!-- ========== 二、会员权益 ========== -->
+  <view class="policy-section" wx:if="{{vis.section_benefit}}">
+    <view class="policy-section-num">{{nums.section_benefit}}</view>
+    <view class="policy-section-title">会员权益</view>
+    <view class="policy-section-divider"></view>
+
+    <!-- 2-1 积分兑礼 -->
+    <view class="policy-sub" wx:if="{{vis.benefit_exchange}}">
+      <view class="policy-sub-header">
+        <view class="policy-sub-num">1</view>
+        <view class="policy-sub-title">积分兑礼</view>
+      </view>
+      <view class="policy-text">积分当钱花！会员通过消费获得积分，根据不同积分可以兑换指定的产品、代金券、礼品券、护理券，不补差价；扣减相应积分后，积分余额继续累计，在积分失效前可再次兑换。具体营销政策以官方发布为准。</view>
+      <view class="policy-text">退换：自领取之日起三个工作日内，到所兑换的专柜办理退换。条件：礼品包装完整、无破损，非产品质量问题的退换，礼品应未使用、不影响二次兑换或销售。因产品质量产生的退换货除外。</view>
+    </view>
+
+    <!-- 2-2 二次回柜礼 -->
+    <view class="policy-sub" wx:if="{{vis.benefit_return_gift}}">
+      <view class="policy-sub-header">
+        <view class="policy-sub-num">2</view>
+        <view class="policy-sub-title">二次回柜礼</view>
+      </view>
+      <view class="policy-text">自入会月起，3个月内第二次光临开卡专柜（首次购买的专柜），购买欧诗漫任意产品，即可获得礼品一份（礼品以当月专柜政策为准）。</view>
+    </view>
+
+    <!-- 2-3 生日礼遇 -->
+    <view class="policy-sub" wx:if="{{vis.benefit_birthday}}">
+      <view class="policy-sub-header">
+        <view class="policy-sub-num">3</view>
+        <view class="policy-sub-title">生日礼遇</view>
+      </view>
+      <view class="policy-bullet">
+        <view class="policy-bullet-item">收到"欧诗漫美如珍珠"会员俱乐部的温馨短信祝福</view>
+        <view class="policy-bullet-item">生日首单双倍积分：生日当月购买欧诗漫产品，首单消费可获得购买金额等值的双倍积分</view>
+        <view class="policy-bullet-item">生日会员签到：金珍珠、黑珍珠会员，一年内有有效消费记录（实付消费金额>=1元且未退货），生日当月至欧诗漫专柜可免费领取生日礼品一份+代金券一张（具体以当月活动政策为准）</view>
+      </view>
+    </view>
+
+    <!-- 2-4 会员沙龙 -->
+    <view class="policy-sub" wx:if="{{vis.benefit_salon}}">
+      <view class="policy-sub-header">
+        <view class="policy-sub-num">4</view>
+        <view class="policy-sub-title">会员沙龙</view>
+      </view>
+      <view class="policy-bullet">
+        <view class="policy-bullet-item">新品上市，抢先免费体验</view>
+        <view class="policy-bullet-item">获邀参加"欧诗漫美如珍珠"丽颜荟、美课活动：美容、时尚、护肤、化妆、礼仪等讲座，参与互动并免费领取会员礼品</view>
+        <view class="policy-bullet-item">随时预约开卡专柜享受免费面部淡斑、紧致、祛黑头等，手部、眼部护理等项目（具体以柜台提供的护理项目为准）</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 三、积分 ========== -->
+  <view class="policy-section" wx:if="{{vis.section_point}}">
+    <view class="policy-section-num">{{nums.section_point}}</view>
+    <view class="policy-section-title">积分</view>
+    <view class="policy-section-divider"></view>
+
+    <!-- 3-1 获得积分 -->
+    <view class="policy-sub" wx:if="{{vis.point_earn}}">
+      <view class="policy-sub-header">
+        <view class="policy-sub-num">1</view>
+        <view class="policy-sub-title">获得积分</view>
+      </view>
+      <view class="policy-text">常规消费：按照消费金额1元=1分计算，符合积分奖励条件的按照相应标准进行奖励，累计到一定分数即可兑换相应积分产品/礼品。兑换礼品后，扣除相应积分。</view>
+      <view class="policy-text">多倍积分：生日会员生日当月首单消费消费按1元=2分计算（双倍积分）；遇节假日或特别促销活动可享多倍积分（时间以活动政策为准）。上述积分活动不重复累计，同一时间按最高倍积分惠享！</view>
+    </view>
+
+    <!-- 3-2 积分计算示例 -->
+    <view class="policy-sub" wx:if="{{vis.point_example}}">
+      <view class="policy-sub-header">
+        <view class="policy-sub-num">2</view>
+        <view class="policy-sub-title">积分计算示例</view>
+      </view>
+      <view class="policy-example">
+        <view class="policy-example-title">王女士消费案例</view>
+        <view class="policy-example-row">
+          <text class="policy-example-label">3月入会首次消费</text>
+          <text class="policy-example-value">198分</text>
+        </view>
+        <view class="policy-example-row">
+          <text class="policy-example-label">10月生日月消费480元(双倍)</text>
+          <text class="policy-example-value">960分</text>
+        </view>
+        <view class="policy-example-row">
+          <text class="policy-example-label">11月再次消费</text>
+          <text class="policy-example-value">550分</text>
+        </view>
+        <view class="policy-example-row policy-example-total">
+          <text class="policy-example-label">3-11月累计积分</text>
+          <text class="policy-example-value">1,708分</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 3-3 管理积分 -->
+    <view class="policy-sub" wx:if="{{vis.point_manage}}">
+      <view class="policy-sub-header">
+        <view class="policy-sub-num">3</view>
+        <view class="policy-sub-title">管理积分</view>
+      </view>
+      <view class="policy-text">积分有效期：积分为1年内有效，清零时间固定为每年1/1，获取积分后在获取满一年后的下一个1/1清零。举例：2025年获取的积分，会在2027/1/1清零。</view>
+      <view class="policy-text">积分查询：凭会员手机号码可在欧诗漫专柜查询；关注"欧诗漫珍粉造福社"微信小程序注册绑定后即可实时查询积分；可与您的美容顾问联络查询积分明细。</view>
+    </view>
+  </view>
+
+  <!-- ========== 四、珍珠币 ========== -->
+  <view class="policy-section" wx:if="{{vis.section_pearl_coin}}">
+    <view class="policy-section-num">{{nums.section_pearl_coin}}</view>
+    <view class="policy-section-title">珍珠币</view>
+    <view class="policy-section-divider"></view>
+
+    <!-- 4-1 获取珍珠币 -->
+    <view class="policy-sub" wx:if="{{vis.coin_earn}}">
+      <view class="policy-sub-header">
+        <view class="policy-sub-num">1</view>
+        <view class="policy-sub-title">获取珍珠币</view>
+      </view>
+
+      <view class="policy-inline-group">
+        <view class="policy-inline-group-title">签到</view>
+        <view class="policy-inline-list">
+          <view class="policy-inline-item">
+            <text class="inline-label">每日签到</text>
+            <text class="inline-val">+2</text>
+          </view>
+          <view class="policy-inline-item">
+            <text class="inline-label">连续7天</text>
+            <text class="inline-val">+15</text>
+          </view>
+          <view class="policy-inline-item">
+            <text class="inline-label">连续14天</text>
+            <text class="inline-val">+30</text>
+          </view>
+          <view class="policy-inline-item">
+            <text class="inline-label">连续30天</text>
+            <text class="inline-val">+100</text>
+          </view>
+        </view>
+        <view class="policy-text" style="font-size:24rpx;color:#999;margin-top:8rpx;">补签仅获连续签到奖励，无日常签到奖励</view>
+      </view>
+
+      <view class="policy-inline-group" wx:if="{{vis.coin_invite}}">
+        <view class="policy-inline-group-title">邀请新会员</view>
+        <view class="policy-inline-list">
+          <view class="policy-inline-item">
+            <text class="inline-label">邀请好友</text>
+            <text class="inline-val">+30</text>
+          </view>
+        </view>
+        <view class="policy-text" style="font-size:24rpx;color:#999;margin-top:8rpx;">每会员每年限12次</view>
+      </view>
+
+      <view class="policy-inline-group" wx:if="{{vis.coin_profile}}">
+        <view class="policy-inline-group-title">完善信息</view>
+        <view class="policy-inline-list">
+          <view class="policy-inline-item">
+            <text class="inline-label">绑定手机号</text>
+            <text class="inline-val">+100</text>
+          </view>
+          <view class="policy-inline-item">
+            <text class="inline-label">完善资料</text>
+            <text class="inline-val">+50</text>
+          </view>
+          <view class="policy-inline-item">
+            <text class="inline-label">完善收件地址</text>
+            <text class="inline-val">+50</text>
+          </view>
+        </view>
+        <view class="policy-text" style="font-size:24rpx;color:#999;margin-top:8rpx;">各项仅限获得1次</view>
+      </view>
+
+      <view class="policy-inline-group" wx:if="{{vis.coin_activity}}">
+        <view class="policy-inline-group-title">官方活动</view>
+        <view class="policy-inline-list">
+          <view class="policy-inline-item">
+            <text class="inline-label">参与主题活动</text>
+            <text class="inline-val">不等</text>
+          </view>
+          <view class="policy-inline-item">
+            <text class="inline-label">接收消费提醒</text>
+            <text class="inline-val">+30</text>
+          </view>
+          <view class="policy-inline-item">
+            <text class="inline-label">添加到我的小程序</text>
+            <text class="inline-val">+30</text>
+          </view>
+          <view class="policy-inline-item">
+            <text class="inline-label">添加企业微信</text>
+            <text class="inline-val">+100</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 4-2 有效期 -->
+    <view class="policy-sub" wx:if="{{vis.coin_validity}}">
+      <view class="policy-sub-header">
+        <view class="policy-sub-num">2</view>
+        <view class="policy-sub-title">珍珠币有效期</view>
+      </view>
+      <view class="policy-text">珍珠币有效期为自获取之日起至次年12月31日。例如，2025年获取的珍珠币，将于2026年12月31日24:00清零。每年12月1日至31日，我们将通过短信或微信公众号提醒您及时使用即将清零的珍珠币。</view>
+    </view>
+
+    <!-- 4-3 消费珍珠币 -->
+    <view class="policy-sub" wx:if="{{vis.coin_spend}}">
+      <view class="policy-sub-header">
+        <view class="policy-sub-num">3</view>
+        <view class="policy-sub-title">消费珍珠币</view>
+      </view>
+      <view class="policy-bullet">
+        <view class="policy-bullet-item">补签：会员可使用珍珠币进行补签，5珍珠币/次</view>
+        <view class="policy-bullet-item">参与抽奖：珍粉造福社定期举行抽奖活动，具体规则以活动页面公示为准</view>
+        <view class="policy-bullet-item">兑换礼品：会员可使用珍珠币兑换礼品，消耗数额以所选礼品对应数额为准</view>
+      </view>
+    </view>
+
+    <!-- 4-4 珍珠币适用范围 -->
+    <view class="policy-sub" wx:if="{{vis.coin_scope}}">
+      <view class="policy-sub-header">
+        <view class="policy-sub-num">4</view>
+        <view class="policy-sub-title">珍珠币适用范围</view>
+      </view>
+      <view class="policy-text">珍珠币只能在小程序"欧诗漫珍粉造福社"内，按照其相关规则使用。</view>
+    </view>
+  </view>
+
+  <!-- ========== 五、其它 ========== -->
+  <view class="policy-section" wx:if="{{vis.section_other}}">
+    <view class="policy-section-num">{{nums.section_other}}</view>
+    <view class="policy-section-title">其它</view>
+    <view class="policy-section-divider"></view>
+
+    <view class="policy-bullet">
+      <view class="policy-bullet-item" wx:if="{{vis.other_update_info}}">会员资料如有变更，请至您的开卡专柜/与您的美容顾问联络，凭会员信息更新会员资料</view>
+      <view class="policy-bullet-item" wx:if="{{vis.other_counter_change}}">开卡专柜如有变更，与您的美容顾问联络进行修改</view>
+      <view class="policy-bullet-item" wx:if="{{vis.other_policy_consult}}">会员政策可通过开卡专柜/与您的美容顾问联络进行咨询</view>
+      <view class="policy-bullet-item" wx:if="{{vis.other_fill_info}}">为更好的为您服务，保障您的会员权益，入会时请您详实填写个人资料，尤其是姓名、手机号</view>
+      <view class="policy-bullet-item" wx:if="{{vis.other_points_national}}">会员积分全国通用，具体可兑换的专柜以小程序公示为准</view>
+      <view class="policy-bullet-item" wx:if="{{vis.other_unique_member}}">每名会员只能拥有唯一的欧诗漫会籍，仅限本人使用，不得转让他人</view>
+      <view class="policy-bullet-item" wx:if="{{vis.other_upgrade_notice}}">欧诗漫不定期会升级会员制度细则，并在"欧诗漫美如珍珠"微信公众号进行公示</view>
+      <view class="policy-bullet-item" wx:if="{{vis.other_miniprogram_query}}">会员可通过"欧诗漫珍粉造福社"微信小程序查询个人基本信息、订单记录、积分明细及优惠券详情。若遇信息不一致的情况，以小程序官方系统记录为准</view>
+    </view>
+  </view>
+
+  <!-- ========== 底部署名 ========== -->
+  <view class="policy-footer">
+    <view class="policy-footer-line">浙江欧诗漫美容科技有限公司</view>
+    <view class="policy-footer-line">百货事业部</view>
+    <view class="policy-footer-line">2026年4月24日</view>
+  </view>
+
+</view>

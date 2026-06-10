@@ -1,0 +1,12 @@
+<block wx:if="{{showPage}}">
+    <view wx:if="{{isSkeleton}}" class="page-loading">
+      <van-loading size="24px" vertical>加载中...</van-loading>
+    </view>
+    <van-empty 
+        description="{{ isSignSuccess == true ? '签到成功' : '签到失败,请重试' }}"  
+        image="{{ isSignSuccess == true ? 'https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/53cfee74-0122-4743-996e-b34d18d05b44.gif' : 'error'}}"
+    >   
+    <van-button bindtap="goHome" round type="primary" class="bottom-button">返回首页</van-button>
+    </van-empty>
+</block>
+

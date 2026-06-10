@@ -1,0 +1,27 @@
+<!-- packagePerson/pages/shop/limit.wxml -->
+<view class="body">
+  <view class="info-card">
+    <van-cell-group title='线上总实收'>
+      <van-cell title="合计" value="{{totalInfo}}" />
+    </van-cell-group>
+  </view>
+  <block wx:for="{{cityInfo}}" wx:key="city" wx:for-index="idx">
+    <view class="info-card">
+      <van-cell-group title='排名{{orderNum[idx]}}：{{item.city}}线上总实收'>
+        <van-cell title="城市" value="{{item.city}}" />
+        <van-cell title="合计" value="{{item.total}}" />
+      </van-cell-group>
+    </view>
+  </block>
+  <block wx:for="{{orderInfo}}" wx:key="unique" wx:for-index="idx">
+    <view class="info-card">
+      <van-cell-group title='排名{{orderNum[idx]}}：个人信息'>
+        <van-cell title="openid" value="{{item.openid}}" />
+        <van-cell title="合计" value="{{item.total}}" />
+        <van-cell title="小程序内昵称" value="{{item.userInfo.nick_name}}" />
+        <van-cell title="小程序内授权手机号" value="{{item.userInfo.phone}}" />
+        <van-cell title="小程序内所属门店" value="{{item.userInfo.cs_store}}" />
+      </van-cell-group>
+    </view>
+  </block>
+</view>

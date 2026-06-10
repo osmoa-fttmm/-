@@ -1,0 +1,52 @@
+<view class="container-box" style="background: url({{bg}}) no-repeat;background-size: 100% 100%;background-position: center;">
+    <view class="logo-box" style="background: url({{logo}}) no-repeat;background-size: 100% 100%;background-position: center center;"></view>
+    <view class="flex-row">
+        <view class="threadUp-box shakey" style="background: url({{threadUp}}) no-repeat;background-size: 100% 100%;background-position: center center;"></view>
+        <view class="textBg-box" style="background: url({{textBg}}) no-repeat;background-size: 100% 100%;background-position: center center;"></view>
+    </view>
+    <view class="flex-row inbetweeningLeft-main">
+        <view class="inbetweeningLeft-box shakey" style="background: url({{inbetweeningLeft}}) no-repeat;background-size: 100% 100%;background-position: center center;"></view>
+        <view class="inbetweeningRight-box shakex" style="background: url({{inbetweeningRight}}) no-repeat;background-size: 100% 100%;background-position: center center;"></view>
+        <view class="loveUp-box shakey" style="background: url({{loveUp}}) no-repeat;background-size: 100% 100%;background-position: center center;"></view>
+        <view class="loveDown-box shakex" style="background: url({{loveDown}}) no-repeat;background-size: 100% 100%;background-position: center center;"></view>
+        <view class="goldBase-box shakex" style="background: url({{goldBase}}) no-repeat;background-size: 100% 100%;background-position: center center;"></view>
+        <view class="threadDown-box shakey" style="background: url({{threadDown}}) no-repeat;background-size: 100% 100%;background-position: center center;"></view>
+        <view class="lightning-box shakex" style="background: url({{lightning}}) no-repeat;background-size: 100% 100%;background-position: center center;"></view>
+    </view>
+    <view class="bottom-height">
+        <view class="redBase-box" style="background: url({{redBase}}) no-repeat;background-size: 100% 100%;background-position: center center;">
+            <view catch:tap="goGame" class="button-box" style="background: url({{button}}) no-repeat;background-size: 100% 100%;background-position: center center;">
+                立即开抢 GO
+            </view>
+        </view>
+    </view>
+    <view class="arrow-left-box">
+        <van-icon name="arrow-left" size="25px" color="white" />
+    </view>
+    <van-overlay show="{{ showEndPopup }}" z-index="1000">
+        <view class="un-can-join-box">
+            <view class="un-can-join-main">
+                <view class="un-can-join-title">来晚了</view>
+                <block wx:if="{{ isJoinHistory && isJoinDone }}">
+                    <view class="un-can-join-subtitle">活动已结束，您已参与（奖励以实际发放为准）</view>
+                    <view class="un-can-join-operation-box1">
+                        <view class="un-can-join-operation-item">
+                            <van-button type="default" catch:tap="goHome">返回主页</van-button>
+                        </view>
+                        <view class="un-can-join-operation-item">
+                            <van-button color="#b779f1" catch:tap="goExchange">去核销</van-button>
+                        </view>
+                    </view>
+                </block>
+                <block wx:else>
+                    <view class="un-can-join-subtitle">活动已结束</view>
+                    <view class="un-can-join-operation-box2">
+                        <view class="un-can-join-operation-item">
+                             <van-button color="#b779f1" catch:tap="goHome">返回主页</van-button>
+                        </view>
+                    </view>
+                </block>
+            </view>
+        </view>
+    </van-overlay>
+</view>

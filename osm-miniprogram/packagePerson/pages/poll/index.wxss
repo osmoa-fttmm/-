@@ -1,0 +1,176 @@
+/* packagePerson/pages/poll/index.wxss */
+
+/* =========================================================================
+   0. Page Base
+   ========================================================================= */
+.poll-page { background-color: #f7f8fa; min-height: 100vh; padding: 24rpx; box-sizing: border-box; }
+.poll-hidden { display: none; }
+.poll-main { transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1); transform-origin: top center; }
+
+/* =========================================================================
+   1. Skeleton Screen Shimmer 骨架屏流光
+   ========================================================================= */
+.poll-skeleton { padding: 24rpx; background-color: #f7f8fa; min-height: 100vh; }
+.sk-header { background: #fff; border-radius: 16rpx; padding: 24rpx; margin-bottom: 24rpx; }
+.sk-cell { background: #f0f0f0; border-radius: 8rpx; margin-bottom: 16rpx; }
+.sk-cell:last-child { margin-bottom: 0; }
+.sk-timeline { padding: 0 24rpx; }
+.sk-tl-item { display: flex; align-items: flex-start; margin-bottom: 32rpx; gap: 20rpx; }
+.sk-tl-dot { width: 24rpx; height: 24rpx; border-radius: 50%; background: #f0f0f0; flex-shrink: 0; margin-top: 8rpx; }
+.sk-tl-line { width: 4rpx; height: 60rpx; background: #f0f0f0; flex-shrink: 0; margin-top: 8rpx; display: none; }
+.sk-tl-content { flex: 1; height: 80rpx; background: #f0f0f0; border-radius: 12rpx; }
+
+.shimmer { position: relative; overflow: hidden; }
+.shimmer::after {
+    content: "";
+    position: absolute; top: 0; left: -150%; width: 100%; height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%);
+    animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer { 100% { left: 150%; } }
+
+/* =========================================================================
+   2. Staggered Entrance 分步入场
+   ========================================================================= */
+.fade-in-up {
+    opacity: 0; transform: translateY(40rpx);
+    animation: fadeInUp 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+@keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+/* =========================================================================
+   3. Card 卡片
+   ========================================================================= */
+.poll-card {
+    background: #fff; border-radius: 20rpx; padding: 32rpx; margin-bottom: 24rpx;
+    box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+/* ── 签收状态 tag ── */
+.poll-sign-status {
+    display: inline-flex; align-items: center; gap: 8rpx;
+    padding: 8rpx 20rpx; border-radius: 10rpx; font-size: 24rpx; font-weight: 600; margin-bottom: 24rpx;
+    min-height: 44rpx; box-sizing: border-box;
+}
+.poll-sign-status van-icon{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44rpx;
+    min-height: 44rpx;
+}
+.poll-sign-status.signed   { background: #f6ffed; color: #07c160; }
+.poll-sign-status.transit   { background: #e6f7ff; color: #1890ff; }
+.poll-sign-status.no-info   { background: #fff7e6; color: #faad14; }
+
+/* ── info grid ── */
+.poll-info-grid { display: flex; flex-direction: column; gap: 20rpx; }
+.poll-info-item { display: flex; align-items: baseline; gap: 16rpx; }
+.poll-info-label { font-size: 26rpx; color: #999; width: 130rpx; flex-shrink: 0; }
+.poll-info-value { font-size: 28rpx; color: #333; font-weight: 500; flex: 1; word-break: break-all; }
+.poll-info-sub { font-size: 22rpx; color: #c8c9cc; margin-left: 8rpx; }
+.poll-info-link { color: #1890ff; }
+.poll-info-copy {
+    font-size: 22rpx; color: #1890ff; border: 1rpx solid #1890ff;
+    padding: 4rpx 14rpx; border-radius: 8rpx; flex-shrink: 0;
+}
+.poll-info-nu { position: relative; }
+
+/* =========================================================================
+   4. Button State Morphing 按钮加载态切换
+   ========================================================================= */
+.poll-refresh-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: max-content; min-width: 140rpx; height: 64rpx; padding: 0 28rpx;
+    margin: 28rpx 0 0 auto; border-radius: 32rpx;
+    background: linear-gradient(135deg, #1890ff, #40a9ff); color: #fff;
+    font-size: 24rpx; font-weight: 500;
+    transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    min-height: 44rpx; box-sizing: border-box;
+}
+.poll-refresh-btn van-icon{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44rpx;
+    min-height: 44rpx;
+}
+.poll-refresh-btn.loading {
+    width: 64rpx !important; min-width: 64rpx; padding: 0;
+    border-radius: 50%; pointer-events: none;
+}
+.poll-refresh-btn.success {
+    background: linear-gradient(135deg, #07c160, #38d97a) !important;
+    box-shadow: 0 8rpx 20rpx rgba(7,193,96,0.25);
+}
+.poll-refresh-btn.error {
+    background: linear-gradient(135deg, #fa5151, #ff7875) !important;
+    box-shadow: 0 8rpx 20rpx rgba(250,81,81,0.25);
+    animation: shake 0.45s;
+}
+@keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-8rpx); }
+    50% { transform: translateX(8rpx); }
+    75% { transform: translateX(-8rpx); }
+}
+
+/* =========================================================================
+   5. Timeline 物流轨迹
+   ========================================================================= */
+.poll-section-title { font-size: 32rpx; font-weight: 600; color: #333; margin-bottom: 28rpx; }
+.poll-timeline { padding-left: 8rpx; }
+.poll-tl-item { display: flex; gap: 20rpx; min-height: 100rpx; }
+.poll-tl-left { display: flex; flex-direction: column; align-items: center; width: 24rpx; flex-shrink: 0; padding-top: 6rpx; }
+.poll-tl-dot {
+    width: 16rpx; height: 16rpx; border-radius: 50%;
+    background: #dcdee0; flex-shrink: 0;
+    transition: all 0.3s;
+}
+.poll-tl-dot.active { width: 20rpx; height: 20rpx; background: #07c160; box-shadow: 0 0 0 6rpx rgba(7,193,96,0.15); }
+.poll-tl-line { flex: 1; width: 2rpx; background: #ebedf0; margin: 6rpx 0; }
+.poll-tl-right { flex: 1; padding-bottom: 28rpx; }
+.poll-tl-time { font-size: 24rpx; color: #999; margin-bottom: 6rpx; }
+.poll-tl-text { font-size: 26rpx; color: #333; line-height: 1.6; }
+.poll-tl-active .poll-tl-time { color: #07c160; font-weight: 500; }
+.poll-tl-active .poll-tl-text { color: #07c160; font-weight: 500; }
+
+/* =========================================================================
+   6. Empty 空状态
+   ========================================================================= */
+.poll-empty {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 80rpx 40rpx; text-align: center;
+}
+.poll-empty-text { font-size: 28rpx; color: #969799; margin-top: 24rpx; }
+.poll-empty-hint { font-size: 24rpx; color: #c8c9cc; margin-top: 12rpx; }
+
+/* =========================================================================
+   7. Push-back Transition 后推过渡
+   ========================================================================= */
+.poll-main.push-back {
+    transform: scale(0.95); filter: blur(2px); opacity: 0.7;
+}
+
+/* =========================================================================
+   8. Outcome Feedback / Blur & Scale 操作结果反馈 + 模糊缩放转场
+   ========================================================================= */
+.poll-result-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.35); backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 500; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+}
+.poll-result-overlay.show { opacity: 1; pointer-events: auto; }
+.poll-result-box {
+    background: #fff; border-radius: 24rpx; padding: 60rpx 80rpx;
+    display: flex; flex-direction: column; align-items: center; gap: 20rpx;
+    box-shadow: 0 16rpx 48rpx rgba(0,0,0,0.12);
+}
+.result-pop {
+    transform: scale(0.8); opacity: 0;
+    animation: resultPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.05s forwards;
+}
+@keyframes resultPop { to { transform: scale(1); opacity: 1; } }
+.poll-result-text { font-size: 28rpx; color: #333; font-weight: 500; }

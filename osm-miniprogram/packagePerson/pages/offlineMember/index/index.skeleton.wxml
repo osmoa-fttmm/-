@@ -1,0 +1,75 @@
+<!--
+骨架屏 — 专柜会员中心（已优化：去除真实用户数据）
+-->
+<template name="skeleton">
+  <view class="sk-container">
+    <view class="container ab">
+      <!-- 导航栏 -->
+      <view is="components/header/header">
+        <view class="header--my-header header-bg">
+          <view class="header--header-box" style="margin-top:48px;margin-bottom:10px;min-height:32px;">
+            <view class="header--left-icon" style="position:initial;width:87px;height:32px;line-height:32px;margin-top:0px">
+              <view is="miniprogram_npm/@vant/weapp/icon/index" class="header--arrow-left">
+                <view class="van-icon icon-index--van-icon van-icon-arrow-left icon-index--van-icon-arrow-left sk-pseudo sk-pseudo-circle" style="true"></view>
+              </view>
+              <view is="miniprogram_npm/@vant/weapp/icon/index" class="header--home-icon">
+                <view class="van-icon icon-index--van-icon van-icon-wap-home icon-index--van-icon-wap-home sk-pseudo sk-pseudo-circle" style="true"></view>
+              </view>
+            </view>
+            <view class="sk-block sk-image" style="width:180rpx;height:32px;margin-left:7px;border-radius:8rpx;"></view>
+          </view>
+        </view>
+        <view class="header--proup-up header-bg" style="height:90px;"></view>
+      </view>
+
+      <!-- 会员卡占位 -->
+      <view class="member-card-wrap" style="padding:0 32rpx;">
+        <view class="sk-card-placeholder sk-image"></view>
+      </view>
+
+      <!-- 累计消费占位 -->
+      <view class="upgrade-card">
+        <view style="display:flex;align-items:center;">
+          <view class="sk-block sk-image" style="width:260rpx;height:28rpx;border-radius:8rpx;"></view>
+        </view>
+      </view>
+
+      <!-- Tab 栏占位 -->
+      <view class="tab-bar">
+        <view style="display:flex;align-items:center;justify-content:center;flex:1;">
+          <view class="sk-block sk-image" style="width:80rpx;height:30rpx;border-radius:8rpx;"></view>
+        </view>
+        <view style="display:flex;align-items:center;justify-content:center;flex:1;">
+          <view class="sk-block sk-image" style="width:80rpx;height:30rpx;border-radius:8rpx;"></view>
+        </view>
+      </view>
+
+      <!-- 列表占位 -->
+      <view class="main flex-1">
+        <view class="list-wrap">
+          <!-- 日期筛选占位 -->
+          <view class="date-filter">
+            <view class="sk-block sk-image" style="width:28rpx;height:28rpx;border-radius:6rpx;"></view>
+            <view class="sk-block sk-image" style="width:80rpx;height:28rpx;border-radius:14rpx;margin-left:16rpx;"></view>
+            <view class="sk-block sk-image" style="width:100rpx;height:28rpx;border-radius:14rpx;margin-left:12rpx;"></view>
+          </view>
+
+          <!-- 记录卡片占位 x4 -->
+          <view class="scroll-box">
+            <view class="integral-card" wx:for="{{[1,2,3,4]}}" wx:key="*this">
+              <view class="integral-row">
+                <view class="integral-info">
+                  <view class="sk-block sk-image" style="width:160rpx;height:28rpx;border-radius:8rpx;"></view>
+                  <view class="integral-meta" style="margin-top:12rpx;">
+                    <view class="sk-block sk-image" style="width:240rpx;height:22rpx;border-radius:6rpx;"></view>
+                  </view>
+                </view>
+                <view class="sk-block sk-image" style="width:100rpx;height:32rpx;border-radius:8rpx;"></view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>

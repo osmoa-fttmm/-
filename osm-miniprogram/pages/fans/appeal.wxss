@@ -1,0 +1,13 @@
+.container{
+  background-color: #fafafa;
+  padding: 40rpx 30rpx;
+  box-sizing: border-box;
+}
+.texts{
+  width: 100%;
+  min-height: 520rpx;
+  background-color: #fff;
+  box-sizing: border-box;
+  padding: 30rpx;
+  margin-bottom: 70rpx;
+}

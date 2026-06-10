@@ -1,0 +1,7 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "奖品兑换详情",
+  "usingComponents": {
+    "x-header": "/components/header/header"
+  }
+}

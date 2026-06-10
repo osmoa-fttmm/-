@@ -1,0 +1,99 @@
+<!-- xx -->
+<view class="container">
+    <!-- xx -->
+    <view class="exchange-mode">
+        <van-switch checked="{{ checked }}" bind:change="onChangeCheck" />
+        <text class="exchange-mode-text" selectable="false" space="false" decode="false">仅看自己</text>
+    </view>
+    <scroll-view class="" scroll-x="false" scroll-y="true" scroll-top="0" scroll-into-view="" scroll-with-animation="false" enable-back-to-top="false" bindscrolltoupper="" bindscrolltolower="" bindscroll="">
+        <!-- <view class="placeholder"></view> -->
+        <block wx:for="{{list}}">
+            <view class="cu-card dynamic">
+                <view class="cu-item shadow box-shadow">
+                    <view class="cu-list menu-avatar">
+                        <view class="cu-item">
+                            <view catchtap="goUser" data-name="{{item.fans_info.nick_name}}" data-url="{{item.fans_info.headimgurl}}" data-phone="{{item.phone}}" class="cu-avatar round lg" style="background-image:url({{item.fans_info.headimgurl}});"></view>
+                            <view class="content flex-sub">
+                                <view>{{item.fans_info.nick_name}}</view>
+                                <view class="text-gray text-sm flex justify-between">
+                                    {{item.create_at}}
+                                </view>
+                            </view>
+                            <view wx:if="{{checked}}" catchtap="del" data-id="{{item.id}}" class="cu-tag bg-red">
+                                删除
+                            </view>
+                        </view>
+                    </view>
+                    <view class="text-content" data-id="{{item.id}}" catchtap="comment">
+                        {{item.content}}
+                    </view>
+                    <view class="grid flex-sub padding-lr col-3 grid-square}}" wx:if="{{item.have_pic == '1'}}">
+                        <block wx:for="{{item.cover_pictures}}" wx:for-item="subitem">
+                            <view data-url="{{subitem}}" catchtap="showPicPopup" class="bg-img " style="background-image:url({{subitem}});"></view>
+                        </block>
+                    </view>
+                    <view class="{{item.is_praise ? 'text-red' : 'text-gray'}} text-sm text-right padding" data-id="{{item.id}}" catchtap="changePraise">
+                        <text class="cuIcon-appreciatefill margin-lr-xs"></text>
+                        {{item.praise}}
+                    </view>
+                    <!-- xx -->
+                    <view wx:if="{{item.praise > 0}}" class="praise-name-box">
+                        <van-icon color="white" name="like-o" />
+                        <!-- xx -->
+                        <view class="praise-name-box-text">{{item.praiseNameStr}}</view>
+                    </view>
+                    <view class="comment-name-box" wx:if="{{item.isHaveComment}}">
+                        <block wx:for="{{item.comment_info}}" wx:key="index" wx:for-item="subitem">
+                            <view catchtap="commentReply" data-id="{{item.id}}" data-name="{{subitem.name}}" data-content="{{subitem.content}}" wx:if="{{subitem.type == '1' || subitem.type == 1}}" class="comment-name-box-text">
+                                {{subitem.name}}：{{subitem.content}}
+                            </view>
+                            <view catchtap="commentReply" data-id="{{item.id}}" data-name="{{subitem.name}}" data-content="{{subitem.content}}" wx:if="{{subitem.type == '2' || subitem.type == 2}}" class="comment-name-box-text">
+                                {{subitem.name}} 回复 {{subitem.named}} ：{{subitem.content}}
+                            </view>
+                        </block>
+                    </view>
+                    <view class="safe-height"></view>
+                </view>
+            </view>
+        </block>
+        <!-- 占位 -->
+        <!-- xx -->
+        <van-divider contentPosition="center" catchtap="getMore">{{loadText}}</van-divider>
+        <view class="placeholder"></view>
+    </scroll-view>
+    <!-- xx -->
+    <view class="add">
+        <van-button type="info" block round bind:click="goAdd">发 布 动 态</van-button>
+    </view>
+    <!-- 图片放大查看 -->
+    <van-popup show="{{ showPic }}" bind:close="onClosePic" closeable>
+        <!-- xx -->
+        <view class="image-show">
+            <image class="image-show" src="{{currentShowPic}}" mode="aspectFit" lazy-load="false" binderror="" bindload=""></image>
+        </view>
+    </van-popup>
+    <van-popup round closeable show="{{ showCommentInput }}" position="bottom" custom-style="height: 40%;" bind:close="onCloseCommentInput">
+        <!-- xx -->
+        <view class="comment-input-box">
+            <van-cell-group>
+                <van-field maxlength="{{100}}" model:value="{{ commentMessage }}" label="评论该条朋友圈(最多100字)" type="textarea" placeholder="请输入留言" autosize border="{{ false }}" />
+            </van-cell-group>
+        </view>
+        <!-- xx -->
+        <view class="comment-input-button" catchtap="commentSubmit">提交</view>
+    </van-popup>
+    <van-popup round closeable show="{{ commentReplyShow }}" position="bottom" custom-style="height: 40%;" bind:close="onCloseCommentReplyInput">
+        <!-- xx -->
+        <view class="comment-input-box">
+            <!-- xx -->
+            <van-cell title="{{currentReplyName}}" value="{{currentContent}}" />
+            <van-cell-group>
+                <van-field maxlength="{{50}}" model:value="{{ commentReplyMessage }}" label="回复：{{currentReplyName}}" type="textarea" placeholder="请输入回复" autosize border="{{ false }}" />
+            </van-cell-group>
+        </view>
+        <!-- xx -->
+        <view class="comment-input-button" catchtap="commentReplySubmit">提交</view>
+    </van-popup>
+    <!-- xx -->
+    <view class="safe-height"></view>
+</view>

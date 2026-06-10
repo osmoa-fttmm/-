@@ -1,0 +1,18 @@
+<!-- 培训通 - 签到 - 主页面 -->
+<xx-calendar use_date_arr="{{use_date_arr}}" bind:selectDate="changeDate"></xx-calendar>
+<!-- sign in button -->
+<view class="sign-in-box" bindtap="clickSignin">
+    点此签到
+</view>
+<!-- rule-label -->
+<view class="label">
+    签到规则说明
+</view>
+<view class="rule">
+    <block wx:for="{{ruleList}}" wx:key="index">
+        <!-- rule-item -->
+        <view class="rule-item">
+            {{item}}
+        </view>
+    </block>
+</view>

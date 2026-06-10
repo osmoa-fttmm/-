@@ -1,0 +1,25 @@
+<!--pages/activity/userAgreement.wxml-->
+<view class="agreement-page">
+
+  <!-- ========== Hero ========== -->
+  <view class="policy-hero">
+    <view class="policy-hero-en">USER PRIVACY &amp; TERMS</view>
+    <view class="policy-hero-title">用户隐私及使用条款</view>
+    <view class="policy-hero-divider"></view>
+  </view>
+
+  <!-- ========== 正文卡片 ========== -->
+  <view class="policy-body">
+    <!-- 加载态：首次加载且暂无任何内容时才展示 loading -->
+    <view wx:if="{{loading && !content}}" class="policy-loading">
+      <van-loading size="40rpx" color="#C4A08A">加载中</van-loading>
+    </view>
+
+    <!-- 内容态：rich-text 渲染 HTML -->
+    <rich-text wx:if="{{content}}" class="policy-rich" nodes="{{content}}"></rich-text>
+
+    <!-- 空/失败态：加载结束但无内容，点击重试 -->
+    <view wx:if="{{!loading && !content}}" class="policy-empty" bindtap="onRetry" hover-class="policy-empty-active">加载失败，点击重试</view>
+  </view>
+
+</view>

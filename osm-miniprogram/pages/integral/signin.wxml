@@ -1,0 +1,86 @@
+<!-- 锁页面滚动（van-popup 的 lockScroll 只锁 overlay 区不锁 page，必须由 page-meta 锁 page 自身防止背景穿透）
+     依赖 wechat-van-popup-page-meta-3-piece skill · 参考 ISSUE-103 / ISSUE-108 落地模板 -->
+<page-meta page-style="{{ signRuleLayer ? 'overflow: hidden;' : '' }}"></page-meta>
+
+<view class="page-wrap ab" hidden="{{!showDiv}}">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" header-bg="header-bg"/>
+  <scroll-view type="list" scroll-y="true" class="scroll-area" scroll-top="{{scrollTopNum}}" style="height:{{$.screenHeight - $.topLift}}px">
+
+    <!-- 签到主卡片 -->
+    <view class="signin-hero entrance-item {{showDiv ? 'entrance-visible' : ''}}" style="--delay:0s">
+      <view class="hero-avatar">
+        <image src="{{$.userInfo.headimgurl}}" mode="aspectFill"></image>
+      </view>
+      <view class="hero-greeting">{{$.userInfo.nickName}}</view>
+      <view class="hero-coin">
+        <text class="hero-coin-num">{{coinNum}}</text>
+        <text class="hero-coin-label">珍珠币</text>
+      </view>
+      <view class="hero-btn {{isSign ? 'hero-btn-done' : 'hero-btn-active'}}" catchtap="addSign">
+        {{isSign ? '今日已签到' : '立即签到'}}
+      </view>
+      <view class="hero-rule" catchtap="showRuleLayer">签到规则</view>
+    </view>
+
+    <!-- 签到统计 -->
+    <view class="stats-row entrance-item {{showDiv ? 'entrance-visible' : ''}}" style="--delay:0.08s">
+      <view class="stat-card">
+        <view class="stat-num">{{signDays}}</view>
+        <view class="stat-label">本月签到(天)</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-card">
+        <view class="stat-num" wx:if="{{!finish}}">{{number}}</view>
+        <view class="stat-num" wx:else>--</view>
+        <view class="stat-label" wx:if="{{!finish}}">累计{{number}}天 额外{{coins}}珍珠币</view>
+        <view class="stat-label" wx:else>本月奖励已领完</view>
+      </view>
+    </view>
+
+    <!-- 日历卡片 -->
+    <view class="calendar-card entrance-item {{showDiv ? 'entrance-visible' : ''}}" style="--delay:0.16s">
+      <x-calendar
+        id="signCalendar"
+        signed-dates="{{signedDateList}}"
+        is-signed="{{isSign}}"
+        min-date="{{minDate}}"
+        max-date="{{maxDate}}"
+        bind:select="clickDay"
+        bind:monthchange="onCalendarMonthChange"
+      />
+    </view>
+
+
+    <view style="height:60rpx"></view>
+  </scroll-view>
+
+  <!-- 签到成功浮层 -->
+  <view class="success-overlay" hidden="{{ !signSuccess }}" catchtap="closeLayer">
+    <view class="success-card" catchtap="">
+      <view class="success-title">{{signType == 1 ? '签到成功' : '补签成功'}}</view>
+      <view wx:if="{{addScore > 0}}" class="success-score">+{{addScore}} 珍珠币</view>
+      <view class="success-days">本月已连续签到 {{continuousSignInDay}} 天</view>
+      <view class="success-tip">{{signType == 1 ? signExplain : reissueExplain}}</view>
+      <view class="success-close" catchtap="closeLayer">知道了</view>
+    </view>
+  </view>
+
+  <!-- 分享按钮 -->
+  <button wx:if="{{$.isVip || $.isBan}}" class="share-float" open-type="share">分享</button>
+
+  <!-- 签到规则底部弹窗 -->
+  <van-popup show="{{signRuleLayer}}" position="bottom" round closeable
+    bind:close="closeRuleLayer"
+    custom-style="height:60%;background:#FDFEFF;border-radius:32rpx 32rpx 0 0;"
+    z-index="200"
+    overlay-style="background:rgba(0,0,0,0.4);backdrop-filter:blur(6px);">
+    <view class="rule-popup">
+      <view class="rule-popup-title">签到规则</view>
+      <scroll-view scroll-y class="rule-popup-body">
+        <rich-text class="rule-content" nodes="{{ruleTexts}}"></rich-text>
+      </scroll-view>
+    </view>
+  </van-popup>
+  <van-dialog id="van-dialog" />
+  <van-toast id="van-toast" />
+</view>

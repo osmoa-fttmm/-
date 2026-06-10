@@ -1,0 +1,93 @@
+.th, .tr{
+  position: relative;
+  display: -webkit-flex;
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 622rpx;
+  color: #6D7278;
+  font-size: 28rpx;
+}
+.tr{
+  flex-wrap: wrap;
+}
+.th{
+  height: 60rpx;
+  background-color: #F2F3F6;
+  margin-top: 32rpx;
+  margin-bottom: 15rpx;
+}
+.th .td, .tbody .td .span{
+  height: 60rpx;
+  line-height: 60rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.th-handle{
+  opacity: 0;
+}
+.td{
+  height: 60rpx;
+  padding: 0 15rpx;
+}
+.td.flex-1{
+  box-flex: 1;
+  -moz-box-flex: 1;
+  -ms-flex: 1;
+  -webkit-box-flex: 1;
+  flex: 1;
+}
+.handle{
+  color: #1677FF;
+}
+.tbody{
+  width: 100%;
+  height: auto;
+}
+.tbody.maxHeight{
+  max-height: 500rpx;
+}
+.no-data{
+  color: #C1C4CB;
+  font-size: 28rpx;
+  text-align: center;
+  margin-top: 30rpx;
+}
+.no-data.loading{
+  margin: 30px 0;
+}
+.tbody .td .icon{
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 0;
+  font-size: 36rpx;
+  color: #000;
+}
+.c-tbody{
+  width: 100%;
+  max-height: 250rpx;
+}
+.c-table{
+  width: 100%;
+  display: block;
+}
+.c-table .th{
+  margin-top: 10rpx;
+}
+.c-table .td1{
+  width: 130rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.c-table .td2{
+  width: 200rpx;
+  text-align: center;
+}
+.c-table .td3{
+  width: 200rpx;
+  text-align: center;
+}

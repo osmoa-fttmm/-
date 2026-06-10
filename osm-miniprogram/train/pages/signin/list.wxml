@@ -1,0 +1,11 @@
+<van-cell-group inset title="日常签到">
+    <view class="clockin-box shadow bg-blue" catchtap="goDetail" data-id="{{item.id}}">
+        <image class="clockin-box-banner" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/2d9283ef-4bb6-42ac-abac-c6f2fdb35915.jpg" mode="aspectFit" lazy-load="false" binderror="" bindload=""></image>
+    </view>
+</van-cell-group>
+<block wx:for="{{activitySignInList}}" wx:key="index">
+    <van-cell-group inset title="{{item.title}}"  >
+        <van-cell bindtap="goActivity" data-id="{{item.id}}" is-link  title="{{item.place}}" value="{{item.signInModeText}}" label="签到时间范围：{{item.signInStartTime}}至{{item.signInEndTime}}">
+        </van-cell>
+    </van-cell-group>
+</block>

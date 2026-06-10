@@ -1,0 +1,36 @@
+<view class="page">
+  <!-- Tabs -->
+  <scroll-view scroll-x class="tabs" show-scrollbar="{{false}}" enhanced="{{true}}">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="tab {{item.key === activeTab ? 'tab-on' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onTapTab"
+    >
+      <text class="tab-label">{{item.label}}</text>
+      <view wx:if="{{item.key === activeTab}}" class="tab-bar"></view>
+    </view>
+  </scroll-view>
+
+  <!-- Order list -->
+  <view class="body">
+    <order-card
+      wx:for="{{orders}}"
+      wx:key="order_no"
+      order="{{item}}"
+      bind:tap="onTapOrder"
+      bind:action="onOrderAction"
+    ></order-card>
+
+    <view wx:if="{{loading && orders.length === 0}}" class="hint">加载中…</view>
+    <view wx:elif="{{!hasMore && orders.length > 0}}" class="hint">已经到底了</view>
+    <view wx:elif="{{loading}}" class="hint">正在加载…</view>
+
+    <empty-state
+      wx:if="{{showEmpty}}"
+      title="暂无订单"
+      subtitle="快去挑选心仪好物吧"
+    ></empty-state>
+  </view>
+</view>

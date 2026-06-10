@@ -1,0 +1,39 @@
+<view class="container ab container2" >
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}" bind:goScrollTop="goScrollTop" header-bg="header-bg"/>
+  <!-- 瀑布流列表 -->
+  <view class="lists flex-1">
+    <scroll-view type="list" enhanced scroll-y class="ab" scroll-top='{{scrollTopNum}}' scroll-with-animation="{{true}}" lower-threshold="400" bindscrolltolower="getMore">
+      <!-- 头部banner + 数据面板 -->
+      <view class="head-box">
+        <view class="head-bg"></view>
+        <view class="topic-name"># {{themeName}}</view>
+        <view class="stats-panel">
+          <view class="stat-item">
+            <text class="stat-num">{{articleNum}}</text>
+            <text class="stat-label">稿件</text>
+          </view>
+          <view class="stat-divider"></view>
+          <view class="stat-item">
+            <text class="stat-num">{{commsNum}}</text>
+            <text class="stat-label">讨论</text>
+          </view>
+          <view class="stat-divider"></view>
+          <view class="stat-item">
+            <text class="stat-num">{{likeNum}}</text>
+            <text class="stat-label">获赞</text>
+          </view>
+        </view>
+      </view>
+      <view wx:if="{{dataList.length==0 && isLoaded}}" class="empty-state">
+        <view class="empty-text">该话题暂无发稿~</view>
+      </view>
+      <view wx:else class="waterfall-box">
+        <x-waterfall datas="{{dataList}}" my-class="water-box" url="pages/home/detail"/>
+      </view>
+      <x-more show="{{showMore}}" noMore="{{noMore}}" />
+      <view class="safe-bottom"></view>
+    </scroll-view>
+  </view>
+  <van-dialog id="van-dialog" />
+  <van-toast id="van-toast" />
+</view>

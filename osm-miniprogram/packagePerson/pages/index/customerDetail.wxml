@@ -1,0 +1,734 @@
+<wxs src="./customerDetail.wxs" module="utils" />
+
+<!-- 锁页面滚动（van-popup 的 lockScroll 只锁 overlay 区不锁 page，必须由 page-meta 锁 page 自身防止背景穿透）-->
+<page-meta page-style="{{ (showRfmFaq || showStatFaq || showTagEditPopup) ? 'overflow: hidden;' : '' }}"></page-meta>
+
+<!-- 加载态 -->
+<view wx:if="{{isSkeleton}}" class="page-loading">
+  <van-loading size="24px" vertical>加载中...</van-loading>
+</view>
+
+<!-- 主内容 -->
+<view wx:else class="page-container">
+  <!-- 水印层 -->
+  <view class="watermark-layer" wx:if="{{watermarkText}}">
+    <view class="watermark-item" wx:for="{{[1,2,3,4,5,6,7,8]}}" wx:key="*this">{{watermarkText}}</view>
+  </view>
+
+  <!-- ==================== 区域1: 会员信息头部 ==================== -->
+  <view class="card header-card">
+    <view class="header-row">
+      <view class="header-avatar-wrap">
+        <image
+          class="header-avatar"
+          src="{{info.mini_headimgurl || 'https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/9e2ba227-8513-495e-b1d1-c9a89cd87408.png'}}"
+          mode="aspectFill"
+        />
+      </view>
+      <view class="header-info">
+        <view class="header-name-row">
+          <text class="header-name">{{info.nick_name || info.name || '未知'}}</text>
+          <view
+            wx:if="{{info.level_name}}"
+            class="header-level-tag"
+            style="color:{{utils.levelColor(info.level_code)}};background:{{utils.levelBg(info.level_code)}}"
+          >{{info.level_name}}</view>
+        </view>
+        <view class="header-phone">{{utils.maskPhone(info.mobile_phone || info.phone)}}</view>
+        <view class="header-code">
+          <text class="header-code-text">卡号: {{memberCode}}</text>
+          <view class="header-code-copy" bindtap="copyMemberCode" hover-class="header-code-copy-active">
+            <van-icon name="orders-o" size="28rpx" color="#3b82f6" />
+          </view>
+        </view>
+        <view class="header-extra">
+          <text wx:if="{{info.birth_day}}" class="header-extra-item">生日 {{utils.birthMonth(info.birth_day)}}</text>
+          <text wx:if="{{info.birth_year && info.birth_year != '0'}}" class="header-extra-item">{{utils.ageRange(info.birth_year, info.birth_day)}}</text>
+          <text wx:if="{{utils.genderLabel(info.gender)}}" class="header-extra-item">{{utils.genderLabel(info.gender)}}</text>
+          <text wx:if="{{info.join_date_str}}" class="header-extra-item">入会 {{utils.shortDate(info.join_date_str)}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 客户标签 ==================== -->
+  <view class="card tag-section">
+    <view class="card-title-row">
+      <view class="card-title no-margin">客户标签</view>
+      <text wx:if="{{canEditTags}}" class="tag-edit-btn" bindtap="onTagEditOpen">编辑</text>
+    </view>
+
+    <view wx:if="{{tagsLoading}}" class="tags-loading">
+      <van-loading size="20px" />
+    </view>
+    <view wx:elif="{{memberTags.length === 0}}" class="tags-empty">暂无标签</view>
+
+    <!-- 只读视图：只显示已选标签 pill -->
+    <view wx:else>
+      <view class="tag-compact-items">
+        <block wx:for="{{memberTags}}" wx:key="groupId">
+          <block wx:for="{{item.tags}}" wx:key="id" wx:for-item="tag">
+            <view wx:if="{{tag.selected}}" class="tag-display-item">{{tag.name}}</view>
+          </block>
+        </block>
+        <text wx:if="{{!hasAnySelectedTag}}" class="tag-display-empty">暂无标签</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 标签编辑弹窗（仅手动标签） -->
+  <van-popup show="{{showTagEditPopup}}" position="bottom" round bind:close="onEditTagCancel">
+    <view class="tag-popup">
+      <view class="tag-popup-header">
+        <text class="tag-popup-title">编辑标签</text>
+        <view class="tag-popup-close" bindtap="onEditTagCancel">
+          <van-icon name="cross" size="36rpx" color="#94a3b8" />
+        </view>
+      </view>
+      <scroll-view scroll-y class="tag-popup-body">
+        <view wx:for="{{editingMemberTags}}" wx:key="groupId" class="tag-display-group">
+          <view class="tag-display-header">
+            <text class="tag-display-group-name">{{item.groupName}}</text>
+            <text class="tag-group-mode">{{item.selectMode === 'single' ? '(单选)' : '(多选)'}}</text>
+          </view>
+          <view class="tag-edit-options">
+            <view wx:for="{{item.tags}}" wx:key="id" wx:for-item="tag"
+              class="tag-edit-option {{tag.selected ? 'selected' : ''}}"
+              data-group-index="{{index}}" data-tag-id="{{tag.id}}"
+              bindtap="onEditTagSelect">
+              {{tag.name}}
+              <van-icon wx:if="{{tag.selected}}" name="success" size="14px" color="#4a90d9" />
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="tag-popup-footer">
+        <view class="tag-popup-cancel" bindtap="onEditTagCancel">取消</view>
+        <view class="tag-popup-save {{tagOperating ? 'disabled' : ''}}" bindtap="onEditTagConfirm">保存</view>
+      </view>
+    </view>
+  </van-popup>
+
+  <!-- ==================== 区域2: 消费统计数据面板 ==================== -->
+  <view class="card">
+    <view class="card-title-row">
+      <view class="card-title no-margin">消费统计</view>
+      <view class="stat-faq-btn" bindtap="showStatFaq" hover-class="stat-faq-btn-active">
+        <van-icon name="question-o" size="30rpx" color="#94a3b8" />
+      </view>
+    </view>
+    <view class="stat-grid stat-grid-3">
+      <view class="stat-item">
+        <view class="stat-value text-emerald">¥{{utils.formatAmount(info.total_sale_amount)}}</view>
+        <view class="stat-label">累计消费(全部门店)</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value text-emerald">¥{{consumerStats ? utils.formatAmount(consumerStats.year_amount) : '--'}}</view>
+        <view class="stat-label">近1年消费(全部门店)</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{consumerStats ? consumerStats.year_count : '--'}}次</view>
+        <view class="stat-label">近1年消费频次</view>
+      </view>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-grid stat-grid-3">
+      <view class="stat-item">
+        <view class="stat-value">{{utils.shortDate(info.last_shop_time)}}</view>
+        <view class="stat-label">最后消费</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value stat-rank">{{consumerStats && consumerStats.rank_percent > 0 ? 'Top ' + consumerStats.rank_percent + '%' : '--'}}</view>
+        <view class="stat-label">门店排名(近1年)</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{info.sale_count || 0}}次</view>
+        <view class="stat-label">累计消费频次</view>
+      </view>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-grid stat-grid-3">
+      <view class="stat-item">
+        <view class="stat-value text-emerald">{{utils.formatPoint(info.total_point)}}</view>
+        <view class="stat-label">当前积分</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{utils.shortDate(info.first_shop_time) || '--'}}</view>
+        <view class="stat-label">首次消费</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">¥{{consumerStats ? utils.monthAvg(consumerStats.year_amount, info.first_shop_time) : '--'}}/月</view>
+        <view class="stat-label">近1年月均消费</view>
+      </view>
+    </view>
+    <!-- 同比环比区域 -->
+    <view wx:if="{{consumerStats}}" class="stat-trend-area">
+      <view class="stat-trend-grid">
+        <!-- 本月消费 -->
+        <view class="stat-trend-card">
+          <view class="stat-trend-title">本月消费</view>
+          <view class="stat-trend-amount">¥{{utils.formatAmount(consumerStats.cur_month_amount)}}</view>
+          <view class="stat-trend-badges">
+            <text class="stat-trend-badge {{utils.trendClass(consumerStats.cur_month_amount, consumerStats.last_month_amount)}}">环比 {{utils.trendPercent(consumerStats.cur_month_amount, consumerStats.last_month_amount)}}</text>
+            <text class="stat-trend-badge {{utils.trendClass(consumerStats.cur_month_amount, consumerStats.yoy_month_amount)}}">同比 {{utils.trendPercent(consumerStats.cur_month_amount, consumerStats.yoy_month_amount)}}</text>
+          </view>
+        </view>
+        <!-- 本月频次 -->
+        <view class="stat-trend-card">
+          <view class="stat-trend-title">本月频次</view>
+          <view class="stat-trend-amount">{{consumerStats.cur_month_count}}次</view>
+          <view class="stat-trend-badges">
+            <text class="stat-trend-badge {{utils.trendClass(consumerStats.cur_month_count, consumerStats.last_month_count)}}">环比 {{utils.trendPercent(consumerStats.cur_month_count, consumerStats.last_month_count)}}</text>
+            <text class="stat-trend-badge {{utils.trendClass(consumerStats.cur_month_count, consumerStats.yoy_month_count)}}">同比 {{utils.trendPercent(consumerStats.cur_month_count, consumerStats.yoy_month_count)}}</text>
+          </view>
+        </view>
+        <!-- 本年消费 -->
+        <view class="stat-trend-card">
+          <view class="stat-trend-title">本年消费</view>
+          <view class="stat-trend-amount">¥{{utils.formatAmount(consumerStats.ytd_amount)}}</view>
+          <view class="stat-trend-badges">
+            <text class="stat-trend-badge {{utils.trendClass(consumerStats.ytd_amount, consumerStats.last_ytd_amount)}}">同比 {{utils.trendPercent(consumerStats.ytd_amount, consumerStats.last_ytd_amount)}}</text>
+          </view>
+        </view>
+        <!-- 本年频次 -->
+        <view class="stat-trend-card">
+          <view class="stat-trend-title">本年频次</view>
+          <view class="stat-trend-amount">{{consumerStats.ytd_count}}次</view>
+          <view class="stat-trend-badges">
+            <text class="stat-trend-badge {{utils.trendClass(consumerStats.ytd_count, consumerStats.last_ytd_count)}}">同比 {{utils.trendPercent(consumerStats.ytd_count, consumerStats.last_ytd_count)}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== RFM 会员画像 ==================== -->
+  <view class="card" wx:if="{{rfm}}">
+    <view class="card-title-row">
+      <view class="card-title no-margin">会员画像(近1年)</view>
+      <view class="rfm-faq-btn" bindtap="showRfmFaq" hover-class="rfm-faq-btn-active">
+        <van-icon name="question-o" size="30rpx" color="#94a3b8" />
+      </view>
+    </view>
+    <!-- 顶部：客户类型标签 + 解释 -->
+    <view class="rfm-header">
+      <view class="rfm-type-tag" style="background: {{rfm.color}}1a; color: {{rfm.color}};">{{rfm.type}}</view>
+      <view class="rfm-explanation">{{rfm.explanation}}</view>
+    </view>
+    <!-- 中间：R/F/M 三行评分 -->
+    <view class="rfm-body">
+      <view class="rfm-row">
+        <view class="rfm-label">最近消费</view>
+        <view class="rfm-bar">
+          <view wx:for="{{rfm.rBars}}" wx:for-index="idx" wx:key="idx" class="rfm-bar-cell {{item ? 'active' : ''}}" style="{{item ? 'background:' + rfm.color : ''}}"></view>
+        </view>
+        <view class="rfm-value">{{rfm.rDesc}}</view>
+      </view>
+      <view class="rfm-row">
+        <view class="rfm-label">消费频次</view>
+        <view class="rfm-bar">
+          <view wx:for="{{rfm.fBars}}" wx:for-index="idx" wx:key="idx" class="rfm-bar-cell {{item ? 'active' : ''}}" style="{{item ? 'background:' + rfm.color : ''}}"></view>
+        </view>
+        <view class="rfm-value">{{rfm.fDesc}}</view>
+      </view>
+      <view class="rfm-row">
+        <view class="rfm-label">消费金额</view>
+        <view class="rfm-bar">
+          <view wx:for="{{rfm.mBars}}" wx:for-index="idx" wx:key="idx" class="rfm-bar-cell {{item ? 'active' : ''}}" style="{{item ? 'background:' + rfm.color : ''}}"></view>
+        </view>
+        <view class="rfm-value">{{rfm.mDesc}}</view>
+      </view>
+    </view>
+    <!-- 底部：导购建议 -->
+    <view class="rfm-suggestion">
+      <text class="rfm-suggestion-prefix">建议：</text>
+      <text>{{rfm.suggestion}}</text>
+    </view>
+  </view>
+
+  <!-- ==================== AI 智能分析 ==================== -->
+  <view class="card ai-card">
+    <!-- 卡片标题栏 -->
+    <view class="card-header-row">
+      <view class="card-title-group">
+        <view class="card-title no-margin">AI 智能分析</view>
+        <view wx:if="{{aiCached && aiAnalysis}}" class="ai-cache-tag">上次分析{{aiAnalysis.cached_at ? ' ' + aiAnalysis.cached_at : ''}}</view>
+      </view>
+      <view wx:if="{{aiAnalysis}}" class="card-more" bindtap="refreshAiAnalysis">重新分析</view>
+    </view>
+
+    <!-- 加载态: 骨架屏 -->
+    <view wx:if="{{aiLoading}}" class="ai-loading">
+      <view class="ai-loading-shimmer"></view>
+      <view class="ai-loading-shimmer short"></view>
+      <view class="ai-loading-shimmer"></view>
+      <view class="ai-loading-tip">AI 正在分析会员数据...</view>
+    </view>
+
+    <!-- 错误态 -->
+    <view wx:elif="{{aiError}}" class="ai-error">
+      <van-icon name="warning-o" size="40rpx" color="#f97316" />
+      <text class="ai-error-text">分析暂时不可用</text>
+      <view class="ai-retry-btn" bindtap="retryAiAnalysis" hover-class="ai-retry-btn-active">重新分析</view>
+    </view>
+
+    <!-- 成功态 — AI v2 结构 -->
+    <view wx:elif="{{aiAnalysis}}" class="ai-result">
+      <!-- 风险徽章：riskAlert 非空（去空白后仍有内容）时顶部警示 -->
+      <view wx:if="{{utils.hasText(aiAnalysis.riskAlert)}}" class="ai-risk-banner">
+        <text class="ai-risk-icon">⚠️</text>
+        <text class="ai-risk-text">{{aiAnalysis.riskAlert}}</text>
+      </view>
+
+      <!-- 阶段标签 + 一句话 -->
+      <view class="ai-stage-row">
+        <view class="ai-stage-tag" style="background: {{aiAnalysis.stageColor}}1a; color: {{aiAnalysis.stageColor}};">{{aiAnalysis.stageLabel || aiAnalysis.stage}}</view>
+        <text class="ai-summary">{{aiAnalysis.summary}}</text>
+      </view>
+
+      <!-- 偏好标签 -->
+      <view wx:if="{{aiAnalysis.tags && aiAnalysis.tags.length > 0}}" class="ai-tags">
+        <view class="ai-tag" wx:for="{{aiAnalysis.tags}}" wx:key="index">{{item}}</view>
+      </view>
+
+      <!-- 品类洞察：strengths / lapsed / gaps 三组徽章 -->
+      <view wx:if="{{aiAnalysis.hasCategoryInsight}}" class="ai-section">
+        <view class="ai-section-title">品类洞察</view>
+        <view wx:if="{{aiAnalysis.categoryInsight.strengths.length > 0}}" class="ai-cat-row">
+          <text class="ai-cat-label">🎯 深度复购</text>
+          <view class="ai-cat-badges">
+            <view class="ai-cat-badge badge-strength" wx:for="{{aiAnalysis.categoryInsight.strengths}}" wx:key="index">{{item}}</view>
+          </view>
+        </view>
+        <view wx:if="{{aiAnalysis.categoryInsight.lapsed.length > 0}}" class="ai-cat-row">
+          <text class="ai-cat-label">🕐 去年买过没回购</text>
+          <view class="ai-cat-badges">
+            <view class="ai-cat-badge badge-lapsed" wx:for="{{aiAnalysis.categoryInsight.lapsed}}" wx:key="index">{{item}}</view>
+          </view>
+        </view>
+        <view wx:if="{{aiAnalysis.categoryInsight.gaps.length > 0}}" class="ai-cat-row">
+          <text class="ai-cat-label">💡 推荐尝试</text>
+          <view class="ai-cat-badges">
+            <view class="ai-cat-badge badge-gap" wx:for="{{aiAnalysis.categoryInsight.gaps}}" wx:key="index">{{item}}</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 跟进建议（actions 对象数组）-->
+      <view wx:if="{{aiAnalysis.actions && aiAnalysis.actions.length > 0}}" class="ai-section">
+        <view class="ai-section-title">跟进建议</view>
+        <view class="ai-actions">
+          <view class="ai-action-item" wx:for="{{aiAnalysis.actions}}" wx:key="index">
+            <view class="ai-priority-chip {{item.priorityClass}}">{{item.priorityLabel}}</view>
+            <text wx:if="{{item.icon}}" class="ai-action-icon">{{item.icon}}</text>
+            <text class="ai-action-text">{{item.text}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 日常关怀话术 -->
+      <view wx:if="{{aiAnalysis.dailyTip && aiAnalysis.dailyTip.length > 0}}" class="ai-section">
+        <view class="ai-section-title">💬 日常话术</view>
+        <view class="ai-speech-box tone-daily">
+          <text class="ai-speech-text">{{aiAnalysis.dailyTip}}</text>
+          <view class="ai-copy-btn" bindtap="copyTip" data-tip="{{aiAnalysis.dailyTip}}" hover-class="ai-copy-btn-active">复制话术</view>
+        </view>
+      </view>
+
+      <!-- 唤回话术：winbackTip 非空才显示 -->
+      <view wx:if="{{aiAnalysis.winbackTip && aiAnalysis.winbackTip.length > 0}}" class="ai-section">
+        <view class="ai-section-title">🕐 唤回话术</view>
+        <view class="ai-speech-box tone-winback">
+          <text class="ai-speech-text">{{aiAnalysis.winbackTip}}</text>
+          <view class="ai-copy-btn" bindtap="copyTip" data-tip="{{aiAnalysis.winbackTip}}" hover-class="ai-copy-btn-active">复制话术</view>
+        </view>
+      </view>
+
+      <!-- 节日话术：festivalTip 非空才显示 -->
+      <view wx:if="{{aiAnalysis.festivalTip && aiAnalysis.festivalTip.length > 0}}" class="ai-section">
+        <view class="ai-section-title">🎉 节日话术</view>
+        <view class="ai-speech-box tone-festival">
+          <text class="ai-speech-text">{{aiAnalysis.festivalTip}}</text>
+          <view class="ai-copy-btn" bindtap="copyTip" data-tip="{{aiAnalysis.festivalTip}}" hover-class="ai-copy-btn-active">复制话术</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空闲态 -->
+    <view wx:else class="ai-idle">
+      <text class="ai-idle-text">加载详情后自动分析</text>
+    </view>
+  </view>
+
+  <!-- ==================== 区域3: 等级与升级进度 ==================== -->
+  <view class="card" wx:if="{{levelInfo}}">
+    <view class="card-title">会员等级</view>
+    <!-- 升级提示 -->
+    <view wx:if="{{!isMaxLevel && levelInfo.nextLevelDiff}}" class="level-next">
+      距 <text class="level-hl">{{levelInfo.nextLevelName}}</text> 还需消费 <text class="level-hl">¥{{utils.formatAmount(levelInfo.nextLevelDiff)}}</text>
+    </view>
+    <view wx:else class="level-next text-emerald">已达最高等级</view>
+    <!-- 节点式等级进度 -->
+    <view wx:if="{{levelNodes.length > 0}}" class="level-nodes">
+      <view class="level-track">
+        <view class="level-track-fill" style="width:{{curLevelIdx >= levelNodes.length - 1 ? 100 : curLevelIdx * 100 / (levelNodes.length - 1)}}%"></view>
+      </view>
+      <view class="level-node-list">
+        <view class="level-node" wx:for="{{levelNodes}}" wx:key="levelCode">
+          <view class="level-dot {{index <= curLevelIdx ? 'active' : ''}}"></view>
+          <text class="level-node-name {{index <= curLevelIdx ? 'active' : ''}}">{{item.levelName}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 渠道覆盖状态 -->
+  <view class="card" wx:if="{{channelStatus}}">
+    <view class="card-title">渠道覆盖</view>
+    <view class="channel-status-row">
+      <view class="channel-item">
+        <view class="channel-dot {{channelStatus.miniprogram ? 'dot-active' : 'dot-inactive'}}"></view>
+        <view>
+          <text class="channel-label {{channelStatus.miniprogram ? '' : 'channel-label-inactive'}}">小程序</text>
+          <text wx:if="{{channelStatus.miniprogram_time}}" class="channel-time">{{channelStatus.miniprogram_time}}</text>
+        </view>
+      </view>
+      <view class="channel-item">
+        <view class="channel-dot {{channelStatus.official_account ? 'dot-active' : 'dot-inactive'}}"></view>
+        <view>
+          <text class="channel-label {{channelStatus.official_account ? '' : 'channel-label-inactive'}}">公众号</text>
+          <text wx:if="{{channelStatus.official_account_time}}" class="channel-time">{{channelStatus.official_account_time}}</text>
+        </view>
+      </view>
+      <view class="channel-item">
+        <view class="channel-dot {{channelStatus.wecom ? 'dot-active' : 'dot-inactive'}}"></view>
+        <view>
+          <text class="channel-label {{channelStatus.wecom ? '' : 'channel-label-inactive'}}">企微</text>
+          <text wx:if="{{channelStatus.wecom_time}}" class="channel-time">{{channelStatus.wecom_time}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 一级 Tab ==================== -->
+  <view class="primary-tab-bar">
+    <view class="primary-tab-item {{primaryTab == 'member' ? 'active' : ''}}" bindtap="changePrimaryTab" data-tab="member">专柜会员信息</view>
+    <view class="primary-tab-item {{primaryTab == 'booking' ? 'active' : ''}}" bindtap="changePrimaryTab" data-tab="booking">小程序预约</view>
+  </view>
+
+  <!-- ==================== 专柜会员信息 ==================== -->
+  <view wx:if="{{primaryTab == 'member'}}">
+    <view class="tab-bar" bindtap="changeTab">
+      <view class="tab-item {{tabIdx == 1 ? 'active' : ''}}" data-id="1">消费记录</view>
+      <view class="tab-item {{tabIdx == 2 ? 'active' : ''}}" data-id="2">可用券({{couponCount}})</view>
+      <view class="tab-item {{tabIdx == 3 ? 'active' : ''}}" data-id="3">积分</view>
+    </view>
+    <view class="tab-content">
+
+      <!-- ===== Tab1: 消费记录（同 offlineMember 订单结构） ===== -->
+      <block wx:if="{{tabIdx == 1}}">
+        <view wx:if="{{!recordsLoaded}}" class="section-loading">
+          <van-loading size="20px">加载中...</van-loading>
+        </view>
+        <block wx:elif="{{records.length > 0}}">
+          <view class="order-card" wx:for="{{records}}" wx:key="index">
+            <view class="order-header">
+              <view class="store-name">{{item.counterName || '消费记录'}}</view>
+              <view class="order-no">{{item.docNo}}</view>
+            </view>
+            <view class="order-item" wx:for="{{item.orderDetailList}}" wx:key="index" wx:for-item="citem">
+              <view class="item-row">
+                <text class="item-name">{{citem.productName}}</text>
+                <text class="item-price">¥{{citem.price}}</text>
+              </view>
+              <view class="item-sub">{{utils.docTypeLabel(item.docType)}} <text class="item-qty">×{{citem.quantity}}</text></view>
+            </view>
+            <view class="order-footer">
+              <view class="order-date">{{item.docDate}}</view>
+              <view class="order-summary">
+                <view class="summary-row">总金额 <text class="summary-val">¥{{item.totalAmount}}</text></view>
+              </view>
+            </view>
+          </view>
+        </block>
+        <view wx:else class="empty-state">暂无消费记录</view>
+      </block>
+
+      <!-- ===== Tab2: 优惠券 ===== -->
+      <block wx:elif="{{tabIdx == 2}}">
+        <view wx:if="{{!couponLoaded}}" class="section-loading">
+          <van-loading size="20px">加载中...</van-loading>
+        </view>
+        <block wx:else>
+          <!-- 可用(未核销) -->
+          <block wx:if="{{coupons.length > 0}}">
+            <view class="coupon-card" wx:for="{{coupons}}" wx:key="index">
+              <view class="coupon-badge badge-pending">未核销</view>
+              <view class="coupon-body">
+                <view class="coupon-main">
+                  <view class="coupon-name">{{item.couponName || '优惠券'}}</view>
+                  <view class="coupon-date">{{item.fromDate ? item.fromDate + ' ~ ' : '截止 '}}{{utils.formatCouponDate(item.endDate || item.thruDate)}}</view>
+                  <view wx:if="{{item.couponDesc}}" class="coupon-desc">{{item.couponDesc}}</view>
+                </view>
+              </view>
+            </view>
+          </block>
+          <view wx:else class="empty-state">暂无可用优惠券</view>
+
+          <!-- 已核销 -->
+          <view wx:if="{{verifiedCount > 0}}" class="coupon-section-header" bindtap="toggleVerified">
+            <text>已核销({{verifiedCount}})</text>
+            <van-icon name="{{showVerified ? 'arrow-up' : 'arrow-down'}}" size="24rpx" color="#94a3b8" />
+          </view>
+          <block wx:if="{{showVerified}}">
+            <view class="coupon-card disabled" wx:for="{{verifiedCoupons}}" wx:key="index">
+              <view class="coupon-badge badge-done">已核销</view>
+              <view class="coupon-body">
+                <view class="coupon-main">
+                  <view class="coupon-name">{{item.couponName || '优惠券'}}</view>
+                  <view class="coupon-date">{{item.fromDate ? item.fromDate + ' ~ ' : '截止 '}}{{utils.formatCouponDate(item.endDate || item.thruDate)}}</view>
+                </view>
+              </view>
+            </view>
+          </block>
+
+          <!-- 已过期 -->
+          <view wx:if="{{overdueCount > 0}}" class="coupon-section-header" bindtap="toggleOverdue">
+            <text>已过期({{overdueCount}})</text>
+            <van-icon name="{{showOverdue ? 'arrow-up' : 'arrow-down'}}" size="24rpx" color="#94a3b8" />
+          </view>
+          <block wx:if="{{showOverdue}}">
+            <view class="coupon-card disabled" wx:for="{{overdueCoupons}}" wx:key="index">
+              <view class="coupon-badge badge-expired">已过期</view>
+              <view class="coupon-body">
+                <view class="coupon-main">
+                  <view class="coupon-name">{{item.couponName || '优惠券'}}</view>
+                  <view class="coupon-date">{{item.fromDate ? item.fromDate + ' ~ ' : '截止 '}}{{utils.formatCouponDate(item.endDate || item.thruDate)}}</view>
+                </view>
+              </view>
+            </view>
+          </block>
+        </block>
+      </block>
+
+      <!-- ===== Tab3: 积分明细（同 offlineMember 积分结构） ===== -->
+      <block wx:elif="{{tabIdx == 3}}">
+        <view wx:if="{{!pointsLoaded}}" class="section-loading">
+          <van-loading size="20px">加载中...</van-loading>
+        </view>
+        <block wx:elif="{{pointLogs.length > 0}}">
+          <view class="tab-content-card">
+            <view class="integral-card" wx:for="{{pointLogs}}" wx:key="index">
+              <view class="integral-row">
+                <view class="integral-info">
+                  <view class="integral-name">{{item.businessName || item.changeName || item.remark || '积分变动'}}</view>
+                  <view class="integral-meta">
+                    <text class="integral-time">{{item.orderDate || utils.formatDateTime(item.changeDate || item.create_time)}}</text>
+                    <text wx:if="{{item.businessTypeLabel}}" class="integral-badge">{{item.businessTypeLabel}}</text>
+                  </view>
+                </view>
+                <view class="integral-amount {{item.adjustType == 'ADD' ? 'add' : (item.changePoint > 0 || item.point > 0) ? 'add' : 'sub'}}">{{item.adjustType == 'ADD' ? '+' : item.adjustType == 'SUB' ? '' : utils.pointSign(item.changePoint || item.point)}}{{item.adjustType ? item.point : ''}}</view>
+              </view>
+            </view>
+          </view>
+        </block>
+        <view wx:else class="empty-state">暂无积分记录</view>
+      </block>
+
+    </view>
+  </view>
+
+  <!-- ==================== 小程序预约 ==================== -->
+  <view wx:elif="{{primaryTab == 'booking'}}">
+    <view class="tab-bar" bindtap="changeBookingFilter">
+      <view class="tab-item {{bookingFilter == 'all' ? 'active' : ''}}" data-filter="all">全部({{bookingStats.total}})</view>
+      <view class="tab-item {{bookingFilter == 'pending' ? 'active' : ''}}" data-filter="pending">未核销({{bookingStats.pending}})</view>
+      <view class="tab-item {{bookingFilter == 'done' ? 'active' : ''}}" data-filter="done">已核销({{bookingStats.done}})</view>
+    </view>
+    <view class="tab-content">
+      <!-- 加载中 -->
+      <view wx:if="{{!bookingLoaded}}" class="section-loading">
+        <van-loading size="20px">加载中...</van-loading>
+      </view>
+      <!-- 空状态 -->
+      <view wx:elif="{{bookingGroups.length == 0}}" class="empty-tip">暂无预约记录</view>
+      <!-- 预约列表（按活动分组） -->
+      <view wx:else>
+        <view class="booking-group" wx:for="{{bookingGroups}}" wx:key="relationActivity" wx:for-index="aIdx">
+          <view class="booking-group-header" bindtap="toggleBookingGroup" data-idx="{{aIdx}}">
+            <view class="booking-group-info">
+              <text class="booking-group-name">{{item.relationActivity}}</text>
+              <text class="booking-group-stats">共{{item.totalCount}}件 · 未核销{{item.exchangedCount}} · 已核销{{item.completedCount}}</text>
+            </view>
+            <van-icon name="{{item._expanded ? 'arrow-up' : 'arrow-down'}}" size="24rpx" color="#94a3b8" />
+          </view>
+          <block wx:if="{{item._expanded}}">
+            <block wx:for="{{item.gifts}}" wx:key="id" wx:for-item="gift" wx:for-index="gIdx">
+              <view
+                wx:if="{{bookingFilter == 'all' || (bookingFilter == 'pending' && gift.exchangeStatus != '2') || (bookingFilter == 'done' && gift.exchangeStatus == '2')}}"
+                class="booking-card"
+              >
+                <image class="booking-card-img" src="{{gift.coverImage}}" mode="aspectFill" lazy-load />
+                <view class="booking-card-info">
+                  <text class="booking-card-name">{{gift.giftName}}</text>
+                  <text class="booking-card-time">{{gift.createAt}}</text>
+                </view>
+                <view class="booking-card-status {{gift.exchangeStatus == '2' ? 'status-done' : 'status-pending'}}">
+                  {{gift.exchangeStatus == '2' ? '已核销' : '未核销'}}
+                </view>
+              </view>
+            </block>
+          </block>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="page-bottom-spacer"></view>
+
+  <!-- RFM FAQ 弹窗（van-popup + scroll-view，架构对齐 tag-popup）-->
+  <van-popup
+    show="{{showRfmFaq}}"
+    round
+    close-on-click-overlay
+    bind:close="hideRfmFaq"
+    custom-style="width: 86%; max-width: 700rpx;"
+  >
+    <view class="faq-container">
+      <view class="rfm-faq-header">
+        <text class="rfm-faq-title">RFM 客户分类说明</text>
+        <view class="rfm-faq-close" bindtap="hideRfmFaq">
+          <van-icon name="cross" size="32rpx" color="#94a3b8" />
+        </view>
+      </view>
+      <view class="rfm-faq-desc">基于近1年数据，从 R(最近消费)、F(消费频次)、M(消费金额) 三个维度评估</view>
+      <scroll-view scroll-y class="faq-scroll-body">
+        <view class="rfm-faq-list">
+          <view class="rfm-faq-item">
+            <view class="rfm-faq-dot" style="background:#8b5cf6"></view>
+            <view class="rfm-faq-content">
+              <text class="rfm-faq-type">重要价值客户</text>
+              <text class="rfm-faq-explain">R高 F高 M高 — 近期活跃、消费频繁且金额高，最优质客户</text>
+            </view>
+          </view>
+          <view class="rfm-faq-item">
+            <view class="rfm-faq-dot" style="background:#3b82f6"></view>
+            <view class="rfm-faq-content">
+              <text class="rfm-faq-type">重要发展客户</text>
+              <text class="rfm-faq-explain">R高 F低 M高 — 近期有消费且金额高，但频次不够，需提频</text>
+            </view>
+          </view>
+          <view class="rfm-faq-item">
+            <view class="rfm-faq-dot" style="background:#f97316"></view>
+            <view class="rfm-faq-content">
+              <text class="rfm-faq-type">重要保持客户</text>
+              <text class="rfm-faq-explain">R低 F高 M高 — 消费频繁且金额高，但已较久未来，需召回</text>
+            </view>
+          </view>
+          <view class="rfm-faq-item">
+            <view class="rfm-faq-dot" style="background:#ef4444"></view>
+            <view class="rfm-faq-content">
+              <text class="rfm-faq-type">重要挽留客户</text>
+              <text class="rfm-faq-explain">R低 F低 M高 — 消费金额高但长期未来且频次低，高流失风险</text>
+            </view>
+          </view>
+          <view class="rfm-faq-item">
+            <view class="rfm-faq-dot" style="background:#10b981"></view>
+            <view class="rfm-faq-content">
+              <text class="rfm-faq-type">一般价值客户</text>
+              <text class="rfm-faq-explain">R高 F高 M低 — 近期活跃且频繁，但客单价偏低，可提升档次</text>
+            </view>
+          </view>
+          <view class="rfm-faq-item">
+            <view class="rfm-faq-dot" style="background:#06b6d4"></view>
+            <view class="rfm-faq-content">
+              <text class="rfm-faq-type">一般发展客户</text>
+              <text class="rfm-faq-explain">R高 F低 M低 — 近期有消费但频次和金额都不高，培养期</text>
+            </view>
+          </view>
+          <view class="rfm-faq-item">
+            <view class="rfm-faq-dot" style="background:#64748b"></view>
+            <view class="rfm-faq-content">
+              <text class="rfm-faq-type">一般保持客户</text>
+              <text class="rfm-faq-explain">R低 F高 M低 — 消费频繁但金额低，且已较久未来</text>
+            </view>
+          </view>
+          <view class="rfm-faq-item">
+            <view class="rfm-faq-dot" style="background:#94a3b8"></view>
+            <view class="rfm-faq-content">
+              <text class="rfm-faq-type">一般挽留客户</text>
+              <text class="rfm-faq-explain">R低 F低 M低 — 消费频次和金额都低，且长期未来</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </van-popup>
+
+  <!-- 消费统计 FAQ 弹窗（van-popup + scroll-view，架构对齐 tag-popup）-->
+  <van-popup
+    show="{{showStatFaq}}"
+    round
+    close-on-click-overlay
+    bind:close="hideStatFaq"
+    custom-style="width: 86%; max-width: 700rpx;"
+  >
+    <view class="faq-container">
+      <view class="rfm-faq-header">
+        <text class="rfm-faq-title">消费统计说明</text>
+        <view class="rfm-faq-close" bindtap="hideStatFaq">
+          <van-icon name="cross" size="32rpx" color="#94a3b8" />
+        </view>
+      </view>
+      <view class="stat-faq-note">所有金额均为优惠后实付金额，统计范围为该会员在所有门店的消费</view>
+      <scroll-view scroll-y class="faq-scroll-body">
+        <view class="stat-faq-list">
+          <view class="stat-faq-item">
+            <view class="stat-faq-label">累计消费</view>
+            <view class="stat-faq-formula">该会员注册至今在所有门店的消费总额</view>
+          </view>
+          <view class="stat-faq-item">
+            <view class="stat-faq-label">近1年消费</view>
+            <view class="stat-faq-formula">从今天往前推365天内的消费总额</view>
+          </view>
+          <view class="stat-faq-item">
+            <view class="stat-faq-label">近1年消费频次</view>
+            <view class="stat-faq-formula">近365天内的消费订单数(去重)</view>
+          </view>
+          <view class="stat-faq-item">
+            <view class="stat-faq-label">最后消费</view>
+            <view class="stat-faq-formula">距上次消费的天数</view>
+          </view>
+          <view class="stat-faq-item">
+            <view class="stat-faq-label">门店排名</view>
+            <view class="stat-faq-formula">当前门店所有会员中，该会员近1年消费总额的百分位排名</view>
+          </view>
+          <view class="stat-faq-item">
+            <view class="stat-faq-label">累计消费频次</view>
+            <view class="stat-faq-formula">注册至今在所有门店的总消费订单数</view>
+          </view>
+          <view class="stat-faq-item">
+            <view class="stat-faq-label">当前积分</view>
+            <view class="stat-faq-formula">会员账户当前可用积分余额</view>
+          </view>
+          <view class="stat-faq-item">
+            <view class="stat-faq-label">首次消费</view>
+            <view class="stat-faq-formula">该会员第一次消费的日期</view>
+          </view>
+          <view class="stat-faq-item">
+            <view class="stat-faq-label">近1年月均消费</view>
+            <view class="stat-faq-formula">近1年消费总额 ÷ 消费跨度月数</view>
+          </view>
+          <view class="stat-faq-item">
+            <view class="stat-faq-label">环比</view>
+            <view class="stat-faq-formula">本月 vs 上月的增减百分比，如 +50% 表示比上月增长50%</view>
+          </view>
+          <view class="stat-faq-item">
+            <view class="stat-faq-label">同比</view>
+            <view class="stat-faq-formula">本月 vs 去年同月的增减百分比，反映年度同期变化</view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </van-popup>
+</view>

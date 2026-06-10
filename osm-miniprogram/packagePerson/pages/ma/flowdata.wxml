@@ -1,0 +1,129 @@
+<!-- xx -->
+<view class="bg">
+    <!-- xx -->
+    <view class="placeholder-box"></view>
+    <view class="sort-box">
+        <view class="sort-name">潍坊代理商</view>
+        <view class="sort-time-switch-box">
+            <view class="sort-time-switch-name">全部时间</view>
+            <view class="sort-time-icon">
+                <van-icon name="arrow" size="26rpx" />
+            </view>
+        </view>
+    </view>
+    <block wx:if="{{isShowBackButton}}">
+         <view class="placeholder-box"></view>
+        <view class="up-box">
+            <view class="up-text">返回上一级</view>
+            <view class="up-icon">
+                <van-icon color="white" name="revoke" size="26rpx" />
+            </view>
+        </view>   
+    </block>
+    <view class="placeholder-box"></view>
+    <view class="notice-box">
+        <view class="notice-title">温馨提示</view>
+        <view class="placeholder-box"></view>
+        <view class="notice-content">
+            此处统计数据包含但不限于通过管理通发起的流程产生的数据，即通过其他方式例如管理员后台操作等也会显示在此处，如若想查看来自管理通的统计数据，请点击更多进行查看
+        </view>
+    </view>
+    <view class="placeholder-box"></view>
+    <view class="data-box">
+        <view class="data-title-box">
+            <view class="data-title">潍坊</view>
+            <view class="data-more-title-box">
+                <view class="data-more-title">更多</view>
+                <view class="data-more-title-icon">
+                    <van-icon name="arrow" size="26rpx" />
+                </view>
+            </view>
+        </view>
+        <view class="data-item-box">
+            <view class="data-subitem-box">
+                <view class="data-subitem-title">当前门店</view>
+                <view class="data-subitem-value">24</view>
+            </view>
+            <view class="data-subitem-box">
+                <view class="data-subitem-title">新增</view>
+                <view class="data-subitem-value">8</view>
+            </view>
+        </view>
+        <view class="data-item-box">
+            <view class="data-subitem-box">
+                <view class="data-subitem-title">当前门店</view>
+                <view class="data-subitem-value">24</view>
+            </view>
+            <view class="data-subitem-box">
+                <view class="data-subitem-title">新增</view>
+                <view class="data-subitem-value">8</view>
+            </view>
+        </view>
+        <view class="data-item-box">
+            <view class="data-subitem-box">
+                <view class="data-subitem-title">当前门店</view>
+                <view class="data-subitem-value">24</view>
+            </view>
+            <view class="data-subitem-box">
+                <view class="data-subitem-title">新增</view>
+                <view class="data-subitem-value">8</view>
+            </view>
+        </view>
+        <view class="data-more-box">
+            <view class="data-more-text">查看下一级部门</view>
+            <view class="data-more-icon">
+                <van-icon color="white" name="wap-nav" size="26rpx" />
+            </view>
+        </view>
+    </view>
+    <view class="placeholder-box"></view>
+    <view class="data-box">
+        <view class="data-title-box">
+            <view class="data-title">潍坊</view>
+            <view class="data-more-title-box">
+                <view class="data-more-title">更多</view>
+                <view class="data-more-title-icon">
+                    <van-icon name="arrow" size="26rpx" />
+                </view>
+            </view>
+        </view>
+        <view class="data-item-box">
+            <view class="data-subitem-box">
+                <view class="data-subitem-title">门店数量</view>
+                <view class="data-subitem-value">24</view>
+            </view>
+            <view class="data-subitem-box">
+                <view class="data-subitem-title">当前新增</view>
+                <view class="data-subitem-value">8</view>
+            </view>
+        </view>
+        <view class="data-item-box">
+            <view class="data-subitem-box">
+                <view class="data-subitem-title">门店人员</view>
+                <view class="data-subitem-value">24</view>
+            </view>
+            <view class="data-subitem-box">
+                <view class="data-subitem-title">当前新增</view>
+                <view class="data-subitem-value">8</view>
+            </view>
+        </view>
+        <view class="data-item-box">
+            <view class="data-subitem-box">
+                <view class="data-subitem-title">当前门店</view>
+                <view class="data-subitem-value">24</view>
+            </view>
+            <view class="data-subitem-box">
+                <view class="data-subitem-title">新增</view>
+                <view class="data-subitem-value">8</view>
+            </view>
+        </view>
+        <view class="data-more-box">
+            <view class="data-more-text">查看下一级部门</view>
+            <view class="data-more-icon">
+                <van-icon color="white" name="wap-nav" size="26rpx" />
+            </view>
+        </view>
+    </view>
+    <view class="placeholder-box"></view>
+    <view class="placeholder-box"></view>
+</view>

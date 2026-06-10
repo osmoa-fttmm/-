@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "van-nav-bar": "@vant/weapp/nav-bar/index",
+    "van-popup": "@vant/weapp/popup/index"
+  },
+  "navigationStyle": "custom",
+  "disableScroll": true
+}

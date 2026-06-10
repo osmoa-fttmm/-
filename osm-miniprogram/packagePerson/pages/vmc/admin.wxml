@@ -1,0 +1,187 @@
+<block wx:if="{{isAdmin}}">
+    <view class="main-box">
+        <view class="user-info-box">
+            <view class="">管理员</view>
+            <view class="">{{adminInfo.name}}/{{adminInfo.phone}}</view>
+        </view>
+        <view class="ac-box" catch:tap="showAcChoosePopup">
+            当前活动：{{currentChoose.name}}
+            <van-icon name="arrow" />
+        </view>
+        <view class="operation-box">
+            <view class="operation-item-box" catch:tap="showVerPopup">
+                <view class="operation-title">在线核销</view>
+                <view class="operation-subtitle">在线核销取货码(不出货)</view>
+                <view class="flex-1"></view>
+                <view class="operation-show-box">
+                    <view class="operation-go">
+                        <van-icon name="arrow" />
+                    </view>
+                    <view class="flex-1"></view>
+                    <view class="operation-icon">
+                        <image class="full-image" src="{{adminicon1}}" mode="aspectFit"></image>
+                    </view>
+                </view>
+            </view>
+            <view class="operation-item-box" catch:tap="createOrderSystem">
+                <view class="operation-title">生成取货码</view>
+                <view class="operation-subtitle">生成全新可用的取货码</view>
+                <view class="flex-1"></view>
+                <view class="operation-show-box">
+                    <view class="operation-go">
+                        <van-icon name="arrow" />
+                    </view>
+                    <view class="flex-1"></view>
+                    <view class="operation-icon">
+                        <image class="full-image" src="{{adminicon2}}" mode="aspectFit"></image>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="operation-box">
+            <view class="operation-item-box" catch:tap="showConfigPopup">
+                <view class="operation-title">活动管理</view>
+                <view class="operation-subtitle">便携维护派样机活动</view>
+                <view class="flex-1"></view>
+                <view class="operation-show-box">
+                    <view class="operation-go">
+                        <van-icon name="arrow" />
+                    </view>
+                    <view class="flex-1"></view>
+                    <view class="operation-icon">
+                        <image class="full-image" src="{{adminicon3}}" mode="aspectFit"></image>
+                    </view>
+                </view>
+            </view>
+            <view class="operation-item-box" catch:tap="goRecord">
+                <view class="operation-title">取货码记录</view>
+                <view class="operation-subtitle">取货码生成与使用记录</view>
+                <view class="flex-1"></view>
+                <view class="operation-show-box">
+                    <view class="operation-go">
+                        <van-icon name="arrow" />
+                    </view>
+                    <view class="flex-1"></view>
+                    <view class="operation-icon">
+                        <image class="full-image" src="{{adminicon4}}" mode="aspectFit"></image>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="operation-box">
+            <view class="operation-item-box" catch:tap="scanCode">
+                <view class="operation-title">二维码识别</view>
+                <view class="operation-subtitle">扫码识别二维码所属活动</view>
+                <view class="flex-1"></view>
+                <view class="operation-show-box">
+                    <view class="operation-go">
+                        <van-icon name="arrow" />
+                    </view>
+                    <view class="flex-1"></view>
+                    <view class="operation-icon">
+                        <image class="full-image" src="{{adminicon5}}" mode="aspectFit"></image>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="base-box" wx:if="{{showVer}}">
+        <view class="check-box">
+            <view class="cencel-box">
+                <view class="flex-1"></view>
+                <view class="cancel-button" catch:tap="onCloseVerPopup">关闭</view>
+            </view>
+            <view class="info-box">
+                <view class="">
+                    <view class="info-ac">活动：{{currentChoose.name}}</view>
+                    <view class="info-title">取货码</view>
+                    <view class="field-box">
+                        <van-field value="{{ verCode }}" placeholder="请输入取货码" bind:change="onChangeVerCode" />
+                    </view>
+                </view>
+                <view class="submit-button" catch:tap="checkVer">确认核销</view>
+            </view>
+        </view>
+    </view>
+    <view class="base-box" wx:if="{{showCreate}}">
+        <view class="check-box">
+            <view class="cencel-box">
+                <view class="flex-1"></view>
+                <view class="cancel-button" catch:tap="onCloseCreatePopup">关闭</view>
+            </view>
+            <view class="info-box info-box-center">
+                <view class="ver-info">
+                    <view class="ver-icon">
+                        <van-icon name="checked" color="#30a46c" />
+                    </view>
+                    <view class="flex-1"></view>
+                    <view class="ver-text">取货码已生成，请及时保存</view>
+                </view>
+                <view class="ver-code">{{createCode}}</view>
+                <view class="submit-button" catch:tap="copyCode">拷贝</view>
+            </view>
+        </view>
+    </view>
+    <view class="base-box" wx:if="{{showConfig}}">
+        <view class="check-box">
+            <view class="cencel-box">
+                <view class="flex-1"></view>
+                <view class="cancel-button" catch:tap="onCloseConfigPopup">关闭</view>
+            </view>
+            <view class="info-box">
+                <view class="">
+                    <view class="">活动：{{currentChoose.name}}</view>
+                </view>
+                <view class="">
+                    <view class="">门店：{{currentChoose.store_name}}</view>
+                </view>
+                <view class="">
+                    <view class="info-title">活动开始时间：{{currentChoose.start_at}}</view>
+                </view>
+                <view class="">
+                    <view class="info-title">活动结束时间：{{currentChoose.end_at}}</view>
+                </view>
+                <view class="">
+                    <view class="info-title">过期限制：{{currentChoose.limit_time}}分钟</view>
+                </view>
+                <!-- <view class="submit-button" catch:tap="checkVer">保存</view> -->
+            </view>
+        </view>
+    </view>
+        <view class="base-box" wx:if="{{showScanResult}}">
+        <view class="check-box">
+            <view class="cencel-box">
+                <view class="flex-1"></view>
+                <view class="cancel-button" catch:tap="onCloseScanResult">关闭</view>
+            </view>
+            <view class="info-box">
+                <view class="">
+                    <view class="">活动：{{scanInfo.name}}</view>
+                </view>
+                <view class="">
+                    <view class="">门店：{{scanInfo.store_name}}</view>
+                </view>
+                <view class="">
+                    <view class="info-title">活动开始时间：{{scanInfo.start_at}}</view>
+                </view>
+                <view class="">
+                    <view class="info-title">活动结束时间：{{scanInfo.end_at}}</view>
+                </view>
+                <view class="">
+                    <view class="info-title">过期限制：{{scanInfo.limit_time}}分钟</view>
+                </view>
+                <!-- <view class="submit-button" catch:tap="checkVer">保存</view> -->
+            </view>
+        </view>
+    </view>
+    <van-action-sheet show="{{ showAcChoose }}" actions="{{ acActions }}" bind:close="onCloseAcChoose" bind:select="onSelectAc" />
+</block>
+<block wx:else>
+    <van-empty image="error" description="无相关权限" />
+</block>
+<block wx:if="{{showStart}}">
+    <van-datetime-picker type="datetime" value="{{ currentChoose.start_at }}" bind:input="onInputStart" />
+</block>
+<block wx:if="{{showEnd}}">
+    <van-datetime-picker type="datetime" value="{{ currentChoose.end_at }}" bind:input="onInputEnd" />
+</block>

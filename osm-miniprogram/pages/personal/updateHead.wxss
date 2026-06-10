@@ -1,0 +1,189 @@
+.container {
+  background: #FAF8F5;
+  min-height: 100vh;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ===== 当前头像预览 ===== */
+.current-avatar-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50rpx 0 30rpx;
+}
+.current-avatar {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 50%;
+  box-shadow: 0 8rpx 24rpx rgba(0,0,0,0.08);
+}
+.current-label {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 12rpx;
+}
+
+/* ===== 预设头像区域 ===== */
+.preset-section {
+  padding: 0 24rpx;
+}
+.section-title {
+  font-size: 28rpx;
+  color: #1D1D1F;
+  font-weight: 600;
+  margin-bottom: 28rpx;
+}
+
+/* ===== 头像网格 ===== */
+.avatar-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24rpx;
+  justify-content: center;
+}
+.avatar-item {
+  position: relative;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4rpx solid transparent;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  flex-shrink: 0;
+}
+.avatar-item.selected {
+  border-color: #C4A08A;
+  box-shadow: 0 0 0 4rpx rgba(196,160,138,0.25);
+}
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+}
+
+/* 选中勾 */
+.check-mark {
+  position: absolute;
+  right: 4rpx;
+  bottom: 4rpx;
+  width: 36rpx;
+  height: 36rpx;
+  background: #C4A08A;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2rpx 6rpx rgba(0,0,0,0.15);
+}
+.check-icon {
+  width: 16rpx;
+  height: 10rpx;
+  border-left: 3rpx solid #fff;
+  border-bottom: 3rpx solid #fff;
+  transform: rotate(-45deg);
+  margin-top: -3rpx;
+}
+
+/* ===== 确认按钮 ===== */
+.confirm-btn {
+  height: 80rpx;
+  background: linear-gradient(135deg, #C4A08A, #A8836A);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 500;
+  text-align: center;
+  line-height: 80rpx;
+  border-radius: 40rpx;
+  margin-top: 28rpx;
+  letter-spacing: 2rpx;
+}
+
+/* ===== 分割线 ===== */
+.divider {
+  display: flex;
+  align-items: center;
+  padding: 36rpx 60rpx;
+}
+.divider-line {
+  flex: 1;
+  height: 1rpx;
+  background: #D5D0CA;
+}
+.divider-text {
+  font-size: 24rpx;
+  color: #999;
+  padding: 0 20rpx;
+  white-space: nowrap;
+}
+
+/* ===== 拍照/相册按钮 ===== */
+.upload-btns {
+  display: flex;
+  justify-content: center;
+  gap: 48rpx;
+  padding: 0 0 60rpx;
+}
+.upload-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+.upload-icon {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 24rpx;
+  background: #fff;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+  position: relative;
+}
+.upload-icon::before,
+.upload-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #C4A08A;
+}
+/* 相机图标 */
+.camera-icon::before {
+  width: 36rpx;
+  height: 28rpx;
+  border: 3rpx solid #C4A08A;
+  border-radius: 6rpx;
+  background: transparent;
+  margin-top: 4rpx;
+}
+.camera-icon::after {
+  width: 16rpx;
+  height: 16rpx;
+  border: 3rpx solid #C4A08A;
+  border-radius: 50%;
+  background: transparent;
+  margin-top: 4rpx;
+}
+/* 相册图标 */
+.album-icon::before {
+  width: 32rpx;
+  height: 28rpx;
+  border: 3rpx solid #C4A08A;
+  border-radius: 4rpx;
+  background: transparent;
+  margin-top: 2rpx;
+}
+.album-icon::after {
+  width: 0;
+  height: 0;
+  border-left: 10rpx solid transparent;
+  border-right: 10rpx solid transparent;
+  border-bottom: 14rpx solid #C4A08A;
+  background: transparent;
+  margin-top: 6rpx;
+}
+.upload-label {
+  font-size: 24rpx;
+  color: #999;
+}

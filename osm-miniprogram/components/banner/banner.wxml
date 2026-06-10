@@ -1,0 +1,26 @@
+<view class="banner-box {{showInfo ? 'on' : ''}}">
+  <swiper autoplay="{{playauto}}" interval="{{interval}}" circular="{{true}}" duration="{{duration}}" current="{{current}}" style="height:{{oHeight ? oHeight : (!showInfo ? imgheights[0] : '1000')}}rpx" bindanimationend="swiperChange" bindchange="bindchange" class="swiper">
+    <block wx:for="{{imgs}}" wx:key="index">
+      <swiper-item catchtap="showBannerLayer" class="swiper-li">
+        <view 
+          wx:if="{{item.url}}" 
+          class="swiper-item" 
+          data-link="{{item.url}}"
+          data-templateid="{{item.templateId}}"  
+          data-title="{{item.title}}"  
+          data-sort="{{item.sort}}"  
+          bindtap="goLink"
+        >
+          <video wx:if="{{item.video}}" class="video" src="{{item.video}}" data-id="{{index}}" object-fit="cover" controls="{{false}}" play-btn-position="center"></video>
+          <image wx:if="{{item.img}}" class="image {{imgLoaded[index] ? 'img-loaded' : ''}}" src="{{item.img}}" mode="{{oHeight ? 'aspectFill' : 'aspectFit'}}" data-id='{{index}}' bindload="imageLoad" lazy-load="{{index > 0}}"></image>
+        </view>
+        <view wx:else class="swiper-item">
+          <video wx:if="{{item.video}}" class="video" src="{{item.video}}" data-id="{{index}}" object-fit="cover" controls="{{false}}" play-btn-position="center"></video>
+          <image wx:if="{{item.img}}" class="image {{imgLoaded[index] ? 'img-loaded' : ''}}" src="{{item.img}}" mode="{{oHeight ? 'aspectFill' : 'aspectFit'}}" data-id='{{index}}' bindload="imageLoad" lazy-load="{{index > 0}}"></image>
+        </view>
+      </swiper-item>
+    </block>
+  </swiper>
+  <view class="dots {{showInfo ? 'dots2' : ''}} {{dotsmall ? 'small' : ''}}"><view wx:for="{{imgs}}" wx:key="index" class="dot {{index == dotCurrent ? 'on' : ''}}"></view></view>
+  <view wx:if="{{showInfo && imgs.length > 0}}" class="page-icon">{{current+1}}/{{imgs.length}}</view>
+</view>

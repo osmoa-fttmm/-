@@ -1,0 +1,66 @@
+.flex-column{
+    display: flex;
+    flex-direction: column;
+    width: 680rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 24rpx;
+}
+
+.info-title{
+    text-align: center;
+    font-size: 36rpx;
+    font-weight: 600;
+    margin-top: 24rpx;
+}
+
+.info-subtitle{
+    text-align: left;
+    font-size: 28rpx;
+    font-weight: 300;
+    margin-top: 24rpx;
+
+}
+
+.activity-info{
+    width: 600rpx;
+    height: 60rpx;
+    color: black;
+    background-color: #f5debd;
+    margin-top: 24rpx;
+    line-height: 60rpx;
+    border-radius: 10rpx;
+    padding-left: 24rpx;
+}
+
+.activity-subinfo{
+    color: darkgray;
+}
+
+.quertion-title{
+    text-align: left;
+    font-size: 28rpx;
+    font-weight: 600;
+    margin-top: 24rpx;
+
+}
+
+.submit-button{
+    width: 600rpx;
+    height: 80rpx;
+    margin-top: 24rpx;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #0081ff;
+    color: white;
+    font-size: 30rpx;
+    font-weight: 600;
+    text-align: center;
+    line-height: 80rpx;
+    border-radius: 10rpx;
+
+}
+
+.safe-height{
+    height: 54rpx;
+}

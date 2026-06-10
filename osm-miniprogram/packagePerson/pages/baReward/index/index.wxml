@@ -1,0 +1,43 @@
+<view class="container ab" style="padding-bottom:{{$.bottomLift}}px">
+  <x-header isArrow="{{true}}" headTitle="{{pageTitle}}"/>
+  <view class="rule-btn"><text bindtap="clickRuleBtn">规则说明</text></view>
+  <view class="tabs-box flex-box flex-center" bindtap="clickTab">
+    <view class="tab-item flex-1 {{tabIdx == '1' ? 'on' : ''}}" data-idx="1"><text class="nohand">奖励详情</text></view>
+    <view class="tab-item flex-1 {{tabIdx == '2' ? 'on' : ''}}" data-idx="2"><text class="nohand">完成奖励</text></view>
+  </view>
+  <view class="main flex-1">
+    <scroll-view type="list" class="ab lists" scroll-y scroll-top="{{scrollTop}}" scroll-with-animation="{{true}}" lower-threshold="100" bindscrolltolower="getMore">
+      <view class="ul">
+        <view wx:if="{{isLoaded && lists[0].length==0}}" class="no-data">{{tabIdx == '1' ? '暂无基础奖励' : '暂未获得奖励'}}~</view>
+        <block wx:for="{{lists}}" wx:key="index" wx:for-item="clists">
+          <view wx:for="{{clists}}" wx:key="index" class="li flex-box {{tabIdx == '1' ? 'flex-column card' : 'flex-center'}}">
+            <block wx:if="{{tabIdx == '1'}}">
+              <view class="card-item card-title"><text>奖励类型:</text>{{item.type == 1 ? '拉新' : (item.type == 2 ? '核销' : '活动分享')}}</view>
+              <view class="card-item card-time"><text>时间周期:</text>{{item.startTime}} — {{item.endTime}}</view>
+              <view class="card-item card-phase {{item.completeCount >= (index+1) ? 'on' : ''}}" wx:for="{{item.baLadderReward}}" wx:key="index" wx:for-item="citem">
+                <text>阶段{{index+1}}:</text>活动时间内{{item.type == 1 ? '拉新' : (item.type == 2 ? '核销' : '分享活动')}}{{citem.number}}次，得珍珠币{{citem.integral}}
+              </view>
+            </block>
+            <block wx:else>
+              <view class="prize-img"><image wx:if="{{item.prizeImg}}" src="{{item.prizeImg}}" mode="aspectFit"></image></view>
+              <view class="prize-right flex-1">
+                <view class="prize-title">{{item.type == 17 ? 'BA拉新' : (item.type == 18 ? 'BA核销' : 'BA活动分享')}}基础奖励</view>
+                <view class="prize-name">{{item.prizeName}}</view>
+                <view class="prize-time">{{item.time}}</view>
+              </view>
+              <view class="prize-status finish">已领取</view>
+            </block>
+          </view>
+        </block>
+      </view>
+      <!--加载完毕-->
+      <x-more show="{{showMore}}" noMore="{{noMore}}" custom-class="more-bgcolor" />
+    </scroll-view>
+  </view>
+  <!--规则说明-->
+  <x-rule isShow="{{hideLayer}}" ruleTitle="BA基础奖励规则" ruleTexts="{{ruleTexts}}"></x-rule>
+  <!--提示浮层-->
+  <van-dialog id="van-dialog" />
+  <van-toast id="van-toast" />
+</view>
+

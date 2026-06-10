@@ -1,0 +1,84 @@
+<block wx:if="{{showPage}}">
+    <view wx:if="{{isSkeleton}}" class="page-loading">
+      <van-loading size="24px" vertical>加载中...</van-loading>
+    </view>
+    <!-- container -->
+    <view class="container" wx:else>
+        <!-- 左侧悬浮 -->
+                <block>
+            <!-- 主页 -->
+            <view class="home" bindtap="goBack"></view>
+            <!-- 珍珠蚌 -->
+            <view class="mussel-icon">
+                <!-- xx -->
+                <view class="mussel-icon-title">{{clamDetail.stagesIndexName}}</view>
+                <!-- xx -->
+                <view class="process-bg">
+                    <view class="process-bg-after" style="width:{{currentProcess}}rpx;"></view>
+                </view>
+                <!-- xx -->
+                <view class="process-remark">
+                    {{clamDetail.aggregateNumber}}/{{clamDetail.experienceNumber}}
+                </view>
+            </view>
+        </block>
+        <!-- 右侧悬浮 -->
+        <block>
+            <!-- 晒太阳 -->
+            <view class="sun {{canSun ? '':'gray-image'}}" data-type="1" bindtap="feedItem" >
+        
+            </view>
+            <!-- 喂食 -->
+            <view class="feed {{canFeed ? '':'gray-image'}}" data-type="2" bindtap="feedItem">
+            
+            </view>
+        </block>
+        <!-- 珍珠蚌 -->
+        <block>
+            <!-- 草 -->
+            <view class="glass">
+                <!-- 珍珠蚌 -->
+                <view class="mussel">
+                    <image class="mussel-image" src="{{musselImage}}" mode="aspectFit" lazy-load="false" binderror="" bindload=""></image>
+                </view>
+                <!-- 蜻蜓 -->
+                <view class="dragonfly"></view>
+            </view>
+        </block>
+    </view>
+    <!-- 好友 -->
+    <view wx:if="{{isFriendList}}" class="mongolian-layer">
+        <view class="applying-farming-friend-box">
+            <scroll-view class="noticeDetail-friend" scroll-x="false" scroll-y="true" upper-threshold="50" lower-threshold="50" scroll-top="0" scroll-left="0" scroll-into-view="" scroll-with-animation="false" enable-back-to-top="false" bindscrolltoupper="" bindscrolltolower="" bindscroll="">
+                <!-- xx -->
+                <!-- xx -->
+                <block wx:for="{{friendList}}" wx:key="index">
+                    <block wx:if="{{item.nickName != null}}">
+                        <view class="noticeDetail-item-box">
+                            <!-- xx -->
+                            <view class="friend-info-box">
+                                <image class="friend-item-box-image" src="{{item.headimgurl}}" mode="aspectFit" lazy-load="false" binderror="" bindload=""></image>
+                                <!-- xx -->
+                                <view class="friend-item-box-name">{{item.nickName}}</view>
+                                <image class="friend-item-box-sun-image {{item.canSun ? '':'gray-image'}}" src="{{sunImage}}" mode="aspectFit" lazy-load="false" binderror="" bindload=""></image>
+                                <image class="friend-item-box-feed-image {{item.canFeed ? '':'gray-image'}}" src="{{feedImage}}" mode="aspectFit" lazy-load="false" binderror="" bindload=""></image>
+                            </view>
+                        </view>
+                    </block>
+                </block>
+                <!-- xx -->
+                <view bindtap="getMoreFriend">
+                    <van-divider contentPosition="center">{{noticeLoadText}}</van-divider>
+                </view>
+                <view class="noticeDetail-item-box">
+                    <!-- xx -->
+                    <view class="footer"></view>
+                </view>
+                <!-- xx -->
+                <view class="claer"></view>
+            </scroll-view>
+            <view class="close-notice" bindtap="closeShowFriendList">关闭</view>
+            <view class="claer"></view>
+        </view>
+    </view>
+</block>

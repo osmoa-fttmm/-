@@ -1,0 +1,259 @@
+--- /www/wwwroot/mrzz.osmyxy.com/application/api/controller/wecom/Welcome.php.bak.20260509_issue150	2026-05-09 13:02:20.458313558 +0800
++++ /www/wwwroot/mrzz.osmyxy.com/application/api/controller/wecom/Welcome.php	2026-05-09 13:05:15.287206662 +0800
+@@ -10,7 +10,7 @@
+  * 企微欢迎语后台 CRUD
+  * 路由: /api/wecom.welcome/<method>
+  *
+- * - getConfig: 读当前配置 + 24h 失败统计 + 上次保活时间
++ * - getConfig: 读当前配置 + 24h 失败统计 + 三维健康指标 (ISSUE-150 v2 重构)
+  * - save: 保存配置 + 立即上传素材到企微
+  * - delete: 清空配置 + 清空素材缓存
+  * - getSendLog: 发送日志查询（多维筛选 + 分页）
+@@ -23,8 +23,41 @@
+     protected $noNeedRight = ['*'];
+     private $dbConnect = 'database.osm_content';
+ 
++    // ============= ISSUE-150 v2 看板健康阈值（唯一 SSOT，前端只消费 thresholds 对象不复制常量） =============
++    const HEALTH_DISABLED              = false; // L3 紧急回滚总开关：true 时 getConfig 仅返旧字段兼容路径
++    const MATERIAL_REMAIN_HOURS_WARN   = 24;
++    const MATERIAL_REMAIN_HOURS_DANGER = 12;
++    const CRON_LATE_HOURS_WARN         = 25;
++    const CRON_LATE_HOURS_DANGER       = 27;
++    const FAIL_24H_WARN                = 1;
++    const FAIL_24H_DANGER              = 10;
++    const BACKLOG_WINDOW_START         = '2026-05-07 19:37:30'; // ISSUE-149 38h 全断起点
++    const BACKLOG_WINDOW_END           = '2026-05-09 10:18:51'; // ISSUE-149 38h 全断终点
++
+     /**
+      * GET /api/wecom.welcome/getConfig
++     *
++     * @response WelcomeBoardConfig {
++     *   config: {id, text_content, attachments[], is_active, scope},
++     *   last_refresh: string,                   // datetime '' (兼容旧版)
++     *   fail_24h: int,                          // count(status IN (0,2)) (含 41051 永久阻断)
++     *   material_expire_at: string,             // datetime ''
++     *   material_remain_hours: int|null,        // floor((expire-now)/3600), 已过期时 0 (clamp)
++     *   material_state: string,                 // 'valid'|'expiring_warn'|'expired_danger'|'text_only'|'no_material'
++     *   cron_last_run: string,                  // datetime ''
++     *   cron_state: string,                     // 'fresh'|'late_warn'|'dead_danger'|'no_log'
++     *   fail_breakdown: {                       // errcode 桶 (单 GROUP BY 查询)
++     *     errcode_41050: int, errcode_41051: int, errcode_41096: int, errcode_other: int, errcode_neg999: int
++     *   },
++     *   health_status: string,                  // 'healthy'|'warn'|'danger'
++     *   health_reasons: string[],               // 数组+优先级 cron_dead > material_expired > fail_threshold
++     *   thresholds: {                           // 前端 SSOT (禁止前端复制常量)
++     *     material_warn:int, material_danger:int, cron_warn:int, cron_danger:int, fail_warn:int, fail_danger:int
++     *   },
++     *   backlog: {count:int, since:string, until:string}  // ISSUE-149 38h 历史欠款
++     * }
++     *
++     * 注意：本接口 v2 升级若需回滚走 HEALTH_DISABLED=true，会返旧版 {config,last_refresh,fail_24h} 兼容字段
+      */
+     public function getConfig()
+     {
+@@ -36,22 +69,200 @@
+             $row = ['id' => 1, 'text_content' => null, 'attachments' => [], 'is_active' => 0, 'scope' => 'all'];
+         }
+ 
++        // === 兼容字段（保留旧版一直在用）===
+         // ⚠️ ThinkPHP 5 ->max() 默认 force=true 会把 datetime 字符串 '2026-05-07 17:43:52' 强转成 2026，
+         // 必须传 false 保留原始字符串
+         $lastRefresh = Db::connect($this->dbConnect)
+             ->table('osm_wecom_welcome_material')
+             ->max('last_refreshed_at', false) ?: '';
+ 
++        // === L3 紧急回滚路径：HEALTH_DISABLED=true 时返旧版兼容字段 + 旧版 fail_24h(status=0 only) ===
++        if (self::HEALTH_DISABLED) {
++            $fail24hLegacy = Db::connect($this->dbConnect)
++                ->table('osm_wecom_welcome_send_log')
++                ->where('status', 0)
++                ->where('sent_at', '>=', date('Y-m-d H:i:s', time() - 86400))
++                ->count();
++            $this->success('ok', [
++                'config'       => $row,
++                'last_refresh' => $lastRefresh,
++                'fail_24h'     => $fail24hLegacy,
++            ], 200, 'json');
++            return;
++        }
++
++        // ======================= ISSUE-150 v2 health computation =======================
++
++        // fail_24h: status IN (0,2) 包含 41051 永久阻断（DDL: status=2 = 已存在(41051)），索引 idx_status (status,sent_at) 覆盖
++        $sentAtFloor = date('Y-m-d H:i:s', time() - 86400);
+         $fail24h = Db::connect($this->dbConnect)
+             ->table('osm_wecom_welcome_send_log')
+-            ->where('status', 0)
+-            ->where('sent_at', '>=', date('Y-m-d H:i:s', time() - 86400))
++            ->whereIn('status', [0, 2])
++            ->where('sent_at', '>=', $sentAtFloor)
++            ->count();
++
++        // fail_breakdown: 单 GROUP BY 查询桶，禁止 5 次独立 COUNT (P2 任务约束)
++        $breakdownRows = Db::connect($this->dbConnect)
++            ->table('osm_wecom_welcome_send_log')
++            ->whereIn('status', [0, 2])
++            ->where('sent_at', '>=', $sentAtFloor)
++            ->field('errcode, COUNT(*) AS c')
++            ->group('errcode')
++            ->select();
++        $failBreakdown = [
++            'errcode_41050'  => 0, // 可重试，不污染客户-BA 关系
++            'errcode_41051'  => 0, // 永久阻断 (含 status=2)
++            'errcode_41096'  => 0, // token 失效
++            'errcode_other'  => 0, // 45033/48001 等硬错误
++            'errcode_neg999' => 0, // B2 兜底 INTERNAL
++        ];
++        foreach ($breakdownRows as $r) {
++            $code = (int)($r['errcode'] ?? 0);
++            $cnt = (int)($r['c'] ?? 0);
++            if ($code === 41050) {
++                $failBreakdown['errcode_41050'] += $cnt;
++            } elseif ($code === 41051) {
++                $failBreakdown['errcode_41051'] += $cnt;
++            } elseif ($code === 41096) {
++                $failBreakdown['errcode_41096'] += $cnt;
++            } elseif ($code === -999) {
++                $failBreakdown['errcode_neg999'] += $cnt;
++            } else {
++                $failBreakdown['errcode_other'] += $cnt;
++            }
++        }
++
++        // material_expire_at: 仅统计 active config 引用的 attachment_id (v2 A1 修订防孤儿素材误报)
++        // $activeAttachmentIds 来源 = json_decode(config.attachments) 数组中各元素的 attachment_id 字段
++        $activeAttachmentIds = [];
++        if (!empty($row['attachments']) && is_array($row['attachments'])) {
++            $activeAttachmentIds = array_filter(array_column($row['attachments'], 'attachment_id'));
++        }
++
++        $materialExpireAt = '';
++        if (!empty($activeAttachmentIds)) {
++            // ⚠️ ->min() 与 ->max() 同款 force 陷阱：必须传 false 保留 datetime 字符串
++            $materialExpireAt = Db::connect($this->dbConnect)
++                ->table('osm_wecom_welcome_material')
++                ->whereIn('attachment_id', $activeAttachmentIds)
++                ->min('expire_at', false) ?: '';
++        }
++
++        // material_remain_hours: clamp 到 0 (已过期不显示负数, v2 C7 修订)
++        $materialRemainHours = null;
++        if ($materialExpireAt !== '') {
++            $remainSeconds = strtotime($materialExpireAt) - time();
++            $materialRemainHours = max(0, (int) floor($remainSeconds / 3600));
++        }
++
++        // material_state 5 态判定 (v2 A1+A3 修订: text-only / no_material 分语义)
++        $isActive = (int)($row['is_active'] ?? 0);
++        $hasText = !empty($row['text_content']);
++        $hasAttachments = !empty($activeAttachmentIds);
++
++        if (!$hasAttachments && $hasText) {
++            $materialState = 'text_only'; // 纯文本配置不参与 material 段告警
++        } elseif (!$hasAttachments) {
++            $materialState = 'no_material'; // 无附件 + 无 text → active 时 danger / inactive 时 info
++        } elseif ($materialExpireAt === '') {
++            $materialState = 'no_material'; // active config 引用了 attachment_id 但 material 表无对应行 → danger
++        } elseif ($materialRemainHours < self::MATERIAL_REMAIN_HOURS_DANGER) {
++            $materialState = 'expired_danger';
++        } elseif ($materialRemainHours < self::MATERIAL_REMAIN_HOURS_WARN) {
++            $materialState = 'expiring_warn';
++        } else {
++            $materialState = 'valid';
++        }
++
++        // cron_last_run: 读 welcome_cron.log 反向找最末时间戳行 (v2 A2: 跳过 [done] 行)
++        // ⚠️ FPM disable_functions 禁 shell_exec，必须用 PHP 原生 file API (CLI 模式可用别被误导)
++        $cronLogPath = RUNTIME_PATH . 'log/welcome_cron.log';
++        $cronLastRun = '';
++        if (is_file($cronLogPath)) {
++            $lines = @file($cronLogPath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [];
++            for ($i = count($lines) - 1; $i >= 0; $i--) {
++                if (preg_match('/^\[(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2})\]/', $lines[$i], $m)) {
++                    $cronLastRun = $m[1];
++                    break;
++                }
++            }
++        }
++
++        // cron_state 4 态判定
++        if (!is_file($cronLogPath)) {
++            $cronState = 'no_log'; // 文件不存在 → danger
++        } elseif ($cronLastRun === '') {
++            $cronState = 'no_log'; // 文件存在但无可解析时间戳 → danger
++        } else {
++            $cronAgeHours = (time() - strtotime($cronLastRun)) / 3600;
++            if ($cronAgeHours > self::CRON_LATE_HOURS_DANGER) {
++                $cronState = 'dead_danger';
++            } elseif ($cronAgeHours > self::CRON_LATE_HOURS_WARN) {
++                $cronState = 'late_warn';
++            } else {
++                $cronState = 'fresh';
++            }
++        }
++
++        // health_reasons: 数组 + 优先级 cron_dead > material_expired > fail_threshold (v2 B5 修订)
++        $healthReasons = [];
++        if ($cronState === 'dead_danger' || $cronState === 'no_log') {
++            $healthReasons[] = 'cron_heartbeat_lost';
++        }
++        if ($materialState === 'expired_danger' || ($materialState === 'no_material' && $isActive)) {
++            $healthReasons[] = 'material_expired';
++        }
++        if ($fail24h >= self::FAIL_24H_DANGER) {
++            $healthReasons[] = 'fail_threshold_exceeded';
++        }
++
++        if (!empty($healthReasons)) {
++            $healthStatus = 'danger';
++        } elseif (
++            $materialState === 'expiring_warn'
++            || $cronState === 'late_warn'
++            || $fail24h >= self::FAIL_24H_WARN
++        ) {
++            $healthStatus = 'warn';
++        } else {
++            $healthStatus = 'healthy';
++        }
++
++        // backlog: ISSUE-149 38h 全断期间 welcome_status=NULL 的客户数 (v2 C9 修订)
++        // TODO ISSUE-150c: 多窗口扩展 (改 const 单窗口为表存储)
++        $backlogCount = Db::connect($this->dbConnect)
++            ->table('osm_wecom_external_contact')
++            ->whereNull('welcome_status')
++            ->where('synced_at', 'between', [self::BACKLOG_WINDOW_START, self::BACKLOG_WINDOW_END])
+             ->count();
+ 
+         $this->success('ok', [
+-            'config' => $row,
+-            'last_refresh' => $lastRefresh,
+-            'fail_24h' => $fail24h,
++            // === 兼容字段 ===
++            'config'                => $row,
++            'last_refresh'          => $lastRefresh,
++            'fail_24h'              => $fail24h,
++            // === ISSUE-150 v2 新增 ===
++            'material_expire_at'    => $materialExpireAt,
++            'material_remain_hours' => $materialRemainHours,
++            'material_state'        => $materialState,
++            'cron_last_run'         => $cronLastRun,
++            'cron_state'            => $cronState,
++            'fail_breakdown'        => $failBreakdown,
++            'health_status'         => $healthStatus,
++            'health_reasons'        => $healthReasons,
++            'thresholds'            => [
++                'material_warn'   => self::MATERIAL_REMAIN_HOURS_WARN,
++                'material_danger' => self::MATERIAL_REMAIN_HOURS_DANGER,
++                'cron_warn'       => self::CRON_LATE_HOURS_WARN,
++                'cron_danger'     => self::CRON_LATE_HOURS_DANGER,
++                'fail_warn'       => self::FAIL_24H_WARN,
++                'fail_danger'     => self::FAIL_24H_DANGER,
++            ],
++            'backlog'               => [
++                'count' => $backlogCount,
++                'since' => self::BACKLOG_WINDOW_START,
++                'until' => self::BACKLOG_WINDOW_END,
++            ],
+         ], 200, 'json');
+     }
+ 

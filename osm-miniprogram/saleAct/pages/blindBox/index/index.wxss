@@ -1,0 +1,422 @@
+.container, .container .header-bg{
+  background-color: transparent;
+}
+.container.ofno{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.main-1{
+  position: relative;
+  width: 100%;
+  height: 1107rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/blindBox/blindbox_bg_01.jpg') no-repeat;
+  background-size: cover;
+}
+.main-2{
+  width: 100%;
+  height: auto;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/blindBox/blindbox_bg_02.jpg') no-repeat;
+  background-size: 100% auto;
+}
+.title-box{
+  position: absolute;
+  top: 199rpx;
+  left: 0;
+  width: 100%;
+  text-align: center;
+}
+.title-box .time{
+  color: #a120e9;
+  font-size: 34rpx;
+  font-weight: bolder;
+}
+.title-box .title{
+  position: relative;
+  color: rgba(255,255,255,0.99);
+  font-size: 96rpx;
+  font-weight: bolder;
+  line-height: 1.2;
+}
+.title-box .title text{
+  position: absolute;
+  top: -2rpx;
+  left: 50%;
+  width: 100%;
+  transform: translateX(-50%);
+  margin-left: -2rpx;
+  background-image: linear-gradient(0deg,#7008b0,#c537ec);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.timers{
+  position: absolute;
+  top: 369rpx;
+  left: 50%;
+  width: 341rpx;
+  height: 96rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/blindBox/timers_bg.png') no-repeat;
+  background-size: contain;
+  margin-left: -154.5rpx;
+}
+.timers text{
+  position: absolute;
+  top: 15rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 36rpx;
+  white-space: nowrap;
+}
+.rule-btn{
+  position: absolute;
+  top: 528rpx;
+  right: 31rpx;
+  width: 44rpx;
+  height: 120rpx;
+  border-radius: 22rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/blindBox/rule_btn_bg.png') no-repeat;
+  background-size: contain;
+}
+.rule-btn text{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  color: #fff;
+  font-size: 24rpx;
+}
+.blind-box{
+  position: absolute;
+  left: 139rpx;
+  top: 469rpx;
+  width: 472rpx;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.blind-box-li{
+  width: 139rpx;
+  height: 139rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/blindBox/box.png') no-repeat;
+  background-size: contain;
+  margin-bottom: 20rpx;
+  animation: shake 0.8s linear infinite alternate-reverse;
+}
+.btns-box{
+  position: absolute;
+  left: 0;
+  width: 100%;
+  text-align: center;
+}
+.btns-box .box-btn{
+  display: inline-block;
+  vertical-align: top;
+  margin: 0 10rpx;
+}
+.blind-box-btn{
+  top: 970rpx;
+}
+.blind-box-btn .box-btn{
+  width: 235rpx;
+  height: 67rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/blindBox/btn_bg.png') no-repeat;
+  background-size: contain;
+  color: #fff;
+  font-size: 33rpx;
+  font-weight: bolder;
+  line-height: 62rpx;
+}
+.blind-box-btn .share-btn-mask{
+  right: 132rpx;
+  width: 235rpx;
+}
+.prize-list-top{
+  position: relative;
+  top: -12rpx;
+  width: 722rpx;
+  height: auto;
+  display: block;
+  margin: auto;
+}
+.prize-list-box{
+  position: relative;
+  top: -12rpx;
+  width: 722rpx;
+  height: auto;
+  max-height: 868rpx;
+  background-image: linear-gradient(0deg,#ed4fae,#f793d7);
+  border: 4rpx solid #fff;
+  box-sizing: border-box;
+  padding: 20rpx 15rpx;
+  margin: auto;
+  overflow: hidden;
+}
+.prize-list{
+  width: 100%;
+  height: auto;
+  max-height: 838rpx;
+}
+.prize-li{
+  width: 218rpx;
+  display: inline-block;
+  vertical-align: top;
+  margin-right: 16rpx;
+  margin-bottom: 8rpx;
+}
+.prize-li:nth-child(3n){
+  margin-right: 0;
+}
+.prize-li .prod-img-box{
+  width: 218rpx;
+  height: 190rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/blindBox/prod_img_bg.jpg') no-repeat;
+  background-size: cover;
+  border: 2rpx solid #b02679;
+  border-radius: 10rpx;
+  box-sizing: border-box;
+}
+.prize-li .prod-img{
+  width: 140rpx;
+  height: 140rpx;
+  padding: 15rpx 0 8rpx;
+  margin: auto;
+  box-sizing: border-box;
+}
+.prize-li .prod-img image{
+  width: 100%;
+  height: 100%;
+}
+.prize-li .prod-img-box text{
+  width: 157rpx;
+  height: 33rpx;
+  border-radius: 17rpx;
+  background-image: linear-gradient(90deg,#b68ded,#801edc);
+  color: #fff;
+  font-size: 20rpx;
+  text-align: center;
+  line-height: 33rpx;
+  display: block;
+  margin: auto;
+}
+.prize-li .prod-name{
+  max-height: 58rpx;
+  color: #fff;
+  font-size: 24rpx;
+  padding: 10rpx 8rpx;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.page-btns{
+  position: fixed;
+  bottom: 0;
+  background-color: rgba(255,255,255,0.6);
+  padding-top: 5px;
+}
+.page-btns .box-btn{
+  width: 320rpx;
+  height: 102rpx;
+  margin: 0 20rpx;
+  color: #fff;
+  font-size: 32rpx;
+  text-align: center;
+  line-height: 102rpx;
+}
+.page-btns .box-btn.imitate-btn{
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/blindBox/imitate_btn_bg.png') no-repeat;
+  background-size: contain;
+  text-shadow: #202f9f 2rpx 0 0, #202f9f 0 2rpx 0, #202f9f -2rpx 0 0, #202f9f 0 -2rpx 0;
+}
+.page-btns .box-btn.imitate-btn.gray{
+  filter: grayscale(1);
+}
+.page-btns .box-btn.buy-btn{
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/blindBox/buy_btn_bg.png') no-repeat;
+  background-size: contain;
+  text-shadow: #851ec0 2rpx 0 0, #851ec0 0 2rpx 0, #851ec0 -2rpx 0 0, #851ec0 0 -2rpx 0;
+}
+.result-box{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  z-index: 1000;
+}
+.result-cont{
+  position: absolute;
+  top: 300rpx;
+  left: 50%;
+  width: 853rpx;
+  height: 1143rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/blindBox/dialog_bg.png') no-repeat;
+  background-size: contain;
+  margin-left: -422.5rpx;
+}
+.prize-name{
+  position: absolute;
+  top: 500rpx;
+  left: 50%;
+  margin-left: -168rpx;
+  width: 330rpx;
+  height: 120rpx;
+  background: url(https://zfs.osmyxy.com/osmum-xcx/xcximg/blindBox/result_prize_bg.png) no-repeat;
+  background-size: 100% 100%;
+  box-sizing: border-box;
+  color: #bf453d;
+  font-size: 34rpx;
+  font-weight: bolder;
+  text-align: center;
+  overflow: hidden;
+}
+.prize-name text{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 92%;
+  max-height: 90rpx;
+  overflow: hidden;
+}
+.result-btn{
+  position: absolute;
+  bottom: 105px;
+  left: 50%;
+  width: 233rpx;
+  height: 62rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/blindBox/btn_bg.png') no-repeat;
+  background-size: contain;
+  color: #fff;
+  font-size: 33rpx;
+  font-weight: bolder;
+  text-align: center;
+  line-height: 57rpx;
+  margin-left: -116.5rpx;
+}
+.close-btn{
+  position: absolute;
+  top: 160rpx;
+  right: 170rpx;
+  width: 70rpx;
+  height: 70rpx;
+  border: 4rpx solid #fff;
+  border-radius: 50%;
+  transform: rotate(45deg);
+}
+.close-btn::before, .close-btn::after{
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  background-color: #fff;
+}
+.close-btn::before{
+  width: 4rpx;
+  height: 40rpx;
+}
+.close-btn::after{
+  width: 40rpx;
+  height: 4rpx;
+}
+.layer-cont{
+  width: 686rpx;
+  height: auto;
+  max-height: 634rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/pop_bg.jpg') no-repeat;
+  background-size: 100% auto;
+  background-position: left 80%;
+  padding: 0;
+}
+.layer-title{
+  width: 100%;
+  height: 98rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/bargain_order_title_bg.jpg') no-repeat;
+  background-size: cover;
+  border-radius: 20rpx 20rpx 0 0;
+  color: #140f4b;
+  font-size: 38rpx;
+  line-height: 98rpx;
+}
+.layer-main{
+  height: auto;
+  border: none;
+  color: #140f4b;
+  font-size: 26rp;
+  text-align: justify;
+  padding: 52rpx 57rpx 0;
+  overflow: hidden;
+}
+.layer-main .ofhty{
+  max-height: 317rpx;
+}
+.layer-close{
+  width: 320rpx;
+  height: 96rpx;
+  border-radius: 20rpx;
+  background-image: linear-gradient(0deg,#708bb0,#d0dcec);
+  padding: 0;
+  margin: 40rpx auto 50rpx;
+  box-sizing: border-box;
+  line-height: 88rpx;
+  overflow: hidden;
+}
+.layer-close .button{
+  width: 100%;
+  height: 100%;
+  border-radius: 20rpx;
+  background: url('https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/button_bg7.jpg?v=1.2') no-repeat;
+  background-size: 100% 100%;
+  border: 2rpx solid #fff;
+  box-sizing: border-box;
+  color: #fff;
+  font-size: 36rpx;
+  text-align: center;
+}
+.help-suc{
+  font-size: 32rpx;
+  text-align: center;
+}
+.storeQr-card{
+  width: 400rpx;
+  height: 400rpx;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 380rpx;
+}
+.Qr-image{
+  width: 100%;
+  height: 100%;
+}
+.storeQr-title{
+  /* background-color: #333333; */
+  text-align: center;
+  display: block;
+  margin-top: 70rpx;
+}
+.storeQr-bg{
+  width: 600rpx;
+  height: 800rpx;
+  /* background-color: #fff; */
+  background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/837e4304-94a1-4eab-8b3f-de8922fca477.png) no-repeat;
+  background-size: cover;
+  background-position: center center;
+  display: flex;
+  flex-direction: column;
+}
+@keyframes shake {
+  0%,40%,80%,100%{ transform: rotate(0); transform-origin: center;}
+  20%{ transform: rotate(-10deg); transform-origin: center;}
+  60%{ transform: rotate(10deg); transform-origin: center;}
+}
+.dela01{-webkit-animation-delay: 0.1s !important;-moz-animation-delay: 0.1s !important;-ms-animation-delay: 0.1s !important;animation-delay: 0.1s !important;}
+.dela02{-webkit-animation-delay: 0.2s !important;-moz-animation-delay: 0.2s !important;-ms-animation-delay: 0.2s !important;animation-delay: 0.2s !important;}
+.dela03{-webkit-animation-delay: 0.3s !important;-moz-animation-delay: 0.3s !important;-ms-animation-delay: 0.3s !important;animation-delay: 0.3s !important;}
+.dela04{-webkit-animation-delay: 0.4s !important;-moz-animation-delay: 0.4s !important;-ms-animation-delay: 0.4s !important;animation-delay: 0.4s !important;}

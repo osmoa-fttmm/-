@@ -1,0 +1,558 @@
+<!-- 游戏风格加载屏 -->
+<view class="loading-wrap {{pageReady ? 'loading-fade-out' : ''}}" wx:if="{{!loadingDismissed}}">
+    <view class="loading-bg">
+        <!-- 浮动粒子装饰 -->
+        <view class="loading-particle lp-1"></view>
+        <view class="loading-particle lp-2"></view>
+        <view class="loading-particle lp-3"></view>
+        <view class="loading-particle lp-4"></view>
+        <view class="loading-particle lp-5"></view>
+        <view class="loading-particle lp-6"></view>
+
+        <!-- 中央内容 -->
+        <view class="loading-center">
+            <!-- 蚌壳图标 + 呼吸光晕 -->
+            <view class="loading-icon-wrap">
+                <view class="loading-glow"></view>
+                <image class="loading-icon loading-breathe" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/logo.png" mode="aspectFit"></image>
+            </view>
+
+            <!-- 标题 -->
+            <view class="loading-title">一起来敲蚌</view>
+
+            <!-- 加载进度条 -->
+            <view class="loading-bar-wrap">
+                <view class="loading-bar-track">
+                    <view class="loading-bar-fill"></view>
+                    <view class="loading-bar-shine"></view>
+                </view>
+            </view>
+
+            <!-- 提示文字 -->
+            <view class="loading-tip">{{loadingTip}}</view>
+        </view>
+    </view>
+</view>
+
+<!-- 返回按钮 -->
+<view class="back-btn" bindtap="goBack">
+    <van-icon name="arrow-left" size="40rpx" color="#fff" />
+</view>
+
+<!-- 主内容区 -->
+<view class="bg {{pageReady ? 'page-fade-in' : 'page-hidden'}}" style="background-image: url({{bgImage}});">
+
+    <!-- 视频背景层 -->
+    <video wx:if="{{bgVideo}}"
+           id="bgVideo"
+           class="bg-video"
+           src="{{bgVideo}}"
+           autoplay loop muted
+           object-fit="cover"
+           show-play-btn="{{false}}"
+           show-center-play-btn="{{false}}"
+           controls="{{false}}"
+           show-fullscreen-btn="{{false}}"
+           show-mute-btn="{{false}}"
+           enable-progress-gesture="{{false}}"
+           picture-in-picture-mode="{{[]}}"
+           bindplay="onBgVideoPlay"
+           bindloadeddata="onBgVideoLoaded"
+           binderror="onBgVideoError">
+    </video>
+
+
+    <!-- ======== 集卡模式：计数器 ======== -->
+    <view wx:if="{{!activityConfig || mode != 2}}" class="data-p bg-white padding radius text-center light shadow entry-slide-down entry-delay-1">
+        <view class="clam-icon">
+            <image class="clam-icon-image" src="{{clamIconUrl}}" mode="aspectFit" lazy-load="false"></image>
+        </view>
+        <view class="clam-click-num counter-pop {{counterBounce ? 'counter-bounce' : ''}}">{{clickHistoryNum}}</view>
+    </view>
+
+    <!-- ======== 珍珠模式：Logo ======== -->
+    <image wx:if="{{mode == 2}}" class="pearl-logo entry-slide-down entry-delay-1" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/logo.png" mode="aspectFit"></image>
+
+    <!-- ======== 珍珠模式：合成奖励按钮（左侧） ======== -->
+    <view wx:if="{{mode == 2 && pageReady}}" class="pearl-merge-wrap entry-slide-down entry-delay-1 {{mergeReceive ? 'merge-receive' : ''}}" bindtap="openMergeReward">
+        <image class="pearl-merge-btn" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/prize_text.png" mode="aspectFit"></image>
+    </view>
+
+    <!-- ======== 珍珠模式：Slogan ======== -->
+    <view wx:if="{{mode == 2}}" class="pearl-slogan-wrap entry-slide-down entry-delay-1">
+        <image class="pearl-slogan" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/fe8db38968e75773787735349a00f8b3.png" mode="aspectFit"></image>
+    </view>
+
+    <!-- 功德文字 — 上浮消散 -->
+    <view class="gongde {{extraClasses1}}">{{gongde}}</view>
+
+    <!-- 蚌壳 — 呼吸光晕 + 点击缩放 + 涟漪 -->
+    <view class="clam-container entry-scale-in entry-delay-2">
+        <view class="clam-glow {{!isAnimation ? 'clam-glow-pulse' : ''}}"></view>
+        <view class="clam {{clamPressed ? 'clam-press' : ''}} {{clamBounceBack ? 'clam-bounce-back' : ''}}"
+              bindtouchstart="onClamTouchStart"
+              bindtouchend="onClamTouchEnd"
+              bindtap="clickClam">
+            <image class="clam-frame {{frameFlip ? 'clam-frame-back' : 'clam-frame-front'}}" src="{{frameSrcA}}" mode="aspectFill"></image>
+            <image class="clam-frame {{frameFlip ? 'clam-frame-front' : 'clam-frame-back'}}" src="{{frameSrcB}}" mode="aspectFill"></image>
+        </view>
+        <!-- 点击涟漪 -->
+        <view class="ripple-ring {{showRipple ? 'ripple-active' : ''}}"></view>
+        <!-- 粒子爆裂 -->
+        <block wx:if="{{showParticles}}">
+            <view class="particle particle-1"></view>
+            <view class="particle particle-2"></view>
+            <view class="particle particle-3"></view>
+            <view class="particle particle-4"></view>
+            <view class="particle particle-5"></view>
+            <view class="particle particle-6"></view>
+        </block>
+    </view>
+
+    <!-- 珍珠模式：敲蚌引导按钮（水彩叠层） -->
+    <view wx:if="{{mode == 2}}" class="pearl-guide-wrap entry-slide-up entry-delay-3 {{showGuide ? '' : 'guide-fade-out'}}" bindtap="clickClam">
+        <view class="pearl-guide-shadow"></view>
+        <view class="pearl-guide-btn">点击蚌壳即可开始敲蚌</view>
+    </view>
+
+    <!-- 珍珠获得动画（珍珠模式）— 飞入钱包 -->
+    <block wx:if="{{showPearlAnim}}">
+        <!-- +1 文字：原地上浮消散 -->
+        <view class="pearl-text-float">
+            <text class="pearl-anim-text">+1 {{pearlAnimType == 1 ? '白珍珠' : pearlAnimType == 2 ? '金珍珠' : '黑珍珠'}}</text>
+        </view>
+        <!-- 珍珠球：弹入 → 弧线飞向合成抽奖按钮 -->
+        <view class="pearl-fly-arc" style="{{pearlFlying ? 'transform:translateX(' + pearlFlyDX + 'px);' : ''}}">
+            <view class="pearl-fly-inner" style="transform:translateX(-50%){{pearlFlying ? ' translateY(' + pearlFlyDY + 'px) scale(0.3)' : ''}};{{pearlFlying ? 'opacity:0;' : ''}}">
+                <image class="pearl-fly-ball" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/pearl-icon-{{pearlAnimType == 1 ? 'white' : pearlAnimType == 2 ? 'gold' : 'black'}}.png" mode="aspectFit"></image>
+            </view>
+        </view>
+    </block>
+
+    <!-- 首次引导手指动画 -->
+    <view class="click-gif" wx:if="{{clickHistoryNum == 0 && (!activityConfig || mode != 2)}}" style="background-image: url({{clickGifUrl}});"></view>
+
+    <!-- ======== 集卡模式：积攒福运按钮 ======== -->
+    <view wx:if="{{!showCard && (!activityConfig || mode != 2)}}" class="btn-wrap entry-slide-up entry-delay-3">
+        <view class="btn padding radius text-center shadow-blur {{clickHistoryNum == 0 ? '' : 'top'}} {{btnMorph ? 'btn-morphing' : ''}} {{uploadSuccess ? 'btn-success' : ''}}"
+              bindtap="uploadNumebr">
+            <view class="btn-text">{{uploadSuccess ? '已积攒' : '积攒福运'}}</view>
+            <view class="btn-badge {{clickNum > 0 ? 'badge-pop' : ''}}">{{clickNum}}</view>
+        </view>
+    </view>
+
+    <!-- 浮动分享菜单（集卡模式专用） -->
+    <x-floatmenu wx:if="{{mode != 2}}" btnText="分享" floatType="4">
+        <view slot="item1" class="share-icon float-share-icon">
+            <button class="share-icon" open-type="share">
+                <van-icon name="share" />
+            </button>
+        </view>
+        <view slot="item2" class="share-icon creat-poster-icon" catchtap="creatPoster">
+            <text>生成\n海报</text>
+        </view>
+        <view slot="mask" wx:if="{{!$.isVip || $.isBan}}" class="btn-mask" catchtap="checkActJoin"></view>
+    </x-floatmenu>
+    <x-creatSharePoster id="creatSharePoster" shareImage="{{posterImageUrl}}" posterTitle="{{posterTitle}}"></x-creatSharePoster>
+</view>
+
+<!-- 中奖彩带（集卡模式） -->
+<view class="wrapper" wx:if="{{showResult}}">
+    <block wx:for="{{70}}" wx:for-index="idx" wx:key="idx">
+        <view class="confetti-{{69 - idx}}"></view>
+    </block>
+</view>
+
+<!-- 中奖弹窗 — Blur+Scale 过渡（集卡模式） -->
+<view class="card-text-box-popup {{showCard ? 'popup-blur-in' : ''}}" wx:if="{{showCard}}" catchtap="closeCard">
+    <view class="card-overlay"></view>
+    <view class="card-content-wrap popup-scale-in" catchtap="">
+        <view class="popup-close-btn popup-close-btn-card" catchtap="closeCard">×</view>
+        <view wx:if="{{priceType == 1}}" class="card-text-box card-float" style="background: url({{cardImage}}) no-repeat;background-size: cover;background-position: center center;"></view>
+        <view wx:if="{{priceType == 2}}" class="card-text-box-score score-count-up">{{score}}珍珠币</view>
+        <view wx:if="{{priceType == 3}}" class="card-text-box-score bless-glow">祝您{{priceText}}</view>
+        <view class="card-save-box bg-gradual-orange padding radius text-center shadow-blur btn-pulse" bindtap="closeCard">
+            收下心意
+        </view>
+    </view>
+</view>
+
+<!-- ======== 侧边功能按钮 ======== -->
+<!-- 集卡模式：卡包按钮 -->
+<view wx:if="{{!showMusicChoose && pageReady && (!activityConfig || mode != 2)}}" class="trends side-bounce side-delay-1" style="background-image: url({{sideBtnTrends}});" bindtap="goCard"></view>
+<!-- 珍珠模式：兑换/抽奖已聚合到合成奖励弹窗 -->
+
+<!-- 动态记录按钮（集卡模式专用） -->
+<view wx:if="{{!showMusicChoose && pageReady && mode != 2}}" class="notice side-bounce side-delay-2" style="background-image: url({{sideBtnNotice}});" bindtap="showNoticeDetail"></view>
+<!-- 活动规则按钮（集卡模式：文字按钮） -->
+<view wx:if="{{!showMusicChoose && pageReady && mode != 2}}" class="rule side-bounce side-delay-3" bindtap="showRule">活动规则</view>
+<!-- 活动规则按钮（珍珠模式：左上角图片） -->
+<view wx:if="{{pageReady && mode == 2}}" class="pearl-rule-wrap entry-slide-down entry-delay-1" bindtap="showRule">
+    <image class="pearl-rule-btn" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/rule.png" mode="aspectFit"></image>
+</view>
+<!-- 音效按钮（朋友圈模式隐藏） -->
+<view wx:if="{{!showMusicChoose && pageReady && mode != 2 && sceneMode != 2}}" class="mussel-icon side-bounce side-delay-4" style="background-image: url({{sideBtnMussel}});" bindtap="musicChoose"></view>
+<view wx:if="{{!showMusicChoose && pageReady && mode == 2 && sceneMode != 2}}" class="pearl-music-wrap entry-slide-down entry-delay-1" bindtap="musicChoose">
+    <image class="pearl-music-btn" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/music.png" mode="aspectFit"></image>
+</view>
+
+<!-- 音效选择弹窗 -->
+<van-popup show="{{ showMusicChoose }}" position="bottom" round custom-style="height: 70%;" closeable close-icon="close" bind:close="onCloseMusicChoose">
+    <view class="margin-top">
+        <van-cell-group title="音效选择" inset>
+            <block wx:for="{{musicList}}" wx:for-index="idx" wx:key="idx">
+                <van-cell title="{{item.name}}" data-name="{{item.id}}" bindtap="onChange">
+                    <block wx:if="{{item.id == radio}}">
+                        <van-icon color="#F25A47" slot="right-icon" name="success" class="custom-icon" />
+                    </block>
+                </van-cell>
+            </block>
+        </van-cell-group>
+    </view>
+</van-popup>
+
+<!-- 动态记录弹窗 — Pop-back 过渡 -->
+<view wx:if="{{isShowNoticeDetail}}" class="notice-overlay {{noticeClosing ? 'overlay-fade-out' : 'overlay-fade-in'}}" catchtap="closeNoticeDetail"></view>
+<view wx:if="{{isShowNoticeDetail}}" class="notice-detail-box {{noticeClosing ? 'notice-pop-out' : 'notice-pop-in'}}">
+    <view class="popup-close-btn popup-close-btn-notice" catchtap="closeNoticeDetail">×</view>
+    <view class="head-icon">
+        <image class="head-icon-image" src="{{clamIconUrl}}" mode="aspectFit" lazy-load="false"></image>
+    </view>
+    <scroll-view class="noticeDetail" scroll-x="false" scroll-y="true" upper-threshold="50" lower-threshold="50" scroll-top="0" scroll-with-animation="true" enable-back-to-top="true">
+        <block wx:for="{{logList}}" wx:key="index">
+            <view class="noticeDetail-item-box log-item-entry" style="animation-delay: {{index * 0.06}}s;">
+                <view class="data-box">
+                    <view class="data-box-button">{{item.day}}</view>
+                </view>
+                <view class="list-box">
+                    <view class="list-box-time">{{item.time}}</view>
+                    <view class="list-box-value">{{item.remark}}</view>
+                </view>
+            </view>
+        </block>
+        <view bindtap="getMoreLog">
+            <van-divider contentPosition="center">{{noticeLoadText}}</van-divider>
+        </view>
+        <view class="noticeDetail-item-box">
+            <view class="footer"></view>
+        </view>
+        <view class="claer"></view>
+    </scroll-view>
+    <view class="close-notice btn-press-effect" bindtap="closeNoticeDetail">关闭</view>
+    <view class="claer"></view>
+</view>
+
+<!-- ======== 合成奖励弹窗（Apple 风格） ======== -->
+<van-popup show="{{showMergeReward}}" position="bottom" round bind:close="closeMergeReward" custom-style="background: #FAFBFD; max-height: 75vh;">
+    <view class="mr-panel">
+        <!-- 关闭按钮 -->
+        <view class="popup-close-btn popup-close-btn-sheet" catchtap="closeMergeReward">×</view>
+        <!-- 顶部拖拽条 -->
+        <view class="mr-handle"></view>
+        <view class="mr-title">合成抽奖</view>
+
+        <!-- 可滚动内容区 -->
+        <scroll-view scroll-y class="mr-scroll-body">
+            <!-- 珍珠库存卡片 -->
+            <view class="mr-stock-card">
+                <view class="mr-stock-item">
+                    <image class="mr-pearl-icon" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/pearl-icon-white.png" mode="aspectFit"></image>
+                    <text class="mr-stock-num">{{pearlStock.white}}</text>
+                    <text class="mr-stock-label">白珍珠</text>
+                </view>
+                <view class="mr-stock-divider"></view>
+                <view class="mr-stock-item">
+                    <image class="mr-pearl-icon" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/pearl-icon-gold.png" mode="aspectFit"></image>
+                    <text class="mr-stock-num">{{pearlStock.gold}}</text>
+                    <text class="mr-stock-label">金珍珠</text>
+                </view>
+                <view class="mr-stock-divider"></view>
+                <view class="mr-stock-item">
+                    <image class="mr-pearl-icon" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/pearl-icon-black.png" mode="aspectFit"></image>
+                    <text class="mr-stock-num">{{pearlStock.black}}</text>
+                    <text class="mr-stock-label">黑珍珠</text>
+                </view>
+            </view>
+
+            <!-- 兑换区 -->
+            <view class="mr-section">
+                <text class="mr-section-label">兑换</text>
+                <view class="mr-exchange-row" bindtap="exchangeWhiteToGold">
+                    <view class="mr-exchange-desc">
+                        <view class="mr-exchange-group">
+                            <image class="mr-exchange-pearl-icon" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/pearl-icon-white.png" mode="aspectFit"></image>
+                            <text class="mr-exchange-num">x{{activityConfig.pearl_merge_white || 5}}</text>
+                        </view>
+                        <view class="mr-exchange-arrow-wrap">
+                            <text class="mr-exchange-arrow">=</text>
+                        </view>
+                        <view class="mr-exchange-group">
+                            <image class="mr-exchange-pearl-icon" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/pearl-icon-gold.png" mode="aspectFit"></image>
+                            <text class="mr-exchange-num">x1</text>
+                        </view>
+                    </view>
+                    <view class="mr-exchange-btn {{lotteryEligibility.hasDrawn || pearlStock.white < (activityConfig.pearl_merge_white || 5) ? 'mr-btn-disabled' : ''}}">兑换</view>
+                </view>
+                <view class="mr-exchange-row" bindtap="exchangeGoldToBlack">
+                    <view class="mr-exchange-desc">
+                        <view class="mr-exchange-group">
+                            <image class="mr-exchange-pearl-icon" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/pearl-icon-gold.png" mode="aspectFit"></image>
+                            <text class="mr-exchange-num">x{{activityConfig.pearl_merge_gold || 5}}</text>
+                        </view>
+                        <view class="mr-exchange-arrow-wrap">
+                            <text class="mr-exchange-arrow">=</text>
+                        </view>
+                        <view class="mr-exchange-group">
+                            <image class="mr-exchange-pearl-icon" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/pearl-icon-black.png" mode="aspectFit"></image>
+                            <text class="mr-exchange-num">x1</text>
+                        </view>
+                    </view>
+                    <view class="mr-exchange-btn {{lotteryEligibility.hasDrawn || pearlStock.gold < (activityConfig.pearl_merge_gold || 5) ? 'mr-btn-disabled' : ''}}">兑换</view>
+                </view>
+            </view>
+
+            <!-- 抽奖区 -->
+            <view class="mr-section">
+                <text class="mr-section-label">抽奖</text>
+                <!-- 已抽奖：显示中奖结果 -->
+                <view wx:if="{{lotteryEligibility.hasDrawn}}" class="mr-lottery-result">
+                    <view class="mr-lottery-result-tag mr-prize-tag-{{lotteryEligibility.prize_level}}">
+                        {{lotteryEligibility.prize_level == 1 ? '一等奖' : lotteryEligibility.prize_level == 2 ? '二等奖' : lotteryEligibility.prize_level == 3 ? '三等奖' : '参与奖'}}
+                    </view>
+                    <text class="mr-lottery-result-name">{{lotteryEligibility.prize_name || '已完成抽奖'}}</text>
+                    <text class="mr-lottery-result-hint">{{lotteryEligibility.prize_level == 4 ? '积分已发放至账户' : '请前往兑换记录查看'}}</text>
+                </view>
+                <!-- 未抽奖：显示抽奖条件 -->
+                <view wx:else class="mr-lottery-cost">
+                    <view class="mr-lottery-cost-item">
+                        <image class="mr-lottery-cost-icon" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/pearl-icon-white.png" mode="aspectFit"></image>
+                        <text class="mr-lottery-cost-num {{pearlStock.white >= (activityConfig.lottery_need_white || 1) ? 'mr-cost-ok' : 'mr-cost-lack'}}">{{pearlStock.white}}/{{activityConfig.lottery_need_white || 1}}</text>
+                    </view>
+                    <text class="mr-lottery-cost-plus">+</text>
+                    <view class="mr-lottery-cost-item">
+                        <image class="mr-lottery-cost-icon" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/pearl-icon-gold.png" mode="aspectFit"></image>
+                        <text class="mr-lottery-cost-num {{pearlStock.gold >= (activityConfig.lottery_need_gold || 1) ? 'mr-cost-ok' : 'mr-cost-lack'}}">{{pearlStock.gold}}/{{activityConfig.lottery_need_gold || 1}}</text>
+                    </view>
+                    <text class="mr-lottery-cost-plus">+</text>
+                    <view class="mr-lottery-cost-item">
+                        <image class="mr-lottery-cost-icon" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/pearl-icon-black.png" mode="aspectFit"></image>
+                        <text class="mr-lottery-cost-num {{pearlStock.black >= (activityConfig.lottery_need_black || 1) ? 'mr-cost-ok' : 'mr-cost-lack'}}">{{pearlStock.black}}/{{activityConfig.lottery_need_black || 1}}</text>
+                    </view>
+                </view>
+                <!-- 奖品列表（始终显示） -->
+                <view class="mr-prize-list">
+                    <view wx:for="{{activityConfig.prize_list}}" wx:key="id" class="mr-prize-row">
+                        <view class="mr-prize-tag mr-prize-tag-{{item.prize_level}}">{{item.prize_level == 1 ? '一等奖' : item.prize_level == 2 ? '二等奖' : item.prize_level == 3 ? '三等奖' : '参与奖'}}</view>
+                        <text class="mr-prize-name">{{item.prize_name}}</text>
+                    </view>
+                </view>
+                <text class="mr-lottery-note">抽奖每人仅限 1 次</text>
+            </view>
+
+            <!-- 滚动区底部留白：显式 spacer 保证 safe-area 兼容 -->
+            <view class="mr-scroll-bottom-spacer"></view>
+        </scroll-view>
+
+        <!-- 底部固定抽奖按钮 -->
+        <view class="mr-bottom-bar">
+            <view wx:if="{{lotteryEligibility.hasDrawn}}" class="mr-bottom-btn mr-bottom-btn-drawn" bindtap="goViewLotteryRecord">查看中奖记录</view>
+            <view wx:elif="{{!lotteryEligibility.eligible}}" class="mr-bottom-btn mr-bottom-btn-disabled">未满足抽奖条件
+                <text class="lottery-guide-text">继续敲蚌可获得更多珍珠哦~</text>
+            </view>
+            <view wx:else class="mr-bottom-btn" bindtap="doDrawLottery">立即抽奖</view>
+            <view style="height: env(safe-area-inset-bottom);"></view>
+        </view>
+    </view>
+</van-popup>
+
+<!-- ======== 珍珠兑换弹窗 ======== -->
+<van-popup show="{{showExchange}}" position="bottom" round bind:close="closeExchange">
+    <view class="exchange-panel">
+        <view class="popup-close-btn popup-close-btn-sheet" catchtap="closeExchange">×</view>
+        <view class="exchange-title">珍珠兑换</view>
+
+        <!-- 当前库存 -->
+        <view class="exchange-stock">
+            <view class="exchange-stock-item">
+                <image class="exchange-pearl-img" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/pearl-icon-white.png" mode="aspectFit"></image>
+                <text class="exchange-stock-num">{{pearlStock.white}}</text>
+                <text class="exchange-stock-label">白珍珠</text>
+            </view>
+            <view class="exchange-stock-item">
+                <image class="exchange-pearl-img" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/pearl-icon-gold.png" mode="aspectFit"></image>
+                <text class="exchange-stock-num">{{pearlStock.gold}}</text>
+                <text class="exchange-stock-label">金珍珠</text>
+            </view>
+            <view class="exchange-stock-item">
+                <image class="exchange-pearl-img" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/pearl-icon-black.png" mode="aspectFit"></image>
+                <text class="exchange-stock-num">{{pearlStock.black}}</text>
+                <text class="exchange-stock-label">黑珍珠</text>
+            </view>
+        </view>
+
+        <!-- 兑换选项 -->
+        <view class="exchange-option" bindtap="exchangeWhiteToGold">
+            <view class="exchange-option-info">
+                <text class="exchange-option-text">{{activityConfig.pearl_merge_white || 5}}颗</text>
+                <image class="exchange-inline-pearl" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/pearl-icon-white.png" mode="aspectFit"></image>
+                <text class="exchange-arrow">→</text>
+                <text class="exchange-option-text">1颗</text>
+                <image class="exchange-inline-pearl" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/pearl-icon-gold.png" mode="aspectFit"></image>
+            </view>
+            <view class="exchange-btn {{pearlStock.white >= (activityConfig.pearl_merge_white || 5) ? 'active' : 'disabled'}}">兑换</view>
+        </view>
+        <view class="exchange-option" bindtap="exchangeGoldToBlack">
+            <view class="exchange-option-info">
+                <text class="exchange-option-text">{{activityConfig.pearl_merge_gold || 5}}颗</text>
+                <image class="exchange-inline-pearl" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/pearl-icon-gold.png" mode="aspectFit"></image>
+                <text class="exchange-arrow">→</text>
+                <text class="exchange-option-text">1颗</text>
+                <image class="exchange-inline-pearl" src="https://mrzz.osmyxy.com/assets/img/2026_muyu/pearl-icon-black.png" mode="aspectFit"></image>
+            </view>
+            <view class="exchange-btn {{pearlStock.gold >= (activityConfig.pearl_merge_gold || 5) ? 'active' : 'disabled'}}">兑换</view>
+        </view>
+
+        <!-- 底部安全区 -->
+        <view style="height: 60rpx;"></view>
+    </view>
+</van-popup>
+
+<!-- ======== 抽奖弹窗 ======== -->
+<van-popup show="{{showLottery}}" round custom-style="background: transparent; overflow: visible;" bind:close="closeLottery">
+    <view class="lottery-panel">
+        <view class="lottery-close" bindtap="closeLottery">
+            <van-icon name="cross" size="40rpx" color="#999" />
+        </view>
+        <view class="lottery-title">珍珠抽奖</view>
+
+        <!-- 奖品展示 -->
+        <view class="prize-list">
+            <view wx:for="{{activityConfig.prize_list}}" wx:key="id" class="prize-item prize-level-{{item.prize_level}}">
+                <text class="prize-level">{{item.prize_level == 1 ? '一等奖' : item.prize_level == 2 ? '二等奖' : item.prize_level == 3 ? '三等奖' : '参与奖'}}</text>
+                <text class="prize-name">{{item.prize_name}}</text>
+            </view>
+        </view>
+
+        <!-- 条件检查 & 抽奖按钮 -->
+        <view wx:if="{{lotteryEligibility.hasDrawn}}" class="lottery-status">
+            <view class="lottery-status-icon">&#10003;</view>
+            <text class="lottery-status-text">您已参与过抽奖</text>
+        </view>
+        <view wx:elif="{{!lotteryEligibility.eligible}}" class="lottery-status lottery-ineligible">
+            <text class="lottery-status-text">需白{{activityConfig.lottery_need_white || 1}}/金{{activityConfig.lottery_need_gold || 1}}/黑{{activityConfig.lottery_need_black || 1}}颗珍珠</text>
+            <view class="lottery-stock-hint">
+                <text>白:{{pearlStock.white}}</text>
+                <text>金:{{pearlStock.gold}}</text>
+                <text>黑:{{pearlStock.black}}</text>
+            </view>
+        </view>
+        <view wx:else class="lottery-ready">
+            <view class="lottery-btn btn-press-effect" bindtap="doDrawLottery">立即抽奖</view>
+            <text class="lottery-tip">消耗白{{activityConfig.lottery_need_white || 1}}/金{{activityConfig.lottery_need_gold || 1}}/黑{{activityConfig.lottery_need_black || 1}}颗珍珠</text>
+        </view>
+    </view>
+</van-popup>
+
+<!-- ======== 中奖结果弹窗 ======== -->
+<van-popup show="{{showLotteryResult}}" round custom-style="background: transparent; overflow: visible;" bind:close="closeLotteryResult">
+    <view class="result-close-wrap" wx:if="{{lotteryResult}}">
+        <view class="popup-close-btn popup-close-btn-center" catchtap="closeLotteryResult">×</view>
+        <view class="result-panel">
+            <view class="result-confetti">
+                <block wx:for="{{20}}" wx:for-index="idx" wx:key="idx">
+                    <view class="result-confetti-piece result-confetti-{{idx}}"></view>
+                </block>
+            </view>
+            <view class="result-level result-level-{{lotteryResult.prize_level}}">
+                {{lotteryResult.prize_level == 4 ? '参与奖' : (lotteryResult.prize_level == 1 ? '一等奖' : lotteryResult.prize_level == 2 ? '二等奖' : '三等奖')}}
+            </view>
+            <view class="result-name">{{lotteryResult.prize_name}}</view>
+            <view class="result-btn btn-press-effect btn-pulse" bindtap="goLotteryRecord">{{lotteryResult.prize_level == 4 ? '查看积分' : '查看奖品'}}</view>
+        </view>
+    </view>
+</van-popup>
+
+<!-- 分享面板 -->
+<van-share-sheet show="{{ showShare }}" title="立即分享给好友" options="{{ options }}" bind:select="onSelectOption" bind:close="onCloseShowShareBox" />
+<!-- 活动规则：集卡模式用原组件，珍珠模式用 Apple 风格底部弹窗 -->
+<x-rule wx:if="{{mode != 2}}" isShow="{{isLayer}}" ruleTexts="{{ruleTexts}}"></x-rule>
+<van-popup wx:if="{{mode == 2}}" show="{{isLayer}}" position="bottom" round bind:close="closeRule" custom-style="background: #FAFBFD; max-height: 70vh;">
+    <view class="mr-panel">
+        <view class="popup-close-btn popup-close-btn-sheet" catchtap="closeRule">×</view>
+        <view class="mr-handle"></view>
+        <view class="mr-title">活动规则</view>
+        <scroll-view scroll-y class="mr-rule-scroll">
+            <view class="mr-rule-content">
+                <rich-text nodes="{{ruleTexts}}"></rich-text>
+            </view>
+        </scroll-view>
+        <view style="height: env(safe-area-inset-bottom); min-height: 40rpx;"></view>
+    </view>
+</van-popup>
+
+<!-- ===== 朋友圈提示弹窗 ===== -->
+<view wx:if="{{showMomentsHint}}" class="reg-overlay" catchtap="closeMomentsHint">
+    <view class="reg-overlay-bg"></view>
+    <view class="moments-hint-wrap" catchtap="">
+        <image class="moments-hint-logo" src="https://mrzz.osmyxy.com/assets/img/2026_update/brand_logo_osm.png" mode="heightFix"></image>
+        <view class="moments-hint-title">前往小程序参与活动</view>
+        <view class="moments-hint-desc">当前为朋友圈浏览模式，请前往欧诗漫小程序参与敲蚌活动</view>
+        <button class="moments-hint-btn" catchtap="closeMomentsHint">我知道了</button>
+    </view>
+</view>
+
+<!-- ===== 注册弹窗（操作前守卫） ===== -->
+<view wx:if="{{showRegPopup}}" class="reg-overlay" bindtap="closeRegPopup">
+    <view class="reg-overlay-bg"></view>
+    <view class="reg-popup-wrap" catchtap="noop">
+        <view class="reg-popup-close" bindtap="closeRegPopup"><van-icon name="cross" size="20px" color="#999" /></view>
+        <view class="reg-popup-header">
+            <image class="reg-popup-logo" src="https://mrzz.osmyxy.com/assets/img/2026_update/brand_logo_osm.png" mode="heightFix"></image>
+            <view class="reg-popup-title">会员注册</view>
+            <view class="reg-popup-subtitle">注册成为会员，享受专属权益</view>
+        </view>
+        <view class="reg-popup-card">
+            <view class="reg-field-group">
+                <view class="reg-field-label">手机号</view>
+                <view class="reg-field-row">
+                    <image class="reg-field-icon" src="{{iconPhone}}" mode="aspectFit"></image>
+                    <view class="reg-field-value flex-1">{{regPhone || '请授权手机号'}}</view>
+                    <button class="reg-field-auth-btn" open-type="getPhoneNumber" bindgetphonenumber="regGetPhoneNumber">一键授权</button>
+                </view>
+            </view>
+            <view class="reg-field-group">
+                <view class="reg-field-label">姓名</view>
+                <view class="reg-field-row {{regIsPOSMember && regRealName ? 'reg-field-disabled' : ''}}">
+                    <image class="reg-field-icon" src="{{iconUser}}" mode="aspectFit"></image>
+                    <input class="reg-field-input" type="text" bindinput="regBindNameInput" value="{{regRealName}}" disabled="{{regIsPOSMember && regRealName ? true : false}}" placeholder="请输入姓名" placeholder-class="reg-field-placeholder"/>
+                    <text wx:if="{{regIsPOSMember && regRealName}}" class="reg-field-pos-tag">自动填入</text>
+                </view>
+            </view>
+            <view class="reg-field-group">
+                <view class="reg-field-label">生日</view>
+                <view class="reg-field-row {{regIsPOSMember && regBirthday ? 'reg-field-disabled' : ''}}" bindtap="regShowBirthdayPicker">
+                    <image class="reg-field-icon" src="{{iconCalendar}}" mode="aspectFit"></image>
+                    <view class="reg-field-value {{regBirthday ? 'reg-field-value-filled' : ''}}">{{regBirthday || '请选择生日'}}</view>
+                    <text wx:if="{{regIsPOSMember && regBirthday}}" class="reg-field-pos-tag">自动填入</text>
+                    <text wx:else class="reg-field-arrow">›</text>
+                </view>
+            </view>
+        </view>
+        <view class="reg-agree-row">
+            <view class="reg-agree-checkbox {{regIsAgreen ? 'reg-agree-checked' : ''}}" bindtap="regClickAgreen">
+                <image wx:if="{{regIsAgreen}}" class="reg-agree-check-icon" src="{{iconCheck}}" mode="aspectFit"></image>
+            </view>
+            <view class="reg-agree-text">
+                <text>我已阅读并同意</text>
+                <text class="reg-agree-link" bindtap="regShowPrivacy">《用户隐私及使用条款》</text>
+            </view>
+        </view>
+        <button class="reg-popup-btn {{regIsAgreen ? 'reg-popup-btn-active' : ''}}" bindtap="regOnSave">提交信息</button>
+    </view>
+</view>
+
+<van-popup show="{{showRegBirthdayPicker}}" position="bottom" round bind:close="regCloseBirthdayPicker" custom-style="background:#fff;z-index:1100;">
+    <van-datetime-picker type="date" value="{{regBirthdayTimestamp}}" min-date="{{regMinDate}}" max-date="{{regMaxDate}}" bind:confirm="regConfirmBirthday" bind:cancel="regCloseBirthdayPicker" title="选择生日" confirm-button-text="确定" cancel-button-text="取消" />
+</van-popup>
+
+<x-privacy-rule isShow="{{regPrivacyShow}}" ruleTitle="用户隐私及使用条款" ruleTexts="{{regPrivacyTexts}}"></x-privacy-rule>

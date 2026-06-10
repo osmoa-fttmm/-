@@ -1,0 +1,10 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "兑换记录",
+  "usingComponents": {
+    "x-header": "/components/header/header",
+    "x-more": "/components/more/index",
+    "x-address": "/components/address/index",
+    "van-popup": "@vant/weapp/popup/index"
+  }
+}

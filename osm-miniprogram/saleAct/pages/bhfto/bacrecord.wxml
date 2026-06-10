@@ -1,0 +1,71 @@
+<view class="bhfto-infoput-main" style="background: url({{bgUrl}}) no-repeat;background-size: cover;">
+    <block wx:if="{{checkResult}}">
+        <view class="areabox">
+            <view class="areabox-title">赠送记录({{total}}条)</view>
+            <view class="areabox-subtitle">
+                当前用户：
+                <text style="font-weight: 600;">{{store_info.name}}/{{phone}}</text>
+            </view>
+            <block wx:if="{{total == 0}}">
+                <view class="areabox-main">
+                    <van-empty image="search" description="无赠送记录" />
+                </view>
+            </block>
+            <block wx:else>
+                <block wx:for="{{recordList}}" wx:key="index" wx:for-item="item">
+                    <view class="areabox-main2">
+                        <view class="store-info">
+                            <view class="store-title">生成时间：</view>
+                            <view class="store-value">{{item.create_at}}</view>
+                        </view>
+                        <view class="store-info">
+                            <view class="store-title">更新时间：</view>
+                            <view class="store-value">{{item.update_at}}</view>
+                        </view>
+                        <view class="store-info">
+                            <view class="store-title">赠送次数：</view>
+                            <view class="store-value">{{item.nums}}</view>
+                        </view>
+                        <block wx:if="{{item.status == '2' || item.status == '3'}}">
+                            <view class="store-info">
+                                <view class="store-title">领取次数：</view>
+                                <view class="store-value">{{item.getnums}}</view>
+                            </view>
+                            <view class="store-info">
+                                <view class="store-title">领取手机：</view>
+                                <view class="store-value">{{item.getphone}}</view>
+                            </view>
+                        </block>
+                        <view class="store-info">
+                            <view class="store-title">订单编号：</view>
+                            <view class="store-value">{{item.order_id}}</view>
+                        </view>
+                        <view class="store-info">
+                            <view class="store-title">领取状态：</view>
+                            <block wx:if="{{item.status == '1'}}">
+                                <view class="store-value" style="color:#e02020;">待领取</view>
+                            </block>
+                            <block wx:if="{{item.status == '2'}}">
+                                <view class="store-value" style="color:#6dd400;">已全部领取</view>
+                            </block>
+                            <block wx:if="{{item.status == '3'}}">
+                                <view class="store-value" style="color:#f7b500;">领取部分</view>
+                            </block>
+                        </view>
+                    </view>
+                </block>
+                <view class="" bindtap="getMoreStoreList">
+                    <van-divider contentPosition="center">{{loadText}}</van-divider>
+                </view>
+            </block>
+        </view>
+    </block>
+    <block wx:else>
+        <view class="areabox">
+            <view class="areabox-main">
+                <view class="POrCSelect-subtitle2">无权限</view>
+            </view>
+        </view>
+    </block>
+    <view class="footer-box"></view>
+</view>

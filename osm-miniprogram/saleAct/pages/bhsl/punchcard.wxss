@@ -1,0 +1,287 @@
+.bhfmother-main {
+    width: 100vw;
+    background-position: center center;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 176rpx;
+}
+.full-image {
+    width: 100%;
+    height: 100%;
+}
+.top-logo-box {
+    margin-top: 105rpx;
+    margin-left: 98rpx;
+    display: flex;
+    flex-direction: row;
+    gap: 24rpx;
+    width: max-content;
+}
+.top-logo-box1 {
+    position: absolute;
+    top: 185rpx;
+    left: 98rpx;
+    display: flex;
+    flex-direction: row;
+    gap: 24rpx;
+}
+
+.top-logo {
+    width: 94rpx;
+    height: 52rpx;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.top-x {
+    width: 21rpx;
+    height: 23rpx;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.top-618 {
+    width: 110rpx;
+    height: 80rpx;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.left-box {
+    position: absolute;
+    top: 125rpx;
+    left: 30rpx;
+}
+.slogan-box {
+    margin-top: 76rpx;
+    margin-left: auto;
+    margin-right: auto;
+}
+.slogan-box1 {
+    width: max-content;
+    margin-top: 351rpx;
+    margin-left: auto;
+    margin-right: auto;
+}
+.slogan-eng {
+    width: 470rpx;
+    height: 124rpx;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.slogan-ch {
+    width: 251rpx;
+    height: 30rpx;
+    margin-top: 46rpx;
+    margin-left: auto;
+    margin-right: auto;
+}
+.punch-card-slogan{
+    width: 529rpx;
+    height: 209rpx;
+    margin-top: 70rpx;
+    margin-left: 160rpx;
+}
+.note-list-box{
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 100rpx;
+}
+.note-list-row{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 5rpx;
+}
+.note-item-box{
+    width: 360rpx;
+    height: 501rpx; 
+    position: relative;
+}
+.note-item-active{
+    /* 放大1.1 */
+    transform: scale(1.05);
+}
+.mar-top-60{
+    margin-top: 60rpx;
+}
+.week-num-box{
+    position: absolute;
+    top: -30rpx;
+    left: 10rpx;
+    width: 158rpx;
+    height: 106rpx;
+}
+.week-num-active{
+    position: absolute;
+    top: -30rpx;
+    left: 10rpx;
+    width: 158rpx;
+    height: 106rpx;  
+
+    /* 放大缩小持续动画 */
+    animation: scale 0.5s ease-in-out infinite alternate;
+}
+@keyframes scale {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(1.1);
+    }
+}
+.note-title{
+    position: absolute;
+    top: 150rpx;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 36rpx;
+    font-weight: 600;
+    color: #ddac7d;
+    font-weight: 600;
+    z-index: 2;
+    width: 300rpx;
+    text-align: center;
+}
+.note-underline{
+    width: 200rpx;
+    height: 10rpx;
+    border-radius: 8rpx;
+    background-color: #ddac7d;
+    position: absolute;
+    top: 210rpx;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.note-time{
+    position: absolute;
+    top: 250rpx;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 28rpx;
+    color: #ddac7d;
+    font-weight: 600;
+    z-index: 2;
+}
+.note-nav-icon{
+    position: absolute;
+    top: 310rpx;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 64rpx;
+    height: 64rpx;
+}
+.note-status{
+    position: absolute;
+    top: 400rpx;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 264rpx;
+    height: 64rpx;
+    text-align: center;
+    color: #6a3605;
+    font-weight: 600;
+}
+.prize-box{
+    width: 460rpx;
+    height: 446rpx;
+    margin-top: 100rpx;
+    margin-left: 115rpx;
+    position: relative;
+}
+.operation-button{
+    font-size: 40rpx;
+    color: #ac5d00;
+    padding-left: 72rpx;
+    padding-right: 72rpx;
+    padding-top: 16rpx;
+    padding-bottom: 16rpx;
+    background-color: #f9e8c1;
+    margin-left: auto;
+    margin-right: auto;
+    width: max-content;
+    border-radius: 34rpx;
+    margin-top: 70rpx;
+    font-weight: 600;
+
+}
+.join-notice{
+    position: absolute;
+    top: 0;
+    right: -120rpx;
+    padding-left: 12rpx;
+    padding-right: 12rpx;
+    padding-top: 6rpx;
+    padding-bottom: 6rpx;
+    font-size: 24rpx;
+    background-image: linear-gradient(103deg,#c99757 0%,#995e2c 100%);
+    box-shadow: 4rpx 6rpx 8rpx 0 #fdfcec;
+    border-radius: 22rpx;
+    color: white;
+}
+.image-tremble{
+    animation: tremble 1s ease-in-out infinite alternate;
+}
+@keyframes tremble {
+    0% {
+        transform: translateX(0);
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: translateX(-5px);
+        transform: rotate(-5deg);
+    }
+}
+
+.wrapper{
+    background-color: #fff;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding-left: 36rpx;
+    padding-right: 36rpx;
+    padding-top: 12rpx;
+    padding-bottom: 12rpx;
+    width: max-content;
+    border-radius: 24rpx;
+    font-size: 32rpx;
+    font-weight: 600;
+}
+.gift-text{
+    width: 100%;
+    text-align: center;
+    color: #ac5d00;
+    font-weight: 600;
+    margin-top: 24rpx;
+}
+.gift-text1{
+    width: 100%;
+    text-align: center;
+    font-weight: 600;
+    margin-top: 24rpx;
+    font-size: 24rpx;
+    padding-left: 48rpx;
+    padding-right: 48rpx;
+}
+.ver-button{
+    width: max-content;
+    padding-left: 24rpx;
+    padding-right: 24rpx;
+    padding-top: 16rpx;
+    padding-bottom: 16rpx;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #f9e8c1;
+    border-radius: 24rpx;
+    font-weight: 600;
+    margin-top: 24rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 24rpx;
+    color: #ac5d00;
+}

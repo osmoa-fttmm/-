@@ -1,0 +1,5 @@
+<view class="container ab">
+  <navigator hover-class="none" url="privacy" class="flex-box flex-center"><text class="flex-1">隐私条款</text><van-icon name="arrow" /></navigator>
+  <navigator hover-class="none" url="privacy?type=rules" class="flex-box flex-center"><text class="flex-1">珍珠币规则</text><van-icon name="arrow" /></navigator>
+  <navigator hover-class="none" url="feedback" class="flex-box flex-center"><text class="flex-1">问题反馈</text><van-icon name="arrow" /></navigator>
+</view>

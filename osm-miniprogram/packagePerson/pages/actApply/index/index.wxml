@@ -1,0 +1,64 @@
+<view class="container ab container2">
+  <x-header headTitle="活动申请" isArrow="{{true}}" header-bg="header-bg"/>
+  <view class="form-title">活动申请单</view>
+  <view class="apply-form">
+    <view class="form-item flex-box flex-center">
+      <view class="label"><text>*</text>活动申请类型</view>
+      <picker class="input flex-1" bindchange="actTypeChange" value="{{actTypeIndex}}" range="{{actTypes}}" range-key="actTypeName">
+        <view class="picker flex-box flex-center">
+          {{actTypeIndex >= 0 ? actTypes[actTypeIndex].actTypeName : '请选择'}}
+          <van-icon name="arrow" />
+        </view>
+      </picker>
+    </view>
+    <view class="form-item flex-box flex-center">
+      <view class="label"><text>*</text>活动奖品类型</view>
+      <picker class="input flex-1" bindchange="prizeTypeChange" value="{{prizeTypeIndex}}" range="{{prizeTypes}}" range-key="prizeTypeName">
+        <view class="picker flex-box flex-center">
+          {{prizeTypeIndex >= 0 ? prizeTypes[prizeTypeIndex].prizeTypeName : '请选择'}}
+          <van-icon name="arrow" />
+        </view>
+      </picker>
+      <view wx:if="{{actTypeIndex < 0}}" class="ab" bindtap="checkActTypeInput"></view>
+    </view>
+    <view class="form-item flex-box flex-center">
+      <view class="label"><text>*</text>活动开始时间</view>
+      <view class="input flex-1 flex-box flex-center" bindtap="popupStartTime">
+        {{startTimeInput ? startTimeInput : '请选择'}}
+        <van-icon name="arrow" />
+      </view>
+    </view>
+    <view class="form-item flex-box flex-center" bindtap="popupEndTime">
+      <view class="label"><text>*</text>活动结束时间</view>
+      <view class="input flex-1 flex-box flex-center">
+        {{endTimeInput ? endTimeInput : '请选择'}}
+        <van-icon name="arrow" />
+      </view>
+    </view>
+    <view class="form-item form-item-last">
+      <view class="label"><text class="no">*</text>活动申请理由</view>
+      <textarea class="input ofhty" value="{{reasonRemark}}" placeholder="请输入申请理由（100字以内）" placeholder-class="placeholder" maxlength="100" 	bindblur="getReasonRemark" bindconfirm="getReasonRemark" />
+    </view>
+    <view class="form-btn" bindtap="submit"><view class="button"><text>提交表单</text></view></view>
+  </view>
+  <!--开始时间选择器-->
+  <van-popup show="{{ showStartTime }}" position="bottom">
+    <van-datetime-picker
+      type="date"
+      value="{{ currentStart }}"
+      min-date="{{ minDate }}"
+      bind:confirm="onStartTime"
+      bind:cancel="cancelTime"
+    />
+  </van-popup>
+  <!--结束时间选择器-->
+  <van-popup show="{{ showEndTime }}" position="bottom">
+    <van-datetime-picker
+      type="date"
+      value="{{ currentEnd }}"
+      min-date="{{ minDate }}"
+      bind:confirm="onEndTime"
+      bind:cancel="cancelTime"
+    />
+  </van-popup>
+</view>

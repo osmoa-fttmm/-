@@ -1,0 +1,98 @@
+<!-- index.wxml -->
+<!-- <xx-calendar use_date_arr="{{use_date_arr}}" bind:selectDate="changeDate"></xx-calendar> -->
+<!-- xx -->
+<van-cell-group>
+  <van-cell title="活动名称" value="{{clockInActivityInfo.title}}" />
+  <van-cell title="活动规则" value="{{clockInActivityInfo.activityRule}}" border="{{ false }}" />
+</van-cell-group>
+<!-- <view class="subtitle-box">
+  <view class="subtitle-box-icon"></view>
+  <view class="subtitle-box-text">打卡完成统计</view>
+</view>
+<view class="finish-box">
+  <view class="finish-title">当前打卡完成情况</view>
+  <view class="progress-box">
+    <view class="progress">
+      <van-progress percentage="30" track-color="#f5f8fe" stroke-width="6" color="#5a6aaa" show-pivot="{{false}}" />
+    </view>
+    <view class="progress-number">100%</view>
+  </view>
+</view> -->
+<view class="subtitle-box">
+  <view class="subtitle-box-icon"></view>
+  <view class="subtitle-box-text">打卡内容</view>
+</view>
+<!-- xx -->
+<view class="">
+  <view class="forms ofhty">
+    <block wx:for="{{clockMaterialList}}">
+      <!-- 单图片 -->
+      <block wx:if="{{item.type == '1'}}">
+        <view class="form-item upload-item">
+          <view class="item-top">
+            <!-- xx -->
+            <view class="item-top-title">
+              <view class="item-top-required">*</view>
+              <van-tag plain type="primary">单张图片</van-tag>
+              {{item.title}}
+            </view>
+            <view class="item-top-subtitle">{{item.label}}</view>
+            <text class="small">{{item.content}}</text>
+          </view>
+          <van-uploader data-index="{{index}}" file-list="{{ item.imgsList }}" multiple max-count="1" upload-icon="plus" data-type="img" status="uploading" image-fit="aspectFit" accept="image" bind:after-read="uploadFiles" bind:delete="deleteFiles" use-before-read bind:before-read="beforeReadImage" />
+        </view>
+      </block>
+      <!-- 多图片 -->
+      <block wx:if="{{item.type == '2'}}">
+        <view class="form-item upload-item">
+          <view class="item-top">
+            <!-- xx -->
+            <view class="item-top-title">
+              <view class="item-top-required">*</view>
+              <van-tag plain type="primary">多张图片</van-tag>
+              {{item.title}}
+            </view>
+            <view class="item-top-subtitle">{{item.label}}</view>
+            <text class="small">{{item.content}}</text>
+          </view>
+          <van-uploader data-index="{{index}}" file-list="{{ item.imgsList }}" multiple max-count="9" upload-icon="plus" data-type="img" status="uploading" image-fit="aspectFit" accept="image" bind:after-read="uploadFiles" bind:delete="deleteFiles" use-before-read bind:before-read="beforeReadImage"/>
+        </view>
+      </block>
+      <!-- 视频 -->
+      <block wx:if="{{item.type == '3'}}">
+        <view class="form-item upload-item">
+          <view class="item-top">
+            <!-- xx -->
+            <view class="item-top-title">
+              <view class="item-top-required">*</view>
+              <van-tag plain type="primary">视频</van-tag>
+              {{item.title}}
+            </view>
+            <view class="item-top-subtitle">{{item.label}}</view>
+            <text class="small">{{item.content}}</text>
+          </view>
+          <van-uploader file-list="{{ item.videos }}" max-count="1" upload-icon="plus" data-type="video" accept="video" camera="front" use-before-read bind:before-read="beforeRead" bind:after-read="uploadFiles" bind:delete="deleteFiles" />
+        </view>
+      </block>
+      <!-- 文案 -->
+      <block wx:if="{{item.type == '4'}}">
+        <view class="form-item upload-item">
+          <view class="item-top">
+            <!-- xx -->
+            <view class="item-top-title">
+              <view class="item-top-required">*</view>
+              <van-tag plain type="primary">文案</van-tag>
+              {{item.title}}
+            </view>
+            <view class="item-top-subtitle">{{item.label}}</view>
+            <text class="small">{{item.content}}</text>
+          </view>
+          <textarea data-index="{{index}}" class="textarea" auto-height value="{{item.text}}" bindinput="inputContent" placeholder="最多可写1000字~" placeholder-style="color:#c1c4cb;font-size:28rpx" maxlength="1000" />
+        </view>
+      </block>
+    </block>
+    <view class="btns flex-box flex-center">
+      <view class="sub-btn flex-1" bindtap="clickSubmit">提交</view>
+    </view>
+  </view>
+</view>

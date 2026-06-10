@@ -1,0 +1,89 @@
+<view class="page">
+  <scroll-view scroll-y class="scroll-body">
+    <block wx:for="{{groups}}" wx:for-item="g" wx:key="merchant_code">
+      <merchant-group
+        merchant-name="{{g.merchant_name}}"
+        merchant-code="{{g.merchant_code}}"
+        item-count="{{g.items.length}}"
+        selected="{{g.allSelected}}"
+        mode="cart"
+        bind:toggleall="onToggleGroup"
+      >
+        <view class="line" wx:for="{{g.items}}" wx:for-item="it" wx:key="id">
+          <view
+            class="line-check {{it.selected ? 'line-check-on' : ''}}"
+            data-mc="{{g.merchant_code}}"
+            data-id="{{it.id}}"
+            catchtap="onToggleItem"
+          >
+            <view wx:if="{{it.selected}}" class="line-check-dot"></view>
+          </view>
+          <image class="line-img" src="{{it.image}}" mode="aspectFill"></image>
+          <view class="line-body">
+            <view class="line-title">{{it.title}}</view>
+            <view class="line-meta">
+              <view class="line-price">
+                <text class="line-price-sign">¥</text>
+                <text class="line-price-num">{{it.priceStr}}</text>
+              </view>
+              <view class="stepper">
+                <view
+                  class="stepper-btn {{it.quantity <= 1 ? 'stepper-btn-disabled' : ''}}"
+                  data-mc="{{g.merchant_code}}"
+                  data-id="{{it.id}}"
+                  catchtap="onQtyMinus"
+                >−</view>
+                <view class="stepper-num">{{it.quantity}}</view>
+                <view
+                  class="stepper-btn"
+                  data-mc="{{g.merchant_code}}"
+                  data-id="{{it.id}}"
+                  catchtap="onQtyPlus"
+                >+</view>
+              </view>
+            </view>
+            <view
+              class="line-remove"
+              data-mc="{{g.merchant_code}}"
+              data-id="{{it.id}}"
+              catchtap="onRemoveItem"
+            >删除</view>
+          </view>
+        </view>
+      </merchant-group>
+    </block>
+
+    <empty-state
+      wx:if="{{showEmpty && !loading}}"
+      title="购物车是空的"
+      subtitle="去看看有什么好物吧"
+      action-label="去逛逛"
+      bind:action="onGoList"
+    ></empty-state>
+
+    <view class="bottom-spacer"></view>
+  </scroll-view>
+
+  <!-- Bottom bar: select-all + split notice + total + checkout -->
+  <view wx:if="{{!showEmpty}}" class="bottombar">
+    <view class="bb-left">
+      <view class="bb-check {{allSelected ? 'bb-check-on' : ''}}" catchtap="onToggleAll">
+        <view wx:if="{{allSelected}}" class="bb-check-dot"></view>
+      </view>
+      <text class="bb-check-label">全选</text>
+    </view>
+    <view class="bb-middle">
+      <view wx:if="{{splitCount >= 2}}" class="bb-split">
+        本次结算将按商户拆为 {{splitCount}} 笔订单独立支付
+      </view>
+      <view class="bb-total">
+        <text class="bb-total-label">合计</text>
+        <text class="bb-total-sign">¥</text>
+        <text class="bb-total-num">{{totalAmountStr}}</text>
+      </view>
+    </view>
+    <view class="bb-submit {{totalCount === 0 ? 'bb-submit-disabled' : ''}}" bindtap="onCheckout">
+      去结算 {{totalCount > 0 ? '(' + totalCount + ')' : ''}}
+    </view>
+  </view>
+</view>

@@ -1,0 +1,101 @@
+<!-- 背景 -->
+<view class="bg">
+    <!-- 顶部背景 -->
+    <view class="top-box">
+        <!-- 奖杯 -->
+        <view class="trophy"></view>
+        <!-- 标题 -->
+        <view class="trophy-title"></view>
+        <!-- 榜单清单 -->
+        <view class="ranking-tab">
+            <block wx:for="{{rankingTabList}}" wx:key="index">
+                <view data-id="{{item.id}}" bindtap="changeRangkingTab" class="ranking-tab-item {{item.isActive ? 'ranking-tab-item-active' : ''}}">
+                    {{item.name}}
+                </view>
+            </block>
+        </view>
+        <!-- banner -->
+        <view class="banner">
+            <block wx:if="{{isHaveSwiper}}">
+                <swiper class="banner-swiper" circular="true" indicator-dots="true" indicator-color="rgba(255,255,255,0.3)" indicator-active-color="rgba(255,255,255)" autoplay="false" current="0" current-item-id="" interval="5000" duration="1000">
+                    <block wx:for="{{swiperList}}" wx:key="index">
+                        <swiper-item>
+                            <image data-path="{{item.path}}" bindtap="goPage" class="banner-swiper-image" src="{{item.url}}" mode="aspectFill"></image>
+                        </swiper-item>
+                    </block>
+                </swiper>
+            </block>
+        </view>
+        <!-- 月份清单 -->
+        <view class="mouth-box">
+            <block wx:for="{{mouthList}}" wx:key="index">
+                <view data-id="{{item.id}}" bindtap="changeMouthTab" class="mouth-item {{item.isActive ? 'mouth-item-active' : ''}}">
+                    {{item.name}}
+                </view>
+            </block>
+        </view>
+        <!-- clear -->
+        <view class="clear"></view>
+    </view>
+    <!-- 排行列表 -->
+    <view class="ranking-box">
+        <!-- 说明 -->
+        <block wx:for="{{paramList}}" wx:key="index">
+            <view data-id="{{item.id}}" bindtap="changeParamTab" class="info-box radius shadow bg-white {{item.isActive ? 'info-box-active' : ''}}">
+                <!-- 数据标题 -->
+                <view class="info-box-title {{item.isActive ? 'info-box-title-active' : ''}}">
+                    {{item.name}}
+                </view>
+                <!-- 说明 -->
+                <view class="info-box-subtitle" data-index="{{index}}" catchtap="showParamInfo">
+                    数据说明
+                    <!-- more icon -->
+                    <view class="info-box-subtitle-icon">></view>
+                </view>
+            </view>
+        </block>
+        <block wx:if="{{isInRanking}}">
+            <view class="my-ranking">
+                您当前的排名为{{myRanking}}名   
+            </view>
+        </block>
+        <block wx:if="{{!isInRanking}}">
+            <view class="my-ranking-fail">
+                您当前的未在该排行榜内
+            </view>
+        </block>
+        <!-- 排行榜清单 -->
+        <view class="ranking-list">
+            <block wx:for="{{rankingList}}" wx:key="index">
+                <view class="ranking-item {{item.isMe ? 'ranking-item-active' : ''}}">
+                    <!-- 排名 -->
+                    <view class="ranking-number {{item.class}}">{{item.sort}}</view>
+                    <!-- 用户信息 -->
+                    <view class="ranking-user">
+                        <view class="ranking-user-name">
+                            {{item.name}}
+                            <!-- xx -->
+                            <!-- xx -->
+                            <view class="ranking-price-label">
+                                奖励
+                            </view>
+                            <view class="ranking-price-icon">
+                                <van-icon name="gift" color="#CD7F32" size="20rpx"/>
+                            </view>
+                            <view class="ranking-price">
+                                {{item.price}}珍珠币
+                            </view>
+                        </view>
+                        <view class="ranking-user-store">{{item.store_name}}</view>
+                    </view>
+                    <!-- 参数值 -->
+                    <view class="ranking-value">{{item.value}}</view>
+                </view>
+            </block>
+        </view>
+    </view>
+    <van-divider contentPosition="center">{{loadText}}</van-divider>
+    <van-dialog id="van-dialog" />
+    <!-- 安全高度 -->
+    <view class="safe-height"></view>
+</view>

@@ -1,0 +1,142 @@
+<!-- skeleton screen shimmer 骨架屏流光 -->
+<view wx:if="{{pageLoading}}" class="skeleton-wrapper">
+  <view class="skeleton-header">
+    <view class="skeleton-icon shimmer"></view>
+    <view class="skeleton-title shimmer"></view>
+    <view class="skeleton-desc shimmer"></view>
+  </view>
+  <view class="skeleton-card" wx:for="{{[1,2,3]}}" wx:key="*this">
+    <view class="skeleton-cover shimmer"></view>
+    <view class="skeleton-info">
+      <view class="skeleton-text shimmer"></view>
+      <view class="skeleton-text short shimmer"></view>
+      <view class="skeleton-btn shimmer"></view>
+    </view>
+  </view>
+</view>
+
+<!-- 主内容, staggerd entrance 分步入场, 后推过度 psuh-back transition -->
+<view wx:if="{{pageReady}}" class="page-container fade-in-up ab {{ showAddressDialog ? 'push-back' : '' }}">
+  <!-- 顶部活动标题 -->
+  <view class="page-header">
+    <view class="header-icon">🎁</view>
+    <view class="header-title">门店活动礼品</view>
+    <view class="header-desc">请点击下方按钮领取您的礼品</view>
+  </view>
+
+  <!-- 礼品列表 -->
+  <block wx:if="{{giftList.length > 0}}">
+    <view
+      wx:for="{{giftList}}"
+      wx:key="giftId"
+      class="gift-card fade-in-up"
+      style="animation-delay: {{0.1 + index * 0.12}}s"
+    >
+      <!-- 礼品封面 -->
+      <view class="gift-cover">
+        <image
+          wx:if="{{item.coverImage}}"
+          src="{{item.coverImage}}"
+          mode="aspectFill"
+          class="gift-img"
+        />
+        <view wx:else class="gift-img-placeholder">🎁</view>
+      </view>
+
+      <!-- 礼品信息 -->
+      <view class="gift-info">
+        <text class="gift-title">{{item.title}}</text>
+
+        <!-- 兑换时间提示 -->
+        <view wx:if="{{item.startTime || item.endTime}}" class="gift-time-hint">
+          <text wx:if="{{item.startTime && item.endTime}}">{{item.startTime}} ~ {{item.endTime}}</text>
+          <text wx:elif="{{item.endTime}}">{{item.endTime}} 截止</text>
+        </view>
+
+        <!-- 领取中（loading） -->
+        <view wx:if="{{item.claiming}}" class="btn-claiming">
+          <view class="btn-loading-ring"></view>
+          <text>领取中</text>
+        </view>
+
+        <!-- 已领取 - 自己领的 -->
+        <view wx:elif="{{item.receiveStatus === 'received' && item.receiveType === 'self'}}" class="btn-claimed outcome-pulse">
+          <text>已领取 ✓</text>
+        </view>
+
+        <!-- 已领取后提示填地址 -->
+        <view wx:if="{{item.receiveStatus === 'received' && item.receiveType === 'self' && item.isFillAddress === '1'}}" class="address-hint">
+          <text>📦 请前往“我的礼品”填写收货地址</text>
+        </view>
+
+        <!-- 已领取 - 被他人领走 -->
+        <view wx:elif="{{item.receiveStatus === 'received' && item.receiveType === 'other'}}" class="btn-claimed-other">
+          <text>已被领取</text>
+        </view>
+
+        <!-- 已发放但未核销（记录已存在，不可重复领） -->
+        <view wx:elif="{{item.receiveStatus === 'unreceived'}}" class="btn-issued">
+          <text>已发放，待核销</text>
+        </view>
+
+        <!-- 兑换尚未开始 -->
+        <view wx:elif="{{item.claimDisabledReason === 'not_started'}}" class="btn-restricted">
+          <text>尚未开始</text>
+        </view>
+
+        <!-- 兑换已结束 -->
+        <view wx:elif="{{item.claimDisabledReason === 'expired'}}" class="btn-restricted btn-expired">
+          <text>已结束</text>
+        </view>
+
+        <!-- 暂不可兑换 -->
+        <view wx:elif="{{item.claimDisabledReason === 'disabled'}}" class="btn-restricted">
+          <text>暂不可兑换</text>
+        </view>
+
+        <!-- 工作人员不可参与 -->
+        <view wx:elif="{{item.claimDisabledReason === 'guide_forbidden'}}" class="btn-restricted">
+          <text>工作人员不可参与</text>
+        </view>
+
+        <!-- 已兑完 -->
+        <view wx:elif="{{item.claimDisabledReason === 'sold_out'}}" class="btn-restricted btn-sold-out">
+          <text>已兑完</text>
+        </view>
+
+        <!-- 可领取（not_found，无任何记录） -->
+        <view wx:else class="btn-claim" data-index="{{index}}" catchtap="onClaimGift">
+          <text>点击领取</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 无礼品 -->
+  <view wx:else class="empty-state fade-in-up" style="animation-delay: 0.2s">
+    <text class="empty-text">暂无可领取的礼品</text>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="page-footer fade-in-up" style="animation-delay: {{0.3 + giftList.length * 0.12}}s">
+    <view class="btn-go {{allClaimed ? '' : 'btn-disabled'}}" catchtap="{{allClaimed ? 'goPage' : ''}}">
+      查看我的礼品
+    </view>
+    <text wx:if="{{!allClaimed}}" class="footer-hint">请先领取全部礼品</text>
+  </view>
+</view>
+
+<!-- Blur & Scale Transition 模糊+缩放转场 自定义弹窗 -->
+<van-popup show="{{showAddressDialog}}" position="center" custom-style="background-color: transparent;" z-index="999" root-portal="true">
+  <view class="popup-wrapper">
+    <view class="popup-in">
+      <view class="dialog-icon outcome-pulse">📦</view>
+      <view class="dialog-title">领取成功</view>
+      <view class="dialog-desc">请前往「我的礼品」填写收货地址，以便我们为您寄送礼品。</view>
+      <view class="dialog-btn-group">
+        <view class="dialog-btn cancel" catchtap="closeAddressDialog">稍后填写</view>
+        <view class="dialog-btn confirm" catchtap="goAddressPage">去填写</view>
+      </view>
+    </view>
+  </view>
+</van-popup>

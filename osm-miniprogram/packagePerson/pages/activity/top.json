@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "x-rule": "/components/ruleDialog/index",
+    "van-empty": "@vant/weapp/empty/index"
+  },
+  "navigationStyle": "custom"
+}

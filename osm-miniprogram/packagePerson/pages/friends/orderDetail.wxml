@@ -1,0 +1,49 @@
+<block wx:if="{{showPage}}">
+<view wx:if="{{isSkeleton}}" class="page-loading">
+  <van-loading size="24px" vertical>加载中...</van-loading>
+</view>
+<view>
+    <!-- address -->
+    <view class="address-card">
+        <block>
+            <van-cell-group title='到店自取' bindtap="goExchangeLink">
+                <van-cell title="自取方式" label="前往门店，出示核销码核销成功即可提取" value="点此查看核销码" />
+            </van-cell-group>
+            <block wx:if="{{ orderInfo.city == '成都' }}">
+                <van-cell-group title='自取门店信息'>
+                     <block wx:for="{{shopInfo}}" wx:key="_id" wx:if="{{item.shopid == 1 }}">
+                        <van-cell title="门店名称" value="{{ item.name }}" />
+                        <van-cell title="省市区" value="{{ item.addressone }}" />
+                        <van-cell title="收件地址" border="{{ false }}" value="{{ item.addresstwo }}" />
+                    </block>
+                </van-cell-group>
+            </block>
+            <block wx:else>
+                <van-cell-group title='自取门店信息'>
+                     <block wx:for="{{shopInfo}}" wx:key="_id" wx:if="{{item.shopid == 2 }}">
+                        <van-cell title="门店名称" value="{{ item.name }}" />
+                        <van-cell title="省市区" value="{{ item.addressone }}" />
+                        <van-cell title="收件地址"  border="{{ false }}" value="{{ item.addresstwo }}" />
+                    </block>
+                </van-cell-group>
+            </block>
+        </block>
+    </view>
+    <!-- back -->
+    <!-- pay way -->
+    <view class="pay-way-card">
+        <van-cell-group title='支付方式'>
+            <van-cell title="总价" value="￥{{ orderInfo.price / 100 }}" />
+            <van-cell title="状态" value="{{ orderInfo.orderstatus == 1 ? '已支付' : orderInfo.orderstatus == 2 ? '已退款' : orderInfo.orderstatus == 3 ? '已发货' : '已核销' }}" />
+             <van-cell title="订单号" value="{{ orderInfo.orderno }}" />
+            <van-cell title="支付方式" value="微信支付" border="{{ false }}" />
+        </van-cell-group>
+    </view>
+    <view wx:if="{{ orderInfo.orderstatus == 1 }}" class="">
+        <view class="return-order">
+            <button bindtap="applyRefund" class="return-order-button" >申请退款</button>
+        </view>
+    </view>
+    <view class="footer"></view>
+</view>
+</block>

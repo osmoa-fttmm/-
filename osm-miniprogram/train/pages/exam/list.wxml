@@ -1,0 +1,127 @@
+<!-- xx -->
+<van-tabs active="{{ active }}" bind:change="onChange">
+    <van-tab title="活动考试">
+        <block wx:for="{{clockInActivityList}}" wx:key="index">
+            <view class="clockin-main-box shadow bg-blue">
+                <view class="clockin-box" catchtap="goDetail" data-id="{{item.id}}" data-otherid="{{item.examActivityId}}">
+                   
+                    <view class="left-box">
+                        <view class="title">{{item.title}}</view>
+                        <view class="">活动名称：{{item.activity.title}}</view>
+                        <view class="subtitle {{item.userExamStatus == '1' ? 'ondone' : item.userExamStatus == '2' ? 'unpass' : item.userExamStatus == '3' ? 'pass' : 'undo'}}">
+                            {{
+                                item.userExamStatus == '1' ? '考试进行中或中途退出' :
+                                item.userExamStatus == '2' ? '未通过考试'         :
+                                item.userExamStatus == '3' ? '已通过考试'
+                                : '待进行考试'}}
+                        </view>
+                        <!-- xx -->
+                        <view class="time">{{item.activity.startTime}}-{{item.activity.endTime}}</view>
+                        <view class="zhanwei"></view>
+                    </view>
+                    <view class="right-box">
+                       
+                        <view class="right-icon">
+                            <van-icon size="40rpx" name="{{item.userExamStatus == '1' ? 'fail' : item.userExamStatus == '2' ? 'cross' : item.userExamStatus == '3' ? 'success' : 'clock-o'}}" color="{{item.userExamStatus == '1' ? 'yellow' : item.userExamStatus == '2' ? 'red' : item.userExamStatus == '3' ? 'green' : 'darkgrey'}}" />
+                        </view>
+                    </view>
+                   
+                    <view class="clear"></view>
+                </view>
+               
+                <!-- <view class="record-box">
+                   
+                    <view class="exam-record-list">
+                       
+                        <view class="exam-record-title">
+                            考试记录
+                            <view class="exam-record-icon" data-isopen="{{item.openRecord}}" data-index="{{index}}" bindtap="openRecord">
+                                {{item.openRecord ? '收起' : '展开'}}
+                                <van-icon name=" {{item.openRecord ? 'arrow-up' : 'arrow-down'}}" />
+                            </view>
+                        </view>
+                       
+                        <view class="" wx:if="{{item.openRecord}}">
+                            <view class="exam-record-item">
+                                测试数据2023-01-01/成绩：20分/结果：未通过。
+                                <van-icon name="eye" color="blue"/>
+                            </view>
+                            <view class="exam-record-item">
+                                测试数据2023-01-01/成绩：20分/结果：未通过。
+                                <van-icon name="eye" color="blue"/>
+                            </view>
+                        </view>
+  
+                        <view class="clear"></view>
+
+                    </view>
+
+                </view> -->
+     
+            </view>
+        </block>
+        <van-divider contentPosition="center">{{dividerText}}</van-divider>
+    </van-tab>
+    <van-tab title="课程考试">
+        <block wx:for="{{clockInActivityList}}" wx:key="index">
+            <view class="clockin-main-box shadow bg-blue">
+                <view class="clockin-box" data-status="{{item.userExamStatus}}" data-lasttime="{{item.trainCourse.lastExamTime}}" catchtap="goDetailCourseExam" data-id="{{item.id}}" data-otherid="{{item.courseId}}">
+                   
+                    <view class="left-box">
+                        <view class="title">{{item.trainCourse.title}}</view>
+                        <view class="">{{item.title}}</view>
+
+                        <view class="subtitle {{item.userExamStatus == '1' ? 'ondone' : item.userExamStatus == '2' ? 'unpass' : item.userExamStatus == '3' ? 'pass' : 'undo'}}">
+                            {{
+                                item.userExamStatus == '1' ? '考试进行中或中途退出' :
+                                item.userExamStatus == '2' ? '未通过考试'         :
+                                item.userExamStatus == '3' ? '已通过考试'
+                                : '待进行考试'}}
+                        </view>
+                        <view class="time">最晚考试截止{{item.trainCourse.lastExamTime}}</view>
+                        <view class="zhanwei"></view>
+                    </view>
+                    <view class="right-box">
+                       
+                        <view class="right-icon">
+                            <van-icon size="40rpx" name="{{item.userExamStatus == '1' ? 'fail' : item.userExamStatus == '2' ? 'cross' : item.userExamStatus == '3' ? 'success' : 'clock-o'}}" color="{{item.userExamStatus == '1' ? 'yellow' : item.userExamStatus == '2' ? 'red' : item.userExamStatus == '3' ? 'green' : 'darkgrey'}}" />
+                        </view>
+                    </view>
+                   
+                    <view class="clear"></view>
+                </view>
+<!--                
+                <view class="record-box">
+                   
+                    <view class="exam-record-list">
+                       
+                        <view class="exam-record-title">
+                            考试记录
+                            <view class="exam-record-icon" data-isopen="{{item.openRecord}}" data-index="{{index}}" bindtap="openRecord">
+                                {{item.openRecord ? '收起' : '展开'}}
+                                <van-icon name=" {{item.openRecord ? 'arrow-up' : 'arrow-down'}}" />
+                            </view>
+                        </view>
+                       
+                        <view class="" wx:if="{{item.openRecord}}">
+                            <view class="exam-record-item">
+                                测试数据2023-01-01/成绩：20分/结果：未通过。
+                                <van-icon name="eye" color="blue"/>
+                            </view>
+                            <view class="exam-record-item">
+                                测试数据2023-01-01/成绩：20分/结果：未通过。
+                                <van-icon name="eye" color="blue"/>
+                            </view>
+                        </view>
+  
+                        <view class="clear"></view>
+
+                    </view>
+
+                </view> -->
+     
+            </view>
+        </block>
+        <van-divider contentPosition="center">{{dividerText}}</van-divider>
+    </van-tab>
+</van-tabs>

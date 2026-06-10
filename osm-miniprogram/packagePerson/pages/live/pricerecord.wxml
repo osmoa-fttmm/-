@@ -1,0 +1,28 @@
+<van-notice-bar
+  left-icon="volume-o"
+  text="目前只录入巡游直播中奖记录，快递数据统计中，统计完成后将可查询快递信息。感谢您的支持与理解！"
+/>
+<block wx:if="{{ orderList.total>0 }}">
+    <block wx:for="{{orderList.list}}">
+        <view class="price-box padding-sm radius shadow-warp bg-white margin-top">
+            <van-cell-group inset title="{{ item.live_name +'（'+item.live_at+'）'}}" border>
+                <van-cell title="{{ item.price_name }}" value="{{ item.price_num }}份" label="{{item.province+item.city+item.area+item.address+'，'+item.receiver+'，'+item.mobile}}" border="{{ false }}" />
+                <van-cell 
+                    title="配送状态" 
+                    value="{{ item.is_send == '0' ? '未发货' : '查询物流' }}" 
+                    is-link="{{ item.is_send == '0' ? false : true }}"
+                    data-emscode = "{{ item.ems_code }}"
+                    data-phone = "{{ item.mobile }}"
+                    data-issend = "{{ item.is_send }}"
+                    bind:click="goLogistics"
+                    label="15个工作日内发货，如有疑问请咨询客服"
+                ></van-cell>
+           </van-cell-group>
+        </view>
+    </block>
+</block>
+<block wx:else>
+    <view class="empty-box">
+        <van-empty class="custom-image" image="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/0d6ad662-0c6d-4a18-8a2a-2bb775327c93.png" description="无中奖记录" />
+    </view>
+</block>

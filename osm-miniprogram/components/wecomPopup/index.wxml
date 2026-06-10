@@ -1,0 +1,18 @@
+<van-popup 
+  show="{{show}}" 
+  round 
+  bind:close="onClose" 
+  custom-style="height: 400rpx;width:600rpx;" 
+  closeable
+>
+  <view class="wecom-title">{{title}}</view>
+  <view class="wecom-box">
+    <wecom-cell 
+      styleType="3" 
+      bind:startmessage='startmessage' 
+      bind:completemessage="completemessage" 
+      plugid='{{plugId}}' 
+    />
+  </view>
+  <view class="wecom-remark">{{remark}}</view>
+</van-popup>

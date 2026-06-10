@@ -1,0 +1,139 @@
+/* === ISSUE-128: page lockscroll + internal scroll-view === */
+page {
+  background-color: #fafafa;
+}
+
+.page-wrap {
+  background-color: #fafafa;
+  height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.page-scroll {
+  flex: 1;
+  min-height: 0;
+}
+
+.page-scroll-content {
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.scroll-safe-bottom {
+  width: 100%;
+}
+
+.container{
+  background: #fafafa;
+  min-height: 100%;
+  height: auto;
+}
+.list{
+  width: 100%;
+  padding-top: 90rpx;
+}
+.list.no{
+  margin-top: 0;
+}
+.read-all{
+  position: fixed;
+  right: 0;
+  width: 100%;
+  text-align: right;
+  padding: 10rpx 30rpx 30rpx 0;
+  z-index: 1;
+}
+.read-all.grey{
+  color: #ccc;
+}
+.read-all text{
+  display: inline-block;
+  width: 200rpx;
+  height: 50rpx;
+  background-color: #fff;
+  border: 2rpx solid #000;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  text-align: center;
+  line-height: 50rpx;
+  margin-top: 12rpx;
+}
+.read-all.grey text{
+  border-color: #ccc;
+}
+.tips{
+  position: fixed;
+  background-color: #6DD400;
+  color: #fff;
+  font-size: 28rpx;
+  border-radius: 10rpx;
+  padding: 10rpx 50rpx;
+  z-index: 2;
+}
+.no-list{
+  color: #666;
+  font-size: 28rpx;
+  text-align: center;
+  line-height: 1.8;
+  padding-top: 200rpx;
+}
+.li{
+  width: 100%;
+  background: #fff;
+  margin-bottom: 4rpx;
+  padding: 40rpx 30rpx;
+  box-sizing: border-box;
+}
+.left{
+  position: relative;
+  width: 88rpx;
+  height: 88rpx;
+  background-position: -123rpx -270rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+.left.on::after{
+  position: absolute;
+  content: "";
+  top: 6rpx;
+  right: 6rpx;
+  width: 14rpx;
+  height: 14rpx;
+  background-color: #f00;
+  border-radius: 50%;
+}
+.right{
+  overflow: hidden;
+}
+.title{
+  color: #000;
+  font-size: 30rpx;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.title.alink{
+  color: #0091FF;
+}
+.time{
+  color: #C1C4CB;
+  font-size: 24rpx;
+  margin-left: 15rpx;
+}
+.texts{
+  width: 100%;
+  color: #999;
+  font-size: 26rpx;
+  text-align: left;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-top: 10rpx;
+}
+.more-bgcolor{
+  background: #fafafa;
+}

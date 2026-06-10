@@ -1,0 +1,40 @@
+<!-- body -->
+<view class="body">
+    <!-- statistics -->
+    <view class="statistics-box">
+        <!-- number -->
+        <view class="padding flex text-center text-grey bg-white shadow-warp">
+            <view class="flex flex-sub flex-direction solid-right">
+                <view class="text-xxl text-orange">{{total}}</view>
+                <view class="margin-top-sm">
+                    <text class="cuIcon-attentionfill"></text>
+                    错题总数
+                </view>
+            </view>
+        </view>
+    </view>
+    <!-- mistake list -->
+    <view class="mistake-list">
+        <!-- xx -->
+        <block wx:for="{{mistakeList}}" wx:key="index">
+            <!-- mistake box -->
+            <view class="mistake-box">
+                <view class="title">{{item.title}}</view>
+                <!-- xx -->
+                <block wx:for="{{item.answers}}" wx:key="index" wx:for-index="subindex" wx:for-item="subitem">
+                    <view class="choose-box">({{subitem.isRight == '0' ? '错误' : '正确'}}){{subitem.title}}</view>
+                </block>
+                <!-- xx -->
+                <view class="analysis-box">
+                    <van-collapse value="{{ item.activeNames }}" bind:change="onChange" data-index="{{index}}">
+                        <van-collapse-item title="题目解析" name="1">{{item.analysis ? item.analysis : '暂无解析'}}</van-collapse-item>
+                    </van-collapse>
+                </view>
+                <!-- xx -->
+                <view class="del-button" bindtap="delQuestion" data-index="{{index}}">我已掌握</view>
+                <!-- xx -->
+                <view class="clear"></view>
+            </view>
+        </block>
+    </view>
+</view>

@@ -1,0 +1,10 @@
+<view class="container ab" hidden="{{!showView}}">
+  <view class="index">
+    <view class="index-hero">
+      <view class="logo"></view>
+    </view>
+    <view class="index-bottom">
+      <view class="index_btn" hover-class="index_btn--hover" bindtap="clickBtn">开启珍珠之旅</view>
+    </view>
+  </view>
+</view>

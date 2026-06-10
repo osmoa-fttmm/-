@@ -1,0 +1,6 @@
+/* packagePerson/pages/ma/index.wxss */
+.change-box{
+    width: 70%;
+    margin-left: auto;
+    margin-right: auto;
+}

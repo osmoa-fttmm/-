@@ -1,0 +1,233 @@
+.bg {
+    /* background-color: #fff; */
+    background: url(https://zfs.osmyxy.com/osmum-xcx/xcximg/bargain/home_bg.jpg) no-repeat;
+    background-size: cover;
+    background-position: center top;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-attachment: fixed;
+}
+
+.send-box {
+    width: 100rpx;
+    height: 100rpx;
+    background-color: aqua;
+}
+
+.rect {
+    position: relative;
+    overflow: hidden;
+    width: 500rpx;
+    height: 80rpx;
+    border-radius: 6px;
+    background: linear-gradient(140deg,
+            rgba(138, 203, 255, 0.55),
+            rgba(41, 106, 143, 0.5),
+            rgba(79, 170, 221, 1));
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 60rpx;
+    color: #ffd869;
+    font-size: 30rpx;
+    font-weight: bold;
+    text-align: center;
+    line-height: 80rpx;
+}
+
+.rect3 {
+    background: radial-gradient(circle at top left, transparent 6px, #428675 0) top left,
+        radial-gradient(circle at top right, transparent 6px, #428675 0) top right,
+        radial-gradient(circle at bottom right, transparent 6px, #428675 0) bottom right,
+        radial-gradient(circle at bottom left, transparent 6px, #428675 0) bottom left;
+    background-size: 50% 50%;
+    background-repeat: no-repeat;
+}
+.rect4 {
+    background: radial-gradient(circle at top left, transparent 6px, #F25A47 0) top left,
+        radial-gradient(circle at top right, transparent 6px, #F25A47 0) top right,
+        radial-gradient(circle at bottom right, transparent 6px, #F25A47 0) bottom right,
+        radial-gradient(circle at bottom left, transparent 6px, #F25A47 0) bottom left;
+    background-size: 50% 50%;
+    background-repeat: no-repeat;
+}
+.send-log{
+    text-align: center;
+    margin-top: 10rpx;
+    text-decoration: underline;
+    color: darkgray;
+}
+.card-pre-box{
+    height: 240rpx;
+    width: 750rpx;
+    /* 固定底部 */
+    position: fixed;
+    bottom: 54rpx;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+}
+.card-pre-box-item{
+    width: 120rpx;
+    height: 240rpx;
+
+}
+.card-pre-box-item-box{
+    width: 120rpx;
+    height: 240rpx;
+    display: flex;
+    flex-direction: column;
+}
+.card-pre-box-item-image{
+    width: 120rpx;
+    height: 120rpx;
+    border-radius: 20rpx;
+    /* background-color: #651921; */
+}
+.card-pre-box-item-text{
+    width: 120rpx;
+    height: 80rpx;
+    color: #F25A47;
+    text-align: center;
+    line-height: 80rpx;
+    font-size: 28rpx;
+    font-weight: 600;
+}
+.card-pre-box-item-icon{
+    width: max-content;
+    min-width: 40rpx;
+    height: 40rpx;
+    background-color: #ffd869;
+    position: relative;
+    top: -210rpx;
+    left: 90rpx;
+    border-radius: 40rpx;
+    color: #F25A47;
+    text-align: center;
+    line-height: 40rpx;
+}
+.give-box{
+    width: 680rpx;
+    height: 1050rpx;
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.5);
+    /* top垂直居中 */
+    top: calc(200rpx);
+    left: calc(50% - 340rpx);
+    z-index: 1003;
+    border-radius: 30rpx;
+    border-width: 3px;
+    border-color: #fbe79e;
+    border-style: solid;
+    border-radius: 70px;
+    background-image: -moz-linear-gradient(90deg, rgb(160, 225, 229) 18%, rgb(197, 247, 246) 63%, rgb(223, 255, 252) 100%);
+    background-image: -webkit-linear-gradient(90deg, rgb(160, 225, 229) 18%, rgb(197, 247, 246) 63%, rgb(223, 255, 252) 100%);
+    background-image: -ms-linear-gradient(90deg, rgb(160, 225, 229) 18%, rgb(197, 247, 246) 63%, rgb(223, 255, 252) 100%);
+    box-shadow: 0px 8px 20.79px 0.21px rgba(139, 163, 144, 0.36);
+}
+.bigcard-box{
+    width: 680rpx;
+    height: 850rpx;
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.5);
+    /* top垂直居中 */
+    top: calc(200rpx);
+    left: calc(50% - 340rpx);
+    z-index: 1003;
+    border-radius: 30rpx;
+    border-width: 3px;
+    border-color: #fbe79e;
+    border-style: solid;
+    border-radius: 70px;
+    background-image: -moz-linear-gradient(90deg, rgb(160, 225, 229) 18%, rgb(197, 247, 246) 63%, rgb(223, 255, 252) 100%);
+    background-image: -webkit-linear-gradient(90deg, rgb(160, 225, 229) 18%, rgb(197, 247, 246) 63%, rgb(223, 255, 252) 100%);
+    background-image: -ms-linear-gradient(90deg, rgb(160, 225, 229) 18%, rgb(197, 247, 246) 63%, rgb(223, 255, 252) 100%);
+    box-shadow: 0px 8px 20.79px 0.21px rgba(139, 163, 144, 0.36);
+}
+.give-box-title{
+    width: 90%;
+    font-size: 36rpx;
+    font-weight: 600;
+    color: #F25A47;
+    text-align: center;
+    line-height: 80rpx;
+    margin-top: 40rpx;
+    margin-left: auto;
+    margin-right: auto;
+}
+.give-box-image{
+    width:610rpx;
+    height:609rpx;
+    margin-left: auto;
+    margin-right: auto;
+}
+.bigcard-box-image{
+    width:610rpx;
+    height:609rpx;
+    margin-top: 36rpx;
+    margin-left: auto;
+    margin-right: auto;
+}
+.give-box-bottun{
+    background-color: #F25A47;
+    width: 200rpx;
+    height: 80rpx;
+    /* margin-top: 26rpx; */
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 30rpx;
+    border-width: 6px;
+    border-color: #651921;
+    font-size: 30rpx;
+    font-weight: 600;
+    text-align: center;
+    line-height: 80rpx;
+    letter-spacing: 6rpx;
+    color: #ffd869;
+}
+.bigcard-box-bottun{
+    background-color: #F25A47;
+    width: 200rpx;
+    height: 80rpx;
+    margin-top: -20rpx;
+    /* margin-top: 26rpx; */
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 30rpx;
+    border-width: 6px;
+    border-color: #651921;
+    font-size: 30rpx;
+    font-weight: 600;
+    text-align: center;
+    line-height: 80rpx;
+    letter-spacing: 6rpx;
+    color: #ffd869;
+}
+.trends {
+    width: 80rpx;
+    height: 82rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/b7de27f9-3769-49a3-9229-a9bdb5d43cf6.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    /* 固定右侧 */
+    position: fixed;
+    left: 60rpx;
+    top: 180rpx;
+    z-index: 101;
+}
+.mussel-icon {
+    width: 170rpx;
+    height: 163rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/6a0aa303-138a-434a-ab79-6dd7e3e0e9d8.gif) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    /* 固定右侧 */
+    position: fixed;
+    right: 10rpx;
+    top: 900rpx;
+    z-index: 101;
+}

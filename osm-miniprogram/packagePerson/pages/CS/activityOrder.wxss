@@ -1,0 +1,144 @@
+.container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    flex-direction: column;
+    /* background-color: #f5f5f5; */
+}
+.func-card{
+    width: 96%;
+    /* background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1); */
+    box-sizing: border-box;
+    margin: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: fixed;
+    z-index: 999;
+}
+.func-card-grid-row{
+    width: 100%;
+    height: 200rpx;
+    margin-top: 20rpx;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-left: auto;
+    margin-right: auto;
+    align-items: center;
+    /* 固定在页面顶部 */
+
+}
+.func-card-grid-item{
+    width: 48%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.func-card-grid-item-icon{
+    margin-top: 20rpx;
+    width: 90rpx;
+    height: 90rpx;
+    margin-left: auto;
+    margin-right: auto;
+}
+.func-card-grid-item-text{
+    width: 100%;
+    flex: 80rpx;
+    line-height: 80rpx;
+    font-size: large;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 10rpx;
+    margin-bottom: 10rpx;
+}
+.trans-crad{
+    height: 250rpx;
+}
+.custom-card{
+    width: 96%;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    padding: 10px;
+    box-sizing: border-box;
+    margin: 10px;
+    font-size: 24rpx;
+}
+.sell-card{
+    width: 96%;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    padding: 10px;
+    box-sizing: border-box;
+    margin: 10px;
+}
+.product-card{
+    width: 96%;
+    background-color: #fff;
+    box-sizing: border-box;
+    margin: 10px;
+    
+}
+.activity-card{
+    width: 96%;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    padding: 10px;
+    box-sizing: border-box;
+    margin: 10px;
+}
+.coupon-card{
+    width: 96%;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    padding: 10px;
+    box-sizing: border-box;
+    margin: 10px;  
+}
+.bottom-height{
+    height: 300rpx;
+}
+.button-margin{
+    margin-top: 20rpx;
+    display: flex;
+    justify-content: space-between;
+}
+.product{
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1); 
+    margin: 5px;
+
+}
+.button-card-item{
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+}
+.van-cell-text{
+    /* 行内 */
+    display: inline-block;
+}
+.rule-text{
+    font-size: 24rpx;
+}
+.footer{
+    height: 50rpx;
+}
+.clean{
+    clear: both;
+}

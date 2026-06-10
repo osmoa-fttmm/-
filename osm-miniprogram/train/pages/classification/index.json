@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "van-circle": "@vant/weapp/circle/index",
+    "van-progress": "@vant/weapp/progress/index"
+  },
+  "navigationBarTitleText": "课程分类"
+
+}

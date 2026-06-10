@@ -1,0 +1,38 @@
+<!-- container -->
+<view class="container">
+    <!-- banner -->
+    <view class="banner">
+        <image class="banner-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/4f0e7f5b-f127-44e0-8ed7-3c0f69f49f7a.jpg" mode="aspectFill"></image>
+        <!-- <image class="banner-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/d566f98d-367d-4aaa-98b4-1482d9f886d3.png" mode="aspectFill"></image> -->
+    </view>
+    <!-- text -->
+    <view class="title">欧诗漫在线肌肤测试</view>
+    <!-- subtitle -->
+    <view class="subtitle">为您定制专属肌肤护理方案</view>
+    <!-- options-button -->
+    <view class="options-button" bindtap="goTestPage">
+        <!-- button-info -->
+        <view class="button-info">
+            <!-- button-text -->
+            <view class="button-text">开始测肤</view>
+            <!-- button-icon -->
+            <view class="button-icon"></view>
+        </view>
+    </view>
+    <!-- record -->
+    <view class="record" bindtap="goRecordPage">查看测肤记录</view>
+    <!-- remark -->
+    <view class="remark">建议您4周观察1次皮肤状态变化</view>
+</view>
+    <x-floatmenu btnText="分享" floatType="4">
+        <view slot="item1" class="share-icon float-share-icon">
+            <button class="share-icon" open-type="share">
+                <van-icon name="share" />
+            </button>
+        </view>
+        <view slot="item2" class="share-icon creat-poster-icon" catchtap="creatPoster">
+            <text>生成\n海报</text>
+        </view>
+        <view slot="mask" wx:if="{{!$.isVip || $.isBan}}" class="btn-mask" catchtap="checkActJoin"></view>
+    </x-floatmenu>
+    <x-creatSharePoster id="creatSharePoster" shareImage="{{posterImageUrl}}" posterTitle="{{posterTitle}}"></x-creatSharePoster>

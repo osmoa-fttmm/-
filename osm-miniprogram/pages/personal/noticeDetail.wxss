@@ -1,0 +1,31 @@
+.container{
+  background: #fafafa;
+}
+.infos{
+  width: 100%;
+  background: #fff;
+  margin-top: 30rpx;
+  padding: 40rpx 30rpx;
+  box-sizing: border-box;
+}
+.title{
+  color: #333;
+  font-size: 36rpx;
+  font-weight: bolder;
+}
+.content{
+  color: #666;
+  font-size: 28rpx;
+  line-height: 1.8;
+  margin: 40rpx 0;
+}
+.author{
+  color: #333;
+  font-size: 24rpx;
+  font-weight: bolder;
+}
+.time{
+  color: #C1C4CB;
+  font-size: 24rpx;
+  margin-left: 30rpx;
+}

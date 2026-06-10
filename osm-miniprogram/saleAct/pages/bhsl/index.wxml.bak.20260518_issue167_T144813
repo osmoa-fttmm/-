@@ -1,0 +1,98 @@
+<view class="bhfmother-main">
+    <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhsl/5.png" mode="aspectFill">
+        <view class="left-box" catch:tap="goBack">
+            <van-icon name="arrow-left" size="20px" />
+        </view>
+        <view class="{{mode == '2' ? 'top-logo-box1' : 'top-logo-box'}}">
+            <view class="top-logo">
+                <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhsl/2.png" mode="aspectFit"></image>
+            </view>
+            <view class="top-x">
+                <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhsl/7.png" mode="aspectFit"></image>
+            </view>
+            <view class="top-618">
+                <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhsl/3.png" mode="aspectFit"></image>
+            </view>
+        </view>
+        <view class="{{mode == '2' ? 'slogan-box1' : 'slogan-box'}}">
+            <view class="slogan-eng">
+                <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhsl/6.png" mode="aspectFit"></image>
+            </view>
+            <view class="slogan-ch">
+                <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhsl/1.png" mode="aspectFit"></image>
+            </view>
+        </view>
+        <block wx:if="{{cssStyle == '1'}}">
+            <view class="{{mode == '2' ? 'gift1-box' : 'gift-box'}}">
+                <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhsl/4.png" mode="aspectFit"></image>
+            </view>
+            <view class="{{mode == '2' ? 'opeartion-buton1' : 'opeartion-buton'}}" catch:tap="changeCssStyle">
+                <block wx:if="{{operationText == '抢'}}">
+                    <view class="operation-text-big">{{operationText}}</view>
+                </block>
+                <block wx:else>
+                    <view class="">{{operationText}}</view>
+                </block>
+            </view>
+        </block>
+        <block wx:else>
+            <view class="gift2-box">
+                <image class="full-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/01403f76-2707-4e9e-af25-002d1a05f246/assets/img/bhsl/4.png" mode="aspectFit"></image>
+            </view>
+            <view class="lottery-box">
+                <block wx:for="{{lotteryActivityInfo.relation_prize_list.list}}" wx:key="index" wx:for-index="index" wx:for-item="item">
+                    <block wx:if="{{index == 4}}">
+                        <view class="lottery-item-start" catch:tap="getLotteryResult">
+                            <block wx:if="{{isPrizeSend}}">
+                                <view class="lottery-item-start-text1">
+                                    <view class="">前往</view>
+                                    <view class="">核销</view>
+                                </view>
+                            </block>
+                            <block wx:else>
+                                <view class="lottery-item-start-text">
+                                    <view class="">抢</view>
+                                </view>
+                            </block>
+                        </view>
+                    </block>
+                    <block wx:else>
+                        <view class="lottery-item-box {{currentPrize == index ? 'lottery-item-active-box' : 'lottery-item-unactive-box'}}">
+                            <view class="prize-imgae">
+                                <image class="hr-img-cover" src="{{item.prize_info.cover_img}}" mode="aspectFill"></image>
+                            </view>
+                            <view class="prize-name hr-margin-auto">
+                                {{item.prize_info.abbreviation}}
+                            </view>
+                        </view>
+                    </block>
+                </block>
+            </view>
+        </block>
+        <view class="base-box" wx:if="{{isPrizeSend && showPrize}}">
+            <view class="final-box">
+                <view class="final-title">恭喜你，获得</view>
+                <view class="final-subtitle">5.23 至 6.18可在柜台核销</view>
+                <view class="prize-box">
+                    <view class="prize-title">{{prizeInfo.title}}</view>
+                    <view class="prize-image">
+                        <image class="full-image" src="{{prizeInfo.picture1}}" mode="aspectFit"></image>
+                    </view>
+                </view>
+                <view class="operation-box1">
+                    <view class="operation-item1" catch:tap="closeFinal">关闭</view>
+                    <view class="operation-item2" catch:tap="toVerification">去核销</view>
+                </view>
+            </view>
+        </view>
+        <view class="base-box" wx:if="{{isCheckInventory && !isHaveInventory && showInventory}}">
+            <view class="final-box">
+                <view class="final-title">就差一点</view>
+                <view class="final-subtitle">已经被抢光了</view>
+                <view class="operation-box2">
+                    <view class="operation-item3" catch:tap="closeFinalInventory">关闭</view>
+                </view>
+            </view>
+        </view>
+    </image>
+</view>

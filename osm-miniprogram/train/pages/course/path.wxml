@@ -1,0 +1,141 @@
+<!-- 课程路线 -->
+<view class="container">
+    <view class="banner">
+        <view class="banner-left">
+            <image class="banner-left-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/a7aa32f5-ccff-43c3-8197-b59e8f44086b.png" mode="aspectFit" lazy-load="false" binderror="" bindload=""></image>
+        </view>
+        <view class="banner-right">
+            <view class="banner-right-title">{{title}}</view>
+            <view class="banner-right-rate">
+                <view class="">{{difficultyNo}}星难度</view>
+                <view class="banner-right-rate-box">
+                    <van-rate value="{{ difficultyNo }}" size="{{ 14 }}" bind:change="onChange" color="#fff100" void-icon="star" void-color="#919191" />
+                </view>
+            </view>
+            <view class="banner-right-time">预计路线学习完成需要{{reqNeedLearnTime}}</view>
+            <view class="tag-type">
+                <block wx:for="{{tagList}}">
+                    <view class="tag-type-one">{{item}}</view>
+                </block>
+            </view>
+        </view>
+    </view>
+    <view class="subtitle-box">
+        <view class="subtitle-box-icon"></view>
+        <view class="subtitle-box-text">课程路线介绍</view>
+    </view>
+    <view class="info shadow bg-blue">
+        <view class="info-text">{{info}}</view>
+        <view class="clear"></view>
+    </view>
+    <view class="subtitle-box" wx:if="{{isHaveIncentive}}">
+        <view class="subtitle-box-icon"></view>
+        <view class="subtitle-box-text">完成全部课程</view>
+    </view>
+    <!-- 220 118 -->
+    <view class="prize-box " wx:if="{{isHaveIncentive}}">
+        <view class="prize shadow bg-blue">
+            <view class="prize-one-image-box">
+                <image class="prize-one-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/c946c545-6a20-4559-9179-305b375f7eff.png" mode="aspectFill" lazy-load="false" binderror="" bindload=""></image>
+            </view>
+            <view class="prize-one-text">获得美白专家称号</view>
+        </view>
+        <view class="prize shadow bg-blue">
+            <view class="prize-one-image-box">
+                <image class="prize-one-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/c946c545-6a20-4559-9179-305b375f7eff.png" mode="aspectFill" lazy-load="false" binderror="" bindload=""></image>
+            </view>
+            <view class="prize-one-text">获得美白专家称号</view>
+        </view>
+        <view class="prize shadow bg-blue">
+            <view class="prize-one-image-box">
+                <image class="prize-one-image" src="https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/c946c545-6a20-4559-9179-305b375f7eff.png" mode="aspectFill" lazy-load="false" binderror="" bindload=""></image>
+            </view>
+            <view class="prize-one-text">获得美白专家称号</view>
+        </view>
+        <view class="clear"></view>
+    </view>
+    <view class="subtitle-box">
+        <view class="subtitle-box-icon"></view>
+        <view class="subtitle-box-text">路线完成统计</view>
+    </view>
+    <view class="finish-box">
+        <view class="finish-title">当前路线学习情况</view>
+        <view class="progress-box">
+            <view class="progress">
+                <van-progress percentage="{{dataView.isStudy_percent}}" track-color="#f5f8fe" stroke-width="6" color="#5a6aaa" show-pivot="{{false}}" />
+            </view>
+            <view class="progress-number">{{dataView.isStudy_percent}}%</view>
+        </view>
+    </view>
+    <view class="finish-box">
+        <view class="finish-title">当前路线考试情况</view>
+        <view class="progress-box">
+            <view class="progress">
+                <van-progress percentage="{{dataView.isExam_percent}}" track-color="#f5f8fe" stroke-width="6" color="#5a6aaa" show-pivot="{{false}}" />
+            </view>
+            <view class="progress-number">{{dataView.isExam_percent}}%</view>
+        </view>
+    </view>
+    <view class="course-path-box">
+        <block wx:for="{{trainCoursePathStages}}" wx:key="index" wx:for-item="item">
+            <!-- xx -->
+            <view class="stage-title-box {{currentStagesId == item.id ? 'stage-title-active' : ''}}" bindtap="onChangeTab" data-index="{{index}}">
+                阶段{{index+1}}：{{item.stageTitle}}
+            </view>
+            <block wx:if="{{currentStagesId == item.id}}" wx:for="{{courseList}}" wx:key="index" wx:for-item="subitem">
+                <view class="course-box animation-scale-up" style="animation-delay:0.6s; " catchtap="goCourse" data-id="{{subitem.id}}" >
+                    <!-- 封面图 -->
+                    <view class="course-image"></view>
+                    <!-- 积分 -->
+                    <view class="course-inte">
+                        <view class="course-inte-icon"></view>
+                        <view class="course-inte-number">x{{subitem.pointNumber}}</view>
+                    </view>
+                    <!-- 内容 -->
+                    <view class="course-content">
+                        <view class="course-content-one">{{subitem.title}}</view>
+                        <view class="course-content-two">主讲老师：{{subitem.lecturerName}}</view>
+                        <view class="course-content-three">
+                            {{subitem.statusMode == '1' ? '未开始学习' : subitem.statusMode == '2' ? '学习中' : subitem.statusMode == '3' ? '已学习未完成考试' : '已完成考试'}}
+                        </view>
+                        <view class="course-content-four">
+                            预计需要时间：{{subitem.reqNeedLearnTime}}
+                        </view>
+                    </view>
+                    <!-- 状态 -->
+                    <view class="course-status">
+                        <!-- 未学习 -->
+                        <block wx:if="{{subitem.statusMode == '1'}}">
+                            <view class="course-status-one"></view>
+                        </block>
+                        <!-- 学习中 -->
+                        <block wx:if="{{subitem.statusMode == '2'}}">
+                            <view class="course-status-two-one"></view>
+                            <view class="course-status-two-two"></view>
+                        </block>
+                        <!-- 已学习未完成考试 -->
+                        <block wx:if="{{subitem.statusMode == '3'}}">
+                            <view class="course-status-three-one"></view>
+                            <view class="course-status-three-two"></view>
+                        </block>
+                        <!-- 已完成考试 -->
+                        <block wx:if="{{subitem.statusMode == '4'}}">
+                            <view class="course-status-four-one"></view>
+                            <view class="course-status-four-two"></view>
+                        </block>
+                    </view>
+                </view>
+                     <block wx:if="{{isEmpty}}">
+            <van-empty description="暂无课程记录" />
+        </block>
+        <block wx:if="{{!isEmpty}}">
+            <van-divider bindtap="getMore" contentPosition="center">{{loadText}}</van-divider>
+        </block>
+            </block>
+        </block>
+   
+        <!-- 安全高度 -->
+        <view class="safe-height"></view>
+    </view>
+    <view class="footer"></view>
+</view>

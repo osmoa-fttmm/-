@@ -1,0 +1,455 @@
+/* packagePerson/pages/index/index.wxss */
+@import "../../colorui/main.wxss";
+@import "../../colorui/icon.wxss";
+
+.custom-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.nav-back {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8rpx;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.storeImg {
+    width: 100%;
+    height: 322rpx;
+    border-radius: 0;
+}
+
+.storeInfo {
+    margin: 32rpx 32rpx 0 32rpx;
+}
+
+.storeTitle {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.store {
+    opacity: 0.5;
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: 400;
+    /* background-color: #002340; */
+}
+
+.storeName {
+    font-size: 22px;
+    color: #0A2463;
+    letter-spacing: 0.2px;
+    font-weight: 400;
+    margin: 10rpx 0rpx 4rpx 0rpx;
+}
+
+.storeAdd {
+    opacity: 0.5;
+    font-size: 12px;
+    color: #0A2463;
+    letter-spacing: 0.17px;
+    line-height: 18px;
+    font-weight: 400;
+    margin-top: 10rpx;
+
+}
+
+.storeAddress {
+    opacity: 0.5;
+    font-size: 12px;
+    /* color: #0A2463; */
+    letter-spacing: 0.17px;
+    line-height: 18px;
+    font-weight: 400;
+    margin-top: 10rpx;
+    margin-bottom: 60rpx;
+}
+
+.going-button {
+    width: 152rpx;
+    height: 60rpx;
+    background: #1F54AE;
+    border-radius: 8rpx;
+    font-size: 12px;
+    color: #FFFFFF;
+    letter-spacing: 0;
+    line-height: 60rpx;
+    font-weight: 400;
+    text-align: center;
+}
+.error-report{
+    display: inline-block;
+    margin-top: -20rpx;
+}
+
+.contact-text{
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+}
+.scrollPage {
+    height: 100vh;
+    background-color: #fff;
+}
+
+.nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0px 40rpx 0px;
+    justify-content: space-between;
+}
+
+.nav-li {
+    padding: 30rpx;
+    border-radius: 12rpx;
+    width: 45%;
+    margin: 0 2.5% 40rpx;
+    /* background-image: url(https://image.weilanwl.com/color2.0/cardBg.png); */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    z-index: 1;
+}
+
+.nav-li::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    background-color: inherit;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    bottom: -10%;
+    border-radius: 10rpx;
+    opacity: 0.2;
+    transform: scale(0.9, 0.9);
+}
+
+.nav-li.cur {
+    color: #fff;
+    background: rgb(94, 185, 94);
+    box-shadow: 4rpx 4rpx 6rpx rgba(94, 185, 94, 0.4);
+}
+
+.nav-title {
+    font-size: 32rpx;
+    font-weight: 300;
+}
+
+.nav-title::first-letter {
+    font-size: 40rpx;
+    margin-right: 4rpx;
+}
+
+.nav-name {
+    font-size: 28rpx;
+    text-transform: Capitalize;
+    margin-top: 20rpx;
+    position: relative;
+}
+
+.nav-name::before {
+    content: "";
+    position: absolute;
+    display: block;
+    width: 40rpx;
+    height: 6rpx;
+    background: #fff;
+    bottom: 0;
+    right: 0;
+    opacity: 0.5;
+}
+
+.nav-name::after {
+    content: "";
+    position: absolute;
+    display: block;
+    width: 100rpx;
+    height: 1px;
+    background: #fff;
+    bottom: 0;
+    right: 40rpx;
+    opacity: 0.3;
+}
+
+.nav-name::first-letter {
+    font-weight: bold;
+    font-size: 36rpx;
+    margin-right: 1px;
+}
+
+.nav-li text {
+    position: absolute;
+    right: 30rpx;
+    top: 30rpx;
+    font-size: 52rpx;
+    width: 60rpx;
+    height: 60rpx;
+    text-align: center;
+    line-height: 60rpx;
+}
+.qrcode-image-box{
+    width: 500rpx;
+    height: 500rpx;
+    margin-left: auto;
+    margin-right: auto;
+    /* 垂直居中 */
+    display: flex;
+    justify-content: center;    
+    align-items: center;
+    margin-top: 50rpx;
+
+}
+.qrcode-image{
+    width: 500rpx;
+    height: 500rpx;
+    margin-left: auto;
+    margin-right: auto;
+    /* margin-top: 100rpx; */
+}
+.text-light {
+    font-weight: 300;
+}
+
+/* 骨架屏占位尺寸 */
+.skel-store-img { width: 100%; height: 322rpx; border-radius: 0 0 32px 32px; }
+.skel-info { padding: 32rpx; }
+.skel-tag { width: 120rpx; height: 36rpx; border-radius: 8rpx; }
+.skel-name { width: 320rpx; height: 44rpx; margin-top: 16rpx; border-radius: 8rpx; }
+.skel-addr { width: 240rpx; height: 28rpx; margin-top: 12rpx; border-radius: 8rpx; }
+.skel-nav-list { display: flex; flex-wrap: wrap; padding: 0 40rpx; justify-content: space-between; }
+.skel-nav-item { width: 45%; height: 140rpx; margin: 0 2.5% 40rpx; border-radius: 12rpx; }
+
+/* ======== 会员数据同步卡片 · Tailwind-inspired ======== */
+
+/* -- 卡片容器 -- */
+.sync-card {
+    margin: 24rpx 32rpx 24rpx;
+    padding: 28rpx 28rpx;
+    background: #ffffff;
+    border-radius: 24rpx;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04);
+    transition: box-shadow 0.2s ease;
+}
+
+/* -- 布局行 -- */
+.sync-row-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sync-label-group {
+    display: flex;
+    align-items: center;
+    gap: 20rpx;
+    flex: 1;
+    min-width: 0;
+}
+
+/* -- 图标圆底 -- */
+.sync-icon-wrap {
+    width: 64rpx;
+    height: 64rpx;
+    border-radius: 16rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.sync-icon-blue  { background: #eff6ff; }
+.sync-icon-green { background: #ecfdf5; }
+.sync-icon-red   { background: #fef2f2; }
+
+/* 旋转动画 */
+.sync-icon-spin {
+    animation: sync-spin 2s linear infinite;
+}
+@keyframes sync-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+/* -- 文字层级 -- */
+.sync-title {
+    display: block;
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #0f172a;
+    line-height: 40rpx;
+    letter-spacing: 0.3px;
+}
+.sync-subtitle {
+    display: block;
+    font-size: 22rpx;
+    color: #94a3b8;
+    line-height: 32rpx;
+    margin-top: 2rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 340rpx;
+}
+
+/* -- 主按钮 (pill) -- */
+.sync-btn-primary {
+    padding: 14rpx 32rpx;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: #ffffff;
+    font-size: 24rpx;
+    font-weight: 500;
+    border-radius: 100rpx;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+    transition: opacity 0.15s ease;
+}
+.sync-btn-primary-active {
+    opacity: 0.8;
+}
+
+/* -- 幽灵按钮 -- */
+.sync-btn-ghost {
+    padding: 14rpx 32rpx;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 24rpx;
+    font-weight: 500;
+    border-radius: 100rpx;
+    flex-shrink: 0;
+    transition: background 0.15s ease;
+}
+.sync-btn-ghost-active {
+    background: #e2e8f0;
+}
+
+.sync-btn-flex {
+    flex: 1;
+    text-align: center;
+}
+
+/* -- 自定义进度条 -- */
+.sync-progress-wrap {
+    margin-top: 24rpx;
+}
+.sync-progress-track {
+    height: 12rpx;
+    background: #f1f5f9;
+    border-radius: 100rpx;
+    overflow: hidden;
+}
+.sync-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #6366f1);
+    border-radius: 100rpx;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+.sync-progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+    animation: sync-shimmer 1.8s infinite;
+}
+@keyframes sync-shimmer {
+    0%   { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.sync-progress-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12rpx;
+}
+.sync-meta-text {
+    font-size: 22rpx;
+    color: #94a3b8;
+}
+.sync-meta-percent {
+    font-size: 22rpx;
+    color: #3b82f6;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* -- 结果态 -- */
+.sync-result {
+    padding: 4rpx 0;
+}
+
+.sync-fail-meta {
+    margin-top: 16rpx;
+    padding-left: 84rpx;
+}
+
+/* -- 操作按钮组 -- */
+.sync-actions {
+    display: flex;
+    gap: 16rpx;
+    margin-top: 20rpx;
+}
+
+/* ======== 企微二维码状态卡片 ======== */
+.wecom-qr-card {
+  margin: 0 32rpx 24rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.sync-btn-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ======== 会员查询弹窗 ======== */
+.ms-title {
+    font-size: 34rpx;
+    font-weight: 600;
+    color: #0f172a;
+    text-align: center;
+}
+.ms-desc {
+    font-size: 24rpx;
+    color: #94a3b8;
+    text-align: center;
+    margin-top: 8rpx;
+}
+.ms-input-wrap {
+    margin: 32rpx 0 24rpx;
+}
+.ms-btn {
+    width: 100%;
+    height: 88rpx;
+    line-height: 88rpx;
+    text-align: center;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: #fff;
+    font-size: 30rpx;
+    font-weight: 500;
+    border-radius: 16rpx;
+    letter-spacing: 1px;
+}
+.ms-btn-active {
+    opacity: 0.8;
+}
+.ms-btn-disabled {
+    background: #cbd5e1;
+}
+.ms-loading {
+    animation: sync-spin 1.2s linear infinite;
+}

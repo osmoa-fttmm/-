@@ -1,0 +1,222 @@
+.main-box {
+    background-color: white;
+    width: 100%;
+    height: 100vh;
+    position: fixed;
+}
+
+.user-info-box {
+    width: 664rpx;
+    height: 80rpx;
+    color: white;
+    font-weight: 600;
+    font-size: 28rpx;
+    display: flex;
+    flex-direction: row;
+    padding-left: 72rpx;
+    padding-right: 72rpx;
+    justify-content: space-between;
+    background-color: #005cff;
+    border-radius: 24rpx;
+    line-height: 80rpx;
+    margin-top: 28rpx;
+    margin-left: auto;
+    margin-right: auto;
+}
+.ac-box {
+    width: 664rpx;
+    height: 80rpx;
+    color: black;
+    font-weight: 600;
+    font-size: 28rpx;
+    display: flex;
+    flex-direction: row;
+    padding-left: 72rpx;
+    padding-right: 72rpx;
+    justify-content: space-between;
+    border-radius: 24rpx;
+    line-height: 80rpx;
+    margin-top: 28rpx;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: white;
+    box-shadow: 0 4rpx 8rpx 0 rgba(0, 0, 0, 0.1);
+}
+.operation-box {
+    width: 702rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 48rpx;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.operation-item-box {
+    width: 330rpx;
+    padding-top: 24rpx;
+    padding-left: 24rpx;
+    border-radius: 24rpx;
+    background-color: #e1ecfe;
+    color: black;
+    height: 290rpx;
+    display: flex;
+    flex-direction: column;
+}
+
+.operation-title {
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+.operation-show-box {
+    display: flex;
+    flex-direction: row;
+    position: relative;
+}
+
+.operation-subtitle {
+    font-size: 20rpx;
+    color: #6d7278;
+    font-weight: 600;
+    margin-top: 4rpx;
+}
+
+.operation-go {
+    position: absolute;
+    top: 0;
+    width: 76rpx;
+    height: 36rpx;
+    border-radius: 24rpx;
+    background-color: white;
+    text-align: center;
+
+}
+
+.operation-icon {
+    width: 80rpx;
+    height: 80rpx;
+}
+
+.ver-popup-box {
+    width: 680rpx;
+    margin-top: 120rpx;
+}
+
+.base-box {
+    width: 100vw;
+    /* 视口宽度的100% */
+    height: 100vh;
+    position: fixed;
+    /* 视口高度的100% */
+    background-color: rgba(0, 0, 0, 0.70);
+    z-index: 10;
+}
+
+.check-box {
+    width: 100%;
+    position: absolute;
+    /* 垂直水平居中 */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+}
+
+.cencel-box {
+    width: 640rpx;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-direction: row;
+}
+
+.cancel-button {
+    width: 222rpx;
+    height: 68rpx;
+    line-height: 68rpx;
+    text-align: center;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: black;
+    background-color: white;
+    border-radius: 24rpx;
+}
+
+.info-box {
+    padding-left: 48rpx;
+    padding-right: 48rpx;
+    padding-top: 60rpx;
+    padding-bottom: 48rpx;
+    background-color: white;
+    border-radius: 24rpx;
+    width: 700rpx;
+    margin-top: 24rpx;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+.submit-button {
+    width: 222rpx;
+    height: 68rpx;
+    line-height: 68rpx;
+    text-align: center;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: white;
+    background-color: #005cff;
+    border-radius: 24rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 48rpx;
+}
+.info-ac{
+    text-align: center;
+}
+.field-box{
+    margin-top: 24rpx;
+}
+
+.info-box-center {
+    text-align: center;
+}
+.ver-code{
+    font-size: 88rpx;
+    color: #005cff;
+    letter-spacing: 22.5rpx;
+    margin-top: 50rpx;
+}
+.ver-info{
+    padding-left: 24rpx;
+    padding-right: 24rpx;
+    height: 80rpx;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+    width: 448rpx;
+    background-color: #ffffff;
+    border-radius: 8rpx;
+    box-shadow: 0 32rpx 128rpx -32rpx rgba(0, 0, 0, 0.05), 0 16rpx 64rpx -16rpx rgba(0, 0, 0, 0.07),0 8rpx 16rpx -4rpx rgba(0, 0, 0, 0.08);
+}
+.ver-icon{
+    margin-top: auto;
+    margin-bottom: auto;
+}
+.ver-text{
+    margin-top: auto;
+    margin-bottom: auto;
+}
+.full-image {
+    width: 100%;
+    height: 100%;
+
+}

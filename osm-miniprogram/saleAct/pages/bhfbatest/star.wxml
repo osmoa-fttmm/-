@@ -1,0 +1,67 @@
+<view wx:if="{{isSkeleton}}" class="skeleton-container">
+  <view class="skel-title skeleton-block" style="margin-top: 188rpx;"></view>
+  <view class="skel-subtitle skeleton-block"></view>
+  <view class="skel-subtitle-short skeleton-block"></view>
+  <view class="skel-status skeleton-block"></view>
+  <view class="skel-info-box">
+    <view class="skel-info-row skeleton-block"></view>
+    <view class="skel-info-row skeleton-block"></view>
+    <view class="skel-info-row skeleton-block"></view>
+    <view class="skel-info-row skeleton-block"></view>
+    <view class="skel-info-row skeleton-block"></view>
+  </view>
+  <view class="skel-button skeleton-block"></view>
+</view>
+
+<!-- 主内容 -->
+<view wx:else class="container page-content-transition">
+    <view class="exam-info entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0s">
+        <view class="title">{{title}}</view>
+        <view class="subtitle">{{activityRule}}</view>
+    </view>
+    <view class="entrance-item {{pageReady ? 'entrance-visible' : ''}} {{ac_status == 'unStart' ? 'status-unstart' : (ac_status == 'start' ? 'status-start' : 'status-end')}}" style="--delay:0.06s">
+        {{ac_status == 'unStart' ? '当前考试未开始' : (ac_status == 'start' ? '当前考试进行中' : '当前考试已结束')}}
+    </view>
+    <view class="info-box entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.12s">
+        <view class="item-text-box">
+            <view class="item-left-text">答题限制时间：</view>
+            <view class="item-right-text">{{totalTime+'分钟'}}</view>
+        </view>
+        <view class="item-text-box">
+            <view class="item-left-text">题目：</view>
+            <view class="item-right-text">{{totalQuestionCount}}道</view>
+        </view>
+        <view class="item-text-box">
+            <view class="item-left-text">总分：</view>
+            <view class="item-right-text">{{totalScore}}分</view>
+        </view>
+        <view class="item-text-box">
+            <view class="item-left-text">可考试时间：</view>
+            <view class="item-right-text">{{startTime}} 至 {{endTime}}</view>
+        </view>
+        <view class="item-text-box">
+            <view class="item-left-text">可考试次数：</view>
+            <view class="item-right-text">
+                {{submitNumberLimit == '1' ? '不限' : '限制('+maxSubmitNumber+')次'}}
+            </view>
+        </view>
+    </view>
+    <!-- 考试进行中 & 未完成考试：显示开始/继续 -->
+    <block wx:if="{{ac_status == 'start' && !isHaveOnFinishRecord}}">
+        <view class="botton-box btn-morphing btn-ripple {{btnLoading ? 'btn-loading' : ''}} entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.18s" bindtap="goTestPage" hover-class="none" hover-stop-propagation="false">
+            {{isHaveOnGoingRecord ? '继续考试' : '开始考试'}}
+        </view>
+        <view wx:if="{{isHaveOnGoingRecord}}" class="entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.24s">
+            <van-count-down time="{{ examInfo.remaining_time }}" />
+        </view>
+    </block>
+    <!-- 已完成考试：显示查看结果 -->
+    <block wx:elif="{{isHaveOnFinishRecord}}">
+        <view class="finish-tip entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.18s">您已完成本次考试</view>
+        <view class="botton-box btn-morphing btn-ripple entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.24s" bindtap="goResultPage">查看考试结果</view>
+    </block>
+    <!-- 考试已结束 & 未参加：提示 -->
+    <block wx:elif="{{ac_status == 'end'}}">
+        <view class="finish-tip entrance-item {{pageReady ? 'entrance-visible' : ''}}" style="--delay:0.18s">考试已结束，您未参加本次考试</view>
+    </block>
+</view>

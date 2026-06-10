@@ -1,0 +1,33 @@
+<block wx:if="{{showPage}}">
+    <view wx:if="{{isSkeleton}}" class="page-loading">
+      <van-loading size="24px" vertical>加载中...</van-loading>
+    </view>
+<!-- 录入商品信息 -->
+<view class="container">
+    <!-- 商品信息区 -->
+    <view class="product-card">
+        <van-cell-group title="手动录入商品信息">
+            <van-field required label="商品名称" model:value="{{ item_name }}" placeholder="请输入商品名称" />
+            <van-field required label="商品价格" type="number" model:value="{{ price }}" placeholder="请输入商品价格" />
+            <van-field label="品牌名称" model:value="{{ brand_name }}" placeholder="请输入品牌名称" />
+            <van-field label="系列名称" model:value="{{ series_name }}" placeholder="请输入系列名称" />
+            <van-field label="商品编码" model:value="{{ item_code }}" placeholder="请输入商品编码" />
+            <van-field label="规格类型" model:value="{{ item_specification }}" placeholder="请输入规格类型（盒、瓶等）" />
+            <van-field label="商品69编码" type="number" model:value="{{ code_69 }}" placeholder="请输入商品69编码" border="{{ false }}" />
+        </van-cell-group>
+        <view class="clean"></view>
+    </view>
+</view>
+<view class="button-card" hover-class="none" hover-stop-propagation="false">
+    <view class="button-card-item" hover-class="none" hover-stop-propagation="false">
+        <van-button bind:click="saveProductInfo" type="primary" size="large" block>
+            保存商品信息
+        </van-button>
+    </view>
+    <view class="button-card-item" hover-class="none" hover-stop-propagation="false">
+        <van-button bind:click="cancelManualInput" type="default" size="large" block>
+            取消并返回
+        </van-button>
+    </view>
+</view>
+</block>

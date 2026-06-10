@@ -1,0 +1,390 @@
+.container {
+    width: 100%;
+    height: 100%;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/7c50f1c9-2a7e-4d6c-878f-4da11786a7ad.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+}
+.tabs-box{
+    height: 100rpx;
+    width: 750rpx;
+    position: fixed;
+    top: 0;
+    /* background-color: #37ab90; */
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    font-size: 30rpx;
+    font-weight: 400;
+    line-height: 100rpx;
+    color: darkgray;
+    /* 下边框 */
+    border-bottom: 1rpx solid darkgray;
+}
+.tabs-item-active{
+    color: #37ab90;
+    font-weight: 600;
+
+    border-bottom: 4rpx solid #37ab90;
+
+}
+.scroll-box{
+    margin-top: 140rpx;
+}
+.charts {
+    width: 750rpx;
+    height: 500rpx;
+
+}
+
+.info {
+    margin-top: 100rpx;
+    width: 698rpx;
+    height: 240rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/236b50cf-37b8-45a2-9d0f-0396bd2c11dc.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    display: flex;
+    flex-direction: column;
+}
+
+.notice {
+    width: 142rpx;
+    height: 72rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/d9df9360-f471-4231-8141-5dd498850280.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    position: relative;
+    left: 250rpx;
+    top: -50rpx;
+    font-size: 14rpx;
+    line-height: 50rpx;
+    text-align: center;
+    font-weight: 500;
+}
+.score{
+    text-align: center;
+    color: #37ab90;
+}
+
+.number-box {
+    width: 630rpx;
+    height: 100rpx;
+    /* background-color: aquamarine; */
+    margin-left: 60rpx;
+    margin-top: 30rpx;
+    display: flex;
+    flex-direction: row;
+    /* justify-content: space-between; */
+}
+
+.number-item-one {
+    width: 180rpx;
+    height: 100rpx;
+    margin-left: 0rpx;
+    /* background-color: aquamarine; */
+    /* border: 2rpx solid #000; */
+
+}
+
+.number-item-two {
+    width: 180rpx;
+    height: 100rpx;
+    margin-left: 20rpx;
+    /* background-color: aquamarine; */
+    /* border: 2rpx solid #000; */
+
+}
+
+.number-item-three {
+    width: 180rpx;
+    height: 100rpx;
+    margin-left: 40rpx;
+    /* background-color: aquamarine; */
+    /* border: 2rpx solid #000; */
+
+}
+
+.number-value {
+    margin-top: 10rpx;
+    font-size: 36rpx;
+    text-align: center;
+    font-weight: 600;
+    color: #37ab90;
+}
+
+.number-label {
+    font-size: 24rpx;
+    text-align: center;
+}
+
+.report-box {
+    width: 710rpx;
+    display: flex;
+    flex-direction: column;
+    margin-top: 50rpx;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 50rpx;
+    /* box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px; */
+}
+
+.report-head {
+    width: 710rpx;
+    height: 234rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/39629ed9-fcd3-4c89-b79c-1b2ed394a17c.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+}
+
+.report-content {
+    width: 710rpx;
+    /* height: 400rpx; */
+    background-color: white;
+    border-radius: 0 0 50rpx 50rpx;
+    /* margin-bottom: 2rpx; */
+    display: flex;
+    flex-direction: column;
+}
+
+.report-footer {
+    height: 10rpx;
+    width: 710rpx;
+    /* background-color: #37ab90; */
+}
+
+.report-head-text {
+    font-size: 46rpx;
+    font-weight: 500;
+    text-align: center;
+    /* margin-left: auto;
+    margin-right: auto;
+    background-color: #5cbea7; */
+    position: relative;
+    top: 30rpx;
+    /* left: 200rpx; */
+}
+
+.label {
+    margin-top: 20rpx;
+    margin-left: 40rpx;
+    width: 500rpx;
+    height: 40rpx;
+    display: flex;
+    flex-direction: row;
+}
+
+.label-icon {
+    width: 6rpx;
+    height: 40rpx;
+    background-color: #37ab90;
+    border-radius: 10rpx;
+}
+
+.label-text {
+    font-size: 28rpx;
+    font-weight: 500;
+    margin-left: 10rpx;
+    margin-top: 10rpx;
+    line-height: 20rpx;
+}
+
+.tag {
+    margin-top: 12rpx;
+    width: 200rpx;
+    /* height: 0rpx; */
+    padding: 10rpx;
+    margin-left: 40rpx;
+    margin-right: 20rpx;
+    border-radius: 40rpx;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    text-align: center;
+    border: 4rpx solid #fff;
+    background-color: #5cbea7;
+    color: #fff;
+    font-weight: 600;
+}
+
+.analyze-text {
+    margin-top: 20rpx;
+    margin-left: 40rpx;
+    font-size: 28rpx;
+    font-weight: 500;
+    line-height: 40rpx;
+    width: 630rpx;
+    margin-bottom: 24rpx;
+}
+
+.zhanwei {
+    height: 54rpx;
+}
+
+.zhanwei2 {
+    height: 100rpx;
+    margin-bottom: 54rpx;
+}
+
+.product-box {
+    width: 722rpx;
+    height: 418rpx;
+    margin-top: 48rpx;
+    margin-left: auto;
+    margin-right: auto;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/371c8525-3b97-4d50-b817-e94b60cabb0f.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+    display: flex;
+    flex-direction: row;
+}
+
+.product-box-imag {
+    width: 722rpx;
+    height: 418rpx;
+}
+.product-info{
+    width: 400rpx;
+    display: flex;
+    flex-direction: column;
+    /* background-color: aqua; */
+    
+}
+.options-button{
+    width: 308rpx;
+    height: 70rpx;
+    margin-top: 68rpx;
+    border: 3rpx solid #fff;
+    background-color: #5cbea7;
+    border-radius: 26rpx;
+    margin-left: auto;
+    margin-right: auto;
+}
+.product-info-title{
+    margin-top: 140rpx;
+    font-size: 32rpx;
+    font-weight: 600;
+    text-align: center;
+    /* margin-left: 40rpx; */
+}
+.product-info-title-2{
+    margin-top: 200rpx;
+    font-size: 32rpx;
+    font-weight: 600;
+    text-align: center;
+    /* margin-left: 40rpx; */
+}
+.product-info-subtitle{
+    margin-top: 10rpx;
+    font-size: 24rpx;
+    font-weight: 500;
+    text-align: center;
+    /* margin-left: 40rpx; */
+}
+.button-info{
+    font-size: 28rpx;
+    color: #fff;
+
+    
+    width: max-content;
+    display: flex;
+    flex-direction: row;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.button-text{
+    text-align: center;
+    line-height: 70rpx;
+    /* 字间距 */
+    letter-spacing: 6rpx;
+    font-weight: 600;
+}
+.button-icon{
+    width: 32rpx;
+    height: 40rpx;
+    /* background-color: #fff; */
+    margin-top: 17rpx;
+    margin-left: 10rpx;
+    background: url(https://osm-content-miniapp1.oss-cn-hangzhou.aliyuncs.com/uploadfiles-uat/6cb67e0d-47e0-4ce3-b044-c9c9b07dd3b8.png) no-repeat;
+    background-size: cover;
+    background-position: center center;
+}
+.product-image-box{
+    width: 280rpx;
+    height: 380rpx;
+}
+.product-image{
+    width: 280rpx;
+    height: 380rpx;
+    background-size: cover;
+    background-position: center center;
+}
+
+.clear {
+    clear: both;
+}
+
+.mongolian-layer {
+    width: 100%;
+    height: 100%;
+    background-color: rgba(204, 250, 249, 1);
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+
+}
+.applying-farming-friend-box {
+    border-width: 6rpx;
+    border-color: rgb(255, 255, 255);
+    border-style: solid;
+    border-radius: 70rpx;
+    background-image: -moz-linear-gradient(90deg, rgb(160, 225, 229) 18%, rgb(197, 247, 246) 63%, rgb(223, 255, 252) 100%);
+    background-image: -webkit-linear-gradient(90deg, rgb(160, 225, 229) 18%, rgb(197, 247, 246) 63%, rgb(223, 255, 252) 100%);
+    background-image: -ms-linear-gradient(90deg, rgb(160, 225, 229) 18%, rgb(197, 247, 246) 63%, rgb(223, 255, 252) 100%);
+    box-shadow: 0px 8rpx 20.79rpx 0.21rpx rgba(139, 163, 144, 0.36);
+    position: absolute;
+    left: 30rpx;
+    top: 100rpx;
+    width: 676rpx;
+    /* height: 815rpx; */
+    display: flex;
+    flex-direction: column;
+}
+.layer-title{
+    text-align: center;
+    font-size: 30rpx;
+    font-weight: 600;
+}
+.layer-prize-box{
+    width: 600rpx;
+    height: 100rpx;
+    background-color: white;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 40rpx;
+    border-radius: 20rpx;
+    text-align: center;
+    line-height: 100rpx;
+    font-size: 28rpx;
+    font-weight: 600;
+}
+.layer-button{
+    width: 300rpx;
+    height: 60rpx;
+    font-size: 30rpx;
+    font-weight: 600;
+    background-color: #37ab90;
+    color: white;
+    border-radius: 20rpx;
+    text-align: center;
+    line-height: 60rpx;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 40rpx;
+    margin-bottom: 40rpx;
+    /* shandow */
+    box-shadow: 0px 8rpx 20.79rpx 0.21rpx rgba(139, 163, 144, 0.36);
+}
